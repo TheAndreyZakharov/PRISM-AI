@@ -479,6 +479,19 @@
 - Evidence — [Roadmap](./DEVELOPMENT_PLAN.md#14-последовательность-завершения-проекта) and [acceptance criteria](./DEVELOPMENT_PLAN.md#15-определение-готового-prism-ai).
 - Related entries — [041](./DECISIONS.md#041--apply-the-owners-scope-through-phase-i)
 
+### R045 — First full classical trials and additional development diagnostics verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.3–6.4 and 7.1–7.4, run the offer comparison and verify supporting experiments
+- Kind — Intermediate
+- Action — Ran 30 Optuna trials in each of the four classical libraries for offer-stage Q and refitted each selection with five seeds. Verified the neural checkpoint recovery on a small local fixture. Measured vacancy forecasts, chronological sensitivity, paired stage differences, three additional weight groups, survival support and professional evidence matching.
+- Outcome — All four offer studies resumed after five completed trials and finished their full schedules. The lowest offer study MAE was 0.13984 for LightGBM on the 1,031-row selection cohort. The time diagnostic fitted earlier-only preprocessing and removed stage snapshots confirmed after the boundary. Huber vacancy cost and duration MAE on the offer cohort were RUB 7,448 and 21.21 days. Survival selection has 96 exits for the full start cohort, below the 100-event requirement. B5 holdout ROC AUC is 0.956 for TF-IDF and Linear SVM and 0.771 for the E5 cosine score. The full classical sweep and local E5 caching are still running.
+- Evidence — [Development checks and artifact digests](../reports/models/training/v1/development_checks.md), `.local/logs/d3-classical-offer-q.log`, `.local/logs/d3-neural-trainer-smoke.log` and `.local/logs/d3-temporal.log`.
+- Observed-case check — The neural runner retained 41 train and 40 validation examples with at least one observed target in the small fixture. It restored the optimizer and resumed the second epoch. Evidence in `.local/logs/d3-neural-observed-smoke.log`.
+- Repository verification — All 82 tests, frontend and Rust checks and the secret scan passed. A separate five-stage fixture reproduced an exact 0.05 paired MAE change for all five seeds. The whole-repository log is in `.local/logs/d3-methods-check.log`.
+- Follow-up — Monitor the remaining classical studies, finish verified E5 vectors and run the full neural schedule on the frozen matrices.
+- Related entries — [042](./DECISIONS.md#042--preserve-resumable-full-studies-and-compare-only-supported-outcomes)
+
 ### R041 — Stage preprocessing replay and evidence guards verified
 
 - Date and phase — 2026-12-12, phase D

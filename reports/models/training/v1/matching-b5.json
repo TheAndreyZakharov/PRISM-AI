@@ -1,0 +1,235 @@
+{
+  "benchmark": "explicit_professional_skill_evidence",
+  "device": "cpu",
+  "encoder_config_sha256": "sha256:317246d1f41cec959ca2572534ae1267783146cb51ca01a281d9f1aaafbe62fc",
+  "multilingual_e5": {
+    "development": {
+      "average_precision": 0.6782221660977079,
+      "balanced_accuracy": 0.7384259259259259,
+      "by_evidence_class": {
+        "different_task": {
+          "classified_confirmed": 9,
+          "n": 36
+        },
+        "equivalent": {
+          "classified_confirmed": 28,
+          "n": 36
+        },
+        "exact": {
+          "classified_confirmed": 35,
+          "n": 36
+        },
+        "negated": {
+          "classified_confirmed": 16,
+          "n": 36
+        },
+        "unconfirmed": {
+          "classified_confirmed": 18,
+          "n": 36
+        }
+      },
+      "by_family": {
+        "equipment_selection": {
+          "balanced_accuracy": 0.6666666666666666,
+          "n": 30
+        },
+        "installation": {
+          "balanced_accuracy": 0.7083333333333334,
+          "n": 30
+        },
+        "service_commissioning": {
+          "balanced_accuracy": 0.8055555555555556,
+          "n": 30
+        },
+        "system_design": {
+          "balanced_accuracy": 0.8194444444444444,
+          "n": 30
+        },
+        "technical_procurement": {
+          "balanced_accuracy": 0.6527777777777778,
+          "n": 30
+        },
+        "technical_sales": {
+          "balanced_accuracy": 0.7777777777777778,
+          "n": 30
+        }
+      },
+      "examples": 180,
+      "positive": 72,
+      "roc_auc": 0.762474279835391,
+      "threshold": 0.8285826444625854
+    },
+    "holdout": {
+      "average_precision": 0.7244971186082259,
+      "balanced_accuracy": 0.6875,
+      "by_evidence_class": {
+        "different_task": {
+          "classified_confirmed": 7,
+          "n": 36
+        },
+        "equivalent": {
+          "classified_confirmed": 20,
+          "n": 36
+        },
+        "exact": {
+          "classified_confirmed": 33,
+          "n": 36
+        },
+        "negated": {
+          "classified_confirmed": 11,
+          "n": 36
+        },
+        "unconfirmed": {
+          "classified_confirmed": 21,
+          "n": 36
+        }
+      },
+      "by_family": {
+        "equipment_selection": {
+          "balanced_accuracy": 0.6111111111111112,
+          "n": 30
+        },
+        "installation": {
+          "balanced_accuracy": 0.6805555555555556,
+          "n": 30
+        },
+        "service_commissioning": {
+          "balanced_accuracy": 0.7361111111111112,
+          "n": 30
+        },
+        "system_design": {
+          "balanced_accuracy": 0.7361111111111112,
+          "n": 30
+        },
+        "technical_procurement": {
+          "balanced_accuracy": 0.625,
+          "n": 30
+        },
+        "technical_sales": {
+          "balanced_accuracy": 0.7361111111111112,
+          "n": 30
+        }
+      },
+      "examples": 180,
+      "positive": 72,
+      "roc_auc": 0.7714763374485597,
+      "threshold": 0.8285826444625854
+    }
+  },
+  "source_corpus_sha256": "sha256:ee9f641f11ee9d4edd085b8d33bdcfae42ec236508e0a868186ba2af27aa722a",
+  "tfidf_linear_svm": {
+    "development": {
+      "average_precision": 1.0,
+      "balanced_accuracy": 1.0,
+      "by_evidence_class": {
+        "different_task": {
+          "classified_confirmed": 0,
+          "n": 36
+        },
+        "equivalent": {
+          "classified_confirmed": 36,
+          "n": 36
+        },
+        "exact": {
+          "classified_confirmed": 36,
+          "n": 36
+        },
+        "negated": {
+          "classified_confirmed": 0,
+          "n": 36
+        },
+        "unconfirmed": {
+          "classified_confirmed": 0,
+          "n": 36
+        }
+      },
+      "by_family": {
+        "equipment_selection": {
+          "balanced_accuracy": 1.0,
+          "n": 30
+        },
+        "installation": {
+          "balanced_accuracy": 1.0,
+          "n": 30
+        },
+        "service_commissioning": {
+          "balanced_accuracy": 1.0,
+          "n": 30
+        },
+        "system_design": {
+          "balanced_accuracy": 1.0,
+          "n": 30
+        },
+        "technical_procurement": {
+          "balanced_accuracy": 1.0,
+          "n": 30
+        },
+        "technical_sales": {
+          "balanced_accuracy": 1.0,
+          "n": 30
+        }
+      },
+      "examples": 180,
+      "positive": 72,
+      "roc_auc": 1.0,
+      "threshold": 0.0
+    },
+    "features": 9618,
+    "holdout": {
+      "average_precision": 0.938814191927484,
+      "balanced_accuracy": 0.8819444444444444,
+      "by_evidence_class": {
+        "different_task": {
+          "classified_confirmed": 10,
+          "n": 36
+        },
+        "equivalent": {
+          "classified_confirmed": 32,
+          "n": 36
+        },
+        "exact": {
+          "classified_confirmed": 33,
+          "n": 36
+        },
+        "negated": {
+          "classified_confirmed": 3,
+          "n": 36
+        },
+        "unconfirmed": {
+          "classified_confirmed": 2,
+          "n": 36
+        }
+      },
+      "by_family": {
+        "equipment_selection": {
+          "balanced_accuracy": 0.8333333333333334,
+          "n": 30
+        },
+        "installation": {
+          "balanced_accuracy": 0.8333333333333333,
+          "n": 30
+        },
+        "service_commissioning": {
+          "balanced_accuracy": 0.9722222222222222,
+          "n": 30
+        },
+        "system_design": {
+          "balanced_accuracy": 0.9722222222222222,
+          "n": 30
+        },
+        "technical_procurement": {
+          "balanced_accuracy": 0.9166666666666667,
+          "n": 30
+        },
+        "technical_sales": {
+          "balanced_accuracy": 0.7638888888888888,
+          "n": 30
+        }
+      },
+      "examples": 180,
+      "positive": 72,
+      "roc_auc": 0.9558899176954733,
+      "threshold": 0.0
+    }
+  }
+}

@@ -456,3 +456,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner requested the complete product and local acceptance while excluding the separate documentation phase. Step-level evidence, model cards, release records and the English decision and result logs remain required by their own phases.
 - Consequences — Phase J remains visible for reference. Final checks use the phase A–I artifacts and acceptance requirements.
 - Verification plan — Check the introduction, roadmap and final acceptance sections for a consistent I4 endpoint.
+
+### 042 — Preserve resumable full studies and compare only supported outcomes
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.3–6.4 and 7.1–7.4, verify classical, neural and additional comparison paths
+- Decision — Precompute the 30 unique parameter sets for each classical task and persist their Optuna status. Refit selected parameters with five seeds. Store neural optimizer and epoch state in an atomic checkpoint. Use the earliest eligible vacancy snapshot before effective acceptance for vacancy forecasts, and compare skills on the separately reviewed B5 evidence corpus.
+- Rationale — A fixed search schedule gives an exact restart path and leaves an inspectable set of trials. Saving both the neural epoch and optimizer state permits continuation of the same training run. Vacancy-grain predictions avoid repeating final costs across applications. The B5 corpus has explicit professional skill annotations. Survival metrics require sufficient observed exits and censoring in the evaluation fold.
+- Alternatives — Adjusting the survival threshold after observing a marginal sample count would change the frozen protocol. Using later vacancy records would make duration and cost comparisons dependent on information that arrived after the forecast. Resampling new trial configurations after interruption would make resumed results incomparable.
+- Consequences — Trial, seed and checkpoint results are stored with their input and artifact hashes. D3 diagnostics preserve the development fold restriction. Comparison of the final synthetic test remains inside the later fixed model evaluation.
+- Verification plan — Resume all four classical offer studies, verify the five refits, resume neural checkpoints and reproduce vacancy, ranking, temporal, matching and survival diagnostics from the local manifests.
+- Evidence — [D3 development checks](../reports/models/training/v1/development_checks.md).

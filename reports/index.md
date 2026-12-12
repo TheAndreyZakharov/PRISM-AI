@@ -70,3 +70,4 @@
 ## D3 — полное обучение
 
 - [Окружение, ревизия E5 и матрицы входов](models/training/v1/environment.md)
+- [Промежуточные сравнения и диагностика](models/training/v1/development_checks.md)
