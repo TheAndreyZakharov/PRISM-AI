@@ -429,12 +429,43 @@ async fn local_api_request(
     Ok(serde_json::json!({"status": status, "body": body}))
 }
 
+fn hh_vacancy_url(value: &str) -> Option<reqwest::Url> {
+    let url = reqwest::Url::parse(value).ok()?;
+    let host = url.host_str()?;
+    let id = url.path().strip_prefix("/vacancy/")?;
+    (url.scheme() == "https"
+        && (host == "hh.ru" || host.ends_with(".hh.ru"))
+        && url.port().is_none()
+        && url.username().is_empty()
+        && url.password().is_none()
+        && url.query().is_none()
+        && url.fragment().is_none()
+        && (1..=20).contains(&id.len())
+        && id.bytes().all(|byte| byte.is_ascii_digit()))
+    .then_some(url)
+}
+
+#[tauri::command]
+async fn open_hh_vacancy(url: String) -> Result<(), &'static str> {
+    let url = hh_vacancy_url(&url).ok_or("market_invalid_link")?;
+    let status = tauri::async_runtime::spawn_blocking(move || {
+        std::process::Command::new("/usr/bin/open")
+            .arg(url.as_str())
+            .status()
+    })
+    .await
+    .map_err(|_| "market_open_failed")?
+    .map_err(|_| "market_open_failed")?;
+    status.success().then_some(()).ok_or("market_open_failed")
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             get_readiness,
             local_api_request,
+            open_hh_vacancy,
             select_import_files,
             save_document_copy,
             save_analytics_report,
@@ -449,7 +480,22 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
-    use super::api_path_allowed;
+    use super::{api_path_allowed, hh_vacancy_url};
+
+    #[test]
+    fn opens_only_https_public_vacancy_links() {
+        assert!(hh_vacancy_url("https://spb.hh.ru/vacancy/123").is_some());
+        for value in [
+            "http://hh.ru/vacancy/123",
+            "https://hh.ru.example.test/vacancy/123",
+            "https://example.test@hh.ru/vacancy/123",
+            "https://hh.ru:9443/vacancy/123",
+            "https://hh.ru/vacancy/123?next=value",
+            "https://hh.ru/resume/123",
+        ] {
+            assert!(hh_vacancy_url(value).is_none());
+        }
+    }
 
     #[test]
     fn transport_accepts_only_local_api_path_segments() {

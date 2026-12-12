@@ -6,6 +6,7 @@ import Analytics from "./Analytics";
 import BackgroundJobs from "./BackgroundJobs";
 import Candidates from "./Candidates";
 import Imports from "./Imports";
+import Market from "./Market";
 import Overview from "./Overview";
 import Settings from "./Settings";
 import Tasks from "./Tasks";
@@ -22,6 +23,7 @@ const sections = {
   applications: { label: "Заявки", Component: Applications },
   tasks: { label: "Задачи", Component: Tasks },
   analytics: { label: "Графики", Component: Analytics },
+  market: { label: "Рынок вакансий", Component: Market },
   imports: { label: "Импорт", Component: Imports },
   settings: { label: "Настройки", Component: Settings },
   jobs: { label: "Фоновые задания", Component: BackgroundJobs },
@@ -104,7 +106,13 @@ export default function App() {
         {section === "overview" ? (
           <Overview open={open} />
         ) : section === "imports" ? (
-          <Imports openRecord={open} />
+          <Imports
+            key={recordId ?? "list"}
+            initialId={recordId}
+            openRecord={open}
+          />
+        ) : section === "market" ? (
+          <Market open={open} />
         ) : section === "vacancies" ? (
           <Vacancies
             key={recordId ?? "list"}

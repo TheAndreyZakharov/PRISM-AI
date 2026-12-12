@@ -1,0 +1,665 @@
+"""Public hh.ru vacancies, explicit captures and dated local comparison."""
+
+import json
+import re
+from collections import Counter
+from hashlib import sha256
+from html.parser import HTMLParser
+from io import BytesIO
+from statistics import median
+from time import monotonic, sleep
+from typing import Annotated
+from urllib.parse import urlsplit
+from uuid import UUID
+
+from fastapi import APIRouter, Request
+from pydantic import Field
+from sqlalchemy import insert, select, update
+
+from services.api.db.schema import (
+    company_profile,
+    import_job,
+    market_snapshot,
+    vacancy,
+    vacancy_requirements,
+)
+from services.api.integrations.http import request_json
+from services.api.jobs import JobExecution, _queue
+from services.api.local_store import (
+    Cursor,
+    Limit,
+    LocalModel,
+    engine_for,
+    mutation,
+    page,
+    row_by_id,
+)
+from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
+from services.api.vacancies import Currency, Money
+
+router = APIRouter(prefix="/v1/market")
+API = "https://api.hh.ru"
+MAX_SEARCH_ITEMS = 2_000
+PAGE_SIZE = 20
+MAX_CAPTURE = 60
+STALE_MICROS = 86_400_000_000
+DirectoryId = Annotated[
+    str, Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9_]+$")
+]
+
+
+class MarketQuery(LocalModel):
+    query: str = Field(min_length=1, max_length=200)
+    area: DirectoryId | None = None
+    professional_role: DirectoryId | None = None
+    salary_minor: Money | None = None
+    currency: Currency | None = None
+    employment: DirectoryId | None = None
+    schedule: DirectoryId | None = None
+    work_format: DirectoryId | None = None
+    synonyms: list[Annotated[str, Field(min_length=1, max_length=70)]] = Field(
+        default_factory=list, max_length=5
+    )
+
+
+class ScheduleInput(LocalModel):
+    filters: MarketQuery
+    interval_minutes: Annotated[int, Field(ge=15, le=1440)] | None
+
+
+class MarketImport(LocalModel):
+    snapshot_id: UUID
+    provider_id: Annotated[str, Field(pattern=r"^[0-9]{1,20}$")]
+
+
+class PublicLink(LocalModel):
+    url: str = Field(min_length=1, max_length=500)
+
+
+class _PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, _attributes):
+        if tag in {"script", "style"}:
+            self.hidden += 1
+        if tag in {"br", "p", "li", "div"}:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self.hidden = max(0, self.hidden - 1)
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+
+def _plain_html(value):
+    parser = _PlainText()
+    parser.feed(str(value or "")[:100_000])
+    return "\n".join(
+        " ".join(line.split())
+        for line in "".join(parser.parts).splitlines()
+        if line.strip()
+    )[:30_000]
+
+
+def _search_params(query, page_number):
+    text = query.query
+    if query.synonyms:
+        text = " OR ".join(
+            f"({value})" for value in dict.fromkeys([query.query, *query.synonyms])
+        )
+    params = {"text": text, "page": page_number, "per_page": PAGE_SIZE}
+    for field in ("area", "professional_role", "employment", "schedule", "work_format"):
+        if value := getattr(query, field):
+            params[field] = value
+    if query.salary_minor is not None:
+        params["salary"] = (query.salary_minor + 99) // 100
+        params["only_with_salary"] = "true"
+    if query.currency:
+        params["currency"] = "RUR" if query.currency == "RUB" else query.currency
+    return params
+
+
+def _public_url(value: str, identity: str) -> str:
+    try:
+        url = urlsplit(str(value or ""))
+        if (
+            url.scheme == "https"
+            and url.hostname
+            and (url.hostname == "hh.ru" or url.hostname.endswith(".hh.ru"))
+            and url.port in (None, 443)
+            and not (url.username or url.password)
+            and url.path == f"/vacancy/{identity}"
+        ):
+            return url._replace(query="", fragment="").geturl()
+    except ValueError:
+        pass
+    return f"https://hh.ru/vacancy/{identity}"
+
+
+def _listing(item):
+    identity, title = str(item.get("id", "")), str(item.get("name", "")).strip()
+    if not re.fullmatch(r"[0-9]{1,20}", identity) or not title:
+        raise ApiError(
+            502,
+            "market_invalid_response",
+            "hh.ru вернул карточку в неизвестном формате.",
+        )
+    salary = item.get("salary_range") or item.get("salary") or {}
+    if not isinstance(salary, dict) or any(
+        not isinstance(item[key], dict)
+        for key in ("employer", "area")
+        if item.get(key) is not None
+    ):
+        raise ApiError(
+            502,
+            "market_invalid_response",
+            "hh.ru вернул карточку в неизвестном формате.",
+        )
+    currency = salary.get("currency")
+
+    def amount(key):
+        value = salary.get(key)
+        return (
+            int(value * 100)
+            if isinstance(value, int | float) and 0 <= value <= 10_000_000_000
+            else None
+        )
+
+    roles = [
+        entry.get("name")
+        for entry in item.get("professional_roles", []) or []
+        if isinstance(entry, dict) and entry.get("name")
+    ]
+    known = {
+        "provider_id": identity,
+        "title": title[:200],
+        "url": _public_url(item.get("alternate_url"), identity),
+        "employer": (item.get("employer") or {}).get("name"),
+        "location": (item.get("area") or {}).get("name"),
+        "published_at": item.get("published_at"),
+        "description": _plain_html(item.get("description")),
+        "skills": [
+            entry["name"][:200]
+            for entry in item.get("key_skills", []) or []
+            if isinstance(entry, dict) and isinstance(entry.get("name"), str)
+        ][:100],
+        "role_family": roles[0] if roles else None,
+        "salary_min_minor": amount("from"),
+        "salary_max_minor": amount("to"),
+        "salary_currency": "RUB" if currency == "RUR" else currency,
+        "salary_gross": salary.get("gross"),
+    }
+    return {key: value for key, value in known.items() if value is not None}
+
+
+class MarketProvider:
+    """Fetch only documented public vacancy endpoints."""
+
+    def __init__(self, contact: str):
+        self.headers = {"HH-User-Agent": f"PRISM-AI/0.1 ({contact})"}
+
+    def _get(self, path, params=None):
+        request = request_json(f"{API}{path}", query=params, headers=self.headers)
+        if request.status in {0, 500, 502, 503, 504}:
+            sleep(0.35)
+            request = request_json(f"{API}{path}", query=params, headers=self.headers)
+        data = request.data if isinstance(request.data, dict) else {}
+        errors = data.get("errors") or []
+        if any(
+            isinstance(item, dict) and "captcha" in str(item.get("type", "")).lower()
+            for item in errors
+        ) or data.get("captcha_url"):
+            raise ApiError(
+                403, "market_captcha", "hh.ru потребовал CAPTCHA. Запрос остановлен."
+            )
+        if request.status == 403:
+            raise ApiError(
+                403, "market_forbidden", "hh.ru отказал в доступе к публичному запросу."
+            )
+        if request.status == 429:
+            raise ApiError(
+                429, "market_rate_limit", "hh.ru ограничил частоту запросов."
+            )
+        if request.status == 400:
+            raise ApiError(
+                400, "market_invalid_filters", "hh.ru отклонил параметры поиска."
+            )
+        if request.status == 404:
+            raise ApiError(404, "market_vacancy_missing", "Вакансия больше недоступна.")
+        if request.status != 200:
+            raise ApiError(503, "market_unavailable", "hh.ru сейчас недоступен.")
+        if not data:
+            raise ApiError(
+                502, "market_invalid_response", "hh.ru вернул неизвестный формат."
+            )
+        return data
+
+    def detail(self, identity: str):
+        if not re.fullmatch(r"[0-9]{1,20}", identity):
+            raise ApiError(
+                422,
+                "market_invalid_link",
+                "Укажите числовой идентификатор вакансии hh.ru.",
+            )
+        return _listing(self._get(f"/vacancies/{identity}"))
+
+    def capture(self, query: MarketQuery, execution: JobExecution):
+        candidates = {}
+        page_number, found = 0, 0
+        while (
+            len(candidates) < MAX_CAPTURE
+            and page_number < MAX_SEARCH_ITEMS // PAGE_SIZE
+        ):
+            if not execution.is_active():
+                return None
+            response = self._get("/vacancies", _search_params(query, page_number))
+            items, pages = response.get("items"), response.get("pages")
+            found = response.get("found")
+            if (
+                not isinstance(items, list)
+                or type(pages) is not int
+                or type(found) is not int
+                or min(pages, found) < 0
+            ):
+                raise ApiError(
+                    502,
+                    "market_invalid_response",
+                    "hh.ru вернул неизвестный формат выдачи.",
+                )
+            for item in items:
+                if isinstance(item, dict):
+                    view = _listing(item)
+                    candidates.setdefault(view["provider_id"], view)
+            page_number += 1
+            if page_number >= pages or not items:
+                break
+        listings = list(candidates.values())[:MAX_CAPTURE]
+        checked = []
+        for index, listing in enumerate(listings):
+            if not execution.progress(index, len(listings)):
+                return None
+            try:
+                checked.append(listing | self.detail(listing["provider_id"]))
+            except ApiError as error:
+                if error.code == "market_vacancy_missing":
+                    continue
+                raise
+            sleep(0.12)
+        if not execution.progress(len(listings), len(listings)):
+            return None
+        return {
+            "items": checked,
+            "found": found,
+            "limit_reached": found > len(listings),
+        }
+
+
+def _query_key(query):
+    return sha256(
+        json.dumps(query.model_dump(mode="json"), sort_keys=True).encode()
+    ).hexdigest()
+
+
+def _view(row):
+    payload = row["vacancies"]
+    return {
+        "id": row["id"],
+        "provider": row["provider"],
+        "query_key": row["query_key"],
+        "query": row["filters"],
+        "captured_at": instant(row["captured_at"]),
+        "limit_reached": payload["limit_reached"],
+        "listings": payload["items"],
+        "found": payload["found"],
+        "stale": now_micros() - row["captured_at"] > STALE_MICROS,
+    }
+
+
+def _market_contact(db):
+    settings = (
+        db.execute(select(company_profile.c.settings).limit(1)).scalar_one_or_none()
+        or {}
+    )
+    contact = settings.get("market_contact")
+    if not contact:
+        raise ApiError(
+            422, "market_contact_required", "Укажите контакт для hh.ru в настройках."
+        )
+    return contact
+
+
+def market_schedule(queue):
+    due = {}
+    interval_checked = 0
+
+    def tick():
+        nonlocal interval_checked
+        now = monotonic()
+        if now < interval_checked:
+            return
+        interval_checked = now + 10
+        with queue.engine.connect() as db:
+            config = (
+                db.execute(
+                    select(company_profile.c.settings).limit(1)
+                ).scalar_one_or_none()
+                or {}
+            )
+        rules = config.get("market_schedules", {})
+        for key in list(due):
+            if key not in rules:
+                del due[key]
+        for key, rule in rules.items():
+            minutes = rule["interval_minutes"]
+            previous, timer = due.setdefault(key, (minutes, now + minutes * 60))
+            if previous != minutes:
+                due[key] = (minutes, now + minutes * 60)
+                continue
+            if now >= timer:
+                due[key] = (minutes, now + minutes * 60)
+                inputs = {"filters": rule["filters"]}
+                with queue.engine.connect() as db:
+                    pending = db.execute(
+                        select(import_job.c.input_data).where(
+                            import_job.c.kind == "market_capture",
+                            import_job.c.state.in_(("queued", "running")),
+                        )
+                    ).scalars()
+                    already_pending = any(entry == inputs for entry in pending)
+                if not already_pending and config.get("market_contact"):
+                    queue.enqueue(
+                        "market_capture", f"schedule-{key}-{now_micros()}", inputs
+                    )
+
+    return tick
+
+
+@router.get("/schedules")
+def list_schedules(request: Request):
+    with engine_for(request).connect() as db:
+        settings = (
+            db.execute(select(company_profile.c.settings).limit(1)).scalar_one_or_none()
+            or {}
+        )
+        return settings.get("market_schedules", {})
+
+
+@router.post("/schedules")
+def update_schedule(
+    request: Request, body: ScheduleInput, idempotency_key: IdempotencyKey
+):
+    def save(db):
+        profile = db.execute(select(company_profile).limit(1)).mappings().one_or_none()
+        if profile is None:
+            if body.interval_minutes is None:
+                return {}
+            raise ApiError(
+                422,
+                "market_contact_required",
+                "Укажите контакт для hh.ru в настройках.",
+            )
+        rules = dict(profile["settings"].get("market_schedules", {}))
+        key = _query_key(body.filters)
+        if body.interval_minutes is None:
+            rules.pop(key, None)
+        else:
+            _market_contact(db)
+            if (
+                re.fullmatch(r"hh\.ru/[0-9]{1,20}", body.filters.query)
+                or db.execute(
+                    select(market_snapshot.c.id)
+                    .where(market_snapshot.c.query_key == key)
+                    .limit(1)
+                ).scalar_one_or_none()
+                is None
+            ):
+                raise ApiError(
+                    422,
+                    "market_schedule_needs_snapshot",
+                    "Сначала сохраните снимок по этому запросу.",
+                )
+            if key not in rules and len(rules) >= 8:
+                raise ApiError(
+                    422,
+                    "market_schedule_limit",
+                    "Отключите один из восьми плановых запросов.",
+                )
+            rules[key] = {
+                "interval_minutes": body.interval_minutes,
+                "filters": body.filters.model_dump(mode="json"),
+            }
+        db.execute(
+            update(company_profile)
+            .where(company_profile.c.id == profile["id"])
+            .values(
+                settings=profile["settings"] | {"market_schedules": rules},
+            )
+        )
+        return rules
+
+    return mutation(request, idempotency_key, body, save)
+
+
+def capture_market(execution: JobExecution, inputs: dict):
+    query = MarketQuery.model_validate(inputs["filters"])
+    query_key = _query_key(query)
+    with execution.engine.connect() as db:
+        contact = _market_contact(db)
+    provider = MarketProvider(contact)
+    if identity := inputs.get("provider_id"):
+        payload = {
+            "items": [provider.detail(identity)],
+            "found": 1,
+            "limit_reached": False,
+        }
+    else:
+        payload = provider.capture(query, execution)
+    if payload is None:
+        return {}
+
+    def save(db):
+        snapshot_id = db.execute(
+            insert(market_snapshot)
+            .values(
+                provider="hh_ru",
+                query_key=query_key,
+                request_key=execution.job_id,
+                filters=query.model_dump(mode="json", exclude_none=True),
+                vacancies=payload,
+                captured_at=now_micros(),
+            )
+            .returning(market_snapshot.c.id)
+        ).scalar_one()
+        return {"resource_id": snapshot_id, "succeeded": len(payload["items"])}
+
+    execution.finish({}, save)
+    return {}
+
+
+@router.post("/snapshots", status_code=202)
+def request_capture(
+    request: Request, body: MarketQuery, idempotency_key: IdempotencyKey
+):
+    with engine_for(request).connect() as db:
+        _market_contact(db)
+    return _queue(request).enqueue(
+        "market_capture", idempotency_key, {"filters": body.model_dump(mode="json")}
+    )
+
+
+@router.post("/links", status_code=202)
+def capture_link(request: Request, body: PublicLink, idempotency_key: IdempotencyKey):
+    try:
+        parsed = urlsplit(body.url)
+        identity = re.fullmatch(r"/vacancy/([0-9]{1,20})", parsed.path)
+        valid = (
+            identity
+            and _public_url(body.url, identity[1])
+            == parsed._replace(query="", fragment="").geturl()
+        )
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ApiError(
+            422, "market_invalid_link", "Укажите публичную ссылку на вакансию hh.ru."
+        )
+    with engine_for(request).connect() as db:
+        _market_contact(db)
+    query = MarketQuery(query=f"hh.ru/{identity[1]}")
+    return _queue(request).enqueue(
+        "market_capture",
+        idempotency_key,
+        {
+            "filters": query.model_dump(mode="json"),
+            "provider_id": identity[1],
+        },
+    )
+
+
+@router.get("/snapshots")
+def list_snapshots(
+    request: Request,
+    limit: Limit = 25,
+    cursor: Cursor = None,
+    query_key: str | None = None,
+):
+    query = select(market_snapshot)
+    if query_key:
+        query = query.where(market_snapshot.c.query_key == query_key)
+    with engine_for(request).connect() as db:
+        return page(
+            db,
+            query,
+            market_snapshot.c.captured_at,
+            market_snapshot.c.id,
+            descending=True,
+            limit=limit,
+            cursor=cursor,
+            scope=("market", query_key),
+            present=_view,
+        )
+
+
+@router.get("/snapshots/{snapshot_id}")
+def get_snapshot(request: Request, snapshot_id: UUID):
+    with engine_for(request).connect() as db:
+        return _view(row_by_id(db, market_snapshot, str(snapshot_id)))
+
+
+@router.get("/snapshots/{snapshot_id}/compare/{vacancy_id}")
+def compare_market(request: Request, snapshot_id: UUID, vacancy_id: UUID):
+    with engine_for(request).connect() as db:
+        snapshot = _view(row_by_id(db, market_snapshot, str(snapshot_id)))
+        role = row_by_id(db, vacancy, str(vacancy_id))
+        criteria = (
+            db.execute(
+                select(vacancy_requirements.c.criteria)
+                .where(
+                    vacancy_requirements.c.vacancy_id == role["id"],
+                )
+                .order_by(vacancy_requirements.c.version.desc())
+                .limit(1)
+            ).scalar_one_or_none()
+            or []
+        )
+    listings = snapshot["listings"]
+    comparable = [
+        item
+        for item in listings
+        if item.get("salary_currency") == "RUB"
+        and item.get("salary_gross") is True
+        and item.get("salary_min_minor") is not None
+        and item.get("salary_max_minor") is not None
+    ]
+    salary = None
+    if len(comparable) >= 30:
+        salary = {
+            "median_min_minor": median(item["salary_min_minor"] for item in comparable),
+            "median_max_minor": median(item["salary_max_minor"] for item in comparable),
+            "currency": "RUB",
+        }
+    skills = Counter(skill for item in listings for skill in set(item["skills"]))
+    normalized = [{skill.casefold() for skill in item["skills"]} for item in listings]
+    local_skills = []
+    for criterion in criteria:
+        if criterion["kind"] == "skill":
+            accepted = {
+                term.casefold()
+                for term in [criterion["label"], *criterion.get("synonyms", [])]
+            }
+            count = sum(bool(terms & accepted) for terms in normalized)
+            local_skills.append((criterion["label"], count))
+    return {
+        "title": role["title"],
+        "records": len(listings),
+        "salary_n": len(comparable),
+        "salary": salary,
+        "local_salary_min_minor": role["salary_min_minor"],
+        "local_salary_max_minor": role["salary_max_minor"],
+        "local_salary_currency": role["salary_currency"],
+        "leading_skills": skills.most_common(20),
+        "local_skills": local_skills,
+    }
+
+
+@router.post("/import", status_code=202)
+def prepare_market_import(
+    request: Request, body: MarketImport, idempotency_key: IdempotencyKey
+):
+    with engine_for(request).connect() as db:
+        snapshot = _view(row_by_id(db, market_snapshot, str(body.snapshot_id)))
+    listing = next(
+        (
+            item
+            for item in snapshot["listings"]
+            if item["provider_id"] == body.provider_id
+        ),
+        None,
+    )
+    if listing is None:
+        raise ApiError(
+            404, "market_vacancy_missing", "Вакансия отсутствует в этом снимке."
+        )
+    lines = [
+        f"Название: {listing['title']}",
+        f"Профиль: {listing.get('role_family', '')}",
+        f"Город: {listing.get('location', '')}",
+        f"Источник: {listing['url']}",
+        "",
+        listing.get("description", ""),
+    ]
+    data = "\n".join(lines).encode()
+    file = {
+        "index": 0,
+        "name": f"hh-{body.provider_id}.txt",
+        "media_type": "text/plain",
+        "size": len(data),
+        "sha256": sha256(data).hexdigest(),
+    }
+    created = []
+
+    def stage(job_id):
+        created.append(request.app.state.documents.stage(job_id, 0, BytesIO(data)))
+
+    try:
+        return _queue(request).enqueue(
+            "import_preview",
+            idempotency_key,
+            {
+                "kind": "vacancy_text",
+                "vacancy_id": None,
+                "files": [file],
+                "market_snapshot_id": str(body.snapshot_id),
+            },
+            prepare=stage,
+        )
+    except BaseException:
+        for path in created:
+            path.unlink(missing_ok=True)
+        raise

@@ -884,6 +884,73 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/MarketSnapshot' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/market/snapshots/{snapshot_id}/compare/{vacancy_id}:
+    get:
+      operationId: compareMarketSnapshot
+      parameters:
+        - { name: snapshot_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
+        - { name: vacancy_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
+      responses:
+        '200':
+          description: Comparison using the fixed snapshot and saved vacancy
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MarketComparison' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/market/schedules:
+    get:
+      operationId: listMarketSchedules
+      responses:
+        '200':
+          description: Enabled local schedules keyed by saved filter identity
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MarketSchedules' }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: updateMarketSchedule
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MarketSchedule' }
+      responses:
+        '200':
+          description: Updated local schedules
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MarketSchedules' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/market/links:
+    post:
+      operationId: captureMarketLink
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [url], properties: { url: { type: string, maxLength: 500 } } }
+      responses:
+        '202': { $ref: '#/components/responses/Job' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/market/import:
+    post:
+      operationId: reviewMarketVacancyImport
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [snapshot_id, provider_id]
+              properties:
+                snapshot_id: { $ref: '#/components/schemas/Id' }
+                provider_id: { type: string, pattern: '^[0-9]{1,20}$' }
+      responses:
+        '202': { $ref: '#/components/responses/Job' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/settings:
     get:
       operationId: getSettings
@@ -1932,16 +1999,26 @@ components:
       required: [query]
       properties:
         query: { type: string, minLength: 1, maxLength: 200 }
-        area: { type: string }
-        professional_role: { type: string }
-        salary_minor: { $ref: '#/components/schemas/AmountMinor' }
-        currency: { $ref: '#/components/schemas/Currency' }
-        employment: { type: string }
-        schedule: { type: string }
-        work_format: { type: string }
+        area: { type: [string, 'null'] }
+        professional_role: { type: [string, 'null'] }
+        salary_minor: { type: [integer, 'null'], minimum: 0 }
+        currency: { type: [string, 'null'], pattern: '^[A-Z]{3}$' }
+        employment: { type: [string, 'null'] }
+        schedule: { type: [string, 'null'] }
+        work_format: { type: [string, 'null'] }
+        synonyms: { type: array, maxItems: 5, items: { type: string, minLength: 1, maxLength: 70 } }
+    MarketSchedule:
+      type: object
+      required: [filters, interval_minutes]
+      properties:
+        filters: { $ref: '#/components/schemas/MarketQuery' }
+        interval_minutes: { type: [integer, 'null'], minimum: 15, maximum: 1440 }
+    MarketSchedules:
+      type: object
+      additionalProperties: { $ref: '#/components/schemas/MarketSchedule' }
     MarketSnapshot:
       type: object
-      required: [id, provider, query_key, query, captured_at, limit_reached, listings]
+      required: [id, provider, query_key, query, captured_at, limit_reached, listings, stale, found]
       properties:
         id: { $ref: '#/components/schemas/Id' }
         provider: { const: hh_ru }
@@ -1949,23 +2026,52 @@ components:
         query: { $ref: '#/components/schemas/MarketQuery' }
         captured_at: { $ref: '#/components/schemas/Instant' }
         limit_reached: { type: boolean }
+        stale: { type: boolean }
+        found: { type: integer }
         listings:
           type: array
           items:
             type: object
-            required: [external_id, title, url, published_at]
+            required: [provider_id, title, url, description, skills]
             properties:
-              external_id: { type: string }
+              provider_id: { type: string }
               title: { type: string }
               url: { type: string, format: uri }
-              published_at: { $ref: '#/components/schemas/Instant' }
+              published_at: { type: string }
               employer: { type: string }
               location: { type: string }
               description: { type: string }
               skills: { type: array, items: { type: string } }
-              salary_from_minor: { $ref: '#/components/schemas/AmountMinor' }
-              salary_to_minor: { $ref: '#/components/schemas/AmountMinor' }
+              role_family: { type: string }
+              salary_min_minor: { $ref: '#/components/schemas/AmountMinor' }
+              salary_max_minor: { $ref: '#/components/schemas/AmountMinor' }
               salary_currency: { $ref: '#/components/schemas/Currency' }
+              salary_gross: { type: boolean }
+    MarketComparison:
+      type: object
+      required: [title, records, salary_n, salary, local_salary_min_minor, local_salary_max_minor, local_salary_currency, leading_skills, local_skills]
+      properties:
+        title: { type: string }
+        records: { type: integer }
+        salary_n: { type: integer }
+        salary:
+          type: [object, 'null']
+          required: [median_min_minor, median_max_minor, currency]
+          properties:
+            median_min_minor: { type: number }
+            median_max_minor: { type: number }
+            currency: { const: RUB }
+        local_salary_min_minor: { type: [integer, 'null'] }
+        local_salary_max_minor: { type: [integer, 'null'] }
+        local_salary_currency: { type: [string, 'null'] }
+        leading_skills: &skill_counts
+          type: array
+          items:
+            type: array
+            minItems: 2
+            maxItems: 2
+            prefixItems: [{ type: string }, { type: integer }]
+        local_skills: *skill_counts
     SettingsUpdate:
       type: object
       additionalProperties: false

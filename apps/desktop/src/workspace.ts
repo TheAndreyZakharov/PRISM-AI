@@ -13,7 +13,7 @@ export function errorText(error: unknown) {
 export function useResource<T>(
   path: ApiPath | undefined,
   filters: Filters = {},
-  revision = 0,
+  revision: number | string = 0,
 ) {
   const serialized = JSON.stringify(filters);
   const [refresh, setRefresh] = useState(0);

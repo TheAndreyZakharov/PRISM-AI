@@ -683,3 +683,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The public hh.ru boundary keeps employer and resume access out of the connector. A pinned, isolated Horilla database supports real API tests on artificial records. The live Horilla probe showed that a failed create response can follow a committed write, so later retries need to reconcile remote records.
 - Consequences — Horilla recruitment writes supply a calendar date explicitly. Creating a candidate application requires an email and PDF resume. Stage updates use PUT. Unsupported entity transfers retain the local export path. [Horilla release](https://github.com/horilla/horilla-hr/releases/tag/2.5.0) · [HeadHunter OpenAPI](https://api.hh.ru/openapi/en/redoc) · [Cloudflare Gateway logging](https://developers.cloudflare.com/ai-gateway/observability/logging/)
 - Verification plan — Record public search status and local Horilla health, login, list, create and stage-update statuses. Keep only synthetic fixtures in Git.
+
+### 067 — Save dated public market samples and review selected listings before import
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F2 Integrate hh.ru vacancy search, §§ 10.1–10.2, provider configuration, snapshot queries, comparison and import review
+- Decision — Use fixed public vacancy endpoints and a configured contact header. Map query and synonyms to `text`, region to `area`, role to `professional_role`, minimum salary and currency to `salary` and `currency`, and the three work filters to `employment`, `schedule` and `work_format`. Page within the published 2,000-result depth and save up to 60 deduplicated details per capture.
+- Reason — A dated sample can be retained across refusals and compared with the current criteria on an internal vacancy. Restricting salary aggregates to at least 30 complete gross RUB ranges avoids combining incompatible values. An opt-in timer refreshes a previously saved query while the local service runs and starts a new interval on restart. The import uses the existing editable review and leaves the internal vacancy list untouched until confirmation.
+- Verification — [Public API contract](https://api.hh.ru/openapi/redoc) and [market workflow test](../tests/test_market_integration.py).

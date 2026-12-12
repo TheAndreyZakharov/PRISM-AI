@@ -683,6 +683,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/market/snapshots/{snapshot_id}/compare/{vacancy_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["compareMarketSnapshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/market/schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMarketSchedules"];
+        put?: never;
+        post: operations["updateMarketSchedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/market/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["captureMarketLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/market/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reviewMarketVacancyImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/settings": {
         parameters: {
             query?: never;
@@ -1498,13 +1562,21 @@ export interface components {
         } | unknown | unknown;
         MarketQuery: {
             query: string;
-            area?: string;
-            professional_role?: string;
-            salary_minor?: components["schemas"]["AmountMinor"];
-            currency?: components["schemas"]["Currency"];
-            employment?: string;
-            schedule?: string;
-            work_format?: string;
+            area?: string | null;
+            professional_role?: string | null;
+            salary_minor?: number | null;
+            currency?: string | null;
+            employment?: string | null;
+            schedule?: string | null;
+            work_format?: string | null;
+            synonyms?: string[];
+        };
+        MarketSchedule: {
+            filters: components["schemas"]["MarketQuery"];
+            interval_minutes: number | null;
+        };
+        MarketSchedules: {
+            [key: string]: components["schemas"]["MarketSchedule"];
         };
         MarketSnapshot: {
             id: components["schemas"]["Id"];
@@ -1514,20 +1586,46 @@ export interface components {
             query: components["schemas"]["MarketQuery"];
             captured_at: components["schemas"]["Instant"];
             limit_reached: boolean;
+            stale: boolean;
+            found: number;
             listings: {
-                external_id: string;
+                provider_id: string;
                 title: string;
                 /** Format: uri */
                 url: string;
-                published_at: components["schemas"]["Instant"];
+                published_at?: string;
                 employer?: string;
                 location?: string;
-                description?: string;
-                skills?: string[];
-                salary_from_minor?: components["schemas"]["AmountMinor"];
-                salary_to_minor?: components["schemas"]["AmountMinor"];
+                description: string;
+                skills: string[];
+                role_family?: string;
+                salary_min_minor?: components["schemas"]["AmountMinor"];
+                salary_max_minor?: components["schemas"]["AmountMinor"];
                 salary_currency?: components["schemas"]["Currency"];
+                salary_gross?: boolean;
             }[];
+        };
+        MarketComparison: {
+            title: string;
+            records: number;
+            salary_n: number;
+            salary: {
+                median_min_minor: number;
+                median_max_minor: number;
+                /** @constant */
+                currency: "RUB";
+            } | null;
+            local_salary_min_minor: number | null;
+            local_salary_max_minor: number | null;
+            local_salary_currency: string | null;
+            leading_skills: [
+                string,
+                number
+            ][];
+            local_skills: [
+                string,
+                number
+            ][];
         };
         SettingsUpdate: {
             display_name?: components["schemas"]["Text"];
@@ -3258,6 +3356,124 @@ export interface operations {
                     "application/json": components["schemas"]["MarketSnapshot"];
                 };
             };
+            default: components["responses"]["Error"];
+        };
+    };
+    compareMarketSnapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                snapshot_id: components["schemas"]["Id"];
+                vacancy_id: components["schemas"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Comparison using the fixed snapshot and saved vacancy */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketComparison"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listMarketSchedules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Enabled local schedules keyed by saved filter identity */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketSchedules"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateMarketSchedule: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketSchedule"];
+            };
+        };
+        responses: {
+            /** @description Updated local schedules */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketSchedules"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    captureMarketLink: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    url: string;
+                };
+            };
+        };
+        responses: {
+            202: components["responses"]["Job"];
+            default: components["responses"]["Error"];
+        };
+    };
+    reviewMarketVacancyImport: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    snapshot_id: components["schemas"]["Id"];
+                    provider_id: string;
+                };
+            };
+        };
+        responses: {
+            202: components["responses"]["Job"];
             default: components["responses"]["Error"];
         };
     };

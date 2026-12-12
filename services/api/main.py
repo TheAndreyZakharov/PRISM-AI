@@ -22,6 +22,8 @@ from services.api.importing.review import build_review
 from services.api.importing.routes import document_router
 from services.api.importing.routes import router as importing_router
 from services.api.importing.storage import DocumentStorage
+from services.api.integrations.market import capture_market, market_schedule
+from services.api.integrations.market import router as market_router
 from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
 from services.api.matching import router as matching_router
@@ -61,6 +63,7 @@ def create_app(
         {
             "import_preview": partial(build_review, storage=documents),
             "import_commit": partial(publish_review, storage=documents),
+            "market_capture": capture_market,
         }
         if documents
         else {}
@@ -87,7 +90,10 @@ def create_app(
             resume_cleanup(queue.engine, maintenance.profile)
         stopped = Event()
         worker = Thread(
-            target=queue.serve, args=(stopped,), daemon=True, name="prism-local-jobs"
+            target=queue.serve,
+            args=(stopped, market_schedule(queue)),
+            daemon=True,
+            name="prism-local-jobs",
         )
         worker.start()
         try:
@@ -127,6 +133,7 @@ def create_app(
     app.include_router(exports_router)
     app.include_router(settings_router)
     app.include_router(retention_router)
+    app.include_router(market_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

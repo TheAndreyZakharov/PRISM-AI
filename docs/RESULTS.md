@@ -808,3 +808,12 @@
 - Cloudflare — Verified the official Workers AI request and Gateway logging contracts. No request with recruitment data was sent. Live explanations remain dependent on a model and configured credentials.
 - Evidence — [HeadHunter synthetic response](../tests/fixtures/integrations/hh_public.json) · [Horilla contract fixture](../tests/fixtures/integrations/horilla_2_5_0.json) · [Local Horilla launcher](../scripts/horilla_local.sh).
 - Related entries — [066](./DECISIONS.md#066--pin-horilla-250-and-constrain-external-requests-to-verified-contracts)
+
+### R072 — Public market capture and comparison verified with recorded contract shapes
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F2 Integrate hh.ru vacancy search, §§ 10.1–10.2, desktop search, saved snapshots, comparison and review
+- Outcome — The synthetic provider test verified two-page capture and deduplication, current request parameters, script removal from public HTML, optional schedules, comparison with an internal skill synonym, the small-sample salary gate, and editable vacancy import with the source link. A forbidden search and a CAPTCHA detail response preserved the previous snapshot. The native link command rejects non-vacancy routes, foreign hosts and arbitrary ports.
+- Live checkpoint — The direct public request returned HTTP 403 on this Mac. F2 remains open for a successful live search and detail request through the desktop flow.
+- Evidence — [Market workflow test](../tests/test_market_integration.py) and `.local/logs/f2-market-check.log`.
+- Related entries — [067](./DECISIONS.md#067--save-dated-public-market-samples-and-review-selected-listings-before-import).

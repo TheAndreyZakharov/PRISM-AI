@@ -474,13 +474,19 @@ function DraftEditor({
   );
 }
 
-export default function Imports({ openRecord }: { openRecord: OpenRecord }) {
+export default function Imports({
+  openRecord,
+  initialId,
+}: {
+  openRecord: OpenRecord;
+  initialId?: string;
+}) {
   const [kind, setKind] = useState<S["ImportKind"]>("resume");
   const [vacancy, setVacancy] = useState<string>();
   const [uploading, setUploading] = useState(false);
   const uploadKey = useRef<string>(undefined);
   const [uploadError, setUploadError] = useState("");
-  const [previewId, setPreviewId] = useState<string>();
+  const [previewId, setPreviewId] = useState(initialId);
   const [commitId, setCommitId] = useState<string>();
   const [cursor, setCursor] = useState<string>();
   const pending = useJob(previewId);

@@ -58,6 +58,14 @@ JOB_ERRORS = {
     "restore_not_ready": "Сначала проверьте резервную копию.",
     "profile_file_changed": "Вложение профиля отличается от записи в базе.",
     "unsupported_database": "Версия базы или копии не поддерживается.",
+    "market_captcha": "hh.ru потребовал CAPTCHA. Запрос остановлен.",
+    "market_forbidden": "hh.ru отказал в доступе к публичному запросу.",
+    "market_rate_limit": "hh.ru ограничил частоту запросов.",
+    "market_invalid_filters": "hh.ru отклонил параметры поиска.",
+    "market_unavailable": "hh.ru сейчас недоступен.",
+    "market_invalid_response": "hh.ru вернул неизвестный формат.",
+    "market_contact_required": "Укажите контакт для hh.ru в настройках.",
+    "market_vacancy_missing": "Вакансия больше недоступна.",
 }
 
 
@@ -260,9 +268,11 @@ class JobQueue:
             execution.fail("job_failed")
         return True
 
-    def serve(self, stopped: Event) -> None:
+    def serve(self, stopped: Event, tick: Callable[[], None] | None = None) -> None:
         while not stopped.is_set():
             try:
+                if tick:
+                    tick()
                 if self.process_one():
                     continue
             except SQLAlchemyError:
