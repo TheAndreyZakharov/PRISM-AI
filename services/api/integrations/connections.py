@@ -1,5 +1,6 @@
 """Explicit service diagnostics using a request-bound native credential."""
 
+import json
 import re
 
 from fastapi import APIRouter, Request
@@ -41,6 +42,12 @@ def checked(reply, expected=200):
         raise ApiError(
             403, "integration_access_denied", "Сервис отклонил токен или права доступа."
         )
+    if reply.status == 429:
+        raise ApiError(
+            429,
+            "integration_rate_limit",
+            "Сервис ограничил частоту запросов. Повторите проверку позже.",
+        )
     if reply.status != expected or not isinstance(reply.data, dict):
         raise ApiError(
             502,
@@ -75,21 +82,34 @@ def check_cloudflare(request: Request):
         body={
             "model": CLOUDFLARE_MODEL,
             "stream": False,
-            "max_tokens": 8,
+            "max_tokens": 32,
+            "temperature": 0.1,
+            "response_format": {"type": "json_object"},
             "messages": [
                 {
                     "role": "user",
-                    "content": "Reply with OK for this synthetic connection test.",
+                    "content": 'Return exactly {"status":"ok"} for this synthetic connection test.',
                 }
             ],
         },
     )
     response = checked(reply)
-    if not response.get("choices"):
+    if (reply.cache_status or "").strip().upper() == "HIT":
+        raise ApiError(
+            502,
+            "integration_cache_hit",
+            "Cloudflare вернул сохранённый ответ. Проверьте кэш AI Gateway.",
+        )
+    try:
+        content = response["choices"][0]["message"]["content"]
+        probe = json.loads(content)
+    except (KeyError, IndexError, TypeError, ValueError):
+        probe = None
+    if probe != {"status": "ok"}:
         raise ApiError(
             502,
             "integration_invalid_response",
-            "Cloudflare вернул ответ неизвестного формата.",
+            "Cloudflare не вернул ожидаемый JSON для проверочного запроса.",
         )
     return {"provider": "cloudflare", "status": "connected"}
 

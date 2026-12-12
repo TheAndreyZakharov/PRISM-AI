@@ -33,11 +33,13 @@ def test_connector_has_a_fixed_trust_bundle_no_proxy_and_no_redirect(monkeypatch
 def test_response_limit_rejects_oversized_provider_payload(monkeypatch):
     class HugeResponse(BytesIO):
         code = 200
-        headers = {}
+        headers = {"cf-aig-cache-status": "HIT"}
 
     class Opener:
         def open(self, request, timeout):
             return HugeResponse(b'{"field":"oversized"}')
 
     monkeypatch.setattr(http, "build_opener", lambda *handlers: Opener())
-    assert http.request_json("https://example.test/diagnostic", limit=12).data is None
+    result = http.request_json("https://example.test/diagnostic", limit=12)
+    assert result.data is None
+    assert result.cache_status == "HIT"

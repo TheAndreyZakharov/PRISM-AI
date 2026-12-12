@@ -26,6 +26,7 @@ class JsonReply:
     status: int
     data: dict | list | None
     retry_after: str | None = None
+    cache_status: str | None = None
 
 
 def request_json(
@@ -65,14 +66,18 @@ def request_json(
             raw = response.read(limit + 1)
             status = response.code
             retry_after = response.headers.get("Retry-After")
+            cache_status = response.headers.get("cf-aig-cache-status")
     except (OSError, TimeoutError):
         return JsonReply(0, None)
     if len(raw) > limit:
-        return JsonReply(status, None, retry_after)
+        return JsonReply(status, None, retry_after, cache_status)
     try:
         parsed = json.loads(raw) if raw else None
     except (UnicodeError, ValueError):
         parsed = None
     return JsonReply(
-        status, parsed if isinstance(parsed, (dict, list)) else None, retry_after
+        status,
+        parsed if isinstance(parsed, (dict, list)) else None,
+        retry_after,
+        cache_status,
     )

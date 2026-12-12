@@ -919,3 +919,12 @@
 - Remaining acceptance — Interactive desktop accessibility and click-through were unavailable because the interface tool timed out. Live HeadHunter access returned HTTP 403. Forecasts, model metrics, forecast explanations, the model-enabled release and phase J remain outside this work.
 - Evidence — [Packaged verification](../scripts/verify_macos_bundle.py), `.local/logs/i1-arm64-build-v5.log`, `.local/logs/i2-frozen-v5.log`, `.local/logs/i2-frozen-v5-service.log` and `.local/logs/i4-final-project-check.log`.
 - Related entries — [075](./DECISIONS.md#075--package-the-independent-application-in-a-versioned-local-acceptance-bundle) and [076](./DECISIONS.md#076--verify-the-frozen-service-and-profile-recovery-under-a-finder-like-environment).
+
+### R084 — Integration diagnostics and local training prerequisites rechecked
+
+- Date and phase — 2026-12-12, phases D and F
+- Step and plan reference — D3 readiness only, F2, F3 and F4, local runtime, provider access and diagnostics
+- Outcome — The Cloudflare fixture accepts the expected JSON response and rejects text, extra fields and an explicit cache hit. It reports HTTP 429 separately. The live Cloudflare check remains pending an owner-configured Gateway and credential. The restarted local Horilla returned HTTP 200 and passed the optional live synthetic export test. The repeated public HeadHunter search returned HTTP 403.
+- Training readiness — The stage-data and E5 vector cache manifests were present. The retained study directories contained 79 classical and 39 neural run manifests. The native arm64 Python environment had MPS available outside the sandbox. Training and final test evaluation were left for the owner.
+- Evidence — [Connection diagnostics test](../tests/test_integration_connections.py), `.local/logs/horilla-integration-recheck.log` and `downloads/integrations/hh/public-search-2026-12-12-followup.json`.
+- Related entries — [077](./DECISIONS.md#077--require-structured-synthetic-output-from-the-cloudflare-connection-check).

@@ -763,3 +763,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Start the actual packaged API and desktop binaries with a reduced macOS PATH and no development Python or dynamic-library overrides. Use distinct profile roots for the fresh run, schema update, rollback copy and native process check. Recompute bundle hashes after the workflow.
 - Reason — The isolated process can prove that the application owns its local service and needs only its packaged resources. A separate rollback profile can restore the verified earlier snapshot while leaving the rejected database and its recovery files available for inspection.
 - Evidence — [Frozen bundle acceptance command](../scripts/verify_macos_bundle.py) and `.local/logs/i2-frozen-v5.log`.
+
+### 077 — Require structured synthetic output from the Cloudflare connection check
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, optional connection check before the forecast models are available
+- Decision — The explicit Cloudflare diagnostic requests non-streaming JSON Mode with a constant synthetic prompt and expects exactly one status field. It reports a returned cache hit, invalid JSON result and rate limit separately. Existing per-request logging and cache controls remain in effect.
+- Reason — A successful HTTP response confirms connectivity. The expected structured payload also checks that the configured route supports the response format intended for future explanations. Gateway-wide configuration and live credentials can be verified separately.
+- Evidence — [Workers AI JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/), [AI Gateway logging](https://developers.cloudflare.com/ai-gateway/observability/logging/), [AI Gateway caching](https://developers.cloudflare.com/ai-gateway/features/caching/) and [integration contract test](../tests/test_integration_connections.py).
