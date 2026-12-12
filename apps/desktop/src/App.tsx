@@ -1,18 +1,30 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
+import Applications from "./Applications";
 import BackgroundJobs from "./BackgroundJobs";
+import Candidates from "./Candidates";
+import Overview from "./Overview";
+import Tasks from "./Tasks";
 import Vacancies from "./Vacancies";
 import "./App.css";
 
 type Readiness = components["schemas"]["Readiness"];
 const apiVersion: Readiness["api_version"] = "1.0.0";
 const featureSchema: Readiness["feature_schema_version"] = "features-v1";
+const sections = {
+  overview: { label: "Обзор", Component: Overview },
+  vacancies: { label: "Вакансии", Component: Vacancies },
+  candidates: { label: "Кандидаты", Component: Candidates },
+  applications: { label: "Заявки", Component: Applications },
+  tasks: { label: "Задачи", Component: Tasks },
+  jobs: { label: "Фоновые задания", Component: BackgroundJobs },
+};
 
 export default function App() {
   const [message, setMessage] = useState("Проверяем локальное хранилище…");
   const [ready, setReady] = useState(false);
-  const [section, setSection] = useState<"vacancies" | "jobs">("vacancies");
+  const [section, setSection] = useState<keyof typeof sections>("overview");
 
   useEffect(() => {
     let cancelled = false;
@@ -57,6 +69,8 @@ export default function App() {
         <p role="status">{message}</p>
       </main>
     );
+  const Screen =
+    section === "overview" ? undefined : sections[section].Component;
   return (
     <div className="recruiter-shell">
       <aside className="app-sidebar">
@@ -65,22 +79,19 @@ export default function App() {
           <strong>PRISM-AI</strong>
         </div>
         <nav aria-label="Разделы приложения">
-          <button
-            aria-current={section === "vacancies" ? "page" : undefined}
-            onClick={() => setSection("vacancies")}
-          >
-            Вакансии
-          </button>
-          <button
-            aria-current={section === "jobs" ? "page" : undefined}
-            onClick={() => setSection("jobs")}
-          >
-            Фоновые задания
-          </button>
+          {(Object.keys(sections) as (keyof typeof sections)[]).map((id) => (
+            <button
+              key={id}
+              aria-current={section === id ? "page" : undefined}
+              onClick={() => setSection(id)}
+            >
+              {sections[id].label}
+            </button>
+          ))}
         </nav>
       </aside>
       <main className="workspace">
-        {section === "vacancies" ? <Vacancies /> : <BackgroundJobs />}
+        {Screen ? <Screen /> : <Overview open={setSection} />}
       </main>
     </div>
   );

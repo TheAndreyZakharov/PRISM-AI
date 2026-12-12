@@ -17,6 +17,7 @@ from services.api.db.engine import sqlite_engine
 from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
 from services.api.operations import ApiError
+from services.api.overview import router as overview_router
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
 from services.api.tasks import router as tasks_router
 from services.api.vacancies import router as vacancies_router
@@ -74,6 +75,7 @@ def create_app(
     app.include_router(candidates_router)
     app.include_router(tasks_router)
     app.include_router(applications_router)
+    app.include_router(overview_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

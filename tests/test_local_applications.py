@@ -1,5 +1,5 @@
 import asyncio
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
 
@@ -190,6 +190,32 @@ def test_two_applications_keep_independent_history_and_revisions(tmp_path):
                 201,
             )
             assert contact["candidate_id"] == person["id"]
+            note_path = f"/candidates/{person['id']}/notes"
+            note = await send(
+                "POST",
+                note_path,
+                {
+                    "application_id": app2["id"],
+                    "body": "Согласовать беседу",
+                    "author": "Recruiter",
+                    "source": "fixture",
+                },
+                201,
+            )
+            update = {
+                "expected_revision": 1,
+                "body": "Беседа назначена",
+                "author": "Recruiter",
+                "source": "fixture",
+            }
+            revised = await send("PATCH", f"{note_path}/{note['id']}", update, 200)
+            assert revised["revision"] == 2 and revised["application_id"] == app2["id"]
+            assert (await send("PATCH", f"{note_path}/{note['id']}", update, 409))[
+                "code"
+            ] == "revision_conflict"
+            assert (await api.get(f"/v1{note_path}")).json()["items"][0][
+                "body"
+            ] == "Беседа назначена"
             task = await send(
                 "POST",
                 "/tasks",
@@ -204,5 +230,38 @@ def test_two_applications_keep_independent_history_and_revisions(tmp_path):
             assert (await api.get("/v1/tasks", params={"status": "done"})).json()[
                 "items"
             ][0]["id"] == task["id"]
+
+            upcoming = await send(
+                "POST",
+                "/tasks",
+                {
+                    "title": "Проверить отклик",
+                    "vacancy_id": second["id"],
+                    "due_at": (datetime.now(UTC) + timedelta(days=1)).isoformat(),
+                },
+                201,
+            )
+            overview = (await api.get("/v1/overview")).json()
+            assert overview["unique_candidates"] == 1
+            assert overview["open_vacancies"] == 2
+            assert overview["applications_by_stage"] == [{"stage": "new", "count": 1}]
+            assert [item["id"] for item in overview["tasks"]] == [upcoming["id"]]
+            assert overview["contacts"][0]["id"] == contact["id"]
+            assert "email" not in overview["contacts"][0]
+
+            relevant = {"vacancy_id": second["id"], "stage": "new"}
+            assert (await api.get("/v1/candidates", params=relevant)).json()["items"][
+                0
+            ]["id"] == person["id"]
+            assert (
+                await api.get(
+                    "/v1/candidates", params={**relevant, "vacancy_id": first["id"]}
+                )
+            ).json()["items"] == []
+            scoped = (await api.get("/v1/applications", params=relevant)).json()[
+                "items"
+            ]
+            assert [row["vacancy_title"] for row in scoped] == [second["title"]]
+            assert scoped[0]["candidate_display_name"] == person["display_name"]
 
     asyncio.run(run())

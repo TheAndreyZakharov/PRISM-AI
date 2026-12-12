@@ -103,6 +103,140 @@ button:disabled {
   display: grid;
   gap: 1rem;
 }
+
+.workspace-stack,
+.linked-workspace,
+.picker-fields {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.linked-workspace h3,
+.editor h4 {
+  margin: 0;
+}
+.editor h4 {
+  margin-bottom: 0.55rem;
+}
+.record-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.15rem;
+}
+ul.record-list {
+  list-style: none;
+  padding: 0;
+}
+.record-list li {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+}
+.record-list small,
+.task-row small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.inset-editor {
+  padding: 0.8rem;
+  background: #f5f8f6;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+}
+.record-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.record-tabs button[aria-current] {
+  background: #e4f0e8;
+  color: var(--accent);
+  font-weight: 600;
+}
+.definition-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+}
+.definition-list dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.definition-list dd {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.overview-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+.overview-counts button {
+  padding: 1rem;
+  color: inherit;
+  text-align: left;
+}
+.overview-counts button:hover {
+  border-color: #8eb2a1;
+}
+.overview-counts span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.overview-counts strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.65rem;
+}
+.overview-funnel {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.overview-funnel div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 3fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+.overview-funnel dt {
+  font-size: 0.85rem;
+}
+.overview-funnel dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.overview-funnel meter {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.overview-funnel strong {
+  min-width: 2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.overview-activity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
 .workspace-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -144,6 +278,16 @@ button:disabled {
 .search-field {
   flex: 1;
   min-width: 9rem;
+}
+.advanced-filters {
+  flex-basis: 100%;
+}
+.advanced-filters summary {
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.advanced-filters .editor {
+  padding: 0.65rem 0 0;
 }
 input:not([type="checkbox"]),
 select,

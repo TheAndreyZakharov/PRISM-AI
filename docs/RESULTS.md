@@ -720,3 +720,14 @@
 - Evidence — [Application workflow test](../tests/test_local_applications.py) and `.local/logs/e2-application-core-check.log`.
 - Follow-up — Connect candidates, applications, stage and assessment forms, contacts and tasks to the desktop workspace.
 - Related entries — [058](./DECISIONS.md#058--enforce-the-application-lifecycle-on-the-server)
+
+### R064 — Recruiter workspace connected to the local profile
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E2 Build the recruiter workspace and application flow, §§ 9.1–9.3, connect the local workspace to the profile API
+- Kind — Intermediate
+- Outcome — The desktop has an overview, vacancy and candidate details, application and task lists, and forms for stages, confirmed assessments, offer decisions, contacts and notes. The integration test verified separate histories for two applications, consistent candidate and application counts, filters applied to the same application, and stale note rejection.
+- Verification — All 104 Python tests, frontend formatting, lint, type checks, generated contract checks, the desktop web build and Rust Clippy passed. The native preview launched on a fresh profile in R062. Desktop click-through remains open for acceptance.
+- Follow-up — Continue with E3 file import. Complete the links to the other feature screens and the cross-feature acceptance checks after those features are available. Predictions and other checks that require the trained bundle remain open.
+- Evidence — [Application workflow test](../tests/test_local_applications.py), `.local/logs/e2-workspace-check.log`.
+- Related entries — [059](./DECISIONS.md#059--share-recruitment-actions-across-the-workspace-and-keep-candidate-notes-versioned)

@@ -359,6 +359,27 @@ recruiter_task = Table(
     Index(None, "status", "due_at"),
 )
 
+candidate_note = Table(
+    "candidate_note",
+    metadata,
+    record_id(),
+    reference("candidate_id", "candidate.id", cascade=True),
+    Column("application_id", String(36)),
+    Column("body", Text, nullable=False),
+    Column("author", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    Column("revision", Integer, nullable=False, server_default="1"),
+    timestamp("created_at"),
+    timestamp("updated_at"),
+    ForeignKeyConstraint(
+        ["application_id", "candidate_id"],
+        ["application.id", "application.candidate_id"],
+        ondelete="CASCADE",
+    ),
+    CheckConstraint("revision >= 1", name="positive_revision"),
+    Index(None, "candidate_id", "updated_at"),
+)
+
 outcome = Table(
     "outcome",
     metadata,

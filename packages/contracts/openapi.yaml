@@ -31,6 +31,16 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Readiness' }
+  /v1/overview:
+    get:
+      operationId: getRecruitmentOverview
+      responses:
+        '200':
+          description: Local operational counts and recent recruiter activity
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Overview' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/vacancies:
     get:
       operationId: listVacancies
@@ -148,6 +158,11 @@ paths:
         - { $ref: '#/components/parameters/Archive' }
         - { $ref: '#/components/parameters/Search' }
         - { name: source, in: query, schema: { type: string } }
+        - { name: vacancy_id, in: query, schema: { $ref: '#/components/schemas/Id' } }
+        - { name: stage, in: query, schema: { $ref: '#/components/schemas/Stage' } }
+        - { name: skill, in: query, schema: { type: string } }
+        - { name: applied_from, in: query, schema: { $ref: '#/components/schemas/Instant' } }
+        - { name: applied_until, in: query, schema: { $ref: '#/components/schemas/Instant' } }
         - { name: sort, in: query, schema: { type: string, enum: [created_desc, name_asc] } }
       responses:
         '200':
@@ -249,6 +264,47 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contact' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/candidates/{candidate_id}/notes:
+    parameters: [{ $ref: '#/components/parameters/CandidateId' }]
+    get:
+      operationId: listCandidateNotes
+      parameters: [{ $ref: '#/components/parameters/Cursor' }, { $ref: '#/components/parameters/Limit' }]
+      responses:
+        '200':
+          description: Private recruiter notes in reverse update order
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Page' }
+                  - { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/CandidateNote' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: createCandidateNote
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CandidateNoteInput' }
+      responses:
+        '201': { $ref: '#/components/responses/CandidateNote' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/candidates/{candidate_id}/notes/{note_id}:
+    parameters:
+      - { $ref: '#/components/parameters/CandidateId' }
+      - { name: note_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
+    patch:
+      operationId: updateCandidateNote
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CandidateNoteUpdate' }
+      responses:
+        '200': { $ref: '#/components/responses/CandidateNote' }
         default: { $ref: '#/components/responses/Error' }
   /v1/tasks:
     get:
@@ -748,6 +804,11 @@ components:
     ApplicationId: { name: application_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
     JobId: { name: job_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
   responses:
+    CandidateNote:
+      description: Saved private recruiter note
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/CandidateNote' }
     Error:
       description: Operation failed. Code is stable for programmatic handling, message is suitable for display.
       content:
@@ -826,6 +887,43 @@ components:
       type: object
       required: [next_cursor]
       properties: { next_cursor: { type: [string, 'null'] } }
+    Overview:
+      type: object
+      required: [generated_at, tasks_through, contacts_from, open_vacancies, unique_candidates, applications_by_stage, tasks, contacts]
+      properties:
+        generated_at: { $ref: '#/components/schemas/Instant' }
+        tasks_through: { $ref: '#/components/schemas/Instant' }
+        contacts_from: { $ref: '#/components/schemas/Instant' }
+        open_vacancies: { type: integer, minimum: 0 }
+        unique_candidates: { type: integer, minimum: 0 }
+        applications_by_stage:
+          type: array
+          items:
+            type: object
+            required: [stage, count]
+            properties:
+              stage: { $ref: '#/components/schemas/Stage' }
+              count: { type: integer, minimum: 0 }
+        tasks:
+          type: array
+          items:
+            type: object
+            required: [id, title, due_at]
+            properties:
+              id: { $ref: '#/components/schemas/Id' }
+              title: { $ref: '#/components/schemas/Text' }
+              due_at: { $ref: '#/components/schemas/Instant' }
+        contacts:
+          type: array
+          items:
+            type: object
+            required: [id, kind, channel, display_name, occurred_at]
+            properties:
+              id: { $ref: '#/components/schemas/Id' }
+              kind: { $ref: '#/components/schemas/Text' }
+              channel: { $ref: '#/components/schemas/Text' }
+              display_name: { $ref: '#/components/schemas/Text' }
+              occurred_at: { $ref: '#/components/schemas/Instant' }
     Stage: { type: string, enum: [new, screening, assessment, interview, offer, hired, rejected, withdrawn] }
     AssessmentStage: { type: string, enum: [screening, assessment, interview] }
     VacancyStatus: { type: string, enum: [draft, open, paused, closed] }
@@ -922,7 +1020,11 @@ components:
     CandidateInput:
       allOf:
         - { $ref: '#/components/schemas/CandidateUpdate' }
-        - { type: object, required: [display_name, source] }
+        - type: object
+          required: [display_name, source]
+          properties:
+            display_name: { $ref: '#/components/schemas/Text' }
+            source: { $ref: '#/components/schemas/Text' }
     Candidate:
       allOf:
         - { $ref: '#/components/schemas/CandidateInput' }
@@ -932,6 +1034,37 @@ components:
             id: { $ref: '#/components/schemas/Id' }
             created_at: { $ref: '#/components/schemas/Instant' }
             archived_at: { $ref: '#/components/schemas/ArchiveTime' }
+    CandidateNoteFields:
+      type: object
+      required: [body, author, source]
+      properties:
+        body: { $ref: '#/components/schemas/Text' }
+        author: { $ref: '#/components/schemas/Text' }
+        source: { $ref: '#/components/schemas/Text' }
+    CandidateNoteInput:
+      allOf:
+        - { $ref: '#/components/schemas/CandidateNoteFields' }
+        - type: object
+          properties:
+            application_id: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+    CandidateNoteUpdate:
+      allOf:
+        - { $ref: '#/components/schemas/CandidateNoteFields' }
+        - type: object
+          required: [expected_revision]
+          properties:
+            expected_revision: { $ref: '#/components/schemas/Revision' }
+    CandidateNote:
+      allOf:
+        - { $ref: '#/components/schemas/CandidateNoteInput' }
+        - type: object
+          required: [id, candidate_id, revision, created_at, updated_at]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+            candidate_id: { $ref: '#/components/schemas/Id' }
+            revision: { $ref: '#/components/schemas/Revision' }
+            created_at: { $ref: '#/components/schemas/Instant' }
+            updated_at: { $ref: '#/components/schemas/Instant' }
     Document:
       type: object
       required: [id, candidate_id, media_type, byte_size, review_state, imported_at]
@@ -979,7 +1112,10 @@ components:
     TaskInput:
       allOf:
         - { $ref: '#/components/schemas/TaskUpdate' }
-        - { type: object, required: [title] }
+        - type: object
+          required: [title]
+          properties:
+            title: { $ref: '#/components/schemas/Text' }
     Task:
       allOf:
         - { $ref: '#/components/schemas/TaskInput' }
@@ -987,6 +1123,7 @@ components:
           required: [id, status, priority, created_at]
           properties:
             id: { $ref: '#/components/schemas/Id' }
+            status: { $ref: '#/components/schemas/TaskStatus' }
             created_at: { $ref: '#/components/schemas/Instant' }
     ApplicationInput:
       type: object
@@ -1017,6 +1154,8 @@ components:
             revision: { $ref: '#/components/schemas/Revision' }
             requirements_version: { $ref: '#/components/schemas/Revision' }
             archived_at: { $ref: '#/components/schemas/ArchiveTime' }
+            vacancy_title: { $ref: '#/components/schemas/Text' }
+            candidate_display_name: { $ref: '#/components/schemas/Text' }
     StageCommand:
       type: object
       additionalProperties: false

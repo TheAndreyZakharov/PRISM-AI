@@ -611,3 +611,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Server-side guards give every interface the same rules and preserve the histories of separate vacancies. Explicit offer acceptance keeps timing and hiring analyses grounded in recorded events. Candidate lists return a summary, and the detail endpoint returns the contact information needed for that candidate.
 - Consequences — The API can register candidates, applications, contacts, expert assessments and recruiter tasks. A conflicting command keeps the existing record and history. Archived applications retain their stage and can be restored.
 - Verification plan — Create two applications for the same synthetic candidate, exercise stale revisions, an applicable assessment, a permitted skip, accepted offer and hire, and verify contact and task associations.
+
+### 059 — Share recruitment actions across the workspace and keep candidate notes versioned
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E2 Build the recruiter workspace and application flow, §§ 9.1–9.3, connect the overview, lists and record details
+- Decision — Reuse the application and task forms in the main lists and linked vacancy and candidate views. Fetch overview totals from one server snapshot and apply vacancy, stage and date filters to the same application. Keep candidate notes in a separate table with an optional application link checked against the owning candidate and protected by an expected revision.
+- Rationale — Shared forms apply the same rules wherever a recruiter acts. A single snapshot and application-scoped filters preserve counts and attribution for candidates with multiple applications. Revisions prevent one note edit from silently overwriting another.
+- Consequences — The overview shows both unique candidates and applications, with dated contact and task windows. Notes retain the recorded author, date and source and stay available when records are archived.
+- Verification plan — Check linked workflows with two applications, stale note changes, contact and task counts, database migrations, the generated API contract and the desktop build.

@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getRecruitmentOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/vacancies": {
         parameters: {
             query?: never;
@@ -191,6 +207,43 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate_id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+            };
+            cookie?: never;
+        };
+        get: operations["listCandidateNotes"];
+        put?: never;
+        post: operations["createCandidateNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate_id}/notes/{note_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+                note_id: components["schemas"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateCandidateNote"];
         trace?: never;
     };
     "/v1/tasks": {
@@ -671,6 +724,29 @@ export interface components {
         Page: {
             next_cursor: string | null;
         };
+        Overview: {
+            generated_at: components["schemas"]["Instant"];
+            tasks_through: components["schemas"]["Instant"];
+            contacts_from: components["schemas"]["Instant"];
+            open_vacancies: number;
+            unique_candidates: number;
+            applications_by_stage: {
+                stage: components["schemas"]["Stage"];
+                count: number;
+            }[];
+            tasks: {
+                id: components["schemas"]["Id"];
+                title: components["schemas"]["Text"];
+                due_at: components["schemas"]["Instant"];
+            }[];
+            contacts: {
+                id: components["schemas"]["Id"];
+                kind: components["schemas"]["Text"];
+                channel: components["schemas"]["Text"];
+                display_name: components["schemas"]["Text"];
+                occurred_at: components["schemas"]["Instant"];
+            }[];
+        };
         /** @enum {string} */
         Stage: "new" | "screening" | "assessment" | "interview" | "offer" | "hired" | "rejected" | "withdrawn";
         /** @enum {string} */
@@ -739,11 +815,32 @@ export interface components {
             processing_basis?: string | null;
             archived?: boolean;
         };
-        CandidateInput: components["schemas"]["CandidateUpdate"] & Record<string, never>;
+        CandidateInput: components["schemas"]["CandidateUpdate"] & {
+            display_name: components["schemas"]["Text"];
+            source: components["schemas"]["Text"];
+        };
         Candidate: components["schemas"]["CandidateInput"] & {
             id: components["schemas"]["Id"];
             created_at: components["schemas"]["Instant"];
             archived_at: components["schemas"]["ArchiveTime"];
+        };
+        CandidateNoteFields: {
+            body: components["schemas"]["Text"];
+            author: components["schemas"]["Text"];
+            source: components["schemas"]["Text"];
+        };
+        CandidateNoteInput: components["schemas"]["CandidateNoteFields"] & {
+            application_id?: components["schemas"]["Id"] | null;
+        };
+        CandidateNoteUpdate: components["schemas"]["CandidateNoteFields"] & {
+            expected_revision: components["schemas"]["Revision"];
+        };
+        CandidateNote: components["schemas"]["CandidateNoteInput"] & {
+            id: components["schemas"]["Id"];
+            candidate_id: components["schemas"]["Id"];
+            revision: components["schemas"]["Revision"];
+            created_at: components["schemas"]["Instant"];
+            updated_at: components["schemas"]["Instant"];
         };
         Document: {
             id: components["schemas"]["Id"];
@@ -782,9 +879,12 @@ export interface components {
             /** @enum {string} */
             priority?: "low" | "normal" | "high";
         };
-        TaskInput: components["schemas"]["TaskUpdate"] & Record<string, never>;
+        TaskInput: components["schemas"]["TaskUpdate"] & {
+            title: components["schemas"]["Text"];
+        };
         Task: components["schemas"]["TaskInput"] & {
             id: components["schemas"]["Id"];
+            status: components["schemas"]["TaskStatus"];
             created_at: components["schemas"]["Instant"];
         };
         ApplicationInput: {
@@ -805,6 +905,8 @@ export interface components {
             revision: components["schemas"]["Revision"];
             requirements_version: components["schemas"]["Revision"];
             archived_at: components["schemas"]["ArchiveTime"];
+            vacancy_title?: components["schemas"]["Text"];
+            candidate_display_name?: components["schemas"]["Text"];
         };
         StageCommand: {
             expected_revision: components["schemas"]["Revision"];
@@ -1109,6 +1211,15 @@ export interface components {
         };
     };
     responses: {
+        /** @description Saved private recruiter note */
+        CandidateNote: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["CandidateNote"];
+            };
+        };
         /** @description Operation failed. Code is stable for programmatic handling, message is suitable for display. */
         Error: {
             headers: {
@@ -1240,6 +1351,27 @@ export interface operations {
                     "application/json": components["schemas"]["Readiness"];
                 };
             };
+        };
+    };
+    getRecruitmentOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Local operational counts and recent recruiter activity */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+            default: components["responses"]["Error"];
         };
     };
     listVacancies: {
@@ -1452,6 +1584,11 @@ export interface operations {
                 archived?: components["parameters"]["Archive"];
                 q?: components["parameters"]["Search"];
                 source?: string;
+                vacancy_id?: components["schemas"]["Id"];
+                stage?: components["schemas"]["Stage"];
+                skill?: string;
+                applied_from?: components["schemas"]["Instant"];
+                applied_until?: components["schemas"]["Instant"];
                 sort?: "created_desc" | "name_asc";
             };
             header?: never;
@@ -1652,6 +1789,80 @@ export interface operations {
                     "application/json": components["schemas"]["Contact"];
                 };
             };
+            default: components["responses"]["Error"];
+        };
+    };
+    listCandidateNotes: {
+        parameters: {
+            query?: {
+                /** @description Opaque continuation valid for the same filters and sort. */
+                cursor?: components["parameters"]["Cursor"];
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Private recruiter notes in reverse update order */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items: components["schemas"]["CandidateNote"][];
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createCandidateNote: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidateNoteInput"];
+            };
+        };
+        responses: {
+            201: components["responses"]["CandidateNote"];
+            default: components["responses"]["Error"];
+        };
+    };
+    updateCandidateNote: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+                note_id: components["schemas"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidateNoteUpdate"];
+            };
+        };
+        responses: {
+            200: components["responses"]["CandidateNote"];
             default: components["responses"]["Error"];
         };
     };

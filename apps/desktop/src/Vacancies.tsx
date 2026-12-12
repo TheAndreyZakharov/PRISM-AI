@@ -4,6 +4,8 @@ import type {
   paths,
 } from "../../../packages/contracts/api.generated";
 import { LocalApiError, localApi } from "./api";
+import Applications from "./Applications";
+import Tasks from "./Tasks";
 
 type Schemas = components["schemas"];
 type Vacancy = Schemas["Vacancy"];
@@ -819,12 +821,15 @@ export default function Vacancies() {
           />
         ) : (
           selected && (
-            <VacancyDetails
-              key={selected.id}
-              record={selected}
-              edit={() => setEditor("edit")}
-              saved={saved}
-            />
+            <div className="workspace-stack" key={selected.id}>
+              <VacancyDetails
+                record={selected}
+                edit={() => setEditor("edit")}
+                saved={saved}
+              />
+              <Applications scope={{ vacancy: selected }} inline />
+              <Tasks scope={{ vacancy: selected }} inline />
+            </div>
           )
         )}
       </div>

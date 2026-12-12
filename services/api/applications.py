@@ -85,21 +85,29 @@ class AssessmentInput(LocalModel):
 
 
 def _view(row):
-    return {
-        name: row[name]
-        for name in (
-            "id",
-            "candidate_id",
-            "vacancy_id",
-            "source",
-            "stage",
-            "revision",
-            "requirements_version",
-        )
-    } | {
-        "applied_at": instant(row["applied_at"]),
-        "archived_at": instant(row["archived_at"]),
-    }
+    return (
+        {
+            name: row[name]
+            for name in (
+                "id",
+                "candidate_id",
+                "vacancy_id",
+                "source",
+                "stage",
+                "revision",
+                "requirements_version",
+            )
+        }
+        | {
+            "applied_at": instant(row["applied_at"]),
+            "archived_at": instant(row["archived_at"]),
+        }
+        | {
+            name: row[name]
+            for name in ("vacancy_title", "candidate_display_name")
+            if name in row
+        }
+    )
 
 
 def _event_view(row):
@@ -302,7 +310,17 @@ def list_applications(
     applied_until: AwareDatetime | None = None,
     sort: Literal["applied_desc", "applied_asc", "stage_asc"] = "applied_desc",
 ):
-    query = archive_filter(select(application), application, archived)
+    query = archive_filter(
+        select(
+            application,
+            vacancy.c.title.label("vacancy_title"),
+            candidate.c.display_name.label("candidate_display_name"),
+        )
+        .join(vacancy, vacancy.c.id == application.c.vacancy_id)
+        .join(candidate, candidate.c.id == application.c.candidate_id),
+        application,
+        archived,
+    )
     for name, value in (
         ("vacancy_id", vacancy_id),
         ("candidate_id", candidate_id),

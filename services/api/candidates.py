@@ -5,12 +5,15 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request
 from pydantic import AwareDatetime, Field
-from sqlalchemy import func, insert, select, update
+from sqlalchemy import exists, func, insert, select, update
 
+from services.api.applications import Stage
 from services.api.db.schema import (
     application,
     candidate,
     candidate_interaction,
+    candidate_note,
+    candidate_skill,
     resume_document,
 )
 from services.api.local_store import (
@@ -24,6 +27,7 @@ from services.api.local_store import (
     archive_filter,
     engine_for,
     event_time,
+    micros,
     mutation,
     page,
     row_by_id,
@@ -56,6 +60,38 @@ class ContactInput(LocalModel):
     kind: Text
     summary: str = Field(default="", max_length=10000)
     occurred_at: AwareDatetime
+
+
+class NoteFields(LocalModel):
+    body: Text
+    author: Text
+    source: Text
+
+
+class NoteInput(NoteFields):
+    application_id: UUID | None = None
+
+
+class NoteUpdate(NoteFields):
+    expected_revision: Annotated[int, Field(strict=True, ge=1)]
+
+
+def note_view(row):
+    return {
+        name: row[name]
+        for name in (
+            "id",
+            "candidate_id",
+            "application_id",
+            "body",
+            "author",
+            "source",
+            "revision",
+        )
+    } | {
+        "created_at": instant(row["created_at"]),
+        "updated_at": instant(row["updated_at"]),
+    }
 
 
 def candidate_view(row, *, details: bool = True):
@@ -96,6 +132,11 @@ def list_candidates(
     archived: Archive = "exclude",
     q: Search = None,
     source: str | None = None,
+    vacancy_id: UUID | None = None,
+    stage: Stage | None = None,
+    skill: Search = None,
+    applied_from: AwareDatetime | None = None,
+    applied_until: AwareDatetime | None = None,
     sort: Literal["created_desc", "name_asc"] = "created_desc",
 ):
     query = archive_filter(select(candidate), candidate, archived)
@@ -107,6 +148,39 @@ def list_candidates(
         )
     if source is not None:
         query = query.where(candidate.c.source == source)
+    start, end = (
+        micros(value) if value is not None else None
+        for value in (applied_from, applied_until)
+    )
+    if start is not None and end is not None and end <= start:
+        raise ApiError(
+            400, "invalid_filter", "Конец диапазона должен следовать за началом."
+        )
+    filters = []
+    if vacancy_id is not None:
+        filters.append(application.c.vacancy_id == str(vacancy_id))
+    if stage is not None:
+        filters.append(application.c.stage == stage)
+    if start is not None:
+        filters.append(application.c.applied_at >= start)
+    if end is not None:
+        filters.append(application.c.applied_at < end)
+    if filters:
+        query = query.where(
+            exists().where(
+                application.c.candidate_id == candidate.c.id,
+                application.c.archived_at.is_(None),
+                *filters,
+            )
+        )
+    if skill is not None:
+        query = query.where(
+            exists().where(
+                candidate_skill.c.candidate_id == candidate.c.id,
+                candidate_skill.c.confirmation == "confirmed",
+                candidate_skill.c.skill_key == skill,
+            )
+        )
     order = (
         func.prism_fold(candidate.c.display_name)
         if sort == "name_asc"
@@ -121,7 +195,18 @@ def list_candidates(
             descending=sort == "created_desc",
             limit=limit,
             cursor=cursor,
-            scope=("candidates", archived, q, source, sort),
+            scope=(
+                "candidates",
+                archived,
+                q,
+                source,
+                sort,
+                str(vacancy_id),
+                stage,
+                skill,
+                start,
+                end,
+            ),
             present=lambda row: candidate_view(row, details=False),
         )
 
@@ -296,5 +381,127 @@ def create_contact(
             .one()
         )
         return contact_view(row)
+
+    return mutation(request, idempotency_key, body, write)
+
+
+@router.get("/{candidate_id}/notes")
+def list_notes(
+    request: Request, candidate_id: UUID, limit: Limit = 25, cursor: Cursor = None
+):
+    record = str(candidate_id)
+    with engine_for(request).connect() as db:
+        row_by_id(db, candidate, record)
+        return page(
+            db,
+            select(candidate_note).where(candidate_note.c.candidate_id == record),
+            candidate_note.c.updated_at,
+            candidate_note.c.id,
+            descending=True,
+            limit=limit,
+            cursor=cursor,
+            scope=("notes", record),
+            present=note_view,
+        )
+
+
+@router.post("/{candidate_id}/notes", status_code=201)
+def create_note(
+    request: Request,
+    candidate_id: UUID,
+    body: NoteInput,
+    idempotency_key: IdempotencyKey,
+):
+    def write(db):
+        record = str(candidate_id)
+        owner = row_by_id(db, candidate, record)
+        if owner["archived_at"] is not None:
+            raise ApiError(
+                409,
+                "invalid_transition",
+                "Восстановите кандидата для изменения заметок.",
+            )
+        app_id = str(body.application_id) if body.application_id else None
+        if app_id is not None:
+            linked = row_by_id(db, application, app_id)
+            if linked["candidate_id"] != record or linked["archived_at"] is not None:
+                raise ApiError(
+                    409,
+                    "invalid_transition",
+                    "Выберите активную заявку этого кандидата.",
+                )
+        now = now_micros()
+        row = (
+            db.execute(
+                insert(candidate_note)
+                .values(
+                    candidate_id=record,
+                    application_id=app_id,
+                    body=body.body,
+                    author=body.author,
+                    source=body.source,
+                    created_at=now,
+                    updated_at=now,
+                )
+                .returning(candidate_note)
+            )
+            .mappings()
+            .one()
+        )
+        return note_view(row)
+
+    return mutation(request, idempotency_key, body, write)
+
+
+@router.patch("/{candidate_id}/notes/{note_id}")
+def update_note(
+    request: Request,
+    candidate_id: UUID,
+    note_id: UUID,
+    body: NoteUpdate,
+    idempotency_key: IdempotencyKey,
+):
+    def write(db):
+        record = str(candidate_id)
+        owner = row_by_id(db, candidate, record)
+        if owner["archived_at"] is not None:
+            raise ApiError(
+                409,
+                "invalid_transition",
+                "Восстановите кандидата для изменения заметок.",
+            )
+        where = (
+            candidate_note.c.id == str(note_id),
+            candidate_note.c.candidate_id == record,
+        )
+        previous = (
+            db.execute(select(candidate_note).where(*where)).mappings().one_or_none()
+        )
+        if previous is None:
+            raise ApiError(404, "not_found", "Заметка не найдена.")
+        if previous["revision"] != body.expected_revision:
+            raise ApiError(
+                409,
+                "revision_conflict",
+                "Заметка уже изменена. Обновите карточку.",
+                current_revision=previous["revision"],
+            )
+        row = (
+            db.execute(
+                update(candidate_note)
+                .where(*where)
+                .values(
+                    body=body.body,
+                    author=body.author,
+                    source=body.source,
+                    updated_at=now_micros(),
+                    revision=body.expected_revision + 1,
+                )
+                .returning(candidate_note)
+            )
+            .mappings()
+            .one()
+        )
+        return note_view(row)
 
     return mutation(request, idempotency_key, body, write)
