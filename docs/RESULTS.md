@@ -470,6 +470,15 @@
 - Follow-up — Complete the local vector cache and run the full classical and neural comparisons on the development matrices.
 - Related entries — [040](./DECISIONS.md#040--pin-the-native-training-stack-and-the-offline-multilingual-encoder)
 
+### R044 — Approved acceptance scope aligned with phase I
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — Owner's scope clarification during D3, §§ 14–16
+- Kind — Final
+- Outcome — The roadmap now ends at I4 for the approved scope. The separate phase J package is labeled as reference. The product checks and evidence required within phases A–I remain part of acceptance.
+- Evidence — [Roadmap](./DEVELOPMENT_PLAN.md#14-последовательность-завершения-проекта) and [acceptance criteria](./DEVELOPMENT_PLAN.md#15-определение-готового-prism-ai).
+- Related entries — [041](./DECISIONS.md#041--apply-the-owners-scope-through-phase-i)
+
 ### R041 — Stage preprocessing replay and evidence guards verified
 
 - Date and phase — 2026-12-12, phase D

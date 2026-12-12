@@ -447,3 +447,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Full development matrices and text caches remain in the current repository. Only approved source configurations and aggregate evidence enter Git at this step. Reported checks verify runtime and architecture behavior. Final selection and calibration remain dependent on the full experiments.
 - Verification plan — Check imports, native fit and prediction, Optuna SQLite restoration, CPU and Metal gradients, E5 local similarity, asset hashes and the ten development matrix files.
 - Evidence — [Local training setup and input manifests](../reports/models/training/v1/environment.md).
+
+### 041 — Apply the owner's scope through phase I
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — Owner's scope clarification during D3, §§ 14–16, define acceptance scope
+- Decision — Complete phases A through I in the planned order and use the product acceptance criteria at the end of I4. Phase J and its separate documentation package are outside the approved scope.
+- Rationale — The owner requested the complete product and local acceptance while excluding the separate documentation phase. Step-level evidence, model cards, release records and the English decision and result logs remain required by their own phases.
+- Consequences — Phase J remains visible for reference. Final checks use the phase A–I artifacts and acceptance requirements.
+- Verification plan — Check the introduction, roadmap and final acceptance sections for a consistent I4 endpoint.
