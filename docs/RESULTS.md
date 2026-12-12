@@ -579,3 +579,15 @@
 - Evidence — [Runtime measurements and audited MLP results](../reports/models/training/v1/local-mlp-execution.json), `.local/logs/d3-mlp-cpu-full.log`, `.local/logs/d3-mlp-parallel-check.log` and `.local/logs/d3-device-consistency-guard.log`.
 - Follow-up — Finish the remaining CPU fits and verify the complete MLP schedule with the other D3 results.
 - Related entries — [047](./DECISIONS.md#047--run-the-full-mlp-comparison-on-the-cpu-alongside-metal-training)
+
+### R052 — Full synthetic document matching benchmark verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, compare document pair matching against resolved mandatory evidence
+- Kind — Intermediate
+- Action — Fitted the lexical baseline on 77,010 labeled training pairs. Compared TF-IDF with Linear SVM, TF-IDF cosine and offline E5 cosine on 8,412 labeled selection pairs. Reported six role families, missing texts and exact text overlap.
+- Outcome — Over 1,786 eligible vacancy groups, NDCG@10 was 0.90968, 0.89668 and 0.83396, respectively. Overall ROC AUC was 0.68289, 0.56695 and 0.44177. Among 7,756 pairs with unseen resume text, ROC AUC was 0.67569, 0.56580 and 0.44587. The experiment used 154.54 seconds on the local Mac while the scheduled fits continued.
+- Verification — Reopened the hash-verified TF-IDF/SVM artifact and independently reproduced ROC AUC and vacancy NDCG@10. Verified the coverage and document identity counts. All unresolved mandatory evidence remained unavailable as a class label.
+- Repository verification — All 94 tests, frontend and Rust checks and the desktop build passed. The ranking test matched the reference implementation for tied scores at three cutoffs. Re-rendering the saved metrics reproduced the SVG elements with clean line endings and numeric cutoff order.
+- Evidence — [Metrics](../reports/models/training/v1/matching-documents.json), [ranking curves](../reports/models/training/v1/matching-documents-ranking.svg), `.local/d3/matching-documents-v1/tfidf-svm.joblib`, `.local/logs/d3-matching-documents-v1.log` and `.local/logs/d3-document-matching-replay.log`.
+- Related entries — [048](./DECISIONS.md#048--benchmark-matching-on-full-resume-and-vacancy-documents)

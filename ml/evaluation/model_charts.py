@@ -21,6 +21,12 @@ def _save(figure, path: Path) -> None:
     try:
         with matplotlib.rc_context({"svg.hashsalt": path.name}):
             figure.savefig(path, metadata={"Date": None}, bbox_inches="tight", dpi=120)
+        if path.suffix == ".svg":
+            svg = path.read_text(encoding="utf-8")
+            path.write_text(
+                "\n".join(line.rstrip() for line in svg.splitlines()) + "\n",
+                encoding="utf-8",
+            )
     finally:
         plt.close(figure)
 
@@ -166,18 +172,21 @@ def trial_chart(path: Path, metric: str, trials: Iterable[dict]) -> None:
 
 def ranking_chart(path: Path, curves: dict) -> None:
     figure, axis = plt.subplots(figsize=(5.8, 3.4), layout="constrained")
+    ticks = set()
     for name, curve in curves.items():
-        cutoffs = list(curve["ndcg"])
+        cutoffs = sorted(curve["ndcg"], key=int)
+        positions = [int(value) for value in cutoffs]
+        ticks.update(positions)
         axis.plot(
-            [int(value) for value in cutoffs],
-            list(curve["ndcg"].values()),
+            positions,
+            [curve["ndcg"][k] for k in cutoffs],
             marker="o",
             label=f"{name} · n={curve['evaluated_vacancies']:,}",
         )
     axis.set(
         xlabel="Rank cutoff k",
         ylabel="Mean vacancy NDCG",
-        xticks=[int(value) for value in cutoffs],
+        xticks=sorted(ticks),
         ylim=(0, 1.02),
     )
     axis.legend(fontsize=8)

@@ -10,7 +10,6 @@ from itertools import product
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import ndcg_score
 
 from ml.data_generation.engineering_profiles import ROOT, read_yaml
 from ml.data_generation.generator_evidence import digest, write_json
@@ -23,6 +22,7 @@ from ml.evaluation.model_charts import (
     ranking_chart,
     trial_chart,
 )
+from ml.evaluation.prediction import vacancy_ranking_curve as _ranking
 from ml.features.release import DEFAULT_RELEASE
 from ml.modeling.compare_multitask import compare as paired_multitask
 from ml.modeling.efficiency_report import render as render_efficiency
@@ -40,7 +40,6 @@ from ml.training.baselines import measure, portable_predict
 LOCAL = ROOT / ".local" / "d3"
 REPORTS = ROOT / "reports"
 FOLD = "validation_select"
-RANK_CUTOFFS = (1, 3, 5, 10)
 
 
 def _read(path: Path) -> dict:
@@ -75,40 +74,6 @@ class Cohort:
 
     def actual(self, origin: str, target: str) -> np.ndarray:
         return self.records[origin][:, self.columns[target]]
-
-
-def _ranking(actual: np.ndarray, scores: np.ndarray, vacancies: np.ndarray) -> dict:
-    if (
-        actual.shape != scores.shape
-        or actual.shape != vacancies.shape
-        or not np.isfinite(actual).all()
-        or not np.isfinite(scores).all()
-        or (actual < 0).any()
-    ):
-        raise ValueError(
-            "Ranking requires aligned finite scores and nonnegative relevance."
-        )
-    order = np.argsort(vacancies)
-    ordered_vacancies = vacancies[order]
-    boundaries = np.flatnonzero(ordered_vacancies[1:] != ordered_vacancies[:-1]) + 1
-    grouped = defaultdict(list)
-    for indices in np.split(order, boundaries):
-        if len(indices) > 1 and actual[indices].max() > 0:
-            grouped[len(indices)].append(indices)
-    totals = np.zeros(len(RANK_CUTOFFS), dtype=float)
-    count = 0
-    for groups in grouped.values():
-        y, p = actual[groups], scores[groups]
-        count += len(groups)
-        totals += [len(groups) * ndcg_score(y, p, k=k) for k in RANK_CUTOFFS]
-    return {
-        "eligible_vacancies": len(np.unique(vacancies)),
-        "evaluated_vacancies": count,
-        "ndcg": {
-            str(k): float(total / count) if count else None
-            for k, total in zip(RANK_CUTOFFS, totals, strict=True)
-        },
-    }
 
 
 def _weight_sensitivity(

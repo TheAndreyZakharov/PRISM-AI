@@ -71,3 +71,4 @@
 
 - [Окружение, ревизия E5 и матрицы входов](models/training/v1/environment.md)
 - [Промежуточные сравнения и диагностика](models/training/v1/development_checks.md)
+- [Сопоставление полных резюме и вакансий](models/training/v1/matching-documents.json) · [Кривые NDCG](models/training/v1/matching-documents-ranking.svg)

@@ -190,6 +190,48 @@ def vacancy_ndcg(
     }
 
 
+def vacancy_ranking_curve(
+    actual: np.ndarray,
+    scores: np.ndarray,
+    vacancies: np.ndarray,
+    *,
+    cutoffs: Sequence[int] = (1, 3, 5, 10),
+) -> dict:
+    """Calculate the same vacancy-average NDCG at several cutoffs in batches."""
+    if (
+        actual.shape != scores.shape
+        or actual.shape != vacancies.shape
+        or actual.ndim != 1
+        or not np.isfinite(actual).all()
+        or not np.isfinite(scores).all()
+        or (actual < 0).any()
+        or len(cutoffs) == 0
+        or any(k < 1 for k in cutoffs)
+    ):
+        raise ValueError("Ranking requires aligned finite scores and positive cutoffs.")
+    order = np.argsort(vacancies)
+    ordered_vacancies = vacancies[order]
+    boundaries = np.flatnonzero(ordered_vacancies[1:] != ordered_vacancies[:-1]) + 1
+    grouped = defaultdict(list)
+    for indices in np.split(order, boundaries):
+        if len(indices) > 1 and actual[indices].max() > 0:
+            grouped[len(indices)].append(indices)
+    totals = np.zeros(len(cutoffs), dtype=float)
+    count = 0
+    for groups in grouped.values():
+        y, p = actual[groups], scores[groups]
+        count += len(groups)
+        totals += [len(groups) * ndcg_score(y, p, k=k) for k in cutoffs]
+    return {
+        "eligible_vacancies": len(np.unique(vacancies)),
+        "evaluated_vacancies": count,
+        "ndcg": {
+            str(k): float(total / count) if count else None
+            for k, total in zip(cutoffs, totals, strict=True)
+        },
+    }
+
+
 def _paired_ids(targets, previous, current):
     if (previous.keys() | current.keys()) - targets.keys():
         raise ValueError(

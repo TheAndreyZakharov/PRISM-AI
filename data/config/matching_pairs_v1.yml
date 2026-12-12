@@ -1,0 +1,19 @@
+version: recruitment_document_matching_v1
+checkpoint: match
+training_fold: train
+evaluation_fold: validation_select
+evidence_relevance: {confirmed: 1.0, partial: 0.5, mismatch: 0.0}
+positive_evidence: confirmed
+tfidf:
+  analyzer: char
+  ngram_range: [3, 5]
+  min_df: 2
+  max_features: 20000
+  sublinear_tf: true
+linear_svm:
+  C: 1.0
+  class_weight: balanced
+  dual: auto
+  max_iter: 5000
+threshold_metric: balanced_accuracy
+ranking_cutoffs: [1, 3, 5, 10]

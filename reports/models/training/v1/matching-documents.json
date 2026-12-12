@@ -1,0 +1,582 @@
+{
+  "config_sha256": "sha256:2b18ff6c4bc58e7ffb921d9f1b6818a2ae3329d3471740c0d5724e4383bb5ce7",
+  "embedding_cache_sha256": "sha256:3a243f1170b33ee9c3c33b30040c51a1a62169fad7707bcc76fa03747b95e36c",
+  "folds": {
+    "train": {
+      "all_applications": 140000,
+      "complete_text_pairs": 135646,
+      "evidence_states": {
+        "confirmed": 19850,
+        "mismatch": 27466,
+        "needs_verification": 62582,
+        "partial": 30102
+      },
+      "known_evidence": 77418,
+      "missing_resume_text": 4354,
+      "missing_vacancy_text": 0,
+      "usable_pairs": 77010
+    },
+    "validation_select": {
+      "all_applications": 15000,
+      "complete_text_pairs": 14570,
+      "evidence_states": {
+        "confirmed": 2220,
+        "mismatch": 3003,
+        "needs_verification": 6564,
+        "partial": 3213
+      },
+      "known_evidence": 8436,
+      "missing_resume_text": 430,
+      "missing_vacancy_text": 0,
+      "usable_pairs": 8412
+    }
+  },
+  "metrics": {
+    "multilingual_e5": {
+      "by_family": {
+        "equipment_selection": {
+          "average_precision": 0.18017131723592775,
+          "balanced_accuracy": 0.6122294372294372,
+          "negative": 1265,
+          "pairs": 1517,
+          "positive": 252,
+          "pr_auc": 0.17853663495210637,
+          "ranking": {
+            "eligible_vacancies": 497,
+            "evaluated_vacancies": 328,
+            "ndcg": {
+              "1": 0.5655487804878049,
+              "10": 0.8284488197878269,
+              "3": 0.7857415161442638,
+              "5": 0.8203579266627866
+            }
+          },
+          "roc_auc": 0.5693456302151954
+        },
+        "installation": {
+          "average_precision": 0.28576047918250264,
+          "balanced_accuracy": 0.500112517580872,
+          "negative": 900,
+          "pairs": 1374,
+          "positive": 474,
+          "pr_auc": 0.2847975872715882,
+          "ranking": {
+            "eligible_vacancies": 313,
+            "evaluated_vacancies": 289,
+            "ndcg": {
+              "1": 0.5743944636678201,
+              "10": 0.8473911125717706,
+              "3": 0.7392221084658057,
+              "5": 0.812817807550404
+            }
+          },
+          "roc_auc": 0.41519221753398966
+        },
+        "service_commissioning": {
+          "average_precision": 0.17398731198135475,
+          "balanced_accuracy": 0.5014423076923077,
+          "negative": 715,
+          "pairs": 923,
+          "positive": 208,
+          "pr_auc": 0.17235458037580345,
+          "ranking": {
+            "eligible_vacancies": 223,
+            "evaluated_vacancies": 200,
+            "ndcg": {
+              "1": 0.4175,
+              "10": 0.7611587250094487,
+              "3": 0.6413407959405351,
+              "5": 0.7271170012305077
+            }
+          },
+          "roc_auc": 0.3654518558364712
+        },
+        "system_design": {
+          "average_precision": 0.20739484241248252,
+          "balanced_accuracy": 0.6449375866851594,
+          "negative": 721,
+          "pairs": 851,
+          "positive": 130,
+          "pr_auc": 0.2044958525828768,
+          "ranking": {
+            "eligible_vacancies": 292,
+            "evaluated_vacancies": 178,
+            "ndcg": {
+              "1": 0.7640449438202247,
+              "10": 0.9001133803960145,
+              "3": 0.8686271152349787,
+              "5": 0.8971432940923734
+            }
+          },
+          "roc_auc": 0.6554358263096126
+        },
+        "technical_procurement": {
+          "average_precision": 0.24154742987752292,
+          "balanced_accuracy": 0.4261416434355503,
+          "negative": 1116,
+          "pairs": 1602,
+          "positive": 486,
+          "pr_auc": 0.2406387628597838,
+          "ranking": {
+            "eligible_vacancies": 360,
+            "evaluated_vacancies": 337,
+            "ndcg": {
+              "1": 0.5059347181008902,
+              "10": 0.8228056260467003,
+              "3": 0.6979736878295986,
+              "5": 0.7792208536544827
+            }
+          },
+          "roc_auc": 0.38768769267076714
+        },
+        "technical_sales": {
+          "average_precision": 0.23765656403037147,
+          "balanced_accuracy": 0.4992537313432836,
+          "negative": 1475,
+          "pairs": 2145,
+          "positive": 670,
+          "pr_auc": 0.23694011213351396,
+          "ranking": {
+            "eligible_vacancies": 494,
+            "evaluated_vacancies": 454,
+            "ndcg": {
+              "1": 0.579295154185022,
+              "10": 0.8437903039698911,
+              "3": 0.7428112357364377,
+              "5": 0.8117114133779167
+            }
+          },
+          "roc_auc": 0.35233948899569945
+        }
+      },
+      "selection": {
+        "average_precision": 0.2252211364885847,
+        "balanced_accuracy": 0.5203532020392485,
+        "negative": 6192,
+        "pairs": 8412,
+        "positive": 2220,
+        "pr_auc": 0.22497116743762188,
+        "ranking": {
+          "eligible_vacancies": 2179,
+          "evaluated_vacancies": 1786,
+          "ndcg": {
+            "1": 0.5624300111982082,
+            "10": 0.8339560275006146,
+            "3": 0.7428306977406423,
+            "5": 0.8063891726075808
+          }
+        },
+        "roc_auc": 0.4417708769816328
+      },
+      "training_threshold": 0.86097252368927,
+      "unseen_document_pair": {
+        "average_precision": 0.224446205005414,
+        "balanced_accuracy": 0.5206732949590093,
+        "negative": 6175,
+        "pairs": 8380,
+        "positive": 2205,
+        "pr_auc": 0.2241971492659173,
+        "ranking": {
+          "eligible_vacancies": 2179,
+          "evaluated_vacancies": 1781,
+          "ndcg": {
+            "1": 0.5631667602470523,
+            "10": 0.8341749944679958,
+            "3": 0.7433569008686112,
+            "5": 0.8070476397569178
+          }
+        },
+        "roc_auc": 0.44185485692252613
+      },
+      "unseen_resume_text": {
+        "average_precision": 0.21646318373441503,
+        "balanced_accuracy": 0.5242002947854838,
+        "negative": 5793,
+        "pairs": 7756,
+        "positive": 1963,
+        "pr_auc": 0.21619191685014594,
+        "ranking": {
+          "eligible_vacancies": 2155,
+          "evaluated_vacancies": 1708,
+          "ndcg": {
+            "1": 0.5611826697892272,
+            "10": 0.8330527570705354,
+            "3": 0.7515125926196213,
+            "5": 0.8091781110339131
+          }
+        },
+        "roc_auc": 0.4458697275393151
+      }
+    },
+    "tfidf_cosine": {
+      "by_family": {
+        "equipment_selection": {
+          "average_precision": 0.2611688022759378,
+          "balanced_accuracy": 0.6572338289729595,
+          "negative": 1265,
+          "pairs": 1517,
+          "positive": 252,
+          "pr_auc": 0.25829651627869554,
+          "ranking": {
+            "eligible_vacancies": 497,
+            "evaluated_vacancies": 328,
+            "ndcg": {
+              "1": 0.7850609756097561,
+              "10": 0.9160701788496682,
+              "3": 0.8977348099907183,
+              "5": 0.9135183839473068
+            }
+          },
+          "roc_auc": 0.6765920070267897
+        },
+        "installation": {
+          "average_precision": 0.42078258518128825,
+          "balanced_accuracy": 0.5021800281293952,
+          "negative": 900,
+          "pairs": 1374,
+          "positive": 474,
+          "pr_auc": 0.4192685853043992,
+          "ranking": {
+            "eligible_vacancies": 313,
+            "evaluated_vacancies": 289,
+            "ndcg": {
+              "1": 0.7629757785467128,
+              "10": 0.9026154604709813,
+              "3": 0.8384605313420564,
+              "5": 0.8775130081551173
+            }
+          },
+          "roc_auc": 0.5345428973277074
+        },
+        "service_commissioning": {
+          "average_precision": 0.3160889802876491,
+          "balanced_accuracy": 0.5253496503496503,
+          "negative": 715,
+          "pairs": 923,
+          "positive": 208,
+          "pr_auc": 0.31317390296206987,
+          "ranking": {
+            "eligible_vacancies": 223,
+            "evaluated_vacancies": 200,
+            "ndcg": {
+              "1": 0.62,
+              "10": 0.8260585844927383,
+              "3": 0.7293736871601902,
+              "5": 0.8042566952734062
+            }
+          },
+          "roc_auc": 0.5921126949973105
+        },
+        "system_design": {
+          "average_precision": 0.3419596327519073,
+          "balanced_accuracy": 0.6449375866851594,
+          "negative": 721,
+          "pairs": 851,
+          "positive": 130,
+          "pr_auc": 0.3357097596222601,
+          "ranking": {
+            "eligible_vacancies": 292,
+            "evaluated_vacancies": 178,
+            "ndcg": {
+              "1": 0.7696629213483146,
+              "10": 0.9056053497109862,
+              "3": 0.8825170824437597,
+              "5": 0.9056197936244366
+            }
+          },
+          "roc_auc": 0.7324335858316441
+        },
+        "technical_procurement": {
+          "average_precision": 0.30405868401193836,
+          "balanced_accuracy": 0.5172242134607725,
+          "negative": 1116,
+          "pairs": 1602,
+          "positive": 486,
+          "pr_auc": 0.30225927432350985,
+          "ranking": {
+            "eligible_vacancies": 360,
+            "evaluated_vacancies": 337,
+            "ndcg": {
+              "1": 0.7581602373887241,
+              "10": 0.8958888091511177,
+              "3": 0.8139692218567162,
+              "5": 0.8628110757133488
+            }
+          },
+          "roc_auc": 0.4787158723837338
+        },
+        "technical_sales": {
+          "average_precision": 0.40854074972552096,
+          "balanced_accuracy": 0.5001846698709841,
+          "negative": 1475,
+          "pairs": 2145,
+          "positive": 670,
+          "pr_auc": 0.40746484624680146,
+          "ranking": {
+            "eligible_vacancies": 494,
+            "evaluated_vacancies": 454,
+            "ndcg": {
+              "1": 0.776431718061674,
+              "10": 0.9070894387080752,
+              "3": 0.8470658704463215,
+              "5": 0.889009976342168
+            }
+          },
+          "roc_auc": 0.59799747027574
+        }
+      },
+      "selection": {
+        "average_precision": 0.3112687556232079,
+        "balanced_accuracy": 0.5516529611006356,
+        "negative": 6192,
+        "pairs": 8412,
+        "positive": 2220,
+        "pr_auc": 0.3107421646395095,
+        "ranking": {
+          "eligible_vacancies": 2179,
+          "evaluated_vacancies": 1786,
+          "ndcg": {
+            "1": 0.7541993281075028,
+            "10": 0.8966794455449614,
+            "3": 0.8390875824693063,
+            "5": 0.8788716760280626
+          }
+        },
+        "roc_auc": 0.5669471797378774
+      },
+      "training_threshold": 0.12974327058394916,
+      "unseen_document_pair": {
+        "average_precision": 0.3096313306415962,
+        "balanced_accuracy": 0.5515901475299971,
+        "negative": 6175,
+        "pairs": 8380,
+        "positive": 2205,
+        "pr_auc": 0.30910257148743103,
+        "ranking": {
+          "eligible_vacancies": 2179,
+          "evaluated_vacancies": 1781,
+          "ndcg": {
+            "1": 0.7546322290847838,
+            "10": 0.8967751503444308,
+            "3": 0.839203827386316,
+            "5": 0.8791435374161114
+          }
+        },
+        "roc_auc": 0.5666562009419153
+      },
+      "unseen_resume_text": {
+        "average_precision": 0.2955916690190918,
+        "balanced_accuracy": 0.5521627495161436,
+        "negative": 5793,
+        "pairs": 7756,
+        "positive": 1963,
+        "pr_auc": 0.29502103417580466,
+        "ranking": {
+          "eligible_vacancies": 2155,
+          "evaluated_vacancies": 1708,
+          "ndcg": {
+            "1": 0.7441451990632318,
+            "10": 0.8934198595043715,
+            "3": 0.839541107158683,
+            "5": 0.8777537326362524
+          }
+        },
+        "roc_auc": 0.5657978312575149
+      }
+    },
+    "tfidf_linear_svm": {
+      "by_family": {
+        "equipment_selection": {
+          "average_precision": 0.39150553698686863,
+          "balanced_accuracy": 0.5,
+          "negative": 1265,
+          "pairs": 1517,
+          "positive": 252,
+          "pr_auc": 0.3889250270048941,
+          "ranking": {
+            "eligible_vacancies": 497,
+            "evaluated_vacancies": 328,
+            "ndcg": {
+              "1": 0.586890243902439,
+              "10": 0.830115385803219,
+              "3": 0.7847151685350485,
+              "5": 0.8217533808121507
+            }
+          },
+          "roc_auc": 0.6422485726833553
+        },
+        "installation": {
+          "average_precision": 0.4973461174905275,
+          "balanced_accuracy": 0.5168917018284107,
+          "negative": 900,
+          "pairs": 1374,
+          "positive": 474,
+          "pr_auc": 0.4963041995461259,
+          "ranking": {
+            "eligible_vacancies": 313,
+            "evaluated_vacancies": 289,
+            "ndcg": {
+              "1": 0.8044982698961938,
+              "10": 0.9211485031336724,
+              "3": 0.8693461242879335,
+              "5": 0.9008924032120392
+            }
+          },
+          "roc_auc": 0.6484177215189874
+        },
+        "service_commissioning": {
+          "average_precision": 0.5218170186916203,
+          "balanced_accuracy": 0.6447115384615385,
+          "negative": 715,
+          "pairs": 923,
+          "positive": 208,
+          "pr_auc": 0.5205525112791509,
+          "ranking": {
+            "eligible_vacancies": 223,
+            "evaluated_vacancies": 200,
+            "ndcg": {
+              "1": 0.7875,
+              "10": 0.898899597268355,
+              "3": 0.8503677969589677,
+              "5": 0.8846025902522772
+            }
+          },
+          "roc_auc": 0.7199031737493276
+        },
+        "system_design": {
+          "average_precision": 0.4229686148198535,
+          "balanced_accuracy": 0.6529659660727622,
+          "negative": 721,
+          "pairs": 851,
+          "positive": 130,
+          "pr_auc": 0.41943055395677586,
+          "ranking": {
+            "eligible_vacancies": 292,
+            "evaluated_vacancies": 178,
+            "ndcg": {
+              "1": 0.6741573033707865,
+              "10": 0.8688849859565267,
+              "3": 0.8359629460805922,
+              "5": 0.8648781222825309
+            }
+          },
+          "roc_auc": 0.6680358476474982
+        },
+        "technical_procurement": {
+          "average_precision": 0.46616154418020217,
+          "balanced_accuracy": 0.5990641178813222,
+          "negative": 1116,
+          "pairs": 1602,
+          "positive": 486,
+          "pr_auc": 0.4648913192354583,
+          "ranking": {
+            "eligible_vacancies": 360,
+            "evaluated_vacancies": 337,
+            "ndcg": {
+              "1": 0.8798219584569733,
+              "10": 0.951620267922722,
+              "3": 0.9118703839042873,
+              "5": 0.9408204460129211
+            }
+          },
+          "roc_auc": 0.6708998923256191
+        },
+        "technical_sales": {
+          "average_precision": 0.5022987238871578,
+          "balanced_accuracy": 0.5668403743991905,
+          "negative": 1475,
+          "pairs": 2145,
+          "positive": 670,
+          "pr_auc": 0.501571854964477,
+          "ranking": {
+            "eligible_vacancies": 494,
+            "evaluated_vacancies": 454,
+            "ndcg": {
+              "1": 0.8722466960352423,
+              "10": 0.9494911081659684,
+              "3": 0.9156226942177847,
+              "5": 0.9398470361697813
+            }
+          },
+          "roc_auc": 0.6826046040981533
+        }
+      },
+      "selection": {
+        "average_precision": 0.43538453293326473,
+        "balanced_accuracy": 0.6323398980375725,
+        "negative": 6192,
+        "pairs": 8412,
+        "positive": 2220,
+        "pr_auc": 0.43502682377521074,
+        "ranking": {
+          "eligible_vacancies": 2179,
+          "evaluated_vacancies": 1786,
+          "ndcg": {
+            "1": 0.7810750279955208,
+            "10": 0.9096843249161963,
+            "3": 0.8681386290836879,
+            "5": 0.898381232910888
+          }
+        },
+        "roc_auc": 0.6828891391391391
+      },
+      "training_threshold": -0.03593999403394808,
+      "unseen_document_pair": {
+        "average_precision": 0.4336403683303297,
+        "balanced_accuracy": 0.6324490713964398,
+        "negative": 6175,
+        "pairs": 8380,
+        "positive": 2205,
+        "pr_auc": 0.43327976454200623,
+        "ranking": {
+          "eligible_vacancies": 2179,
+          "evaluated_vacancies": 1781,
+          "ndcg": {
+            "1": 0.781021897810219,
+            "10": 0.9096504318631063,
+            "3": 0.8679306177342867,
+            "5": 0.8983393230051114
+          }
+        },
+        "roc_auc": 0.6827785948387451
+      },
+      "unseen_resume_text": {
+        "average_precision": 0.40914422613722456,
+        "balanced_accuracy": 0.6306004691136096,
+        "negative": 5793,
+        "pairs": 7756,
+        "positive": 1963,
+        "pr_auc": 0.4087504870931986,
+        "ranking": {
+          "eligible_vacancies": 2155,
+          "evaluated_vacancies": 1708,
+          "ndcg": {
+            "1": 0.7804449648711944,
+            "10": 0.9086307919224301,
+            "3": 0.8683929024161278,
+            "5": 0.8978426099993961
+          }
+        },
+        "roc_auc": 0.6756938455505921
+      }
+    }
+  },
+  "release_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+  "selection_text_overlap": {
+    "repeated_exact_pair_rows": 32,
+    "repeated_resume_rows": 656,
+    "repeated_unique_vacancy_texts": 431
+  },
+  "stage_data_sha256": "sha256:2268b66b3ebf6d405243f573f1d5f67994af595a12cdcc6bb75103ad3f76a3db",
+  "target": {
+    "confirmed": 1.0,
+    "mismatch": 0.0,
+    "partial": 0.5
+  },
+  "tfidf_artifact": {
+    "artifact_sha256": "sha256:cd9db503586b7426a9bfa657b9dc21bcf85ad1e3bdda7c0b35d1cd8c3af49469",
+    "solver_iterations": 4,
+    "vocabulary_size": 13143
+  },
+  "version": "recruitment_document_matching_v1"
+}

@@ -512,3 +512,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A two-epoch pilot on all 140,000 matching training applications took 38.44 seconds and both existing model runners continued. A single CPU worker can progress the MLP schedule in parallel. The new vector loader reduced its measured peak memory footprint and retained the exact original key and vector hashes.
 - Consequences — The MLP uses the same feature inputs, architecture, optimizer, batch size, seeds and selection fold prescribed by the protocol. Checkpoints retain their device and input receipts. The inventory checks that the seeds for each stage and model family use the same device.
 - Verification plan — Confirm exact E5 vector and key equality, compare loader memory, check the new runner and validate completed CPU fits through the canonical D3 inventory.
+
+### 048 — Benchmark matching on full resume and vacancy documents
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, compare lexical matching with local multilingual embeddings
+- Decision — Evaluate full synthetic resume–vacancy document pairs from the confirmed matching snapshot. Use the existing mandatory-evidence states as labels and report graded vacancy ranking. Fit TF-IDF and the linear SVM on train, use the pinned E5 cache, and set thresholds using only train.
+- Rationale — The B5 benchmark checks explicit evidence excerpts. The complete document benchmark measures how the same approaches handle longer role-specific texts, partial evidence and the ranking of applications within each vacancy. Grouping unobserved outcomes with mismatches would overstate negative class support.
+- Consequences — Metrics include resolved evidence classes, missing-text coverage, role families and a subgroup with resume text unseen during training. Text identity overlaps are recorded because synthetic vacancies can share requirement templates. The final synthetic holdout remains reserved for the fixed evaluation.
+- Verification plan — Verify the fixed label vocabulary and document keys, compare batched NDCG against the existing vacancy evaluation, and check all coverage counts and the reproducible text-model artifact.
