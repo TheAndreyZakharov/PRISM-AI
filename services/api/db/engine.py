@@ -15,6 +15,7 @@ def sqlite_engine(path: Path) -> Engine:
 
     @event.listens_for(engine, "connect")
     def enable_foreign_keys(connection: sqlite3.Connection, _record: Any) -> None:
+        connection.create_function("prism_fold", 1, str.casefold, deterministic=True)
         original_autocommit = connection.autocommit
         connection.autocommit = True
         try:

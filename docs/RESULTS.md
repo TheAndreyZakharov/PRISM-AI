@@ -688,3 +688,23 @@
 - Evidence — [Queue lifecycle tests](../tests/test_local_jobs.py), `.local/logs/e1-queue-upgrade-desktop.log` and `.local/logs/e1-queue-repository-check.log`.
 - Follow-up — Implement vacancy, candidate and application operations on the local transport.
 - Related entries — [056](./DECISIONS.md#056--persist-job-attempts-and-commit-job-results-with-local-writes)
+
+### R061 — Local persistence and authorized API verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E1 Implement local persistence API and job queue, §§ 2.3 and 8, accept the local foundation
+- Kind — Final
+- Outcome — Verified a clean profile startup, a protected native API transport, a retained profile across restarts, a recoverable schema upgrade, and durable local job state. The vacancy service exercised the same session and transactional write path against the current schema.
+- Evidence — [Profile checks](../tests/test_local_profile.py), [job lifecycle checks](../tests/test_local_jobs.py), [vacancy persistence integration test](../tests/test_local_vacancies.py), `.local/logs/e1-foundation-desktop.log` and `.local/logs/e1-queue-upgrade-desktop.log`.
+- Related entries — [055](./DECISIONS.md#055--bind-the-local-api-to-a-native-session-and-lock-each-profile), [056](./DECISIONS.md#056--persist-job-attempts-and-commit-job-results-with-local-writes)
+
+### R062 — Vacancy workspace and requirement history implemented
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E2 Build the recruiter workspace and application flow, § 9.2, create the vacancy workspace
+- Kind — Intermediate
+- Outcome — Added the vacancy list, status and archive filters, create and edit forms, lifecycle actions and requirement history. The API integration test exercised idempotency, Cyrillic search, literal wildcard searches, immutable versions, stale edits, lifecycle events and profile reopen. All 103 Python tests, frontend lint, type checks and the desktop web build passed.
+- UI verification — The native preview started against a fresh profile. Computer interaction timed out before returning a window state. End-to-end clicking in the preview remains to be verified.
+- Evidence — [Vacancy API integration test](../tests/test_local_vacancies.py), `.local/logs/e2-vacancies-tests.log` and `.local/logs/e2-vacancy-preview.log`.
+- Follow-up — Implement candidates, application transitions, assessments, contacts and tasks and connect them to the workspace.
+- Related entries — [057](./DECISIONS.md#057--keep-vacancy-criteria-immutable-and-record-vacancy-lifecycle-events)

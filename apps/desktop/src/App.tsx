@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import BackgroundJobs from "./BackgroundJobs";
+import Vacancies from "./Vacancies";
 import "./App.css";
 
 type Readiness = components["schemas"]["Readiness"];
@@ -11,6 +12,7 @@ const featureSchema: Readiness["feature_schema_version"] = "features-v1";
 export default function App() {
   const [message, setMessage] = useState("Проверяем локальное хранилище…");
   const [ready, setReady] = useState(false);
+  const [section, setSection] = useState<"vacancies" | "jobs">("vacancies");
 
   useEffect(() => {
     let cancelled = false;
@@ -41,18 +43,45 @@ export default function App() {
     };
   }, []);
 
+  if (!ready)
+    return (
+      <main className="startup">
+        <img
+          className="brand-mark"
+          src="/prism-ai-mark.png"
+          alt=""
+          width="88"
+          height="88"
+        />
+        <h1>PRISM-AI</h1>
+        <p role="status">{message}</p>
+      </main>
+    );
   return (
-    <main>
-      <img
-        className="brand-mark"
-        src="/prism-ai-mark.png"
-        alt=""
-        width="88"
-        height="88"
-      />
-      <h1>PRISM-AI</h1>
-      <p role="status">{message}</p>
-      {ready && <BackgroundJobs />}
-    </main>
+    <div className="recruiter-shell">
+      <aside className="app-sidebar">
+        <div className="app-brand">
+          <img src="/prism-ai-mark.png" alt="" width="34" height="34" />
+          <strong>PRISM-AI</strong>
+        </div>
+        <nav aria-label="Разделы приложения">
+          <button
+            aria-current={section === "vacancies" ? "page" : undefined}
+            onClick={() => setSection("vacancies")}
+          >
+            Вакансии
+          </button>
+          <button
+            aria-current={section === "jobs" ? "page" : undefined}
+            onClick={() => setSection("jobs")}
+          >
+            Фоновые задания
+          </button>
+        </nav>
+      </aside>
+      <main className="workspace">
+        {section === "vacancies" ? <Vacancies /> : <BackgroundJobs />}
+      </main>
+    </div>
   );
 }

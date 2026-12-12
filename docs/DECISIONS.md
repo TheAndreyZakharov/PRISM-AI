@@ -593,3 +593,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The work and its recorded result can commit together, even after a lost UI response. An obsolete worker attempt cannot commit after cancellation or restart. A persistent queue also lets the operator see interrupted work and retry it.
 - Consequences — Migration `0002` preserves the original job rows and records a recovery snapshot on upgrade. Jobs left running are marked as interrupted when the service starts. The desktop lists saved jobs, progress and safe error messages and offers cancel and retry actions.
 - Verification plan — Upgrade a real `0001` profile, retry an interrupted action, check idempotent replay and cursor scope, and verify that cancelled work cannot commit a local write.
+
+### 057 — Keep vacancy criteria immutable and record vacancy lifecycle events
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E1 Implement local persistence API and job queue and E2 Build the recruiter workspace, §§ 2.1–2.3 and 9.2, connect the first domain service and its workspace
+- Decision — Create the vacancy and requirement version 1 together. Apply later requirement edits as new versions using the expected previous version. Record opening and closing separately from archival state, and require open vacancies to be paused or closed before archiving.
+- Rationale — Existing applications need a stable requirement version. A separate archival state keeps administrative visibility independent from dated hiring events. Server-side Unicode search and scope-bound cursors give the same filtered results after reopening the profile.
+- Consequences — The workspace can create and edit vacancy metadata, change status, archive and restore records, and read the requirement history using the native session.
+- Verification plan — Replay the same creation key, reject an altered replay and stale requirement version, exercise the status and archive transitions, and reopen the profile to confirm the persisted state.

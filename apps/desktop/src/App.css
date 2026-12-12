@@ -1,21 +1,328 @@
 :root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  color: CanvasText;
-  background: Canvas;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #21312e;
+  background: #f3f5f2;
+  --surface: #fff;
+  --border: #e0e6df;
+  --muted: #65736e;
+  --accent: #1e5b4c;
 }
 
 body {
   margin: 0;
 }
 
-main {
+.startup {
   display: grid;
   align-content: center;
   min-height: 100vh;
   padding: 2rem;
   box-sizing: border-box;
   text-align: center;
+}
+
+.recruiter-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 11rem minmax(0, 1fr);
+}
+
+.app-sidebar {
+  background: #152a25;
+  color: #edf5ef;
+  padding: 1.7rem 0.9rem;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0.5rem 2rem;
+  letter-spacing: 0.04em;
+}
+
+.app-sidebar nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.app-sidebar button {
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.7rem 0.65rem;
+  text-align: left;
+  background: transparent;
+  color: #c4d5cc;
+  font-size: 0.85rem;
+}
+
+.app-sidebar button:hover,
+.app-sidebar button[aria-current] {
+  color: #fff;
+  background: #28473e;
+}
+
+.workspace {
+  padding: clamp(1rem, 4vw, 2.5rem);
+  min-width: 0;
+}
+.workspace > .job-panel {
+  margin: 0;
+  background: var(--surface);
+}
+.page-heading,
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.page-heading {
+  margin-bottom: 1.4rem;
+}
+.page-heading h1 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+.workspace-columns {
+  display: grid;
+  gap: 1rem;
+}
+.workspace-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  box-shadow: 0 1px 3px #203a2f0a;
+  min-width: 0;
+}
+.primary-button,
+.quiet-button,
+.job-panel button {
+  border-radius: 0.5rem;
+  min-height: 2.15rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  font-size: 0.85rem;
+}
+.primary-button {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.primary-button:hover {
+  background: #154a3d;
+}
+.quiet-button:hover,
+.job-panel button:hover {
+  background: #eef5f0;
+}
+.vacancy-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  align-items: center;
+}
+.search-field {
+  flex: 1;
+  min-width: 9rem;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cfdad1;
+  border-radius: 0.5rem;
+  min-height: 2.15rem;
+  padding: 0.42rem 0.55rem;
+  color: inherit;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+:focus-visible {
+  outline: 2px solid #468f71;
+  outline-offset: 2px;
+}
+.archive-toggle,
+.stage-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+.vacancy-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vacancy-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  padding: 0.8rem;
+}
+.vacancy-row:hover,
+.vacancy-row.is-selected {
+  background: #f1f7f2;
+}
+.vacancy-row div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+.status-label {
+  white-space: nowrap;
+  font-size: 0.73rem;
+  font-weight: 600;
+  border-radius: 2rem;
+  padding: 0.28rem 0.55rem;
+  background: #edf0ee;
+}
+.status-label.open {
+  color: #1a5943;
+  background: #def0e4;
+}
+.status-label.paused {
+  color: #68521d;
+  background: #f7edce;
+}
+.vacancy-list .job-pagination {
+  padding: 0.65rem;
+}
+.empty-state,
+.vacancy-list .problem {
+  padding: 1rem;
+  color: var(--muted);
+}
+.editor {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.editor h2,
+.editor h3 {
+  margin: 0;
+}
+.editor p {
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+.editor label:not(.stage-options label) {
+  display: grid;
+  gap: 0.32rem;
+  font-size: 0.85rem;
+  min-width: 0;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.editor-actions,
+.stage-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.plain-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.plain-fieldset legend,
+.criterion legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.requirements-fields,
+.version-list {
+  display: grid;
+  gap: 0.65rem;
+}
+.requirements-fields > button {
+  justify-self: start;
+}
+.criterion,
+.version-list details {
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.65rem;
+  margin: 0;
+  min-width: 0;
+}
+.criterion .stage-options {
+  margin-top: 0.65rem;
+}
+.editor .problem,
+.vacancy-list .problem {
+  color: #942f27;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 1100px) {
+  .workspace-columns:has(> :nth-child(2)) {
+    grid-template-columns: minmax(18rem, 4fr) minmax(22rem, 5fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 620px) {
+  .recruiter-shell {
+    display: block;
+  }
+  .app-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    padding: 0.65rem;
+  }
+  .app-brand {
+    margin: 0;
+  }
+  .app-sidebar nav {
+    display: flex;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 h1 {

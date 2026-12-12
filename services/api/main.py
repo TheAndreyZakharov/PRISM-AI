@@ -16,6 +16,7 @@ from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
 from services.api.operations import ApiError
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
+from services.api.vacancies import router as vacancies_router
 
 
 class Health(BaseModel):
@@ -66,6 +67,7 @@ def create_app(
     app.state.jobs = queue
     app.add_middleware(LocalAccess, session_token=session_token)
     app.include_router(jobs_router)
+    app.include_router(vacancies_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):
