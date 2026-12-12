@@ -261,7 +261,7 @@ sources:
   url: https://api.hh.ru/openapi/redoc
   checked_on: '2026-12-12'
   version: target-snapshot-b5
-  access_status: deferred_to_b5
+  access_status: public_api_probe_forbidden
   terms: HeadHunter public API terms. Respect limits, status responses and published-card access.
   languages: [ru]
   expected_size: { target_profile_range: [30, 50] }
@@ -270,8 +270,26 @@ sources:
   data_origin: public_job_postings
   label_origin: Employer-authored public vacancy requirements. No candidate outcome labels.
   purpose: Primary Russian market vocabulary for engineering equipment, purchasing, installations and related roles.
-  restrictions: Collect public vacancies only. Distinguish target-company evidence from market analogues. Store dated public references and derived role profiles.
+  restrictions: The B2 API probe received HTTP 403. B5 uses engineering-market-b5 for a fixed manual source set. Live integration is checked separately on F1.
   acquisition: { method: public_api_or_manual_sample, url: 'https://api.hh.ru/vacancies' }
+- id: engineering-market-b5
+  plan_source: supplemental
+  title: Fixed plumbing and technical vacancy card observations
+  owner: Public employer postings collected by PRISM-AI
+  url: https://finder.work/vacancies/38667999
+  checked_on: '2026-12-12'
+  version: engineering-cards-v1
+  access_status: manual_snapshot_collected
+  terms: Publicly displayed vacancy details, recorded as short observations with references.
+  languages: [ru]
+  expected_size: { observed_cards: 13, derived_profiles: 36 }
+  expected_files: [data/sources/engineering_cards.yml, data/config/role_profiles.yml, data/config/engineering_skills.yml]
+  expected_fields: [title, employer, region, url, published_on, level, tasks, required, preferred, experience, salary]
+  data_origin: public_postings_and_scenario_assumptions
+  label_origin: The observed cards describe employers' tasks. The project defines separate synthetic evaluation annotations.
+  purpose: Technical requirements and vocabulary for the engineering scenario corpus and role conditioning on C3.
+  restrictions: The cards give role-specific examples. Compensation fields retain their source units and conditions. Company-specific hiring requirements remain unverified.
+  acquisition: { method: manual_public_card_observation }
 - id: esco-en
   plan_source: supplemental
   title: European Skills, Competences, Qualifications and Occupations

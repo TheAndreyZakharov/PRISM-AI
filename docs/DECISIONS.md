@@ -259,3 +259,23 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — Loading Plotly from a CDN would require network access. Excluding generated HTML from scanning would remove coverage for the report contents.
 - Consequences — Each charted source report includes its own Plotly runtime. The report index links to separate chart and notebook artifacts.
 - Verification plan — Open a generated chart, check the companion data, scan the complete release and inspect each notebook's execution counts.
+
+### 023 — Use a fixed set of public market analogues for the engineering corpus
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B5 Build the engineering skills corpus, § 3.3, collect job cards and define role requirements
+- Decision — Record dated observations from public cards, including archived posts and separately flagged indexed snapshots. Preserve source wording distinctions as structured observations, then define separate market-based scenarios for engineering equipment selection, technical sales, procurement, design, installation and service.
+- Rationale — The hh.ru API probe returned HTTP 403. Public cards and open indexed snapshots still provide concrete role tasks, experience wording and available compensation context. The company register confirms the target business activity. The public material reviewed so far does not establish the target company's own job requirements or hiring outcomes.
+- Alternatives — Using API results alone blocked the fixed sample. Copying posting titles and experience badges alone would discard differences between full descriptions and summary badges. Treating a platform pay estimate as an observed employer amount would introduce a false data point.
+- Consequences — Card pay remains in its reported units and form. The role matrix defines synthetic gross monthly pay and experience intervals as assumptions. Unknown admissions remain explicit until verified per vacancy. The public market observations can inform vocabulary and scenarios.
+- Verification plan — Check dates, sources, coverage of the priority families, compensation semantics and the mapping from each skill requirement to its supporting observations.
+
+### 024 — Freeze engineering scenario partitions before rendering resumes
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B5 Build the engineering skills corpus, § 3.3, prepare held-out import and matching examples
+- Decision — Preassign each of 36 role profiles to development or holdout with both partitions represented within each family and level. Lock this assignment in the role matrix before writing resume wording and layouts. Use separate wording and layout groups for the two partitions.
+- Rationale — Role and template reuse can reward matching memorized phrases. Stratification preserves a meaningful check of each family and level. Evidence classes distinguish an exact skill statement, a contextual equivalent, explicit negation, an unconfirmed claim and a similar term about another task.
+- Alternatives — A random file split could put the same profile and variant wording on both sides. Holding out an entire role family would remove it from development and change the purpose of the first acceptance corpus.
+- Consequences — Later import and matching tuning uses the development portion. Keep the role assignments and held-out expectation files versioned for the final benchmark. Treat the annotated examples as a controlled evaluation of evidence interpretation.
+- Verification plan — Validate both partitions for every family and level, then check phrase and layout disjointness when the resume fixtures are rendered.

@@ -273,3 +273,14 @@
 - Repository verification — `scripts/check.sh` passed all 49 tests, the frontend and Rust checks, and the secret scan over the complete report set. The staged whitespace check passed.
 - Follow-up — Build the technical vocabulary and evaluation corpus on B5. Resolve evidence applicability and generator parameter selection on B6.
 - Related entries — [R024](#r024--profile-export-and-notebook-check-findings), [020](./DECISIONS.md#020--publish-aggregates-under-an-explicit-field-policy), [021](./DECISIONS.md#021--compare-source-diagnostics-on-independent-folds), [022](./DECISIONS.md#022--make-interactive-reports-self-contained-with-readable-plot-data)
+
+### R026 — Engineering cards, vocabulary and role partitions checked
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B5 Build the engineering skills corpus, § 3.3, verify the evidence and preassign evaluation partitions
+- Kind — Intermediate
+- Action — Recorded dated market card observations and cross-checked the target company identity by tax and registration numbers. Reviewed role vocabulary against the available descriptions. Validated source references and role coverage. Installed the locked local document fixture dependencies.
+- Outcome — The initial corpus has 13 public card observations including two indexed snapshots with limited available details, 15 reviewed engineering terms and 36 profiles across six families, two tracks per family and three levels. Development and holdout have 18 profiles each and both are represented in every family and level. Source cards expose inconsistencies between some summaries and detailed requirements, and one channel sales listing shows a platform pay estimate. Compensation and experience assumptions are recorded explicitly. The original source inventory still verifies 21 acquired artifacts. All 49 tests and the repository checks passed.
+- Evidence — [Source cards](../data/sources/engineering_cards.yml), [role profiles](../data/config/role_profiles.yml), [engineering terms](../data/config/engineering_skills.yml), `.local/logs/b5-inputs.log`, `.local/logs/b5-inventory-check.log` and `.local/logs/b5-inputs-check.log`.
+- Follow-up — Complete the reviewed resume case variants, render the document formats and validate the holdout artifacts before closing B5.
+- Related entries — [023](./DECISIONS.md#023--use-a-fixed-set-of-public-market-analogues-for-the-engineering-corpus), [024](./DECISIONS.md#024--freeze-engineering-scenario-partitions-before-rendering-resumes)

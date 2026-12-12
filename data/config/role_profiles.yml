@@ -1,0 +1,176 @@
+release: engineering-role-profiles-v1
+source_cards: data/sources/engineering_cards.yml
+skill_dictionary: data/config/engineering_skills.yml
+scope: Сценарии подбора для оптового поставщика инженерной сантехники и смежных работ. Внутренние требования ООО «Термоцентр» не подтверждены.
+compensation:
+  currency: RUB
+  period: monthly
+  basis: gross
+  origin: scenario_assumption
+  rationale: Диапазоны для тестовых вакансий моделируют разброс и рост по уровню. Наблюдаемые суммы по карточкам сохранены отдельно с исходной базой и условиями оплаты.
+experience:
+  origin: scenario_assumption
+  associate: {title: Начальный, min_months: 0, max_months: 23, independence: Выполняет профильные задачи под проверкой наставника.}
+  specialist: {title: Самостоятельный, min_months: 24, max_months: 59, independence: Самостоятельно ведёт профильные задачи в пределах своей зоны.}
+  senior: {title: Ведущий, min_months: 60, max_months: 144, independence: Проверяет сложные решения и работу коллег.}
+admission_default:
+  status: unconfirmed
+  rule: Допуск и удостоверение запрашиваются при подтверждённом требовании конкретной вакансии. Квалификация по справочнику фиксируется отдельно.
+families:
+  equipment_selection:
+    scope: priority_market_analogue
+    title: Технический подбор оборудования
+    region: Санкт-Петербург
+    education: {status: scenario_required, text: Профильное техническое образование, sources: [sparta-selection]}
+    monthly_pay_rub: {associate: [85000, 120000], specialist: [120000, 170000], senior: [165000, 215000]}
+    tracks:
+      pumps:
+        title: Инженер по подбору насосного оборудования
+        sources: [sparta-selection, phosagro-industrial]
+        tasks: [Снять расход и напор из опросного листа, Сопоставить режим с характеристикой насоса, Обосновать типоразмер]
+        required: {skill: pump_selection, condition: Подбор насоса для отопления либо водоснабжения, evidence: Рабочая точка и обоснование выбранной модели, sources: [sparta-selection, phosagro-industrial]}
+        preferred: {hydraulic_calculation: [sparta-selection, phosagro-industrial], technical_specification: [sparta-selection]}
+      valves:
+        title: Инженер по подбору трубопроводной арматуры
+        sources: [sparta-selection, phosagro-industrial]
+        tasks: [Уточнить параметры среды и системы, Сопоставить варианты арматуры, Подготовить спецификацию с параметрами]
+        required: {skill: valve_selection, condition: Арматура для трубопровода инженерной системы, evidence: Подбор с опорой на параметры среды и требуемую функцию, sources: [sparta-selection, phosagro-industrial]}
+        preferred: {technical_specification: [sparta-selection], hydraulic_calculation: [sparta-selection, phosagro-industrial]}
+  technical_sales:
+    scope: priority_market_analogue
+    title: Технические продажи
+    region: Санкт-Петербург
+    education: {status: scenario_preferred, text: Среднее профессиональное или высшее техническое образование, sources: [etm-b2b]}
+    monthly_pay_rub: {associate: [75000, 110000], specialist: [105000, 155000], senior: [145000, 210000]}
+    tracks:
+      proposals:
+        title: Менеджер проектов по продажам инженерной сантехники
+        sources: [etm-b2b, teplouyut-sales]
+        tasks: [Собрать данные о потребностях заказчика, Составить технически применимое предложение, Сопроводить согласование условий]
+        required: {skill: sales_proposal, condition: Поставка инженерной сантехники организациям, evidence: Пример предложения с объяснением связи между запросом и комплектацией, sources: [etm-b2b, teplouyut-sales]}
+        preferred: {technical_negotiation: [etm-b2b, teplouyut-sales], technical_specification: [sparta-selection]}
+      accounts:
+        title: Менеджер B2B по поставкам инженерной сантехники
+        sources: [etm-b2b, etm-channel]
+        tasks: [Выяснить технические и коммерческие условия, Согласовать комплект и поставку с заказчиком, Сопроводить исполнение договорённости]
+        required: {skill: technical_negotiation, condition: Клиентские переговоры на стороне поставщика инженерной сантехники, evidence: Пример переговоров об условиях поставки для организации, sources: [etm-b2b, etm-channel]}
+        preferred: {sales_proposal: [etm-b2b]}
+  technical_procurement:
+    scope: priority_market_analogue
+    title: Технические закупки
+    region: Санкт-Петербург
+    education: {status: scenario_preferred, text: Высшее образование, sources: [kronstadt-procurement]}
+    monthly_pay_rub: {associate: [80000, 110000], specialist: [110000, 170000], senior: [160000, 205000]}
+    tracks:
+      suppliers:
+        title: Менеджер по закупкам инженерного оборудования
+        sources: [kronstadt-procurement]
+        tasks: [Собрать сопоставимые предложения поставщиков, Сравнить стоимость и обязательства, Обосновать выбор]
+        required: {skill: supplier_comparison, condition: Закупка технической номенклатуры, evidence: Сравнение нескольких поставщиков по цене сроку и условиям поставки, sources: [kronstadt-procurement]}
+        preferred: {procurement_equivalence: [kronstadt-procurement]}
+      equivalents:
+        title: Специалист по снабжению насосами и комплектующими
+        sources: [kronstadt-procurement, sparta-selection]
+        tasks: [Проверить запрос на параметры оборудования, Сопоставить предложенный аналог со спецификацией, Согласовать замены и поставку]
+        required: {skill: procurement_equivalence, condition: Подмена позиции в технической спецификации, evidence: Сопоставление аналога с обязательными техническими параметрами, sources: [kronstadt-procurement, sparta-selection]}
+        preferred: {supplier_comparison: [kronstadt-procurement]}
+  system_design:
+    scope: adjacent_market_analogue
+    title: Проектирование инженерных систем
+    region: Санкт-Петербург
+    education: {status: scenario_required, text: Профильное техническое образование, sources: [spline-heating, phosagro-industrial]}
+    monthly_pay_rub: {associate: [85000, 120000], specialist: [120000, 175000], senior: [165000, 225000]}
+    tracks:
+      water:
+        title: Инженер-проектировщик внутренних систем ВК
+        sources: [gip-water, a-engineering-water]
+        tasks: [Рассчитать расходы в системе, Выпустить внутридомовые схемы, Увязать раздел ВК со смежниками]
+        required: {skill: water_design, condition: Внутренние сети водоснабжения и канализации, evidence: Фрагмент расчёта или комплект ВК с описанием личного вклада, sources: [gip-water, a-engineering-water]}
+        preferred: {hydraulic_calculation: [gip-water, a-engineering-water]}
+      heating:
+        title: Инженер-проектировщик отопления
+        sources: [spline-heating]
+        tasks: [Рассчитать отопление, Составить схему и подобрать оборудование, Выпустить раздел отопления]
+        required: {skill: heating_design, condition: Проектирование отопления зданий, evidence: Схема отопления и расчёт либо комплект стадии П или Р с личным вкладом, sources: [spline-heating]}
+        preferred: {hydraulic_calculation: [spline-heating], technical_specification: [spline-heating]}
+  installation:
+    scope: adjacent_market_analogue
+    title: Монтаж сантехнических систем
+    region: Санкт-Петербург и Ленинградская область
+    education: {status: scenario_preferred, text: Рабочая квалификация по сантехническим системам, sources: [nark-installer-l2]}
+    monthly_pay_rub: {associate: [70000, 105000], specialist: [100000, 155000], senior: [145000, 190000]}
+    tracks:
+      joints:
+        title: Монтажник внутренних сантехнических трубопроводов
+        sources: [arteva-install, luzhsky-maintenance, nark-installer-l2]
+        tasks: [Сверить разводку со схемой, Выбрать способ соединения по материалу, Проконтролировать качество сборки]
+        required: {skill: pipe_joining, condition: Соединения труб отопления или водоснабжения, evidence: Назван материал и способ соединения с описанием личной работы, sources: [arteva-install]}
+        preferred: {drawing_reading: [arteva-install], pressure_test: [jks-pressure]}
+      testing:
+        title: Монтажник по испытаниям сантехнических систем
+        sources: [jks-pressure, luzhsky-maintenance]
+        tasks: [Подготовить собранный трубопровод к испытанию, Проверить герметичность, Зафиксировать результат]
+        required: {skill: pressure_test, condition: Гидравлическая проверка готовой системы отопления или водоснабжения, evidence: Названы метод и контур либо представлен пример акта испытаний, sources: [jks-pressure]}
+        preferred: {pipe_joining: [arteva-install], drawing_reading: [arteva-install]}
+  service_commissioning:
+    scope: adjacent_market_analogue
+    title: Наладка и сервис сантехнического оборудования
+    region: Санкт-Петербург и Ленинградская область
+    education: {status: scenario_required, text: Среднее профессиональное или высшее техническое образование, sources: [sparta-service]}
+    monthly_pay_rub: {associate: [85000, 120000], specialist: [120000, 170000], senior: [160000, 215000]}
+    tracks:
+      repair:
+        title: Сервисный специалист по насосному оборудованию
+        sources: [sparta-service]
+        tasks: [Найти причину отказа, Определить требуемую запчасть, Проверить восстановление работы]
+        required: {skill: pump_diagnostics, condition: Работа с установленным насосным оборудованием, evidence: Исходный симптом проверка и выявленная причина неисправности, sources: [sparta-service]}
+        preferred: {commissioning: [sparta-service]}
+      startup:
+        title: Специалист по пусконаладке насосного оборудования
+        sources: [sparta-service]
+        tasks: [Подготовить запуск после монтажа, Настроить рабочие режимы, Зафиксировать проверку работы оборудования]
+        required: {skill: commissioning, condition: Пусконаладка насоса или насосной установки, evidence: Что настроено и как подтверждён рабочий режим при запуске, sources: [sparta-service]}
+        preferred: {pump_diagnostics: [sparta-service]}
+profiles:
+  - {id: select-pumps-a, family: equipment_selection, track: pumps, level: associate, partition: development}
+  - {id: select-pumps-m, family: equipment_selection, track: pumps, level: specialist, partition: holdout}
+  - {id: select-pumps-s, family: equipment_selection, track: pumps, level: senior, partition: development}
+  - {id: select-valves-a, family: equipment_selection, track: valves, level: associate, partition: holdout}
+  - {id: select-valves-m, family: equipment_selection, track: valves, level: specialist, partition: development}
+  - {id: select-valves-s, family: equipment_selection, track: valves, level: senior, partition: holdout}
+  - {id: sales-proposals-a, family: technical_sales, track: proposals, level: associate, partition: development}
+  - {id: sales-proposals-m, family: technical_sales, track: proposals, level: specialist, partition: holdout}
+  - {id: sales-proposals-s, family: technical_sales, track: proposals, level: senior, partition: development}
+  - {id: sales-accounts-a, family: technical_sales, track: accounts, level: associate, partition: holdout}
+  - {id: sales-accounts-m, family: technical_sales, track: accounts, level: specialist, partition: development}
+  - {id: sales-accounts-s, family: technical_sales, track: accounts, level: senior, partition: holdout}
+  - {id: buy-suppliers-a, family: technical_procurement, track: suppliers, level: associate, partition: development}
+  - {id: buy-suppliers-m, family: technical_procurement, track: suppliers, level: specialist, partition: holdout}
+  - {id: buy-suppliers-s, family: technical_procurement, track: suppliers, level: senior, partition: development}
+  - {id: buy-equivalents-a, family: technical_procurement, track: equivalents, level: associate, partition: holdout}
+  - {id: buy-equivalents-m, family: technical_procurement, track: equivalents, level: specialist, partition: development}
+  - {id: buy-equivalents-s, family: technical_procurement, track: equivalents, level: senior, partition: holdout}
+  - {id: design-water-a, family: system_design, track: water, level: associate, partition: development}
+  - {id: design-water-m, family: system_design, track: water, level: specialist, partition: holdout}
+  - {id: design-water-s, family: system_design, track: water, level: senior, partition: development}
+  - {id: design-heating-a, family: system_design, track: heating, level: associate, partition: holdout}
+  - {id: design-heating-m, family: system_design, track: heating, level: specialist, partition: development}
+  - {id: design-heating-s, family: system_design, track: heating, level: senior, partition: holdout}
+  - {id: install-joints-a, family: installation, track: joints, level: associate, partition: development}
+  - {id: install-joints-m, family: installation, track: joints, level: specialist, partition: holdout}
+  - {id: install-joints-s, family: installation, track: joints, level: senior, partition: development}
+  - {id: install-testing-a, family: installation, track: testing, level: associate, partition: holdout}
+  - {id: install-testing-m, family: installation, track: testing, level: specialist, partition: development}
+  - {id: install-testing-s, family: installation, track: testing, level: senior, partition: holdout}
+  - {id: service-repair-a, family: service_commissioning, track: repair, level: associate, partition: development}
+  - {id: service-repair-m, family: service_commissioning, track: repair, level: specialist, partition: holdout}
+  - {id: service-repair-s, family: service_commissioning, track: repair, level: senior, partition: development}
+  - {id: service-startup-a, family: service_commissioning, track: startup, level: associate, partition: holdout}
+  - {id: service-startup-m, family: service_commissioning, track: startup, level: specialist, partition: development}
+  - {id: service-startup-s, family: service_commissioning, track: startup, level: senior, partition: holdout}
+mismatch_reasons:
+  negated: Опыт выполнения обязательного действия явно отрицается.
+  unconfirmed: Выполнение обязательного действия лично кандидатом не подтверждено.
+  different_task: Описано похожее оборудование или слово, но другое действие либо контекст.
+  insufficient_experience: Подтверждённый отраслевой стаж ниже порога профиля.
+  admission_unconfirmed: Условие допуска нельзя проверить без требований и документов по конкретному объекту.
