@@ -1,0 +1,372 @@
+"""Exercise the frozen API with synthetic inputs and a new project-local profile."""
+
+import argparse
+import json
+import os
+import select
+import sqlite3
+import subprocess
+import time
+from contextlib import closing, contextmanager
+from pathlib import Path
+from secrets import token_urlsafe
+from shutil import copy2, copytree
+from uuid import uuid4
+
+import httpx
+from alembic import command
+from alembic.config import Config
+
+from scripts.bundle_manifest import inventory
+from services.api.db.profile import profile_lock
+from services.api.readiness import DATABASE_REVISION, inspect_profile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def finder_environment():
+    blocked = {
+        "DYLD_LIBRARY_PATH",
+        "PYTHONPATH",
+        "PRISM_API_SESSION",
+        "PRISM_API_PORT",
+        "PRISM_PROFILE_DIR",
+    }
+    return {key: value for key, value in os.environ.items() if key not in blocked} | {
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    }
+
+
+@contextmanager
+def connection(binary: Path, profile_root: Path, log: Path):
+    with (
+        log.open("ab") as diagnostics,
+        subprocess.Popen(
+            [binary, "--profile-root", profile_root],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=diagnostics,
+            env=finder_environment(),
+        ) as server,
+    ):
+        try:
+            if not select.select([server.stdout], [], [], 30)[0]:
+                raise RuntimeError("The frozen API did not announce its loopback port.")
+            line = server.stdout.readline(4096)
+            if not line:
+                raise RuntimeError("The frozen API stopped during profile startup.")
+            announced = json.loads(line)
+            url = f"http://127.0.0.1:{announced['port']}"
+            with httpx.Client(base_url=url, trust_env=False, timeout=15) as client:
+                deadline = time.monotonic() + 10
+                while True:
+                    try:
+                        ready = client.get("/ready")
+                        if ready.status_code == 200:
+                            break
+                    except httpx.ConnectError:
+                        pass
+                    if time.monotonic() >= deadline or server.poll() is not None:
+                        raise RuntimeError("The frozen API did not reach readiness.")
+                    time.sleep(0.1)
+                assert ready.json()["database_revision"] == DATABASE_REVISION
+                assert ready.json()["model_status"] == "not_installed"
+                assert client.get("/v1/settings").status_code == 401
+                client.headers["Authorization"] = f"Bearer {announced['session']}"
+                yield client, Path(announced["profile"])
+        finally:
+            server.stdin.close()
+            try:
+                server.wait(timeout=12)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait()
+                raise RuntimeError(
+                    "The frozen API did not stop after its parent pipe closed."
+                ) from None
+        if server.returncode:
+            raise RuntimeError("The frozen API exited with an error.")
+
+
+def request(client, method, path, data=None, *, status=200):
+    reply = client.request(
+        method,
+        f"/v1/{path}",
+        json=data,
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert reply.status_code == status, (path, reply.status_code)
+    return reply.json()
+
+
+def finished(client, job, timeout=30):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        result = request(client, "GET", f"jobs/{job['id']}")
+        if result["state"] == "completed":
+            return result["result"]
+        if result["state"] in {"failed", "cancelled"}:
+            raise RuntimeError(f"Unexpected job exit: {job['kind']}, {result['error']}")
+        time.sleep(0.18)
+    raise RuntimeError(f"Timed out waiting for job: {job['kind']}")
+
+
+def exercise(client, scan):
+    request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
+    role = request(
+        client,
+        "POST",
+        "vacancies",
+        {
+            "title": "Инженер ВК",
+            "role_family": "water_systems",
+            "description": "Проектирование внутренних систем водоснабжения, ВК и AutoCAD.",
+            "requirements": {
+                "criteria": [],
+                "applicable_stages": ["interview"],
+                "reason": "synthetic fixture",
+            },
+        },
+        status=201,
+    )
+    request(client, "PATCH", f"vacancies/{role['id']}", {"status": "open"})
+    original = scan.read_bytes()
+    uploaded = client.post(
+        "/v1/imports",
+        data={"kind": "resume", "vacancy_id": role["id"]},
+        files={
+            "files": (scan.name, original, "application/pdf"),
+        },
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert uploaded.status_code == 202, uploaded.status_code
+    job = uploaded.json()
+    finished(client, job)
+    draft = request(client, "GET", f"imports/{job['id']}/preview")
+    record = draft["items"][0]
+    assert record["pages"][0]["method"] == "ocr", record["issues"]
+    reviewed = request(
+        client,
+        "POST",
+        f"imports/{job['id']}/confirm",
+        {
+            "expected_revision": draft["revision"],
+            "selected_items": [
+                {
+                    "item_id": record["item_id"],
+                    "corrected_fields": {
+                        "display_name": "Инженер Тестов",
+                        "skills": "Проектирование внутренних систем водоснабжения, ВК и AutoCAD.",
+                    },
+                }
+            ],
+        },
+        status=202,
+    )
+    item = finished(client, reviewed)["items"][0]
+    assert item["application_id"] and item["document_id"]
+    match = request(client, "GET", f"applications/{item['application_id']}/match")
+    assert match["components"]["text"] is not None, match["component_reasons"]
+    assert match["encoder_version"] and 0 <= match["components"]["text"] <= 1
+    report = request(
+        client,
+        "POST",
+        "exports",
+        {
+            "destination": "local",
+            "format": "json",
+            "selection": {"application_ids": [item["application_id"]]},
+        },
+        status=202,
+    )
+    assert finished(client, report)["download_available"]
+    phrase = token_urlsafe(27)
+    handle = request(
+        client, "POST", "storage/password-handles", {"password": phrase}, status=201
+    )
+    copy = request(
+        client,
+        "POST",
+        "storage/backups",
+        {
+            "destination_handle": str(uuid4()),
+            "encryption_handle": handle["handle"],
+        },
+        status=202,
+    )
+    assert finished(client, copy)["download_available"]
+    packed = client.get(f"/v1/storage/backups/{copy['id']}/download")
+    assert packed.status_code == 200
+    restored = client.post(
+        "/v1/storage/restore-files",
+        content=packed.content,
+        headers={
+            "Content-Type": "application/octet-stream",
+            "Idempotency-Key": str(uuid4()),
+        },
+    )
+    assert restored.status_code == 201, restored.status_code
+    handle = request(
+        client, "POST", "storage/password-handles", {"password": phrase}, status=201
+    )
+    recovery = request(
+        client,
+        "POST",
+        "storage/restores",
+        {
+            "source_handle": restored.json()["source_handle"],
+            "encryption_handle": handle["handle"],
+        },
+        status=202,
+    )
+    restored_profile = finished(client, recovery)
+    assert restored_profile["restore_ready"]
+    activation = request(
+        client, "POST", f"storage/restores/{recovery['id']}/activate", status=202
+    )
+    assert finished(client, activation)["restart_required"]
+    print(
+        f"Local OCR confidence {record['pages'][0]['confidence']}. E5 cosine score {match['components']['text']:.4f}.",
+        flush=True,
+    )
+    return item["document_id"], original, restored_profile["profile_id"]
+
+
+def check_upgrade(binary, active, profile_root, log, identity, original):
+    home = profile_root.with_name(profile_root.name + "-upgrade")
+    older = home / "local"
+    home.mkdir(mode=0o700, exist_ok=False)
+    copytree(active, older)
+    database = older / "recruitment.sqlite3"
+    migration = Config(ROOT / "alembic.ini")
+    migration.attributes["profile_database"] = str(database)
+    command.downgrade(migration, "0007")
+    with connection(binary, home, log) as (client, _profile):
+        assert client.get(f"/v1/documents/{identity}/content").content == original
+        assert (
+            request(client, "GET", "settings")["display_name"]
+            == "PRISM Synthetic Acceptance"
+        )
+    (known_good,) = (older / "recovery").glob("before-migration-*.sqlite3")
+
+    with closing(sqlite3.connect(database)) as restored, restored:
+        restored.execute("UPDATE alembic_version SET version_num = 'future'")
+    original_database = database.read_bytes()
+    with log.open("ab") as diagnostics:
+        failure = subprocess.run(
+            [binary, "--profile-root", home],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=diagnostics,
+            env=finder_environment(),
+            timeout=30,
+        )
+    assert failure.returncode != 0
+    assert database.read_bytes() == original_database
+    assert len(list((older / "recovery").glob("before-migration-*.sqlite3"))) == 2
+    rollback = profile_root.with_name(profile_root.name + "-rollback")
+    rollback.mkdir(mode=0o700, exist_ok=False)
+    copytree(older, rollback / "local")
+    copy2(known_good, rollback / "local/recruitment.sqlite3")
+    with connection(binary, rollback, log) as (client, _profile):
+        assert client.get(f"/v1/documents/{identity}/content").content == original
+        assert (
+            request(client, "GET", "settings")["display_name"]
+            == "PRISM Synthetic Acceptance"
+        )
+
+
+def check_native_start(executable, profile_root, log):
+    home = profile_root.with_name(profile_root.name + "-native")
+    home.mkdir(mode=0o700, exist_ok=False)
+    profile = home / "local"
+    with (
+        log.open("ab") as diagnostics,
+        subprocess.Popen(
+            [executable, "--acceptance-profile-root", home],
+            stdin=subprocess.DEVNULL,
+            stdout=diagnostics,
+            stderr=diagnostics,
+            env=finder_environment(),
+        ) as desktop,
+    ):
+        try:
+            deadline = time.monotonic() + 35
+            while inspect_profile(profile / "recruitment.sqlite3").status != "ready":
+                if desktop.poll() is not None or time.monotonic() >= deadline:
+                    raise RuntimeError(
+                        "The native shell did not start its packaged service."
+                    )
+                time.sleep(0.1)
+            try:
+                with profile_lock(profile):
+                    raise AssertionError(
+                        "The packaged service did not lock its active profile."
+                    )
+            except RuntimeError as error:
+                if "already open" not in str(error):
+                    raise
+        finally:
+            desktop.terminate()
+            try:
+                desktop.wait(timeout=12)
+            except subprocess.TimeoutExpired:
+                desktop.kill()
+                desktop.wait()
+                raise RuntimeError(
+                    "The native acceptance process did not exit."
+                ) from None
+    deadline = time.monotonic() + 12
+    while True:
+        try:
+            with profile_lock(profile):
+                return
+        except RuntimeError:
+            if time.monotonic() >= deadline:
+                raise RuntimeError(
+                    "The packaged service kept the profile locked after its owner exited."
+                ) from None
+        time.sleep(0.1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("application", type=Path)
+    parser.add_argument("run_id")
+    parser.add_argument("scan", type=Path)
+    args = parser.parse_args()
+    app = args.application.resolve(strict=True)
+    if (
+        not args.run_id.isascii()
+        or not args.run_id.replace("-", "").replace("_", "").isalnum()
+    ):
+        parser.error("Use a new ASCII run ID with hyphens or underscores.")
+    profile_root = ROOT / ".local/profiles" / f"acceptance-{args.run_id}"
+    profile_root.mkdir(mode=0o700, parents=True, exist_ok=False)
+    log = ROOT / ".local/logs" / f"{args.run_id}-service.log"
+    binary = app / "Contents/Resources/runtime/prism-api"
+    manifest = json.loads((app.parent / "manifest.json").read_text())
+    assert manifest["files"] == inventory(app)
+    executable = app / "Contents/MacOS/prism-ai"
+    assert executable.is_file()
+    with connection(binary, profile_root, log) as (client, profile):
+        identity, original, restored_id = exercise(client, args.scan)
+    with connection(binary, profile_root, log) as (client, reopened):
+        assert profile != reopened and reopened == profile_root / restored_id
+        loaded = client.get(f"/v1/documents/{identity}/content")
+        assert loaded.status_code == 200 and loaded.content == original
+        assert (
+            request(client, "GET", "settings")["display_name"]
+            == "PRISM Synthetic Acceptance"
+        )
+    check_upgrade(binary, profile, profile_root, log, identity, original)
+    check_native_start(executable, profile_root, log)
+    assert manifest["files"] == inventory(app)
+    assert inspect_profile(profile / "recruitment.sqlite3").status == "ready"
+    print(
+        "Verified frozen API, private loopback readiness, backup, restore, profile upgrade, native child lifetime, and unchanged app resources."
+    )
+
+
+if __name__ == "__main__":
+    main()

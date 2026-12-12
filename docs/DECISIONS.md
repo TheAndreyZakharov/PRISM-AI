@@ -755,3 +755,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Use a locked PyInstaller onedir service with no separately installed Python at runtime. The Tauri shell starts the child, receives the loopback port and session through a private pipe, and closes its input on exit. Keep application resources separate from the profile and use local ad hoc signing. Store acceptance builds without forecast models and file manifests in versioned directories under `dist/acceptance/`. The published release path requires the approved D6 bundle and stage-specific inference.
 - Reason — First-run import, recruiter operations, E5 text matching, storage and integration settings can be verified independently of forecast weights. Include versioned metric definitions, outcome rules, the pinned encoder and its local package data, Alembic migrations and both OCR packs. Divert Python multiprocessing children using the PyInstaller bootstrap before parsing the service arguments.
 - Evidence — [Build command](../scripts/build_macos.sh), [native ownership](../apps/desktop/src-tauri/src/runtime.rs), [PyInstaller usage](https://pyinstaller.org/en/stable/usage.html) and [frozen multiprocessing behavior](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#multi-processing).
+
+### 076 — Verify the frozen service and profile recovery under a Finder-like environment
+
+- Date and phase — 2026-12-12, phase I
+- Step and plan reference — I2–I4, §§ 12.3 and 13, isolated packaged acceptance and rollback
+- Decision — Start the actual packaged API and desktop binaries with a reduced macOS PATH and no development Python or dynamic-library overrides. Use distinct profile roots for the fresh run, schema update, rollback copy and native process check. Recompute bundle hashes after the workflow.
+- Reason — The isolated process can prove that the application owns its local service and needs only its packaged resources. A separate rollback profile can restore the verified earlier snapshot while leaving the rejected database and its recovery files available for inspection.
+- Evidence — [Frozen bundle acceptance command](../scripts/verify_macos_bundle.py) and `.local/logs/i2-frozen-v5.log`.

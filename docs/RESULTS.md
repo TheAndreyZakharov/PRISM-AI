@@ -906,3 +906,16 @@
 - Outcome — The v4 recipe invoked PyInstaller repeatedly with different resource lists. The build was stopped and its workspace retained. The replacement uses one argument array with all required data and a project-only Python module search path. The earlier acceptance bundles remain in their own directories.
 - Evidence — [Packaging arguments](../scripts/build_macos.sh), `.local/logs/i1-arm64-build-v4.log` and `.local/logs/i1-arm64-build-v5.log`.
 - Related entries — [075](./DECISIONS.md#075--package-the-independent-application-in-a-versioned-local-acceptance-bundle).
+
+### R083 — Arm64 acceptance bundle passed the independent frozen workflow
+
+- Date and phase — 2026-12-12, phase I
+- Step and plan reference — I2–I4, §§ 12.3 and 13, fresh profile, upgrade, recovery and file inventory
+- Build — PRISM-AI 0.1.0, arm64, source commit `8f5fc4f`, database revision 0008, local ad hoc signature. The package is `dist/acceptance/arm64-independent-v5/PRISM-AI.app` and its local `manifest.json` inventories 7,767 resources.
+- Fresh profile — The actual frozen API bound to loopback, rejected a request without the session, imported a synthetic PDF scan with OCR confidence 94, and computed E5 text similarity 0.9283. Export, encrypted backup, separate restore, explicit activation and reopen all succeeded. The original document bytes matched after reopen.
+- Upgrade and rollback — The frozen service upgraded a copy of schema 0007 to 0008 with the saved settings and document intact. It rejected an unknown future schema and kept that database byte-for-byte unchanged. The preserved migration snapshot booted successfully on a separate rollback profile with the expected settings and attachment.
+- Native process — Launching the packaged desktop with a minimal macOS environment started a private child, acquired the test profile lock and released it after the desktop exited. Recomputing the file inventory after the checks confirmed that the bundle resources had the same hashes. The package contained no source dataset or profile database.
+- Project checks — All 119 Python tests and frontend, contract, Rust and secret checks passed. Horilla continued to return readiness HTTP 200 on loopback. No active training process was found and prior experiment directories remained in place.
+- Remaining acceptance — Interactive desktop accessibility and click-through were unavailable because the interface tool timed out. Live HeadHunter access returned HTTP 403. Forecasts, model metrics, forecast explanations, the model-enabled release and phase J remain outside this work.
+- Evidence — [Packaged verification](../scripts/verify_macos_bundle.py), `.local/logs/i1-arm64-build-v5.log`, `.local/logs/i2-frozen-v5.log`, `.local/logs/i2-frozen-v5-service.log` and `.local/logs/i4-final-project-check.log`.
+- Related entries — [075](./DECISIONS.md#075--package-the-independent-application-in-a-versioned-local-acceptance-bundle) and [076](./DECISIONS.md#076--verify-the-frozen-service-and-profile-recovery-under-a-finder-like-environment).
