@@ -28,3 +28,16 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m ml.text.cache \
 ```
 
 Команда построения кэша принимает `--resume` для ранее начатого каталога с той же конфигурацией. Источники и кэши остаются в локальном репозитории.
+
+## Команды обучения D3
+
+Из корня проекта `.venv/bin/python -m ml train classical` запускает одно исследование Optuna по указанным стадии, цели и библиотеке. `.venv/bin/python -m ml train neural` обучает одну конфигурацию для заданных стадии, архитектуры, типа исходов, seed и устройства. Входы и выходы передаются путями внутри `.local/d3/`. При повторном запуске с тем же каталогом обучение продолжается по сохранённым результатам и сверяет параметры с первым запуском.
+
+```bash
+source scripts/project_env.sh
+.venv/bin/python -m ml train classical --help
+.venv/bin/python -m ml train neural --help
+.venv/bin/python -m ml evaluate --help
+```
+
+Полные очереди запускаются через `scripts/train_classical.sh`, `scripts/train_neural.sh` и `scripts/train_mlp.sh` в уже подготовленном окружении проекта. Команда `evaluate` собирает графики и публикует полный отчёт по готовой сетке. [Порядок формирования отчёта](development_checks.md#графики-и-проверка-завершённости-сравнения)

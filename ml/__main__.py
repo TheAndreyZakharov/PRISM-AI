@@ -11,7 +11,10 @@ def main() -> None:
             "       python -m ml generator-evidence [--check] [--output PATH]\n"
             "       python -m ml build [--profile acceptance|release] [--output PATH]\n"
             "       python -m ml validate [--profile acceptance|release] [--output PATH]\n"
-            "       python -m ml train --run-id ID --preprocessors PATH [--resume] [--stop-after COUNT]"
+            "       python -m ml train --run-id ID --preprocessors PATH [--resume] [--stop-after COUNT]\n"
+            "       python -m ml train classical --help\n"
+            "       python -m ml train neural --help\n"
+            "       python -m ml evaluate --run-id ID [--partial]"
         )
         return
     command = sys.argv.pop(1)
@@ -35,9 +38,26 @@ def main() -> None:
                 sys.argv.insert(1, "--check")
             build_dataset()
         case "train":
-            from ml.training.benchmark import main as train
+            mode = sys.argv[1] if len(sys.argv) > 1 else None
+            sys.argv[0] = "python -m ml train"
+            match mode:
+                case "classical":
+                    from ml.modeling.classical import main as train
+
+                    sys.argv[0] += " " + sys.argv.pop(1)
+                case "neural":
+                    from ml.modeling.neural_fitting import main as train
+
+                    sys.argv[0] += " " + sys.argv.pop(1)
+                case _:
+                    from ml.training.benchmark import main as train
 
             train()
+        case "evaluate":
+            from ml.modeling.development_report import main as evaluate
+
+            sys.argv[0] = "python -m ml evaluate"
+            evaluate()
         case _:
             raise SystemExit(f"Unknown command {command!r}.")
 

@@ -642,3 +642,16 @@
 - Evidence — [Complete report command](../reports/models/training/v1/development_checks.md), `.local/d3/observed-cpu-pilot-v1`, `.local/d3/first-screening-mtl-v1.json`, `.local/logs/d3-screening-first-mtl-audit.log`, `.local/logs/d3-observed-cpu-pilot-v1.log`, `.local/logs/d3-observed-cpu-completion-queued.log`, `.local/logs/d3-publication-gate-check-v1.log` and `.local/logs/d3-publication-repository-check.log`.
 - Follow-up — Confirm the CPU pilot's completed runtime and metrics, and publish the full report after the scheduled comparisons pass verification.
 - Related entries — [051](./DECISIONS.md#051--stage-the-complete-comparison-before-registering-it), [052](./DECISIONS.md#052--measure-the-observed-outcome-transformer-on-the-cpu-after-mlp)
+
+### R057 — Project CLI training resumes and screening MLP comparison verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.2 and 7.5, expose project commands and verify the screening fits
+- Kind — Intermediate
+- Training CLI — Ran and resumed `train classical` and `train neural` from the project environment. The same Optuna database contained three completed trials and 27 pending trials from the frozen schedule. The same neural checkpoint contained both epochs and all 72 optimizer entries. Verified help for the D2 command and each new command.
+- Evaluation CLI — The full command rejected an incomplete comparison. The partial command used the same validation selection inputs and wrote its report locally. Verified the two 50-row baseline series and all 251 report checksums.
+- Screening MLP — The inventory verified five CPU fits on the shared 14,193-row selection cohort. Mean Q MAE was 0.16457 with sample standard deviation 0.00090. Ridge MAE was 0.17058, and the first completed screening MTL fit had MAE 0.16296 for seed `20261030`.
+- Repository verification — All 97 Python tests passed. The project CLI passed lint and formatting checks. Evidence in `.local/logs/d3-project-cli-tests.log`.
+- Evidence — [Project training commands](../reports/models/training/v1/environment.md#команды-обучения-d3), `.local/logs/d3-project-cli-verification.log`, `.local/logs/d3-project-cli-evaluate.log`, `.local/logs/d3-project-cli-report-replay.log`, `.local/d3/reports/project-cli-development-v1` and `.local/d3/screening-mlp-comparison-v1.json`.
+- Follow-up — Verify the matching model sweep and use the complete development roster for evaluation.
+- Related entries — [053](./DECISIONS.md#053--route-development-training-and-evaluation-through-the-project-cli)

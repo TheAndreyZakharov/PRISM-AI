@@ -557,3 +557,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A completed pilot will measure the CPU runtime and produce a comparable outcome artifact. Waiting for the existing CPU neural worker to finish lets the pilot use its slot while the main Metal schedule proceeds.
 - Consequences — The CPU checkpoint is kept in a separate local pilot directory. Device assignment for the full observed schedule can be decided from a completed run.
 - Verification plan — Verify the pilot receipt, observed cohort sizes, saved epochs and optimizer state. Resume with the same hashes and settings.
+
+### 053 — Route development training and evaluation through the project CLI
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.5, expose the training and evaluation commands
+- Decision — Map `train classical`, `train neural` and `evaluate` to the existing fitters and report generator. Keep the existing `train` options for the D2 baseline benchmark.
+- Rationale — The project CLI provides a single place to discover the experiment commands. Direct delegation gives both entry points the same checkpoint, cohort and report publication checks.
+- Consequences — Training continues to save resumable local receipts. `evaluate` creates a new report ID, and its full mode registers only a verified complete development report.
+- Verification plan — Check command help, resume a classical study and a neural checkpoint, and run evaluation with a checked incomplete roster in both report modes.
