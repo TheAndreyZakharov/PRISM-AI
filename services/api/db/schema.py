@@ -200,6 +200,51 @@ candidate_skill = Table(
     Index(None, "candidate_id", "skill_key", "available_at"),
 )
 
+application_criterion_evidence = Table(
+    "application_criterion_evidence",
+    metadata,
+    record_id(),
+    reference("application_id", "application.id", cascade=True),
+    Column("requirements_version", Integer, nullable=False),
+    Column("criterion_key", Text, nullable=False),
+    Column("criterion_label", Text, nullable=False),
+    Column("criterion_kind", String(16), nullable=False),
+    Column("status", String(16), nullable=False),
+    Column("author", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    Column("basis", Text, nullable=False),
+    Column("periods", JSON(none_as_null=True), nullable=False),
+    Column(
+        "document_id", String(36), ForeignKey("resume_document.id", ondelete="SET NULL")
+    ),
+    Column("excerpt", Text),
+    timestamp("created_at"),
+    CheckConstraint("requirements_version >= 1", name="positive_version"),
+    CheckConstraint(
+        "status IN ('confirmed','partial','unmet','unknown')", name="status_values"
+    ),
+    Index(
+        None, "application_id", "requirements_version", "criterion_key", "created_at"
+    ),
+)
+
+application_match_snapshot = Table(
+    "application_match_snapshot",
+    metadata,
+    record_id(),
+    reference("application_id", "application.id", cascade=True),
+    Column("fingerprint", String(64), nullable=False),
+    Column("requirements_version", Integer, nullable=False),
+    Column("reason", Text, nullable=False),
+    Column("result", JSON(none_as_null=True), nullable=False),
+    timestamp("created_at"),
+    UniqueConstraint("application_id", "fingerprint"),
+    CheckConstraint(
+        "requirements_version >= 1 AND length(fingerprint) = 64",
+        name="snapshot_metadata",
+    ),
+)
+
 experience = Table(
     "experience",
     metadata,

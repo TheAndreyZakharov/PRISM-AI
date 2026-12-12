@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request
 from pydantic import AwareDatetime, Field
-from sqlalchemy import exists, func, insert, select, update
+from sqlalchemy import exists, func, insert, or_, select, update
 
 from services.api.applications import Stage
 from services.api.db.schema import (
@@ -13,7 +13,6 @@ from services.api.db.schema import (
     candidate,
     candidate_interaction,
     candidate_note,
-    candidate_skill,
     resume_document,
 )
 from services.api.local_store import (
@@ -32,6 +31,7 @@ from services.api.local_store import (
     page,
     row_by_id,
 )
+from services.api.matching import application_has_skill, candidate_has_skill
 from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
 
 router = APIRouter(prefix="/v1/candidates")
@@ -165,6 +165,8 @@ def list_candidates(
         filters.append(application.c.applied_at >= start)
     if end is not None:
         filters.append(application.c.applied_at < end)
+    if skill and filters:
+        filters.append(application_has_skill(skill))
     if filters:
         query = query.where(
             exists().where(
@@ -173,12 +175,15 @@ def list_candidates(
                 *filters,
             )
         )
-    if skill is not None:
+    if skill and not filters:
         query = query.where(
-            exists().where(
-                candidate_skill.c.candidate_id == candidate.c.id,
-                candidate_skill.c.confirmation == "confirmed",
-                candidate_skill.c.skill_key == skill,
+            or_(
+                candidate_has_skill(candidate.c.id, skill),
+                exists().where(
+                    application.c.candidate_id == candidate.c.id,
+                    application.c.archived_at.is_(None),
+                    application_has_skill(skill),
+                ),
             )
         )
     order = (

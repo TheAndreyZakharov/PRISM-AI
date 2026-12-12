@@ -394,11 +394,77 @@ export interface paths {
         };
         get: operations["getMatch"];
         put?: never;
+        post: operations["saveMatchSnapshot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applications/{application_id}/match/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMatchSnapshots"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/applications/{application_id}/match/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmMatchEvidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vacancies/{vacancy_id}/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["compareApplicationMatches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vacancies/{vacancy_id}/match-weights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        get: operations["getMatchWeights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateMatchWeights"];
         trace?: never;
     };
     "/v1/applications/{application_id}/predictions": {
@@ -1026,13 +1092,81 @@ export interface components {
             components: {
                 [key: string]: components["schemas"]["Probability"] | null;
             };
-            criteria: {
-                criterion_key: string;
-                /** @enum {string} */
-                status: "confirmed" | "partial" | "unmet" | "unknown";
-                evidence_ids: components["schemas"]["Id"][];
-            }[];
+            component_reasons?: {
+                [key: string]: string | null;
+            };
+            weights?: components["schemas"]["MatchWeightValues"];
+            weights_version?: string;
+            input_version?: string;
+            encoder_version?: string | null;
+            inputs?: {
+                application_revision?: components["schemas"]["Revision"];
+                requirements_version?: components["schemas"]["Revision"];
+                weights_version?: string;
+                evidence_ids?: components["schemas"]["Id"][];
+                text_document_id?: components["schemas"]["Id"] | null;
+                vacancy_text_digest?: string | null;
+                encoder_version?: string | null;
+            };
+            criteria: components["schemas"]["MatchCriterion"][];
             missing_reason: string | null;
+        };
+        MatchCriterion: {
+            criterion_key: string;
+            status: components["schemas"]["MatchStatus"];
+            evidence_ids: components["schemas"]["Id"][];
+            label?: string;
+            /** @enum {string} */
+            kind?: "skill" | "experience" | "education" | "certification";
+            mandatory?: boolean;
+            weight?: components["schemas"]["Probability"];
+            minimum_months?: number | null;
+            confirmed_months?: number | null;
+            evidence?: components["schemas"]["MatchEvidence"] | null;
+        };
+        /** @enum {string} */
+        MatchStatus: "confirmed" | "partial" | "unmet" | "unknown";
+        MatchPeriod: {
+            start: components["schemas"]["Day"];
+            end: components["schemas"]["Day"];
+        };
+        MatchEvidenceFields: {
+            status: components["schemas"]["MatchStatus"];
+            author: components["schemas"]["Text"];
+            source: components["schemas"]["Text"];
+            basis: components["schemas"]["Text"];
+            periods?: components["schemas"]["MatchPeriod"][];
+            document_id?: components["schemas"]["Id"] | null;
+            excerpt?: string | null;
+        };
+        MatchEvidenceInput: components["schemas"]["MatchEvidenceFields"] & {
+            expected_revision: components["schemas"]["Revision"];
+            expected_evidence_id?: components["schemas"]["Id"] | null;
+            criterion_key: components["schemas"]["Text"];
+        };
+        MatchEvidence: components["schemas"]["MatchEvidenceFields"] & {
+            id: components["schemas"]["Id"];
+            created_at: components["schemas"]["Instant"];
+        };
+        MatchWeightValues: {
+            skill: components["schemas"]["Probability"];
+            experience: components["schemas"]["Probability"];
+            qualification: components["schemas"]["Probability"];
+            text: components["schemas"]["Probability"];
+        };
+        MatchWeights: {
+            version: string;
+            weights: components["schemas"]["MatchWeightValues"];
+        };
+        MatchSnapshot: {
+            id: components["schemas"]["Id"];
+            reason: components["schemas"]["Text"];
+            created_at: components["schemas"]["Instant"];
+            match: components["schemas"]["Match"];
+        };
+        MatchComparison: {
+            candidate_name: string;
+            match: components["schemas"]["Match"];
         };
         PredictionInput: {
             expected_revision: components["schemas"]["Revision"];
@@ -2321,6 +2455,173 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Match"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    saveMatchSnapshot: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    expected_revision: components["schemas"]["Revision"];
+                    reason: components["schemas"]["Text"];
+                };
+            };
+        };
+        responses: {
+            /** @description Versioned local matching result */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchSnapshot"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listMatchSnapshots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Recorded match snapshots newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchSnapshot"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    confirmMatchEvidence: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchEvidenceInput"];
+            };
+        };
+        responses: {
+            /** @description New immutable evidence for the current criterion version */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchEvidence"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    compareApplicationMatches: {
+        parameters: {
+            query: {
+                /** @description Two to five comma-separated application IDs */
+                ids: string;
+            };
+            header?: never;
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Parallel matching criteria for active applications of the same vacancy */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchComparison"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getMatchWeights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current weights for the vacancy's organization */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchWeights"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateMatchWeights: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchWeightValues"] & {
+                    expected_version: components["schemas"]["Text"];
+                };
+            };
+        };
+        responses: {
+            /** @description New weights with version */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchWeights"];
                 };
             };
             default: components["responses"]["Error"];

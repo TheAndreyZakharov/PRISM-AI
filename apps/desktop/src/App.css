@@ -174,6 +174,48 @@ ul.record-list {
   border-radius: 0.65rem;
   background: #f5f8f6;
 }
+.match-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.match-panel > .editor {
+  padding-top: 0.85rem;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.workspace-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.workspace-table caption {
+  padding-block: 0.6rem;
+  color: var(--muted);
+  text-align: left;
+}
+.workspace-table th,
+.workspace-table td {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.workspace-table thead {
+  background: #edf4ef;
+}
+.workspace-table small {
+  display: block;
+  color: var(--muted);
+}
+.workspace-table blockquote {
+  margin: 0.45rem 0 0;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--border);
+}
+.comparison-actions {
+  padding: 0.75rem;
+}
 .record-tabs button[aria-current] {
   background: #e4f0e8;
   color: var(--accent);

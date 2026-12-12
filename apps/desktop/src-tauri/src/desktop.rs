@@ -193,6 +193,9 @@ async fn local_api_request(
         url.query_pairs_mut().extend_pairs(query);
     }
     let mut request = local_client()?.request(method, url).bearer_auth(token);
+    if path.ends_with("/match") || path.ends_with("/compare") {
+        request = request.timeout(Duration::from_secs(60));
+    }
     if let Some(body) = body {
         request = request.json(&body);
     }

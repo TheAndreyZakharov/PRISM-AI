@@ -753,3 +753,15 @@
 - Evidence — [Import workflow test](../tests/test_local_imports.py), `.local/logs/e3-reviewed-import-check.log` and `.local/logs/e3-native-preview.log`.
 - Follow-up — Complete candidate deletion and retention under E6, and verify vacancy link import in the market integration.
 - Related entries — [061](./DECISIONS.md#061--keep-import-drafts-private-and-confirm-each-selected-record-transactionally)
+
+### R067 — Verified matching and comparison without stage predictions
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E4 Integrate local predictions and explanations, §§ 6.1 and 9.3, verify the matching workspace and saved snapshots
+- Kind — Intermediate
+- Outcome — The API test recorded independent criterion evidence for two applications from one candidate, counted three months across two overlapping periods, retained an unknown mandatory zero-weight criterion, rejected stale verification, filtered on current confirmed skills, and compared applications within one vacancy. Changing the weights and verification left the saved score and evidence snapshot intact.
+- Text check — The pinned multilingual E5 encoder ran on the local CPU and returned 0.9383 for a synthetic pump-selection text pair. Extraction used professional fields and the original encoder receipt. This check used the previously acquired encoder.
+- Repository verification — All 109 Python tests, the generated contract, frontend build and lint, and Rust Clippy passed.
+- Evidence — [Local matching test](../tests/test_local_matching.py) and `.local/logs/e4-local-matching-check.log`.
+- Deferred — The approved stage-specific model bundle, forecasts, calibration and forecast explanations require the owner's training results and remain open.
+- Related entries — [062](./DECISIONS.md#062--version-professional-criterion-evidence-independently-of-hiring-predictions)

@@ -11,7 +11,6 @@ from services.api.db.schema import (
     application,
     assessment,
     candidate,
-    candidate_skill,
     interview,
     stage_event,
     vacancy,
@@ -33,6 +32,7 @@ from services.api.local_store import (
     page,
     row_by_id,
 )
+from services.api.matching import application_has_skill
 from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
 from services.api.vacancies import AssessmentStage, Revision, latest_requirements
 
@@ -330,13 +330,7 @@ def list_applications(
         if value is not None:
             query = query.where(application.c[name] == str(value))
     if skill:
-        query = query.where(
-            exists().where(
-                candidate_skill.c.candidate_id == application.c.candidate_id,
-                candidate_skill.c.skill_key == skill,
-                candidate_skill.c.confirmation == "confirmed",
-            )
-        )
+        query = query.where(application_has_skill(skill))
     start, end = (
         micros(value) if value is not None else None
         for value in (applied_from, applied_until)

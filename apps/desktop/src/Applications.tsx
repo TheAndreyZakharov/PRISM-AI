@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
+import { ApplicationMatching, MatchComparison } from "./Matching";
 import {
   applicationDates,
   dateTime,
@@ -561,6 +562,7 @@ export function ApplicationDetail({
             Отклик {dateTime(application.applied_at)} · {application.source} ·
             Требования версии {application.requirements_version}
           </p>
+          <ApplicationMatching application={application} />
           <div className="editor-actions">
             {active &&
               stageActions &&
@@ -723,6 +725,8 @@ export default function Applications({
     {},
   );
   const [cursor, setCursor] = useState<string>();
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compared, setCompared] = useState<string[]>([]);
   const list = useResource<Page<Application>>("/v1/applications", {
     ...filters,
     candidate_id: scope.candidate?.id ?? filters.candidate_id,
@@ -735,6 +739,7 @@ export default function Applications({
     !scope.candidate?.archived_at &&
     (!scope.vacancy ||
       (scope.vacancy.status === "open" && !scope.vacancy.archived_at));
+  const canCompare = !!scope.vacancy && !archived;
 
   return (
     <section
@@ -784,6 +789,8 @@ export default function Applications({
               onChange={(event) => {
                 setArchived(event.target.checked);
                 setCursor(undefined);
+                setCompareIds([]);
+                setCompared([]);
               }}
             />
             Архив
@@ -861,7 +868,28 @@ export default function Applications({
         )}
         <ul>
           {list.data?.items.map((application) => (
-            <li key={application.id}>
+            <li
+              key={application.id}
+              className={canCompare ? "import-row" : undefined}
+            >
+              {canCompare && (
+                <input
+                  type="checkbox"
+                  aria-label={`Сравнить заявку ${application.candidate_display_name || application.id}`}
+                  checked={compareIds.includes(application.id)}
+                  disabled={
+                    compareIds.length >= 5 &&
+                    !compareIds.includes(application.id)
+                  }
+                  onChange={(event) =>
+                    setCompareIds((current) =>
+                      event.target.checked
+                        ? [...current, application.id]
+                        : current.filter((id) => id !== application.id),
+                    )
+                  }
+                />
+              )}
               <ApplicationItem
                 application={application}
                 scope={scope}
@@ -873,6 +901,26 @@ export default function Applications({
             </li>
           ))}
         </ul>
+        {canCompare && compareIds.length > 0 && (
+          <div className="editor-actions comparison-actions">
+            <button
+              className="quiet-button"
+              disabled={compareIds.length < 2}
+              onClick={() => setCompared([...compareIds])}
+            >
+              Сравнить заявки · {compareIds.length}
+            </button>
+            <button
+              className="quiet-button"
+              onClick={() => {
+                setCompareIds([]);
+                setCompared([]);
+              }}
+            >
+              Сбросить выбор
+            </button>
+          </div>
+        )}
         {(cursor || list.data?.next_cursor) && (
           <div className="job-pagination">
             {cursor && (
@@ -894,6 +942,9 @@ export default function Applications({
           </div>
         )}
       </section>
+      {canCompare && scope.vacancy && compared.length >= 2 && (
+        <MatchComparison vacancyId={scope.vacancy.id} ids={compared} />
+      )}
       {creating && (
         <CreateApplication
           scope={scope}

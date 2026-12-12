@@ -22,6 +22,7 @@ from services.api.importing.routes import router as importing_router
 from services.api.importing.storage import DocumentStorage
 from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
+from services.api.matching import router as matching_router
 from services.api.operations import ApiError
 from services.api.overview import router as overview_router
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
@@ -94,6 +95,7 @@ def create_app(
     app.include_router(overview_router)
     app.include_router(importing_router)
     app.include_router(document_router)
+    app.include_router(matching_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

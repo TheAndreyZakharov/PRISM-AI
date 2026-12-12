@@ -638,3 +638,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Review preserves the operator's control over extracted facts and the identity of the record. File and request receipts keep replays from creating duplicate records. Savepoints allow a valid selection to remain usable when another selection needs correction.
 - Consequences — The import screen shows per-file and per-row issues, supports adjustment of columns per file, retains unfinished drafts on interruption and links confirmed results to their cards. Reviewed originals use random private keys. Updating vacancy criteria adds a requirement version and preserves the applicable stages.
 - Verification plan — Exercise mixed valid and damaged uploads, duplicate confirmation, explicit matching, linkage to an open vacancy with a pinned version, repeated and changed table imports, discard and retrieval of a checked original.
+
+### 062 — Version professional criterion evidence independently of hiring predictions
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E4 Integrate local predictions and explanations, §§ 6.1 and 9.3, implement professional matching and criterion comparison
+- Decision — Bind each verification to an application and a vacancy requirement version. Record the recruiter, source, basis and optional exact passage from a reviewed document. Compute relevant months over the union of confirmed periods. Use the already locked offline multilingual E5 encoder for professional text similarity and keep that component separate from proof of a qualification. Preserve explicit match snapshots with weights, evidence identifiers and the encoder version.
+- Rationale — The same candidate can satisfy one vacancy's criteria and need further verification for another. Evidence provenance makes the matrix auditable. The local comparison can use established matching definitions while training for the future outcomes remains deferred.
+- Consequences — Changing a criterion, weight or input yields a distinguishable matching result. A zero-weight mandatory criterion remains visible. Missing proof or a missing text encoder produces an unknown component where applicable. Weight changes apply to the vacancy's organization, and prior snapshots retain their original weights.
+- Verification plan — Check overlapping experience, mandatory zero-weight criteria, distinct applications, stale evidence, matching filters, comparison scope, weight changes, immutable history and one offline text comparison.

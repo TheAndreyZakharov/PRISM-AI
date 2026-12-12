@@ -515,6 +515,102 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Match' }
         default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: saveMatchSnapshot
+      parameters:
+        - { $ref: '#/components/parameters/ApplicationId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expected_revision, reason]
+              properties:
+                expected_revision: { $ref: '#/components/schemas/Revision' }
+                reason: { $ref: '#/components/schemas/Text' }
+      responses:
+        '201':
+          description: Versioned local matching result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MatchSnapshot' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/applications/{application_id}/match/history:
+    get:
+      operationId: listMatchSnapshots
+      parameters: [{ $ref: '#/components/parameters/ApplicationId' }]
+      responses:
+        '200':
+          description: Recorded match snapshots newest first
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/MatchSnapshot' } }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/applications/{application_id}/match/evidence:
+    post:
+      operationId: confirmMatchEvidence
+      parameters:
+        - { $ref: '#/components/parameters/ApplicationId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MatchEvidenceInput' }
+      responses:
+        '201':
+          description: New immutable evidence for the current criterion version
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MatchEvidence' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/vacancies/{vacancy_id}/compare:
+    get:
+      operationId: compareApplicationMatches
+      parameters:
+        - { $ref: '#/components/parameters/VacancyId' }
+        - { name: ids, in: query, required: true, schema: { type: string }, description: Two to five comma-separated application IDs }
+      responses:
+        '200':
+          description: Parallel matching criteria for active applications of the same vacancy
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/MatchComparison' } }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/vacancies/{vacancy_id}/match-weights:
+    parameters: [{ $ref: '#/components/parameters/VacancyId' }]
+    get:
+      operationId: getMatchWeights
+      responses:
+        '200':
+          description: Current weights for the vacancy's organization
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MatchWeights' }
+        default: { $ref: '#/components/responses/Error' }
+    patch:
+      operationId: updateMatchWeights
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - { $ref: '#/components/schemas/MatchWeightValues' }
+                - type: object
+                  required: [expected_version]
+                  properties:
+                    expected_version: { $ref: '#/components/schemas/Text' }
+      responses:
+        '200':
+          description: New weights with version
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MatchWeights' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/applications/{application_id}/predictions:
     parameters: [{ $ref: '#/components/parameters/ApplicationId' }]
     get:
@@ -1315,16 +1411,105 @@ components:
           type: object
           additionalProperties:
             oneOf: [{ $ref: '#/components/schemas/Probability' }, { type: 'null' }]
+        component_reasons:
+          type: object
+          additionalProperties: { type: [string, 'null'] }
+        weights: { $ref: '#/components/schemas/MatchWeightValues' }
+        weights_version: { type: string }
+        input_version: { type: string }
+        encoder_version: { type: [string, 'null'] }
+        inputs:
+          type: object
+          properties:
+            application_revision: { $ref: '#/components/schemas/Revision' }
+            requirements_version: { $ref: '#/components/schemas/Revision' }
+            weights_version: { type: string }
+            evidence_ids: { type: array, items: { $ref: '#/components/schemas/Id' } }
+            text_document_id: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+            vacancy_text_digest: { type: [string, 'null'] }
+            encoder_version: { type: [string, 'null'] }
         criteria:
           type: array
           items:
-            type: object
-            required: [criterion_key, status, evidence_ids]
-            properties:
-              criterion_key: { type: string }
-              status: { type: string, enum: [confirmed, partial, unmet, unknown] }
-              evidence_ids: { type: array, items: { $ref: '#/components/schemas/Id' } }
+            $ref: '#/components/schemas/MatchCriterion'
         missing_reason: { type: [string, 'null'] }
+    MatchCriterion:
+      type: object
+      required: [criterion_key, status, evidence_ids]
+      properties:
+        criterion_key: { type: string }
+        status: { $ref: '#/components/schemas/MatchStatus' }
+        evidence_ids: { type: array, items: { $ref: '#/components/schemas/Id' } }
+        label: { type: string }
+        kind: { type: string, enum: [skill, experience, education, certification] }
+        mandatory: { type: boolean }
+        weight: { $ref: '#/components/schemas/Probability' }
+        minimum_months: { type: [integer, 'null'], minimum: 0 }
+        confirmed_months: { type: [integer, 'null'], minimum: 0 }
+        evidence: { oneOf: [{ $ref: '#/components/schemas/MatchEvidence' }, { type: 'null' }] }
+    MatchStatus: { type: string, enum: [confirmed, partial, unmet, unknown] }
+    MatchPeriod:
+      type: object
+      required: [start, end]
+      properties:
+        start: { $ref: '#/components/schemas/Day' }
+        end: { $ref: '#/components/schemas/Day' }
+    MatchEvidenceFields:
+      type: object
+      required: [status, author, source, basis]
+      properties:
+        status: { $ref: '#/components/schemas/MatchStatus' }
+        author: { $ref: '#/components/schemas/Text' }
+        source: { $ref: '#/components/schemas/Text' }
+        basis: { $ref: '#/components/schemas/Text' }
+        periods: { type: array, items: { $ref: '#/components/schemas/MatchPeriod' } }
+        document_id: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+        excerpt: { type: [string, 'null'] }
+    MatchEvidenceInput:
+      allOf:
+        - { $ref: '#/components/schemas/MatchEvidenceFields' }
+        - type: object
+          required: [expected_revision, criterion_key]
+          properties:
+            expected_revision: { $ref: '#/components/schemas/Revision' }
+            expected_evidence_id: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+            criterion_key: { $ref: '#/components/schemas/Text' }
+    MatchEvidence:
+      allOf:
+        - { $ref: '#/components/schemas/MatchEvidenceFields' }
+        - type: object
+          required: [id, created_at]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+            created_at: { $ref: '#/components/schemas/Instant' }
+    MatchWeightValues:
+      type: object
+      required: [skill, experience, qualification, text]
+      properties:
+        skill: { $ref: '#/components/schemas/Probability' }
+        experience: { $ref: '#/components/schemas/Probability' }
+        qualification: { $ref: '#/components/schemas/Probability' }
+        text: { $ref: '#/components/schemas/Probability' }
+    MatchWeights:
+      type: object
+      required: [version, weights]
+      properties:
+        version: { type: string }
+        weights: { $ref: '#/components/schemas/MatchWeightValues' }
+    MatchSnapshot:
+      type: object
+      required: [id, reason, created_at, match]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        reason: { $ref: '#/components/schemas/Text' }
+        created_at: { $ref: '#/components/schemas/Instant' }
+        match: { $ref: '#/components/schemas/Match' }
+    MatchComparison:
+      type: object
+      required: [candidate_name, match]
+      properties:
+        candidate_name: { type: string }
+        match: { $ref: '#/components/schemas/Match' }
     PredictionInput:
       type: object
       additionalProperties: false
