@@ -1,0 +1,42 @@
+{
+  "columns": [
+    "education_level",
+    "company_type",
+    "experience_years",
+    "projects",
+    "certifications",
+    "skills_score",
+    "soft_skills_score",
+    "resume_length_words",
+    "hired"
+  ],
+  "fit_population": {
+    "eligible_rows": 140000,
+    "fold": "train",
+    "positions_sha256": "sha256:635e73fe609bb43758fa9f5f0d809c60edd9f5643590464bd14c0f108af46cdd",
+    "selected_rows": 12000,
+    "selection_seed": 20261030
+  },
+  "holdout": {
+    "fold": "test",
+    "opened": false,
+    "rows": 30000
+  },
+  "protocol": "generator-comparison-v1",
+  "protocol_sha256": "sha256:54ae6ef1fb025b020810b5fc515306ffd0163a953d963de4e5f7311f5a084258",
+  "source_input": {
+    "file": "data/raw/resume-screening-200k/v1/resume_dataset_200k_enhanced.csv",
+    "rows": 200000,
+    "sha256": "sha256:f4093128627c0afba6e25bdb9297740b506a4645a7ffb7b25959f92fc5d0aa2b",
+    "table": "resume_dataset_200k_enhanced.csv",
+    "version": "v1"
+  },
+  "source_membership_sha256": "sha256:39f9ebb5d5d0ef6f87aef942c95d8599f1aa1bf4797bd0d1c10b85e2d00e4f7c",
+  "source_table": "screening-200k",
+  "source_temporal_split": null,
+  "split_manifest_sha256": "sha256:79199767d5851c0a0528f189ca2658cc151089bb62251b0cba99eeecc76d6804",
+  "validation": {
+    "fold": "validation_select",
+    "rows": 15000
+  }
+}

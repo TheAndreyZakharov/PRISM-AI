@@ -397,3 +397,15 @@
 - Repository verification — `scripts/check.sh` passed all 75 tests, static checks, frontend build, Rust checks and the secret scan. B6 evidence, the C1 contract and the frozen release population passed their standalone checks. Full logs are in `.local/logs/c4-verified-check.log` and `.local/logs/c4-contracts.log`.
 - Follow-up — Compare five generator methods on a compatible source table in C5. Produce the full 200,000-application dataset on C6.
 - Related entries — [034](./DECISIONS.md#034--validate-exact-replay-and-physical-parquet-membership)
+
+### R037 — Five generators compared on development and frozen for holdout
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C5 Compare generators, § 5.4, run and freeze the source development experiment
+- Kind — Intermediate
+- Action — Installed SDV 1.39.0, CTGAN 0.13.0 and PyTorch 2.15.0 in the optional local analysis environment. Reproduced the 12,000-row source input receipt twice. Fitted five generators over five seeds and evaluated each on the 15,000-row development fold. Saved the classifiers and sample digests.
+- Outcome — The conditional DAG and Bayesian network produced the lowest mean numeric KS among the five methods, 0.0106 and 0.0105. The reference CatBoost ROC AUC was 0.5438. The Bayesian network and the conditional DAG reached mean values of 0.5387 and 0.5289. All five TVAE samples generated only positive hiring labels with the fixed settings. An initial run stopped when CatBoost could not train on one class. The updated evaluation preserves the samples, reports their fidelity and records transfer metrics as unavailable. The settings and fitting seeds stayed fixed.
+- Verification — The development receipt pins the same fitted artifacts for the test audit. All 75 repository tests and static checks passed. The C5 test fold has not been evaluated with these generators.
+- Evidence — [Protocol](../reports/synthetic/v1/generator_comparison/protocol.md), [input receipt](../reports/synthetic/v1/generator_comparison/inputs.json), [development freeze](../reports/synthetic/v1/generator_comparison/development_freeze.json), `.local/logs/c5-five-model-smoke.log`, `.local/logs/c5-five-generator-fit.log`, `.local/logs/c5-development-evaluation.log` and `.local/logs/c5-protocol-check.log`.
+- Follow-up — Evaluate the frozen fits on the independent 30,000-row C5 source holdout and document the final release decision.
+- Related entries — [035](./DECISIONS.md#035--freeze-a-common-source-table-and-fit-protocol-for-generator-comparison)

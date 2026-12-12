@@ -381,3 +381,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Repeatable acceptance checks precede the full release. A release path rejects existing output, and partial directories remain available for diagnosis.
 - Verification plan — Compare independent generated outputs and mutate generated fixtures to test frozen membership, future-confirmed transitions and audit pair controls.
 - Evidence — [Acceptance protocol and replay](../reports/synthetic/v1/acceptance/validation.md).
+
+### 035 — Freeze a common source table and fit protocol for generator comparison
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C5 Compare generators, § 5.4, choose comparable inputs, development splits and benchmark methods
+- Decision — Compare five methods on the same deterministic 12,000-row sample of the synthetic screening source. Use the existing group-disjoint source development and holdout folds. Include professional numeric and category fields and the source-specific hiring flag. Use SDV for the copula and both neural methods, BIC-selected bounded parents for the Bayesian network and an explicit order and parent map for the empirical DAG.
+- Rationale — The screening table has a complete numerical and categorical schema, enough observations for an independent 30,000-row holdout and an existing checked split. A common subset and fixed seed list keep CPU costs comparable. The source records artificial screening decisions and has no vacancy timeline, so transfer utility measures recovery of the source flag only. PRISM-AI's chronological constraints are evaluated separately on its generated release.
+- Alternatives — Combining sources would introduce different grains and inconsistent label definitions. Comparing a source with uncontrolled interview transcript content would introduce additional downstream variables. Fitting the neural methods at different train sizes would confound method differences with sample size.
+- Consequences — Development fits preserve Parquet samples and CatBoost model files and record their checksums in the project workspace. The protocol records the generator subset and allowed columns. Holdout scoring will use previously fitted artifacts after the development comparison and hash freeze.
+- Verification plan — Reproduce the sampled subset receipt, verify that every method fits and produces the correct schema, then score both folds under the shared frozen evaluation.
+- Evidence — [Comparison protocol](../reports/synthetic/v1/generator_comparison/protocol.md).

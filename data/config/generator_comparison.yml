@@ -1,0 +1,51 @@
+version: generator-comparison-v1
+source_table: screening-200k
+source_origin: synthetic
+target: hired
+source_train_fold: train
+source_development_fold: validation_select
+source_holdout_fold: test
+fit_rows: 12000
+sample_rows: 12000
+sample_selection_seed: 20261030
+seeds: [20261030, 20261031, 20261101, 20261102, 20261103]
+numeric_columns:
+  - experience_years
+  - projects
+  - certifications
+  - skills_score
+  - soft_skills_score
+  - resume_length_words
+categorical_columns:
+  - education_level
+  - company_type
+  - hired
+fixed_dag_parents:
+  education_level: []
+  company_type: []
+  experience_years: [education_level]
+  projects: [experience_years]
+  certifications: [experience_years]
+  skills_score: [projects, certifications]
+  soft_skills_score: [experience_years]
+  resume_length_words: [experience_years, projects]
+  hired: [skills_score, soft_skills_score, experience_years]
+empirical_tables:
+  numeric_quantile_bins: 8
+  laplace_alpha: 1
+  minimum_conditional_support: 30
+bayesian_network:
+  maximum_parents: 2
+  structure_score: discrete_bic
+sdv_models:
+  epochs: 80
+  batch_size: 500
+  hidden_dim: 64
+  cpu_threads: 2
+evaluation:
+  conditional_feature: skills_score
+  conditional_bins: 5
+  conditioning_categories: [education_level, company_type]
+  rare_max_train_frequency: 0.1
+  confidence_level: 0.95
+  bootstrap_replicates: 200
