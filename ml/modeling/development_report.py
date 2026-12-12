@@ -18,7 +18,7 @@ from ml.evaluation.definitions import quality_definitions
 from ml.evaluation.model_charts import (
     comparison_chart,
     learning_chart,
-    paired_stage_chart,
+    paired_model_charts,
     predictions_chart,
     ranking_chart,
     trial_chart,
@@ -474,10 +474,13 @@ def run(data, classical, neural, baselines, vacancy, output, *, partial):
     ):
         paired = paired_multitask(data, neural)
         write_json(output / "paired-stages.json", paired)
-        paired_stage_chart(output / "paired-stages.svg", paired["paired_stages"])
         comparison_links.append(
-            "- Matched applications · [paired changes with 95% bootstrap intervals](paired-stages.svg) · [metrics and coverage](paired-stages.json)"
+            "- Matched applications · [all paired metrics and coverage](paired-stages.json). The charts show 95% paired bootstrap intervals."
         )
+        for target, metric, filename in paired_model_charts(output, paired):
+            comparison_links.append(
+                f"  - [{target} · {metric.replace('_', ' ')}]({filename})"
+            )
     if not partial:
         render_efficiency(
             data,

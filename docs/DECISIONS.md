@@ -494,3 +494,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The same snapshot ties the quality projection to the same vacancy evidence as both forecasts. Interval lookup reproduces the canonical reference while avoiding repeated scans of the complete training ledger. Later expense confirmation, offer revocation and employment start can change the reference after they are available. Distinct synthetic potential and observed outcomes expose their actual evaluation support.
 - Consequences — D3 reports show both targets, component medians, historical coverage, backoff level and five-seed prediction spread where available. The complete report requires all scheduled MTL seeds. The selection experiments use pre-calibration quality forecasts.
 - Verification plan — Match indexed references to the direct evaluator, cover delayed evidence and lookback boundaries, and independently recompute offer efficiency from the stored model components.
+
+### 046 — Pair individual model outcomes across neighboring checkpoints
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.4 and 7.2, compare matched outcome predictions and coverage
+- Decision — Align every outcome with the confirmed matching cohort and verify that labels stay identical across stage snapshots. Calculate matched MAE, RMSE, Brier, PR-AUC and calibration-error changes with the same application draw for each pair of forecasts.
+- Rationale — Comparing metrics on shared applications controls differences in stage coverage. A common bootstrap draw retains paired uncertainty. Scoring each head exposes changes that can be hidden by the weighted Q average.
+- Consequences — The report includes paired intervals, all-available stage metrics and the original Q evidence. Positive deltas indicate improvement. Binary calibration uses ten fixed bins on pre-calibration probabilities. Single-class bootstrap draws are excluded from the PR-AUC interval and its valid draw count is reported.
+- Verification plan — Match the original Q intervals, check all target support counts and prediction provenance, and reject conflicting stage labels and non-neighboring comparisons.

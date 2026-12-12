@@ -204,28 +204,71 @@ def comparison_chart(
     _save(figure, path)
 
 
-def paired_stage_chart(path: Path, paired: dict) -> None:
+def paired_stage_chart(path: Path, paired: dict, *, metric: str = "mae") -> None:
     figure, axes = plt.subplots(
-        1, len(paired), figsize=(3.2 * len(paired), 3.0), layout="constrained"
+        1,
+        len(paired),
+        figsize=(3.2 * len(paired), 3.0),
+        layout="constrained",
+        squeeze=False,
     )
-    for axis, (comparison, by_seed) in zip(axes, paired.items(), strict=True):
+    direction = "Current − previous" if metric == "pr_auc" else "Previous − current"
+    label = {"pr_auc": "PR AUC", "calibration_error": "calibration error"}.get(
+        metric, metric.upper()
+    )
+    for axis, (comparison, by_seed) in zip(axes[0], paired.items(), strict=True):
         axis.axvline(0, color=DARK, linewidth=1, linestyle=":")
-        axis.set(
-            title=comparison.replace("_to_", " → "), xlabel="Previous − current MAE"
-        )
+        axis.set(title=comparison.replace("_to_", " → "), xlabel=f"{direction} {label}")
         for row, (seed, result) in enumerate(sorted(by_seed.items())):
-            label = f"{seed} · n={result['paired_n']:,}"
-            if result["interval_95"] is not None:
-                lower, upper = result["interval_95"]
+            annotation = f"{seed} · n={result['paired_n']:,}"
+            if metric == "mae" and "improvements" not in result:
+                metric_result = {
+                    "delta": result["mae_delta"],
+                    "interval_95": result["interval_95"],
+                }
+            else:
+                metric_result = result["improvements"][metric]
+            if metric_result["interval_95"] is not None:
+                lower, upper = metric_result["interval_95"]
                 axis.hlines(row, lower, upper, color=ACCENT)
-                axis.scatter(result["mae_delta"], row, color=ACCENT)
+            if metric_result["delta"] is not None:
+                axis.scatter(metric_result["delta"], row, color=ACCENT)
             axis.text(
                 0,
                 row,
-                label,
+                annotation,
                 va="bottom",
                 fontsize=7,
                 transform=axis.get_yaxis_transform(),
             )
         axis.set(yticks=[], ylim=(-0.5, len(by_seed) - 0.1))
     _save(figure, path)
+
+
+def paired_model_charts(directory: Path, report: dict) -> list[tuple[str, str, str]]:
+    """Render a chart for each paired target and metric and return its file name."""
+    charts = []
+    for target, metrics in (
+        ("Q", ("mae", "rmse")),
+        ("P", ("mae", "rmse")),
+        ("V", ("mae", "rmse")),
+        ("R12", ("brier", "pr_auc", "calibration_error")),
+        ("A", ("brier", "pr_auc", "calibration_error")),
+    ):
+        paired = (
+            report["paired_stages"]
+            if target == "Q"
+            else {
+                key: values[target]
+                for key, values in report["paired_components"].items()
+            }
+        )
+        for metric in metrics:
+            filename = (
+                "paired-stages.svg"
+                if target == "Q" and metric == "mae"
+                else f"paired-{target}-{metric}.svg"
+            )
+            paired_stage_chart(directory / filename, paired, metric=metric)
+            charts.append((target, metric, filename))
+    return charts
