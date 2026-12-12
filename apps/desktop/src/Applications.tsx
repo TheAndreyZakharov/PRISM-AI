@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
+import ListActions from "./ListActions";
 import { ApplicationMatching, MatchComparison } from "./Matching";
 import { PostHire } from "./RecruitmentObservations";
 import {
@@ -733,12 +734,15 @@ export default function Applications({
   const [cursor, setCursor] = useState<string>();
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compared, setCompared] = useState<string[]>([]);
-  const list = useResource<Page<Application>>("/v1/applications", {
+  const listQuery = {
     ...filters,
     candidate_id: scope.candidate?.id ?? filters.candidate_id,
     vacancy_id: scope.vacancy?.id ?? filters.vacancy_id,
     archived: archived ? "only" : "exclude",
     stage: stage || undefined,
+  };
+  const list = useResource<Page<Application>>("/v1/applications", {
+    ...listQuery,
     cursor,
   });
   const canCreate =
@@ -812,6 +816,7 @@ export default function Applications({
                   candidate_id: candidateFilter || undefined,
                   vacancy_id: vacancyFilter || undefined,
                   source: formValue(form, "source") || undefined,
+                  q: formValue(form, "q") || undefined,
                   skill: formValue(form, "skill") || undefined,
                   sort: formValue(form, "sort"),
                   ...applicationDates(form),
@@ -836,6 +841,10 @@ export default function Applications({
                 />
               )}
               <div className="form-grid">
+                <label>
+                  Поиск по кандидату или вакансии
+                  <input name="q" maxLength={200} />
+                </label>
                 <label>
                   Источник отклика
                   <input name="source" />
@@ -869,6 +878,14 @@ export default function Applications({
             {list.error}
           </p>
         )}
+        <ListActions
+          key={JSON.stringify(listQuery)}
+          kind="applications"
+          query={listQuery}
+          list={list.data}
+          archived={archived}
+          onChange={list.refresh}
+        />
         {list.data?.items.length === 0 && (
           <p className="empty-state">По этим условиям заявок нет.</p>
         )}

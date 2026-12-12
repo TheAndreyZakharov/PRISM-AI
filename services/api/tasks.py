@@ -87,6 +87,8 @@ def list_tasks(
     candidate_id: UUID | None = None,
     vacancy_id: UUID | None = None,
     status: TaskStatus | None = None,
+    q: Text | None = None,
+    sort: Literal["due_asc", "created_desc"] = "due_asc",
 ):
     query = select(recruiter_task)
     if candidate_id is not None:
@@ -95,16 +97,26 @@ def list_tasks(
         query = query.where(recruiter_task.c.vacancy_id == str(vacancy_id))
     if status is not None:
         query = query.where(recruiter_task.c.status == status)
+    if q is not None:
+        query = query.where(
+            func.instr(func.prism_fold(recruiter_task.c.title), q.casefold()) > 0
+        )
+    recent = sort == "created_desc"
+    order = (
+        recruiter_task.c.created_at
+        if recent
+        else func.coalesce(recruiter_task.c.due_at, 2**63 - 1)
+    )
     with engine_for(request).connect() as db:
         return page(
             db,
             query,
-            func.coalesce(recruiter_task.c.due_at, 2**63 - 1),
+            order,
             recruiter_task.c.id,
-            descending=False,
+            descending=recent,
             limit=limit,
             cursor=cursor,
-            scope=("tasks", str(candidate_id), str(vacancy_id), status),
+            scope=("tasks", str(candidate_id), str(vacancy_id), status, q, sort),
             present=_view,
         )
 

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
+import ListActions from "./ListActions";
 import {
   dateTime,
   formValue,
@@ -155,12 +156,16 @@ export default function Tasks({
   const [editor, setEditor] = useState<Task | "new">();
   const [status, setStatus] = useState("");
   const [cursor, setCursor] = useState<string>();
-  const tasks = useResource<Page>("/v1/tasks", {
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("due_asc");
+  const listQuery = {
     candidate_id: scope.candidate?.id,
     vacancy_id: scope.vacancy?.id,
     status: status || undefined,
-    cursor,
-  });
+    q: query || undefined,
+    sort,
+  };
+  const tasks = useResource<Page>("/v1/tasks", { ...listQuery, cursor });
   const { busy, error, write } = useLocalWrite();
   const canCreate =
     !scope.candidate?.archived_at && !scope.vacancy?.archived_at;
@@ -197,7 +202,21 @@ export default function Tasks({
         className="workspace-card vacancy-list"
         aria-label="Список задач"
       >
-        <div className="vacancy-filters">
+        <form
+          className="vacancy-filters"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setQuery(formValue(new FormData(event.currentTarget), "q"));
+            setCursor(undefined);
+          }}
+        >
+          <label className="search-field">
+            <span className="visually-hidden">Поиск по задачам</span>
+            <input name="q" maxLength={200} placeholder="Поиск по задачам" />
+          </label>
+          <button className="quiet-button" type="submit">
+            Найти
+          </button>
           <label>
             <span className="visually-hidden">Статус задачи</span>
             <select
@@ -215,7 +234,27 @@ export default function Tasks({
               ))}
             </select>
           </label>
-        </div>
+          <label>
+            <span className="visually-hidden">Порядок задач</span>
+            <select
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value);
+                setCursor(undefined);
+              }}
+            >
+              <option value="due_asc">Ближайший срок</option>
+              <option value="created_desc">Сначала новые</option>
+            </select>
+          </label>
+        </form>
+        <ListActions
+          key={JSON.stringify(listQuery)}
+          kind="tasks"
+          query={listQuery}
+          list={tasks.data}
+          onChange={tasks.refresh}
+        />
         {(tasks.error || error) && (
           <p role="alert" className="problem">
             {tasks.error || error}

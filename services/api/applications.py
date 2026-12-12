@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
 from pydantic import AwareDatetime, Field
-from sqlalchemy import exists, insert, select, update
+from sqlalchemy import exists, func, insert, select, update
 
 from services.api.db.schema import (
     application,
@@ -306,6 +306,7 @@ def list_applications(
     stage: Stage | None = None,
     source: str | None = None,
     skill: str | None = None,
+    q: Text | None = None,
     applied_from: AwareDatetime | None = None,
     applied_until: AwareDatetime | None = None,
     sort: Literal["applied_desc", "applied_asc", "stage_asc"] = "applied_desc",
@@ -331,6 +332,12 @@ def list_applications(
             query = query.where(application.c[name] == str(value))
     if skill:
         query = query.where(application_has_skill(skill))
+    if q is not None:
+        term = q.casefold()
+        query = query.where(
+            (func.instr(func.prism_fold(candidate.c.display_name), term) > 0)
+            | (func.instr(func.prism_fold(vacancy.c.title), term) > 0)
+        )
     start, end = (
         micros(value) if value is not None else None
         for value in (applied_from, applied_until)
@@ -361,6 +368,7 @@ def list_applications(
                 stage,
                 source,
                 skill,
+                q,
                 start,
                 end,
                 sort,

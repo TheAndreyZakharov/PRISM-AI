@@ -66,6 +66,32 @@ def test_storage_jobs_export_restore_selection_and_candidate_erasure(tmp_path):
                 {"display_name": "Сохраняемый кандидат", "source": "fixture"},
                 status=201,
             )
+            selected_task = await request(
+                "POST",
+                "tasks",
+                {"title": "Проверить инженерный образец"},
+                status=201,
+            )
+            await request("POST", "tasks", {"title": "Другая задача"}, status=201)
+            task_page = await request("GET", "tasks?q=ИНЖЕНЕРНЫЙ&sort=created_desc")
+            assert [task["id"] for task in task_page["items"]] == [selected_task["id"]]
+            tasks_file = await request(
+                "POST",
+                "exports",
+                {
+                    "destination": "local",
+                    "format": "json",
+                    "selection": {
+                        "task_ids": [task["id"] for task in task_page["items"]]
+                    },
+                },
+                status=202,
+            )
+            await completed(tasks_file["id"])
+            saved_tasks = await api.get(f"/v1/exports/{tasks_file['id']}/download")
+            with ZipFile(BytesIO(saved_tasks.content)) as archive:
+                tasks = json.loads(archive.read("tasks.json"))
+                assert [task["external_id"] for task in tasks] == [selected_task["id"]]
             uploaded_resume = await api.post(
                 "/v1/imports",
                 data={"kind": "resume"},

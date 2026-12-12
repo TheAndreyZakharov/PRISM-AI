@@ -48,11 +48,17 @@ class Selection(LocalModel):
     vacancy_ids: list[UUID] = Field(default_factory=list, max_length=10_000)
     candidate_ids: list[UUID] = Field(default_factory=list, max_length=10_000)
     application_ids: list[UUID] = Field(default_factory=list, max_length=10_000)
+    task_ids: list[UUID] = Field(default_factory=list, max_length=10_000)
     include: list[Included] = Field(default_factory=list, max_length=6)
 
     @model_validator(mode="after")
     def personal_scope(self):
-        if not (self.vacancy_ids or self.candidate_ids or self.application_ids):
+        if not (
+            self.vacancy_ids
+            or self.candidate_ids
+            or self.application_ids
+            or self.task_ids
+        ):
             raise ValueError("At least one record must be selected.")
         return self
 
@@ -100,7 +106,7 @@ def build_selection(
 ) -> tuple[dict[str, list[dict]], list[dict]]:
     wanted = {
         name: {str(value) for value in getattr(selection, f"{name}_ids")}
-        for name in ("vacancy", "candidate", "application")
+        for name in ("vacancy", "candidate", "application", "task")
     }
     selected = {
         name: set(
@@ -110,6 +116,7 @@ def build_selection(
             ("vacancy", vacancy),
             ("candidate", candidate),
             ("application", application),
+            ("task", recruiter_task),
         )
     }
     issues = [
@@ -155,6 +162,10 @@ def build_selection(
             ).mappings()
         ],
     }
+    if selected["task"]:
+        groups["tasks"] = _rows(
+            db, recruiter_task, recruiter_task.c.id.in_(selected["task"])
+        )
     extras = {
         "events": (stage_event, stage_event.c.application_id.in_(app_ids), ()),
         "contacts": (
@@ -167,6 +178,7 @@ def build_selection(
             or_(
                 recruiter_task.c.candidate_id.in_(candidate_ids),
                 recruiter_task.c.vacancy_id.in_(vacancy_ids),
+                recruiter_task.c.id.in_(selected["task"]),
             ),
             (),
         ),

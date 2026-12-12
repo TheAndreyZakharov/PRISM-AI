@@ -395,6 +395,8 @@ paths:
         - { name: candidate_id, in: query, schema: { $ref: '#/components/schemas/Id' } }
         - { name: vacancy_id, in: query, schema: { $ref: '#/components/schemas/Id' } }
         - { name: status, in: query, schema: { $ref: '#/components/schemas/TaskStatus' } }
+        - { name: q, in: query, schema: { $ref: '#/components/schemas/Text' } }
+        - { name: sort, in: query, schema: { type: string, enum: [due_asc, created_desc] } }
       responses:
         '200':
           description: Page of tasks ordered by due time, with undated tasks last
@@ -442,6 +444,7 @@ paths:
         - { name: stage, in: query, schema: { $ref: '#/components/schemas/Stage' } }
         - { name: source, in: query, schema: { type: string } }
         - { name: skill, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { $ref: '#/components/schemas/Text' } }
         - { name: applied_from, in: query, schema: { $ref: '#/components/schemas/Instant' } }
         - { name: applied_until, in: query, schema: { $ref: '#/components/schemas/Instant' } }
         - { name: sort, in: query, schema: { type: string, enum: [applied_desc, applied_asc, stage_asc] } }
@@ -2156,6 +2159,7 @@ components:
         vacancy_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
         candidate_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
         application_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
+        task_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
         include: { type: array, uniqueItems: true, items: { type: string, enum: [events, contacts, tasks, predictions, notes, documents] } }
     HorillaDirectory:
       type: object

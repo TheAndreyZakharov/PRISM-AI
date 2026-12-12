@@ -872,3 +872,12 @@
 - Scope — Native window inspection timed out at the UI tool. Interactive click-through and full model-based acceptance remain open. The shell used the project API launcher during this phase.
 - Evidence — [Acceptance matrix](../reports/acceptance/independent-v1.json), `.local/logs/h1-suite.log`, `.local/logs/h1-production-build-fixed.log`, `.local/logs/h1-input-check.log` and `.local/logs/h1-bundle-window.log`.
 - Related entries — [072](./DECISIONS.md#072--isolate-production-acceptance-inputs-and-preserve-loadable-release-build-tools).
+
+### R079 — Filtered lists and exact task exports verified
+
+- Date and phase — 2026-12-12, phase H
+- Step and plan reference — H3 Fix independent acceptance gaps, §§ 9.1, 9.5 and 12.3, search, ordering, confirmed bulk actions and filtered CSV
+- Outcome — The vacancy, candidate, application and task screens offer confirmed actions on selected rows and an export of the applied filter. Application text search covers a candidate name and linked vacancy title. Task search is case-insensitive, the cursor includes the active sort and query, and the export fixture contained only the explicitly selected task.
+- Verification — All 118 Python tests, TypeScript production build, generated API contract and Rust checks passed. Native keyboard and resize acceptance remain open.
+- Evidence — [Matching and search test](../tests/test_local_matching.py), [selected task export test](../tests/test_storage_workflows.py) and `.local/logs/h3-filtered-lists-check.log`.
+- Related entries — [073](./DECISIONS.md#073--reuse-record-operations-for-confirmed-list-actions-and-filtered-exports).

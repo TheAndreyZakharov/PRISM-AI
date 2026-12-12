@@ -731,3 +731,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Generate engineering acceptance inputs inside a new named run directory and start the production shell with an isolated profile root and selection pointer. Keep release stripping disabled for the pinned Rust 1.97 build, including its procedural macros.
 - Reason — Repeatable synthetic inputs and separate profile roots protect the original application data. On this Mac, the initial release build failed when the loader rejected misaligned LINKEDIT data in stripped macro libraries. The release binary built after changing the strip settings with the compiler and macOS deployment target held constant.
 - Evidence — [Acceptance matrix](../reports/acceptance/independent-v1.json), [synthetic input generator](../scripts/acceptance_inputs.py) and [Rust compiler issue 157750](https://github.com/rust-lang/rust/issues/157750).
+
+### 073 — Reuse record operations for confirmed list actions and filtered exports
+
+- Date and phase — 2026-12-12, phase H
+- Step and plan reference — H3 Fix independent acceptance gaps, §§ 9.1, 9.5 and 12.3, list workflows
+- Decision — Add confirmed page selection for reversible archive actions or completion of open tasks. Iterate the active query with its own page cursor for a filtered CSV export and pass stable selected IDs to the existing export queue.
+- Reason — Single-item validation and application revision checks remain in force for each selected row. Exact task IDs allow a filtered task export to include only selected tasks even when they have no linked vacancy or candidate.
+- Evidence — [List workflow component](../apps/desktop/src/ListActions.tsx), [recruitment scope test](../tests/test_local_matching.py) and [selection export test](../tests/test_storage_workflows.py).

@@ -1728,6 +1728,7 @@ export interface components {
             vacancy_ids?: components["schemas"]["Id"][];
             candidate_ids?: components["schemas"]["Id"][];
             application_ids?: components["schemas"]["Id"][];
+            task_ids?: components["schemas"]["Id"][];
             include?: ("events" | "contacts" | "tasks" | "predictions" | "notes" | "documents")[];
         };
         HorillaDirectory: {
@@ -2655,6 +2656,8 @@ export interface operations {
                 candidate_id?: components["schemas"]["Id"];
                 vacancy_id?: components["schemas"]["Id"];
                 status?: components["schemas"]["TaskStatus"];
+                q?: components["schemas"]["Text"];
+                sort?: "due_asc" | "created_desc";
             };
             header?: never;
             path?: never;
@@ -2730,6 +2733,7 @@ export interface operations {
                 stage?: components["schemas"]["Stage"];
                 source?: string;
                 skill?: string;
+                q?: components["schemas"]["Text"];
                 applied_from?: components["schemas"]["Instant"];
                 applied_until?: components["schemas"]["Instant"];
                 sort?: "applied_desc" | "applied_asc" | "stage_asc";

@@ -7,6 +7,8 @@ import { LocalApiError, localApi } from "./api";
 import Applications from "./Applications";
 import { VacancyFinance } from "./RecruitmentObservations";
 import Tasks from "./Tasks";
+import ListActions from "./ListActions";
+import { useResource } from "./workspace";
 
 type Schemas = components["schemas"];
 type Vacancy = Schemas["Vacancy"];
@@ -657,13 +659,12 @@ export default function Vacancies({
   initialId?: string;
   openAnalytics?: (id: string) => void;
 }) {
-  const [page, setPage] = useState<Page>();
   const [cursor, setCursor] = useState<string>();
   const [problem, setProblem] = useState("");
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
   const [archive, setArchive] = useState(false);
-  const [refresh, setRefresh] = useState(0);
+  const [sort, setSort] = useState("created_desc");
   const [selected, setSelected] = useState<Vacancy>();
   const [editor, setEditor] = useState<"new" | "edit">();
 
@@ -683,35 +684,22 @@ export default function Vacancies({
     };
   }, [initialId]);
 
-  useEffect(() => {
-    let stopped = false;
-    void localApi<Page>("/v1/vacancies", {
-      query: {
-        cursor,
-        q: query || undefined,
-        archived: archive ? "only" : "exclude",
-        status: status || undefined,
-      },
-    }).then(
-      (result) => {
-        if (!stopped) {
-          setPage(result);
-          setProblem("");
-        }
-      },
-      (error: unknown) => {
-        if (!stopped) setProblem(errorText(error));
-      },
-    );
-    return () => {
-      stopped = true;
-    };
-  }, [cursor, query, archive, status, refresh]);
+  const listQuery = {
+    q: query || undefined,
+    archived: archive ? "only" : "exclude",
+    status: status || undefined,
+    sort,
+  };
+  const {
+    data: page,
+    error: listError,
+    refresh,
+  } = useResource<Page>("/v1/vacancies", { ...listQuery, cursor });
 
   function saved(record: Vacancy) {
     setEditor(undefined);
     setSelected(record);
-    setRefresh((current) => current + 1);
+    refresh();
   }
 
   return (
@@ -772,13 +760,38 @@ export default function Vacancies({
               />
               Архив
             </label>
+            <label>
+              <span className="visually-hidden">Порядок вакансий</span>
+              <select
+                value={sort}
+                onChange={(event) => {
+                  setSort(event.target.value);
+                  setCursor(undefined);
+                }}
+              >
+                <option value="created_desc">Сначала новые</option>
+                <option value="created_asc">Сначала ранние</option>
+                <option value="title_asc">По названию</option>
+              </select>
+            </label>
           </form>
-          {problem && (
+          <ListActions
+            key={JSON.stringify(listQuery)}
+            kind="vacancies"
+            query={listQuery}
+            list={page}
+            archived={archive}
+            onChange={() => {
+              setSelected(undefined);
+              refresh();
+            }}
+          />
+          {(problem || listError) && (
             <p role="alert" className="problem">
-              {problem}
+              {problem || listError}
             </p>
           )}
-          {!page && !problem && (
+          {!page && !problem && !listError && (
             <p className="empty-state">Загружаем вакансии…</p>
           )}
           {page?.items.length === 0 && (

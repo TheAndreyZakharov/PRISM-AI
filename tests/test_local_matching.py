@@ -113,6 +113,8 @@ def test_matching_is_scoped_to_current_requirements_and_preserves_saved_results(
                 await register(people[1], first_role),
             )
             route = f"applications/{main}/match"
+            found = await send("GET", "applications?q=ИНЖЕНЕР%20ВК")
+            assert {row["id"] for row in found["items"]} == {main, peer}
 
             async def evidence(
                 key, status, *, periods=None, previous=None, response=201

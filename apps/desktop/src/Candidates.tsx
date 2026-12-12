@@ -5,6 +5,7 @@ import CandidateNotes from "./CandidateNotes";
 import CandidateDocuments from "./CandidateDocuments";
 import EntityPicker from "./EntityPicker";
 import { useJob } from "./Imports";
+import ListActions from "./ListActions";
 import { RecordExport } from "./Settings";
 import Tasks from "./Tasks";
 import {
@@ -468,11 +469,14 @@ export default function Candidates({ initialId }: { initialId?: string }) {
   );
   const [archived, setArchived] = useState(false);
   const [cursor, setCursor] = useState<string>();
-  const list = useResource<Page<Candidate>>("/v1/candidates", {
+  const listQuery = {
     ...filters,
     q: search || undefined,
     source: source || undefined,
     archived: archived ? "only" : "exclude",
+  };
+  const list = useResource<Page<Candidate>>("/v1/candidates", {
+    ...listQuery,
     cursor,
   });
   function saved(record: Candidate) {
@@ -582,6 +586,14 @@ export default function Candidates({ initialId }: { initialId?: string }) {
               </div>
             </details>
           </form>
+          <ListActions
+            key={JSON.stringify(listQuery)}
+            kind="candidates"
+            query={listQuery}
+            list={list.data}
+            archived={archived}
+            onChange={list.refresh}
+          />
           {list.error && (
             <p role="alert" className="problem">
               {list.error}
