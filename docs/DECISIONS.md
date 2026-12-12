@@ -467,3 +467,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Trial, seed and checkpoint results are stored with their input and artifact hashes. D3 diagnostics preserve the development fold restriction. Comparison of the final synthetic test remains inside the later fixed model evaluation.
 - Verification plan — Resume all four classical offer studies, verify the five refits, resume neural checkpoints and reproduce vacancy, ranking, temporal, matching and survival diagnostics from the local manifests.
 - Evidence — [D3 development checks](../reports/models/training/v1/development_checks.md).
+
+### 043 — Publish model diagnostics from verified selection predictions
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.2 and 7.5, generate aggregate per-run diagnostics and comparisons
+- Decision — Generate model diagnostics from the hash-verified selection predictions, using aggregate bins for continuous outcomes. Keep the masked observed-outcome evaluation distinct from the potential-outcome metrics and generate paired stage comparisons on common applications.
+- Rationale — A single report run can reproduce the plots, role metrics, seed comparisons and ranking curves from the fitted artifacts. Explicit support counts capture the effect of missing outcome labels and the measured stages. The input restriction preserves the final holdout for the fixed model evaluation. Comparing the saved weighted score to an independent recomputation within four units of machine epsilon accounts for float32 rounding.
+- Consequences — Incomplete comparison reports are available in the project-local scratch directory with pending counts. The report index links only to a complete comparison. Individual model inputs and predictions remain in the local experiment directories.
+- Verification plan — Recompute the selection rank scores against the shared NDCG implementation, render checked model outputs and confirm that the final report rejects an incomplete roster.

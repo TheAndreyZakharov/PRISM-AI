@@ -503,3 +503,16 @@
 - Repository verification — All 79 tests, lint, formatting, contract checks, desktop build, Rust checks and the secret scan passed. Full log is in `.local/logs/d1-check.log`.
 - Follow-up — Freeze the baseline and selection protocol and run the model artifact smoke test on D2.
 - Related entries — [038](./DECISIONS.md#038--use-a-common-stage-snapshot-and-train-only-transformations)
+
+### R046 — Development text cache and comparison reports verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.2 and 7.5, verify text inputs and render model diagnostics
+- Kind — Intermediate
+- Action — Verified the 768-dimensional E5 cache against all ten frozen stage matrices. Ran the report generator on the complete baseline and vacancy outputs, two completed classical studies and one completed multihead fit. Checked the complete-report guard on that same roster, and verified the report index insertion against a local fixture.
+- Outcome — All 27 shards passed verification. The cache contains 52,677 unique resume vectors and 432 vacancy vectors. The report rendered 95 comparison rows and 85 SVG charts. All 146 listed output hashes matched. The complete-report command rejected the incomplete roster before creating report files.
+- Metric checks — NDCG at 1, 3, 5 and 10 matched the shared implementation on the offer forecast and its tied-score control to within 1e-12. Across seven completed multihead fits the independent Q recomputation had maximum absolute difference 1.1920929e-7, within the recorded float32 tolerance. Paired plots matched the direction of the known 0.05 bootstrap fixture at all four transitions.
+- Repository verification — All 82 tests, Python and frontend checks, the desktop build, Rust checks and secret scans passed. The report check log is `.local/logs/d3-development-report-check.log`.
+- Evidence — [Verified cache manifest](../reports/models/training/v1/e5-development-cache.json), [report procedure](../reports/models/training/v1/development_checks.md), `.local/d3/reports/selection-verification-02/manifest.json` and `.local/logs/d3-incomplete-report-guard.log`.
+- Follow-up — Complete the running classical and neural schedules, then publish the full development comparison before selecting and calibrating the release weights.
+- Related entries — [043](./DECISIONS.md#043--publish-model-diagnostics-from-verified-selection-predictions)
