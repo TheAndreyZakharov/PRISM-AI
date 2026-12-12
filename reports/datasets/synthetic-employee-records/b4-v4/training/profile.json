@@ -1,0 +1,2222 @@
+{
+  "rows": 2100,
+  "duplicate_rows": 0,
+  "fields": [
+    {
+      "field": "Employee ID",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2100,
+      "constant": false,
+      "duplicate_nonempty": 0
+    },
+    {
+      "field": "Training Date",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "date",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 364,
+      "constant": false,
+      "duplicate_nonempty": 1736,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "Training Program Name",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 2095,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "Training Type",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 2098,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "Training Outcome",
+      "role": "target",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 4,
+      "constant": false,
+      "duplicate_nonempty": 2096,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "Location",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 1949,
+      "constant": false,
+      "duplicate_nonempty": 151
+    },
+    {
+      "field": "Trainer",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2068,
+      "constant": false,
+      "duplicate_nonempty": 32
+    },
+    {
+      "field": "Training Duration(Days)",
+      "role": "post_hire",
+      "canonical": "training_duration_days",
+      "kind": "number",
+      "unit": "days",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 2095,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "Training Cost",
+      "role": "cost/time",
+      "canonical": "source_training_cost",
+      "kind": "number",
+      "unit": "training_currency_unconfirmed",
+      "missing": 0,
+      "distinct": 2081,
+      "constant": false,
+      "duplicate_nonempty": 19,
+      "invalid_nonempty": 0
+    }
+  ],
+  "numeric": {
+    "Training Duration(Days)": {
+      "count": 2100,
+      "mean": 2.9647619047619047,
+      "std": 1.4285245574107148,
+      "min": 1.0,
+      "percentiles": {
+        "1": 1.0,
+        "5": 1.0,
+        "25": 2.0,
+        "50": 3.0,
+        "75": 4.0,
+        "95": 5.0,
+        "99": 5.0,
+        "100": 5.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 1.0,
+      "whisker_high": 5.0,
+      "median_interval_95": [
+        3.0,
+        3.0
+      ]
+    },
+    "Training Cost": {
+      "count": 2100,
+      "mean": 557.3685047619047,
+      "std": 264.41733604385024,
+      "min": 100.04,
+      "percentiles": {
+        "1": 106.536,
+        "5": 141.8485,
+        "25": 321.52,
+        "50": 573.01,
+        "75": 787.97,
+        "95": 957.9195,
+        "99": 993.7626999999999,
+        "100": 999.96
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 100.04,
+      "whisker_high": 999.96,
+      "median_interval_95": [
+        549.19,
+        587.63
+      ]
+    }
+  },
+  "histograms": {
+    "Training Duration(Days)": [
+      {
+        "left": 1.0,
+        "right": 1.2,
+        "count": 445,
+        "density": 0.49665717867780407
+      },
+      {
+        "left": 1.2,
+        "right": 1.4,
+        "count": 0,
+        "density": 0.3493644080727004
+      },
+      {
+        "left": 1.4,
+        "right": 1.6,
+        "count": 0,
+        "density": 0.19964079496429124
+      },
+      {
+        "left": 1.6,
+        "right": 1.8,
+        "count": 0,
+        "density": 0.16384459677744115
+      },
+      {
+        "left": 1.8,
+        "right": 2.0,
+        "count": 0,
+        "density": 0.2220462158015398
+      },
+      {
+        "left": 2.0,
+        "right": 2.2,
+        "count": 423,
+        "density": 0.26281826611211717
+      },
+      {
+        "left": 2.2,
+        "right": 2.4000000000000004,
+        "count": 0,
+        "density": 0.21993958490959334
+      },
+      {
+        "left": 2.4000000000000004,
+        "right": 2.6,
+        "count": 0,
+        "density": 0.15140498151261886
+      },
+      {
+        "left": 2.6,
+        "right": 2.8,
+        "count": 0,
+        "density": 0.15002426247548273
+      },
+      {
+        "left": 2.8,
+        "right": 3.0,
+        "count": 0,
+        "density": 0.2161093047306227
+      },
+      {
+        "left": 3.0,
+        "right": 3.2,
+        "count": 415,
+        "density": 0.25761856007862416
+      },
+      {
+        "left": 3.2,
+        "right": 3.4000000000000004,
+        "count": 0,
+        "density": 0.21551244102094785
+      },
+      {
+        "left": 3.4000000000000004,
+        "right": 3.6,
+        "count": 0,
+        "density": 0.14740471003171987
+      },
+      {
+        "left": 3.6,
+        "right": 3.8000000000000003,
+        "count": 0,
+        "density": 0.14409239269500035
+      },
+      {
+        "left": 3.8000000000000003,
+        "right": 4.0,
+        "count": 0,
+        "density": 0.20736902995261985
+      },
+      {
+        "left": 4.0,
+        "right": 4.2,
+        "count": 395,
+        "density": 0.254530889048318
+      },
+      {
+        "left": 4.2,
+        "right": 4.4,
+        "count": 0,
+        "density": 0.24560733876603105
+      },
+      {
+        "left": 4.4,
+        "right": 4.6,
+        "count": 0,
+        "density": 0.25692112730403516
+      },
+      {
+        "left": 4.6,
+        "right": 4.800000000000001,
+        "count": 0,
+        "density": 0.3597088803273645
+      },
+      {
+        "left": 4.800000000000001,
+        "right": 5.0,
+        "count": 422,
+        "density": 0.4793850367411274
+      }
+    ],
+    "Training Cost": [
+      {
+        "left": 100.04,
+        "right": 145.036,
+        "count": 121,
+        "density": 0.0011754785010930349
+      },
+      {
+        "left": 145.036,
+        "right": 190.032,
+        "count": 97,
+        "density": 0.0011350586369064967
+      },
+      {
+        "left": 190.032,
+        "right": 235.02800000000002,
+        "count": 105,
+        "density": 0.0011040561655579417
+      },
+      {
+        "left": 235.02800000000002,
+        "right": 280.024,
+        "count": 102,
+        "density": 0.001092857774472498
+      },
+      {
+        "left": 280.024,
+        "right": 325.02000000000004,
+        "count": 109,
+        "density": 0.0010738161233892639
+      },
+      {
+        "left": 325.02000000000004,
+        "right": 370.016,
+        "count": 93,
+        "density": 0.0010397122768161778
+      },
+      {
+        "left": 370.016,
+        "right": 415.01200000000006,
+        "count": 94,
+        "density": 0.0010142482845217466
+      },
+      {
+        "left": 415.01200000000006,
+        "right": 460.00800000000004,
+        "count": 95,
+        "density": 0.0010094040752141923
+      },
+      {
+        "left": 460.00800000000004,
+        "right": 505.004,
+        "count": 97,
+        "density": 0.0010160734814652825
+      },
+      {
+        "left": 505.004,
+        "right": 550.0,
+        "count": 94,
+        "density": 0.0010308163277831844
+      },
+      {
+        "left": 550.0,
+        "right": 594.996,
+        "count": 101,
+        "density": 0.0010560536770662236
+      },
+      {
+        "left": 594.996,
+        "right": 639.992,
+        "count": 102,
+        "density": 0.0010871539121972767
+      },
+      {
+        "left": 639.992,
+        "right": 684.9879999999999,
+        "count": 107,
+        "density": 0.0011213510041733917
+      },
+      {
+        "left": 684.9879999999999,
+        "right": 729.984,
+        "count": 105,
+        "density": 0.001164540847082253
+      },
+      {
+        "left": 729.984,
+        "right": 774.98,
+        "count": 119,
+        "density": 0.0012107391153134775
+      },
+      {
+        "left": 774.98,
+        "right": 819.976,
+        "count": 121,
+        "density": 0.0012282266550780088
+      },
+      {
+        "left": 819.976,
+        "right": 864.972,
+        "count": 120,
+        "density": 0.0011980260459522963
+      },
+      {
+        "left": 864.972,
+        "right": 909.968,
+        "count": 97,
+        "density": 0.0011549707419873728
+      },
+      {
+        "left": 909.968,
+        "right": 954.964,
+        "count": 107,
+        "density": 0.001147301886097076
+      },
+      {
+        "left": 954.964,
+        "right": 999.96,
+        "count": 114,
+        "density": 0.0011643121742956016
+      }
+    ]
+  },
+  "categories": {
+    "Training Program Name": [
+      {
+        "level": "Communication Skills",
+        "count": 465,
+        "n": 2100,
+        "share": 0.22142857142857142,
+        "interval": [
+          0.20418772529898033,
+          0.23968671918703993
+        ]
+      },
+      {
+        "level": "Project Management",
+        "count": 427,
+        "n": 2100,
+        "share": 0.20333333333333334,
+        "interval": [
+          0.18666824832819837,
+          0.22108180109879413
+        ]
+      },
+      {
+        "level": "Leadership Development",
+        "count": 409,
+        "n": 2100,
+        "share": 0.19476190476190477,
+        "interval": [
+          0.17838791306360227,
+          0.212250580809114
+        ]
+      },
+      {
+        "level": "Technical Skills",
+        "count": 403,
+        "n": 2100,
+        "share": 0.1919047619047619,
+        "interval": [
+          0.17563056980338757,
+          0.20930407221790323
+        ]
+      },
+      {
+        "level": "Customer Service",
+        "count": 396,
+        "n": 2100,
+        "share": 0.18857142857142858,
+        "interval": [
+          0.17241546964472074,
+          0.20586467854990706
+        ]
+      }
+    ],
+    "Training Type": [
+      {
+        "level": "Internal",
+        "count": 1050,
+        "n": 2100,
+        "share": 0.5,
+        "interval": [
+          0.4786345723156004,
+          0.5213654276843995
+        ]
+      },
+      {
+        "level": "External",
+        "count": 1050,
+        "n": 2100,
+        "share": 0.5,
+        "interval": [
+          0.4786345723156004,
+          0.5213654276843995
+        ]
+      }
+    ],
+    "Training Outcome": [
+      {
+        "level": "Incomplete",
+        "count": 543,
+        "n": 2100,
+        "share": 0.25857142857142856,
+        "interval": [
+          0.24029738005527504,
+          0.2777271384992758
+        ]
+      },
+      {
+        "level": "Passed",
+        "count": 532,
+        "n": 2100,
+        "share": 0.25333333333333335,
+        "interval": [
+          0.23519376061453404,
+          0.27237369621240365
+        ]
+      },
+      {
+        "level": "Completed",
+        "count": 525,
+        "n": 2100,
+        "share": 0.25,
+        "interval": [
+          0.23194784836684118,
+          0.2689651146334335
+        ]
+      },
+      {
+        "level": "Failed",
+        "count": 500,
+        "n": 2100,
+        "share": 0.23809523809523808,
+        "interval": [
+          0.2203673469908441,
+          0.25677956662849116
+        ]
+      }
+    ]
+  },
+  "temporal": {
+    "Training Date": {
+      "2022-08": 136,
+      "2022-09": 176,
+      "2022-10": 190,
+      "2022-11": 169,
+      "2022-12": 187,
+      "2023-01": 167,
+      "2023-02": 172,
+      "2023-03": 198,
+      "2023-04": 176,
+      "2023-05": 198,
+      "2023-06": 144,
+      "2023-07": 166,
+      "2023-08": 21
+    }
+  },
+  "durations": {},
+  "associations": [
+    {
+      "left": "Training Duration(Days)",
+      "right": "Training Cost",
+      "metric": "pearson",
+      "n": 2100,
+      "value": -0.023389835987037328
+    },
+    {
+      "left": "Training Duration(Days)",
+      "right": "Training Cost",
+      "metric": "spearman",
+      "n": 2100,
+      "value": -0.02333479124638217
+    },
+    {
+      "left": "Training Program Name",
+      "right": "Training Type",
+      "metric": "cramers_v",
+      "n": 2100,
+      "value": 0.050841446349761656
+    },
+    {
+      "left": "Training Program Name",
+      "right": "Training Outcome",
+      "metric": "cramers_v",
+      "n": 2100,
+      "value": 0.05333517953788463
+    },
+    {
+      "left": "Training Type",
+      "right": "Training Outcome",
+      "metric": "cramers_v",
+      "n": 2100,
+      "value": 0.04566456665222723
+    },
+    {
+      "left": "Training Duration(Days)",
+      "right": "Training Program Name",
+      "metric": "binned_mutual_information_nats",
+      "n": 2100,
+      "value": 0.0011588206857580802
+    },
+    {
+      "left": "Training Duration(Days)",
+      "right": "Training Type",
+      "metric": "binned_mutual_information_nats",
+      "n": 2100,
+      "value": 0.0009524824618048766
+    },
+    {
+      "left": "Training Duration(Days)",
+      "right": "Training Outcome",
+      "metric": "binned_mutual_information_nats",
+      "n": 2100,
+      "value": 0.0006703523980789439
+    },
+    {
+      "left": "Training Cost",
+      "right": "Training Program Name",
+      "metric": "binned_mutual_information_nats",
+      "n": 2100,
+      "value": 0.008075251025023815
+    },
+    {
+      "left": "Training Cost",
+      "right": "Training Type",
+      "metric": "binned_mutual_information_nats",
+      "n": 2100,
+      "value": 0.0016002818596786983
+    },
+    {
+      "left": "Training Cost",
+      "right": "Training Outcome",
+      "metric": "binned_mutual_information_nats",
+      "n": 2100,
+      "value": 0.004395012464958506
+    }
+  ],
+  "conditional": [
+    {
+      "field": "Training Duration(Days)",
+      "target": "Training Outcome",
+      "group": "Completed",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 525,
+        "mean": 2.9752380952380952,
+        "std": 1.4400740115880595,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 115,
+          "density": 0.41339112323520744
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.34908825886291767
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.26832270407812575
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.21869864491505817
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.20668241208205013
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 98,
+          "density": 0.20516221150305508
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.19352203425823664
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.17995479092642783
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.1828660480570269
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.20069602354534052
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 104,
+          "density": 0.21133417523274425
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.2015541496365694
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.18535261069101402
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.18604428037456608
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20785893146323955
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 101,
+          "density": 0.23671513362103516
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.2666249023142645
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.30882270366251113
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.36600717044219566
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 107,
+          "density": 0.411301691098415
+        }
+      ]
+    },
+    {
+      "field": "Training Duration(Days)",
+      "target": "Training Outcome",
+      "group": "Failed",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 500,
+        "mean": 2.952,
+        "std": 1.4232875658102195,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 109,
+          "density": 0.41213958314469595
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.34788688614347424
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.26749021737273154
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.21869503025539794
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.20773462612352533
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 94,
+          "density": 0.20719801777835342
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.19670215549343578
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.1852366780899143
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.19155877919765887
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.21290677527796323
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 106,
+          "density": 0.2249025022456978
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.2130007434551265
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.19210568401802117
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.1876795873258657
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20542347845699999
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 94,
+          "density": 0.23124316838662293
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.2582168986588622
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.29684163010190584
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3501849987876031
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 97,
+          "density": 0.39285255968614347
+        }
+      ]
+    },
+    {
+      "field": "Training Duration(Days)",
+      "target": "Training Outcome",
+      "group": "Incomplete",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 543,
+        "mean": 2.9005524861878453,
+        "std": 1.421130620429135,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 119,
+          "density": 0.42134599328001365
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.3551489655669433
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.2759445814037
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.23486760572511442
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.23427222463420366
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 119,
+          "density": 0.23816071678583606
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.22109134884592893
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.1952214571874138
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.18687787539953468
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.19845680224569473
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 103,
+          "density": 0.20624603123371632
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.19434185026886533
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.17655265221962962
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.17720679977335305
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.19963815380321728
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 101,
+          "density": 0.2269224130752313
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.25155203711780133
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.2867001073151683
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.33836009204923584
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 101,
+          "density": 0.3810922920693984
+        }
+      ]
+    },
+    {
+      "field": "Training Duration(Days)",
+      "target": "Training Outcome",
+      "group": "Passed",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 532,
+        "mean": 3.031954887218045,
+        "std": 1.430404817338025,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 102,
+          "density": 0.36710790172918506
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.3129454165814667
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.24923925414237658
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.21855242367533584
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.22174589749047044
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 112,
+          "density": 0.22710979864532002
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.21304077797217116
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.19143803207223367
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.1861948191604114
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.19881124371892966
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 102,
+          "density": 0.2068825991084849
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.19574210022659888
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.17877073439996527
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.1794680268520675
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20224224802936971
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 99,
+          "density": 0.233371970197117
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.2681832208418673
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.31932050892004005
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3880050890463988
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 117,
+          "density": 0.4418279371901902
+        }
+      ]
+    },
+    {
+      "field": "Training Cost",
+      "target": "Training Outcome",
+      "group": "Completed",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 525,
+        "mean": 566.5688,
+        "std": 270.0035587641633,
+        "min": 102.16,
+        "percentiles": {
+          "1": 107.5496,
+          "5": 135.34200000000004,
+          "25": 320.01,
+          "50": 586.5,
+          "75": 815.52,
+          "95": 950.4200000000001,
+          "99": 992.9952,
+          "100": 999.96
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 102.16,
+        "whisker_high": 999.96,
+        "median_interval_95": [
+          539.06,
+          615.32
+        ]
+      },
+      "bins": [
+        {
+          "left": 102.16,
+          "right": 147.05,
+          "count": 33,
+          "density": 0.0011873971947374547
+        },
+        {
+          "left": 147.05,
+          "right": 191.94,
+          "count": 22,
+          "density": 0.0011589772791900748
+        },
+        {
+          "left": 191.94,
+          "right": 236.83,
+          "count": 28,
+          "density": 0.0011229876106130167
+        },
+        {
+          "left": 236.83,
+          "right": 281.72,
+          "count": 24,
+          "density": 0.0010915473986424873
+        },
+        {
+          "left": 281.72,
+          "right": 326.61,
+          "count": 29,
+          "density": 0.0010595113384289092
+        },
+        {
+          "left": 326.61,
+          "right": 371.5,
+          "count": 21,
+          "density": 0.0010227680062552696
+        },
+        {
+          "left": 371.5,
+          "right": 416.39,
+          "count": 24,
+          "density": 0.000987455060999533
+        },
+        {
+          "left": 416.39,
+          "right": 461.28,
+          "count": 22,
+          "density": 0.0009620174117472062
+        },
+        {
+          "left": 461.28,
+          "right": 506.16999999999996,
+          "count": 22,
+          "density": 0.0009515413652764785
+        },
+        {
+          "left": 506.16999999999996,
+          "right": 551.06,
+          "count": 21,
+          "density": 0.0009575859518673432
+        },
+        {
+          "left": 551.06,
+          "right": 595.95,
+          "count": 23,
+          "density": 0.0009765087902456581
+        },
+        {
+          "left": 595.95,
+          "right": 640.84,
+          "count": 26,
+          "density": 0.0010028536249976534
+        },
+        {
+          "left": 640.84,
+          "right": 685.73,
+          "count": 21,
+          "density": 0.001038361523997364
+        },
+        {
+          "left": 685.73,
+          "right": 730.62,
+          "count": 25,
+          "density": 0.0010906452282816404
+        },
+        {
+          "left": 730.62,
+          "right": 775.51,
+          "count": 29,
+          "density": 0.0011617446495466124
+        },
+        {
+          "left": 775.51,
+          "right": 820.4,
+          "count": 26,
+          "density": 0.0012422272895068747
+        },
+        {
+          "left": 820.4,
+          "right": 865.29,
+          "count": 34,
+          "density": 0.0013102302690024118
+        },
+        {
+          "left": 865.29,
+          "right": 910.18,
+          "count": 35,
+          "density": 0.001338661895288009
+        },
+        {
+          "left": 910.18,
+          "right": 955.0699999999999,
+          "count": 35,
+          "density": 0.0013215620751844208
+        },
+        {
+          "left": 955.0699999999999,
+          "right": 999.96,
+          "count": 25,
+          "density": 0.0012920923560846575
+        }
+      ]
+    },
+    {
+      "field": "Training Cost",
+      "target": "Training Outcome",
+      "group": "Failed",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 500,
+        "mean": 552.88352,
+        "std": 262.2162544034147,
+        "min": 100.04,
+        "percentiles": {
+          "1": 105.6034,
+          "5": 144.233,
+          "25": 315.0425,
+          "50": 568.3599999999999,
+          "75": 783.1400000000001,
+          "95": 953.7934999999999,
+          "99": 989.3128999999999,
+          "100": 998.32
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 100.04,
+        "whisker_high": 998.32,
+        "median_interval_95": [
+          516.89,
+          602.26
+        ]
+      },
+      "bins": [
+        {
+          "left": 100.04,
+          "right": 144.954,
+          "count": 26,
+          "density": 0.0011296536953546502
+        },
+        {
+          "left": 144.954,
+          "right": 189.868,
+          "count": 23,
+          "density": 0.0011379312168260571
+        },
+        {
+          "left": 189.868,
+          "right": 234.78200000000004,
+          "count": 27,
+          "density": 0.001141463580938325
+        },
+        {
+          "left": 234.78200000000004,
+          "right": 279.696,
+          "count": 29,
+          "density": 0.0011194729131911941
+        },
+        {
+          "left": 279.696,
+          "right": 324.61,
+          "count": 26,
+          "density": 0.0010701162534807749
+        },
+        {
+          "left": 324.61,
+          "right": 369.52400000000006,
+          "count": 15,
+          "density": 0.0010237122909513635
+        },
+        {
+          "left": 369.52400000000006,
+          "right": 414.43800000000005,
+          "count": 24,
+          "density": 0.001008579984069479
+        },
+        {
+          "left": 414.43800000000005,
+          "right": 459.35200000000003,
+          "count": 25,
+          "density": 0.0010204868620344878
+        },
+        {
+          "left": 459.35200000000003,
+          "right": 504.266,
+          "count": 22,
+          "density": 0.001043029340897293
+        },
+        {
+          "left": 504.266,
+          "right": 549.18,
+          "count": 22,
+          "density": 0.0010731440810281636
+        },
+        {
+          "left": 549.18,
+          "right": 594.094,
+          "count": 28,
+          "density": 0.0011125496260964158
+        },
+        {
+          "left": 594.094,
+          "right": 639.008,
+          "count": 22,
+          "density": 0.0011544645275585084
+        },
+        {
+          "left": 639.008,
+          "right": 683.922,
+          "count": 32,
+          "density": 0.001186665436141548
+        },
+        {
+          "left": 683.922,
+          "right": 728.836,
+          "count": 25,
+          "density": 0.001200454881923748
+        },
+        {
+          "left": 728.836,
+          "right": 773.75,
+          "count": 27,
+          "density": 0.0011933409512663493
+        },
+        {
+          "left": 773.75,
+          "right": 818.664,
+          "count": 29,
+          "density": 0.001166329396972408
+        },
+        {
+          "left": 818.664,
+          "right": 863.578,
+          "count": 26,
+          "density": 0.0011303872438814574
+        },
+        {
+          "left": 863.578,
+          "right": 908.492,
+          "count": 18,
+          "density": 0.0011091037834265556
+        },
+        {
+          "left": 908.492,
+          "right": 953.406,
+          "count": 28,
+          "density": 0.001114521139274167
+        },
+        {
+          "left": 953.406,
+          "right": 998.32,
+          "count": 26,
+          "density": 0.0011293654713580247
+        }
+      ]
+    },
+    {
+      "field": "Training Cost",
+      "target": "Training Outcome",
+      "group": "Incomplete",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 543,
+        "mean": 559.6499815837938,
+        "std": 261.9567862741714,
+        "min": 100.17,
+        "percentiles": {
+          "1": 110.1722,
+          "5": 152.699,
+          "25": 331.95500000000004,
+          "50": 573.33,
+          "75": 775.5550000000001,
+          "95": 962.407,
+          "99": 993.4396,
+          "100": 998.74
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 100.17,
+        "whisker_high": 998.74,
+        "median_interval_95": [
+          533.5,
+          610.06
+        ]
+      },
+      "bins": [
+        {
+          "left": 100.17,
+          "right": 145.0985,
+          "count": 24,
+          "density": 0.0011021646205172661
+        },
+        {
+          "left": 145.0985,
+          "right": 190.027,
+          "count": 35,
+          "density": 0.0010832607256176182
+        },
+        {
+          "left": 190.027,
+          "right": 234.95550000000003,
+          "count": 21,
+          "density": 0.0010589951270682768
+        },
+        {
+          "left": 234.95550000000003,
+          "right": 279.884,
+          "count": 21,
+          "density": 0.0010578678685562598
+        },
+        {
+          "left": 279.884,
+          "right": 324.8125,
+          "count": 26,
+          "density": 0.0010829013630918843
+        },
+        {
+          "left": 324.8125,
+          "right": 369.74100000000004,
+          "count": 37,
+          "density": 0.0010936292929379717
+        },
+        {
+          "left": 369.74100000000004,
+          "right": 414.6695,
+          "count": 23,
+          "density": 0.0010645999444038757
+        },
+        {
+          "left": 414.6695,
+          "right": 459.598,
+          "count": 22,
+          "density": 0.0010270227303326104
+        },
+        {
+          "left": 459.598,
+          "right": 504.5265,
+          "count": 20,
+          "density": 0.00102118890181661
+        },
+        {
+          "left": 504.5265,
+          "right": 549.4549999999999,
+          "count": 32,
+          "density": 0.0010432036779640746
+        },
+        {
+          "left": 549.4549999999999,
+          "right": 594.3835,
+          "count": 25,
+          "density": 0.001069394083234424
+        },
+        {
+          "left": 594.3835,
+          "right": 639.312,
+          "count": 24,
+          "density": 0.001102119533105592
+        },
+        {
+          "left": 639.312,
+          "right": 684.2405,
+          "count": 26,
+          "density": 0.0011550495090893117
+        },
+        {
+          "left": 684.2405,
+          "right": 729.169,
+          "count": 32,
+          "density": 0.001211791163031485
+        },
+        {
+          "left": 729.169,
+          "right": 774.0975,
+          "count": 37,
+          "density": 0.00123460834332726
+        },
+        {
+          "left": 774.0975,
+          "right": 819.026,
+          "count": 25,
+          "density": 0.0012102878757599027
+        },
+        {
+          "left": 819.026,
+          "right": 863.9544999999999,
+          "count": 32,
+          "density": 0.0011654457230547706
+        },
+        {
+          "left": 863.9544999999999,
+          "right": 908.8829999999999,
+          "count": 23,
+          "density": 0.001140416869437004
+        },
+        {
+          "left": 908.8829999999999,
+          "right": 953.8114999999999,
+          "count": 24,
+          "density": 0.0011535075488616465
+        },
+        {
+          "left": 953.8114999999999,
+          "right": 998.74,
+          "count": 34,
+          "density": 0.001180132153779525
+        }
+      ]
+    },
+    {
+      "field": "Training Cost",
+      "target": "Training Outcome",
+      "group": "Passed",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 532,
+        "mean": 550.1758270676693,
+        "std": 263.8503763315018,
+        "min": 100.45,
+        "percentiles": {
+          "1": 105.875,
+          "5": 136.43349999999998,
+          "25": 316.87,
+          "50": 567.71,
+          "75": 783.905,
+          "95": 957.723,
+          "99": 996.8354999999999,
+          "100": 999.79
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 100.45,
+        "whisker_high": 999.79,
+        "median_interval_95": [
+          515.31,
+          600.64
+        ]
+      },
+      "bins": [
+        {
+          "left": 100.45,
+          "right": 145.417,
+          "count": 39,
+          "density": 0.001249314436806667
+        },
+        {
+          "left": 145.417,
+          "right": 190.38400000000001,
+          "count": 20,
+          "density": 0.001193106477773578
+        },
+        {
+          "left": 190.38400000000001,
+          "right": 235.351,
+          "count": 26,
+          "density": 0.0011286293946703395
+        },
+        {
+          "left": 235.351,
+          "right": 280.318,
+          "count": 27,
+          "density": 0.0010827067194733454
+        },
+        {
+          "left": 280.318,
+          "right": 325.28499999999997,
+          "count": 29,
+          "density": 0.0010477760308535158
+        },
+        {
+          "left": 325.28499999999997,
+          "right": 370.252,
+          "count": 18,
+          "density": 0.0010257743064826916
+        },
+        {
+          "left": 370.252,
+          "right": 415.219,
+          "count": 24,
+          "density": 0.0010309872772390552
+        },
+        {
+          "left": 415.219,
+          "right": 460.186,
+          "count": 26,
+          "density": 0.0010546738167638518
+        },
+        {
+          "left": 460.186,
+          "right": 505.15299999999996,
+          "count": 31,
+          "density": 0.0010696756071070562
+        },
+        {
+          "left": 505.15299999999996,
+          "right": 550.12,
+          "count": 22,
+          "density": 0.0010702293500525401
+        },
+        {
+          "left": 550.12,
+          "right": 595.087,
+          "count": 22,
+          "density": 0.0010745162011381695
+        },
+        {
+          "left": 595.087,
+          "right": 640.0540000000001,
+          "count": 31,
+          "density": 0.0010913819495027366
+        },
+        {
+          "left": 640.0540000000001,
+          "right": 685.0210000000001,
+          "count": 26,
+          "density": 0.0011184065069939381
+        },
+        {
+          "left": 685.0210000000001,
+          "right": 729.988,
+          "count": 23,
+          "density": 0.001160079436084739
+        },
+        {
+          "left": 729.988,
+          "right": 774.955,
+          "count": 28,
+          "density": 0.0012068485490928775
+        },
+        {
+          "left": 774.955,
+          "right": 819.922,
+          "count": 41,
+          "density": 0.0012176296622359597
+        },
+        {
+          "left": 819.922,
+          "right": 864.889,
+          "count": 27,
+          "density": 0.0011697679566685707
+        },
+        {
+          "left": 864.889,
+          "right": 909.856,
+          "count": 21,
+          "density": 0.001103131591370626
+        },
+        {
+          "left": 909.856,
+          "right": 954.823,
+          "count": 21,
+          "density": 0.0010711888640345018
+        },
+        {
+          "left": 954.823,
+          "right": 999.79,
+          "count": 30,
+          "density": 0.0010727063435612629
+        }
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Communication Skills",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 126,
+      "n": 465,
+      "rate": 0.2709677419354839,
+      "interval": [
+        0.23256898321582803,
+        0.3131196584504358
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Communication Skills",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 96,
+      "n": 465,
+      "rate": 0.2064516129032258,
+      "interval": [
+        0.17214001246099941,
+        0.24557359868871903
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Communication Skills",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 126,
+      "n": 465,
+      "rate": 0.2709677419354839,
+      "interval": [
+        0.23256898321582803,
+        0.3131196584504358
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Communication Skills",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 117,
+      "n": 465,
+      "rate": 0.25161290322580643,
+      "interval": [
+        0.21431599249508826,
+        0.29298014001621187
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Customer Service",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 110,
+      "n": 396,
+      "rate": 0.2777777777777778,
+      "interval": [
+        0.23595847664323638,
+        0.32386705891002937
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Customer Service",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 100,
+      "n": 396,
+      "rate": 0.25252525252525254,
+      "interval": [
+        0.212251710087568,
+        0.29755399996038706
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Customer Service",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 88,
+      "n": 396,
+      "rate": 0.2222222222222222,
+      "interval": [
+        0.18405384502443242,
+        0.26572807441714963
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Customer Service",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 98,
+      "n": 396,
+      "rate": 0.2474747474747475,
+      "interval": [
+        0.207532346380756,
+        0.2922693985661369
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Leadership Development",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 105,
+      "n": 409,
+      "rate": 0.2567237163814181,
+      "interval": [
+        0.21678953080766433,
+        0.3011852371130402
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Leadership Development",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 89,
+      "n": 409,
+      "rate": 0.2176039119804401,
+      "interval": [
+        0.18034310498374614,
+        0.26012006782873
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Leadership Development",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 99,
+      "n": 409,
+      "rate": 0.24205378973105135,
+      "interval": [
+        0.20306703828173844,
+        0.28584088147338044
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Leadership Development",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 116,
+      "n": 409,
+      "rate": 0.28361858190709044,
+      "interval": [
+        0.24210476244383428,
+        0.3291592271137772
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Project Management",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 97,
+      "n": 427,
+      "rate": 0.22716627634660422,
+      "interval": [
+        0.1899598199638647,
+        0.26923800041820534
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Project Management",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 116,
+      "n": 427,
+      "rate": 0.2716627634660422,
+      "interval": [
+        0.23164727963757875,
+        0.3157500378495615
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Project Management",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 108,
+      "n": 427,
+      "rate": 0.2529274004683841,
+      "interval": [
+        0.21402547283252896,
+        0.2962352142945818
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Project Management",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 106,
+      "n": 427,
+      "rate": 0.24824355971896955,
+      "interval": [
+        0.20963530814759224,
+        0.29134122138951113
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Technical Skills",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 87,
+      "n": 403,
+      "rate": 0.21588089330024815,
+      "interval": [
+        0.1784945274836387,
+        0.25863265059747614
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Technical Skills",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 99,
+      "n": 403,
+      "rate": 0.2456575682382134,
+      "interval": [
+        0.20616051787911938,
+        0.2899576983070314
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Technical Skills",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 122,
+      "n": 403,
+      "rate": 0.3027295285359802,
+      "interval": [
+        0.25990930277565516,
+        0.34927506977848133
+      ]
+    },
+    {
+      "field": "Training Program Name",
+      "target": "Training Outcome",
+      "group": "Technical Skills",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 95,
+      "n": 403,
+      "rate": 0.23573200992555832,
+      "interval": [
+        0.19690720880475843,
+        0.27954732801304705
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "External",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 242,
+      "n": 1050,
+      "rate": 0.23047619047619047,
+      "interval": [
+        0.2060133046495635,
+        0.256904010604493
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "External",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 257,
+      "n": 1050,
+      "rate": 0.24476190476190476,
+      "interval": [
+        0.21971744542316685,
+        0.2716671499410987
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "External",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 281,
+      "n": 1050,
+      "rate": 0.26761904761904765,
+      "interval": [
+        0.2417234092623379,
+        0.29520883427826206
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "External",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 270,
+      "n": 1050,
+      "rate": 0.2571428571428571,
+      "interval": [
+        0.23162564676083486,
+        0.2844305913656118
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "Internal",
+      "label": "Completed",
+      "type": "label_rate",
+      "count": 283,
+      "n": 1050,
+      "rate": 0.2695238095238095,
+      "interval": [
+        0.24356142784613416,
+        0.2971664530424936
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "Internal",
+      "label": "Failed",
+      "type": "label_rate",
+      "count": 243,
+      "n": 1050,
+      "rate": 0.23142857142857143,
+      "interval": [
+        0.20692566675221827,
+        0.25788946717585215
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "Internal",
+      "label": "Incomplete",
+      "type": "label_rate",
+      "count": 262,
+      "n": 1050,
+      "rate": 0.24952380952380954,
+      "interval": [
+        0.2242941746687621,
+        0.27657951406557313
+      ]
+    },
+    {
+      "field": "Training Type",
+      "target": "Training Outcome",
+      "group": "Internal",
+      "label": "Passed",
+      "type": "label_rate",
+      "count": 262,
+      "n": 1050,
+      "rate": 0.24952380952380954,
+      "interval": [
+        0.2242941746687621,
+        0.27657951406557313
+      ]
+    }
+  ]
+}

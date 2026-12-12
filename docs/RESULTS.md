@@ -250,3 +250,26 @@
 - Evidence — [Verified fold reader](../ml/data_generation/profile_inputs.py), [targeted test](../tests/test_profile_inputs.py), `.local/logs/b4-analysis-dependencies.log`, `.local/logs/b4-input-smoke.log`, `.local/logs/b4-plot-smoke.png`, `.local/logs/b4-report-smoke.html` and `.local/logs/b4-input-check.log`.
 - Follow-up — Implement the field mappings, aggregate diagnostics, model evaluation, charts and executed notebook reports before closing B4.
 - Related entries — [R022](#r022--source-split-release-accepted), [019](./DECISIONS.md#019--read-each-profiling-fold-through-its-frozen-membership)
+
+### R024 — Profile export and notebook check findings
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, § 5.1, run source profiles and prepare publication
+- Kind — Intermediate
+- Action — Ran HRMD and pipeline smoke profiles, profiled the complete acquired inventory, executed the first full notebook set and checked generated files.
+- Outcome — The first histogram run failed on a NumPy scalar multiplied by a list. Array widths corrected the plot. HRMD date warnings led to explicit parsing of workbook dates. Full runs produced 11 source profiles. Generated notebook cells initially failed the formatting check and Plotly's encoded histogram arrays triggered 34 base64 findings. Adjusted generation so checked notebook formatting and plain numeric plot arrays are produced by the normal commands. The evidence check also found numerical roundoff at the endpoint of four Wilson intervals with an observed rate of 1. The corrected interval includes that endpoint.
+- Evidence — `.local/logs/b4-all-first.log`, `.local/logs/b4-all-v2.log`, `.local/logs/b4-notebooks.log`, `.local/logs/b4-check.log`, `.local/logs/b4-secrets.log`, `.local/b4-archive/` and [targeted profile tests](../tests/test_profile_statistics.py).
+- Follow-up — Regenerate the release, run its notebooks and recheck the complete artifact set before publication.
+- Related entries — [020](./DECISIONS.md#020--publish-aggregates-under-an-explicit-field-policy), [022](./DECISIONS.md#022--make-interactive-reports-self-contained-with-readable-plot-data)
+
+### R025 — Source profile release b4-v4 verified
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, §§ 5.1 and 7.1, accept the published report set
+- Kind — Final
+- Action — Generated the complete report set from frozen folds, executed the notebooks from clean project kernels, checked file signatures and release links, and compared diagnostic outputs to the previous complete run.
+- Outcome — Verified 11 source reports and 11 executed notebooks, with 12 train-only table profiles, two reference snapshots, 12 diagnostics, seven additional temporal evaluations, 149 chart sets and 946 aggregate evidence entries with intervals. Each chart has an adjacent data file, 300 dpi PNG and SVG. The inline JavaScript parsed on all standalone pages. All 12 diagnostic result files matched the prior run byte for byte. Held-out balanced accuracy was 0.500 for both screening models and 0.982 for the fair selection Logistic Regression. HRMD CatBoost MAE was about 877 in the source's unconfirmed currency. These metrics describe recorded source labels.
+- Evidence — [Report index](../reports/index.md), [evidence CSV](../reports/source-evidence/b4-v4/source_evidence.csv), [profiling policy](../data/sources/profile_policy.yml), `.local/logs/b4-all-v4.log`, `.local/logs/b4-notebooks-final.log`, `.local/logs/b4-verify-final.log` and `.local/logs/b4-check-final.log`.
+- Repository verification — `scripts/check.sh` passed all 49 tests, the frontend and Rust checks, and the secret scan over the complete report set. The staged whitespace check passed.
+- Follow-up — Build the technical vocabulary and evaluation corpus on B5. Resolve evidence applicability and generator parameter selection on B6.
+- Related entries — [R024](#r024--profile-export-and-notebook-check-findings), [020](./DECISIONS.md#020--publish-aggregates-under-an-explicit-field-policy), [021](./DECISIONS.md#021--compare-source-diagnostics-on-independent-folds), [022](./DECISIONS.md#022--make-interactive-reports-self-contained-with-readable-plot-data)

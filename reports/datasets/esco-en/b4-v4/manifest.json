@@ -1,0 +1,111 @@
+{
+  "source_id": "esco-en",
+  "title": "European Skills, Competences, Qualifications and Occupations",
+  "run_id": "b4-v4",
+  "created_on": "2026-12-12",
+  "purpose": "Normalization vocabulary, mapped manually to Russian local postings.",
+  "restriction": "The project uses the English export. Do not infer regional prevalence or hiring thresholds from a taxonomy.",
+  "source_terms": "Public classification. Capture the terms stated with the selected download.",
+  "artifacts": [
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=heating+ventilation+air+conditioning+engineer&language=en&type=occupation&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/occupation-heating-ventilation-air-conditioning-engineer.json",
+      "sha256": "sha256:9a9ed7ef2d0d6ab9d49033461f7f028914106bba2d4c0d3556f3176730bb6d23",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 582978,
+      "rows": 10
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=plumber&language=en&type=occupation&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/occupation-plumber.json",
+      "sha256": "sha256:62ccb4e1764d12a2dc351c22c71771d19269e63a74e52c2398e85c3cb2160df0",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 123292,
+      "rows": 3
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=purchaser&language=en&type=occupation&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/occupation-purchaser.json",
+      "sha256": "sha256:36b1f599e123f6976241fee0dca8681b6c52eeb31237d31b381991bcaa3cdc1b",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 411012,
+      "rows": 10
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=technical+sales+representative&language=en&type=occupation&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/occupation-technical-sales-representative.json",
+      "sha256": "sha256:bf03dd6e50259d648c25cb7eb0e8b7e8213d89b1fd7b6cd5548be9e2a7f2ef29",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 501042,
+      "rows": 10
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=install+plumbing+systems&language=en&type=skill&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/skill-install-plumbing-systems.json",
+      "sha256": "sha256:5130f13f9ad04cbb84f575e79ea7343d9e2447405eb861b3c94ed3bc999097f4",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 139112,
+      "rows": 10
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=maintain+heating+systems&language=en&type=skill&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/skill-maintain-heating-systems.json",
+      "sha256": "sha256:f85ac77c7a5b6b09fd8cf00ae9e6194a7638f565e6fbd857734cd04cc0da71cc",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 160777,
+      "rows": 10
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=read+engineering+drawings&language=en&type=skill&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/skill-read-engineering-drawings.json",
+      "sha256": "sha256:d0495543efdf29398d786b78dc724eb9e29ece2e9e650cce32194c1ad9745d6c",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 270635,
+      "rows": 10
+    },
+    {
+      "url": "https://ec.europa.eu/esco/api/search?text=select+pumps&language=en&type=skill&full=true&limit=10&selectedVersion=v1.2.1",
+      "file": "downloads/esco-en/1.2.1/skill-select-pumps.json",
+      "sha256": "sha256:a4cdfbbe30732ba71cf0f4e60291ce690288428023cc2f53aee1dac435e87dfd",
+      "version": "1.2.1",
+      "obtained_on": "2026-12-12",
+      "bytes": 108676,
+      "rows": 10
+    }
+  ],
+  "profile_policy": "data/sources/profile_policy.yml",
+  "policy_sha256": "sha256:80be9b630c139e4e8ea75781396c42cebe2d964dd3c61b9ddc737549253d53a7",
+  "toolchain": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "plotly": "6.9.0",
+    "ipykernel": "7.4.0",
+    "nbconvert": "7.16.6",
+    "openpyxl": "3.1.5"
+  },
+  "python_version": "3.12.13",
+  "code_sha256": {
+    "profile_reports.py": "sha256:477b7d4d5291eda48165e39747e8a02cc4a4375d7896f438abfd9c5e955dff32",
+    "profile_notebooks.py": "sha256:00367699878805957d26e4703ac09175b9962e4c43745e03425fe5110dfb5483",
+    "profile_charts.py": "sha256:fc86681c7f3597d4de0565a0d7a1cc7a7e2b600a161a40821dd8128d8c28b771",
+    "profile_statistics.py": "sha256:7bd812edffec27ea5faaf14d5d87cc5a8ecdd77a382a435204fba919a3199bf5",
+    "profile_inputs.py": "sha256:5e4591d727565e3114a862b608058d3651ed10d5381b2f9a05534a8211679269",
+    "source_diagnostics.py": "sha256:9851c86eb6567d34affb2d6c65e990dd939ddf08857fa31d958bba262f2062d9",
+    "source_splits.py": "sha256:de679a25478e7cc87de196e8402831d5729e7dea97e776734a8b63209c6ce443"
+  },
+  "command": "./.venv/bin/python -m ml profile --run-id b4-v4 --source esco-en",
+  "tables": [],
+  "reference_only": true
+}

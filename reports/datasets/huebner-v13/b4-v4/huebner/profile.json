@@ -1,0 +1,4234 @@
+{
+  "rows": 218,
+  "duplicate_rows": 0,
+  "fields": [
+    {
+      "field": "Employee_Name",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 218,
+      "constant": false,
+      "duplicate_nonempty": 0
+    },
+    {
+      "field": "EmpID",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 218,
+      "constant": false,
+      "duplicate_nonempty": 0
+    },
+    {
+      "field": "MarriedID",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 216
+    },
+    {
+      "field": "MaritalStatusID",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 213
+    },
+    {
+      "field": "GenderID",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 216
+    },
+    {
+      "field": "EmpStatusID",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 213
+    },
+    {
+      "field": "DeptID",
+      "role": "vacancy",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 6,
+      "constant": false,
+      "duplicate_nonempty": 212
+    },
+    {
+      "field": "PerfScoreID",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 4,
+      "constant": false,
+      "duplicate_nonempty": 214
+    },
+    {
+      "field": "FromDiversityJobFairID",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 216
+    },
+    {
+      "field": "PayRate",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "source_currency_unconfirmed",
+      "missing": 0,
+      "distinct": 78,
+      "constant": false,
+      "duplicate_nonempty": 140,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "Termd",
+      "role": "target",
+      "canonical": "source_termination_flag",
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 216,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "PositionID",
+      "role": "vacancy",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 27,
+      "constant": false,
+      "duplicate_nonempty": 191
+    },
+    {
+      "field": "Position",
+      "role": "vacancy",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 28,
+      "constant": false,
+      "duplicate_nonempty": 190,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "State",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 20,
+      "constant": false,
+      "duplicate_nonempty": 198
+    },
+    {
+      "field": "Zip",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 124,
+      "constant": false,
+      "duplicate_nonempty": 94
+    },
+    {
+      "field": "DOB",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 217,
+      "constant": false,
+      "duplicate_nonempty": 1
+    },
+    {
+      "field": "Sex",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 216
+    },
+    {
+      "field": "MaritalDesc",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 213
+    },
+    {
+      "field": "CitizenDesc",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 3,
+      "constant": false,
+      "duplicate_nonempty": 215
+    },
+    {
+      "field": "HispanicLatino",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 4,
+      "constant": false,
+      "duplicate_nonempty": 214
+    },
+    {
+      "field": "RaceDesc",
+      "role": "protected/audit",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 6,
+      "constant": false,
+      "duplicate_nonempty": 212
+    },
+    {
+      "field": "DateofHire",
+      "role": "post_hire",
+      "canonical": "employment_start_date",
+      "kind": "date",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 85,
+      "constant": false,
+      "duplicate_nonempty": 133,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "DateofTermination",
+      "role": "post_hire",
+      "canonical": "employment_exit_date",
+      "kind": "date",
+      "unit": "source_value",
+      "missing": 93,
+      "distinct": 122,
+      "constant": false,
+      "duplicate_nonempty": 3,
+      "invalid_nonempty": 77
+    },
+    {
+      "field": "TermReason",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 1,
+      "distinct": 17,
+      "constant": false,
+      "duplicate_nonempty": 200
+    },
+    {
+      "field": "EmploymentStatus",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 213,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "Department",
+      "role": "vacancy",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 6,
+      "constant": false,
+      "duplicate_nonempty": 212,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "ManagerName",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 21,
+      "constant": false,
+      "duplicate_nonempty": 197
+    },
+    {
+      "field": "ManagerID",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 4,
+      "distinct": 23,
+      "constant": false,
+      "duplicate_nonempty": 191
+    },
+    {
+      "field": "RecruitmentSource",
+      "role": "vacancy",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 7,
+      "constant": false,
+      "duplicate_nonempty": 211,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "PerformanceScore",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 4,
+      "constant": false,
+      "duplicate_nonempty": 214,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "EngagementSurvey",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 147,
+      "constant": false,
+      "duplicate_nonempty": 71,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "EmpSatisfaction",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 213,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "SpecialProjectsCount",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 8,
+      "constant": false,
+      "duplicate_nonempty": 210,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "LastPerformanceReview_Date",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "date",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 149,
+      "constant": false,
+      "duplicate_nonempty": 69,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "DaysLateLast30",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 8,
+      "constant": false,
+      "duplicate_nonempty": 210,
+      "invalid_nonempty": 0
+    }
+  ],
+  "numeric": {
+    "PayRate": {
+      "count": 218,
+      "mean": 31.947614678899082,
+      "std": 15.58992992355483,
+      "min": 14.0,
+      "percentiles": {
+        "1": 14.17,
+        "5": 15.2425,
+        "25": 20.0,
+        "50": 24.0,
+        "75": 47.9,
+        "95": 57.281999999999975,
+        "99": 63.829999999999984,
+        "100": 80.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 14.0,
+      "whisker_high": 80.0,
+      "median_interval_95": [
+        23.0,
+        26.39
+      ]
+    },
+    "EngagementSurvey": {
+      "count": 218,
+      "mean": 3.36348623853211,
+      "std": 1.2802810579585064,
+      "min": 1.03,
+      "percentiles": {
+        "1": 1.0517,
+        "5": 1.1555,
+        "25": 2.3225,
+        "50": 3.56,
+        "75": 4.5275,
+        "95": 5.0,
+        "99": 5.0,
+        "100": 5.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 1.03,
+      "whisker_high": 5.0,
+      "median_interval_95": [
+        3.14,
+        3.8
+      ]
+    },
+    "EmpSatisfaction": {
+      "count": 218,
+      "mean": 3.903669724770642,
+      "std": 0.9478986320714221,
+      "min": 1.0,
+      "percentiles": {
+        "1": 2.0,
+        "5": 3.0,
+        "25": 3.0,
+        "50": 4.0,
+        "75": 5.0,
+        "95": 5.0,
+        "99": 5.0,
+        "100": 5.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 1.0,
+      "whisker_high": 5.0,
+      "median_interval_95": [
+        4.0,
+        4.0
+      ]
+    },
+    "SpecialProjectsCount": {
+      "count": 218,
+      "mean": 1.2431192660550459,
+      "std": 2.390567754420492,
+      "min": 0.0,
+      "percentiles": {
+        "1": 0.0,
+        "5": 0.0,
+        "25": 0.0,
+        "50": 0.0,
+        "75": 0.0,
+        "95": 6.149999999999977,
+        "99": 7.0,
+        "100": 8.0
+      },
+      "iqr_outliers": 49,
+      "whisker_low": 0.0,
+      "whisker_high": 0.0,
+      "median_interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "DaysLateLast30": {
+      "count": 218,
+      "mean": 0.8348623853211009,
+      "std": 1.5210580932069666,
+      "min": 0.0,
+      "percentiles": {
+        "1": 0.0,
+        "5": 0.0,
+        "25": 0.0,
+        "50": 0.0,
+        "75": 1.0,
+        "95": 4.0,
+        "99": 6.0,
+        "100": 7.0
+      },
+      "iqr_outliers": 35,
+      "whisker_low": 0.0,
+      "whisker_high": 2.0,
+      "median_interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "observed_employment_days": {
+      "count": 48,
+      "mean": 2469.1458333333335,
+      "std": 740.9509987411185,
+      "min": 309.0,
+      "percentiles": {
+        "1": 370.1,
+        "5": 850.95,
+        "25": 2278.5,
+        "50": 2599.5,
+        "75": 2857.5,
+        "95": 3524.9999999999995,
+        "99": 3804.15,
+        "100": 3877.0
+      },
+      "iqr_outliers": 6,
+      "whisker_low": 1665.0,
+      "whisker_high": 3722.0,
+      "median_interval_95": [
+        2379.0,
+        2788.0
+      ]
+    }
+  },
+  "histograms": {
+    "PayRate": [
+      {
+        "left": 14.0,
+        "right": 17.3,
+        "count": 30,
+        "density": 0.0425981907118354
+      },
+      {
+        "left": 17.3,
+        "right": 20.6,
+        "count": 28,
+        "density": 0.04240931722818254
+      },
+      {
+        "left": 20.6,
+        "right": 23.9,
+        "count": 40,
+        "density": 0.03998443513769355
+      },
+      {
+        "left": 23.9,
+        "right": 27.2,
+        "count": 29,
+        "density": 0.03345953080929706
+      },
+      {
+        "left": 27.2,
+        "right": 30.5,
+        "count": 17,
+        "density": 0.023793104190534382
+      },
+      {
+        "left": 30.5,
+        "right": 33.8,
+        "count": 1,
+        "density": 0.014512076044456194
+      },
+      {
+        "left": 33.8,
+        "right": 37.099999999999994,
+        "count": 3,
+        "density": 0.008581302520699352
+      },
+      {
+        "left": 37.099999999999994,
+        "right": 40.4,
+        "count": 4,
+        "density": 0.00637530175616629
+      },
+      {
+        "left": 40.4,
+        "right": 43.7,
+        "count": 3,
+        "density": 0.006737397403773809
+      },
+      {
+        "left": 43.7,
+        "right": 47.0,
+        "count": 6,
+        "density": 0.008804454042665756
+      },
+      {
+        "left": 47.0,
+        "right": 50.3,
+        "count": 6,
+        "density": 0.012152854202880977
+      },
+      {
+        "left": 50.3,
+        "right": 53.599999999999994,
+        "count": 9,
+        "density": 0.015497611393934095
+      },
+      {
+        "left": 53.599999999999994,
+        "right": 56.9,
+        "count": 29,
+        "density": 0.016414589418615195
+      },
+      {
+        "left": 56.9,
+        "right": 60.199999999999996,
+        "count": 6,
+        "density": 0.013674419023210099
+      },
+      {
+        "left": 60.199999999999996,
+        "right": 63.5,
+        "count": 4,
+        "density": 0.008924421287176458
+      },
+      {
+        "left": 63.5,
+        "right": 66.8,
+        "count": 2,
+        "density": 0.004707128060413791
+      },
+      {
+        "left": 66.8,
+        "right": 70.1,
+        "count": 0,
+        "density": 0.0021186084742385197
+      },
+      {
+        "left": 70.1,
+        "right": 73.4,
+        "count": 0,
+        "density": 0.0009528941310255633
+      },
+      {
+        "left": 73.4,
+        "right": 76.69999999999999,
+        "count": 0,
+        "density": 0.0006523002023215263
+      },
+      {
+        "left": 76.69999999999999,
+        "right": 80.0,
+        "count": 1,
+        "density": 0.0006803669911824467
+      }
+    ],
+    "EngagementSurvey": [
+      {
+        "left": 1.03,
+        "right": 1.2285,
+        "count": 14,
+        "density": 0.21900728541364553
+      },
+      {
+        "left": 1.2285,
+        "right": 1.427,
+        "count": 6,
+        "density": 0.21347747061215036
+      },
+      {
+        "left": 1.427,
+        "right": 1.6255,
+        "count": 7,
+        "density": 0.20599106502157147
+      },
+      {
+        "left": 1.6255,
+        "right": 1.8239999999999998,
+        "count": 8,
+        "density": 0.20017984816000364
+      },
+      {
+        "left": 1.8239999999999998,
+        "right": 2.0225,
+        "count": 12,
+        "density": 0.1973025283470978
+      },
+      {
+        "left": 2.0225,
+        "right": 2.221,
+        "count": 7,
+        "density": 0.1969443275490415
+      },
+      {
+        "left": 2.221,
+        "right": 2.4195,
+        "count": 4,
+        "density": 0.19828458302619428
+      },
+      {
+        "left": 2.4195,
+        "right": 2.618,
+        "count": 14,
+        "density": 0.20020650342938626
+      },
+      {
+        "left": 2.618,
+        "right": 2.8164999999999996,
+        "count": 9,
+        "density": 0.20160259923846593
+      },
+      {
+        "left": 2.8164999999999996,
+        "right": 3.0149999999999997,
+        "count": 5,
+        "density": 0.20252468637296905
+      },
+      {
+        "left": 3.0149999999999997,
+        "right": 3.2135,
+        "count": 12,
+        "density": 0.20467262745157377
+      },
+      {
+        "left": 3.2135,
+        "right": 3.412,
+        "count": 8,
+        "density": 0.21019333830894674
+      },
+      {
+        "left": 3.412,
+        "right": 3.6105,
+        "count": 5,
+        "density": 0.21987937741190117
+      },
+      {
+        "left": 3.6105,
+        "right": 3.809,
+        "count": 13,
+        "density": 0.2328260511625487
+      },
+      {
+        "left": 3.809,
+        "right": 4.007499999999999,
+        "count": 13,
+        "density": 0.24900831821090222
+      },
+      {
+        "left": 4.007499999999999,
+        "right": 4.2059999999999995,
+        "count": 10,
+        "density": 0.2730738471954392
+      },
+      {
+        "left": 4.2059999999999995,
+        "right": 4.4045,
+        "count": 10,
+        "density": 0.3135187348960817
+      },
+      {
+        "left": 4.4045,
+        "right": 4.603,
+        "count": 9,
+        "density": 0.37354757965463664
+      },
+      {
+        "left": 4.603,
+        "right": 4.8015,
+        "count": 9,
+        "density": 0.4401317561252765
+      },
+      {
+        "left": 4.8015,
+        "right": 5.0,
+        "count": 43,
+        "density": 0.4854108477270279
+      }
+    ],
+    "EmpSatisfaction": [
+      {
+        "left": 1.0,
+        "right": 1.2,
+        "count": 2,
+        "density": 0.02109151765627574
+      },
+      {
+        "left": 1.2,
+        "right": 1.4,
+        "count": 0,
+        "density": 0.01644788176229211
+      },
+      {
+        "left": 1.4,
+        "right": 1.6,
+        "count": 0,
+        "density": 0.014281019531391697
+      },
+      {
+        "left": 1.6,
+        "right": 1.8,
+        "count": 0,
+        "density": 0.02092270580259249
+      },
+      {
+        "left": 1.8,
+        "right": 2.0,
+        "count": 0,
+        "density": 0.03382656796572807
+      },
+      {
+        "left": 2.0,
+        "right": 2.2,
+        "count": 7,
+        "density": 0.043358829645868915
+      },
+      {
+        "left": 2.2,
+        "right": 2.4000000000000004,
+        "count": 0,
+        "density": 0.052584161464415975
+      },
+      {
+        "left": 2.4000000000000004,
+        "right": 2.6,
+        "count": 0,
+        "density": 0.09460626565278031
+      },
+      {
+        "left": 2.6,
+        "right": 2.8,
+        "count": 0,
+        "density": 0.20675506594289447
+      },
+      {
+        "left": 2.8,
+        "right": 3.0,
+        "count": 0,
+        "density": 0.35820198619886484
+      },
+      {
+        "left": 3.0,
+        "right": 3.2,
+        "count": 76,
+        "density": 0.4347166923890207
+      },
+      {
+        "left": 3.2,
+        "right": 3.4000000000000004,
+        "count": 0,
+        "density": 0.37119283608810305
+      },
+      {
+        "left": 3.4000000000000004,
+        "right": 3.6,
+        "count": 0,
+        "density": 0.2578956853122961
+      },
+      {
+        "left": 3.6,
+        "right": 3.8000000000000003,
+        "count": 0,
+        "density": 0.22905313918630454
+      },
+      {
+        "left": 3.8000000000000003,
+        "right": 4.0,
+        "count": 0,
+        "density": 0.29536738674976887
+      },
+      {
+        "left": 4.0,
+        "right": 4.2,
+        "count": 58,
+        "density": 0.3559331485333912
+      },
+      {
+        "left": 4.2,
+        "right": 4.4,
+        "count": 0,
+        "density": 0.36687414609134855
+      },
+      {
+        "left": 4.4,
+        "right": 4.6,
+        "count": 0,
+        "density": 0.4247443823692811
+      },
+      {
+        "left": 4.6,
+        "right": 4.800000000000001,
+        "count": 0,
+        "density": 0.6069628974592616
+      },
+      {
+        "left": 4.800000000000001,
+        "right": 5.0,
+        "count": 75,
+        "density": 0.7951836841981195
+      }
+    ],
+    "SpecialProjectsCount": [
+      {
+        "left": 0.0,
+        "right": 0.4,
+        "count": 169,
+        "density": 0.7180281850436341
+      },
+      {
+        "left": 0.4,
+        "right": 0.8,
+        "count": 0,
+        "density": 0.5720309296128324
+      },
+      {
+        "left": 0.8,
+        "right": 1.2000000000000002,
+        "count": 0,
+        "density": 0.36330349602697737
+      },
+      {
+        "left": 1.2000000000000002,
+        "right": 1.6,
+        "count": 0,
+        "density": 0.18471956603533787
+      },
+      {
+        "left": 1.6,
+        "right": 2.0,
+        "count": 0,
+        "density": 0.07684607580354762
+      },
+      {
+        "left": 2.0,
+        "right": 2.4000000000000004,
+        "count": 1,
+        "density": 0.029009887517749383
+      },
+      {
+        "left": 2.4000000000000004,
+        "right": 2.8000000000000003,
+        "count": 0,
+        "density": 0.014185870795489247
+      },
+      {
+        "left": 2.8000000000000003,
+        "right": 3.2,
+        "count": 2,
+        "density": 0.013137621686167352
+      },
+      {
+        "left": 3.2,
+        "right": 3.6,
+        "count": 0,
+        "density": 0.017858339566265237
+      },
+      {
+        "left": 3.6,
+        "right": 4.0,
+        "count": 0,
+        "density": 0.02610436942945661
+      },
+      {
+        "left": 4.0,
+        "right": 4.4,
+        "count": 6,
+        "density": 0.03624338799965806
+      },
+      {
+        "left": 4.4,
+        "right": 4.800000000000001,
+        "count": 0,
+        "density": 0.04570395005427984
+      },
+      {
+        "left": 4.800000000000001,
+        "right": 5.2,
+        "count": 14,
+        "density": 0.052425677262600306
+      },
+      {
+        "left": 5.2,
+        "right": 5.6000000000000005,
+        "count": 0,
+        "density": 0.056326441130506395
+      },
+      {
+        "left": 5.6000000000000005,
+        "right": 6.0,
+        "count": 0,
+        "density": 0.0584009888818695
+      },
+      {
+        "left": 6.0,
+        "right": 6.4,
+        "count": 15,
+        "density": 0.058439853233414815
+      },
+      {
+        "left": 6.4,
+        "right": 6.800000000000001,
+        "count": 0,
+        "density": 0.05503095306403882
+      },
+      {
+        "left": 6.800000000000001,
+        "right": 7.2,
+        "count": 9,
+        "density": 0.04799539438993341
+      },
+      {
+        "left": 7.2,
+        "right": 7.6000000000000005,
+        "count": 0,
+        "density": 0.039828786902275634
+      },
+      {
+        "left": 7.6000000000000005,
+        "right": 8.0,
+        "count": 2,
+        "density": 0.034380225563966145
+      }
+    ],
+    "DaysLateLast30": [
+      {
+        "left": 0.0,
+        "right": 0.35,
+        "count": 153,
+        "density": 1.0004644240525897
+      },
+      {
+        "left": 0.35,
+        "right": 0.7,
+        "count": 0,
+        "density": 0.6921650887943125
+      },
+      {
+        "left": 0.7,
+        "right": 1.0499999999999998,
+        "count": 15,
+        "density": 0.3454282378340216
+      },
+      {
+        "left": 1.0499999999999998,
+        "right": 1.4,
+        "count": 0,
+        "density": 0.1463476006990679
+      },
+      {
+        "left": 1.4,
+        "right": 1.75,
+        "count": 0,
+        "density": 0.08059018526993104
+      },
+      {
+        "left": 1.75,
+        "right": 2.0999999999999996,
+        "count": 15,
+        "density": 0.06940749057604216
+      },
+      {
+        "left": 2.0999999999999996,
+        "right": 2.4499999999999997,
+        "count": 0,
+        "density": 0.06788605565882624
+      },
+      {
+        "left": 2.4499999999999997,
+        "right": 2.8,
+        "count": 0,
+        "density": 0.07007008728879183
+      },
+      {
+        "left": 2.8,
+        "right": 3.15,
+        "count": 17,
+        "density": 0.07099733449597272
+      },
+      {
+        "left": 3.15,
+        "right": 3.5,
+        "count": 0,
+        "density": 0.06200584353377759
+      },
+      {
+        "left": 3.5,
+        "right": 3.8499999999999996,
+        "count": 0,
+        "density": 0.050019621111079736
+      },
+      {
+        "left": 3.8499999999999996,
+        "right": 4.199999999999999,
+        "count": 9,
+        "density": 0.04177572132951363
+      },
+      {
+        "left": 4.199999999999999,
+        "right": 4.55,
+        "count": 0,
+        "density": 0.03398311547499887
+      },
+      {
+        "left": 4.55,
+        "right": 4.8999999999999995,
+        "count": 0,
+        "density": 0.027280313892682654
+      },
+      {
+        "left": 4.8999999999999995,
+        "right": 5.25,
+        "count": 5,
+        "density": 0.02312763193975975
+      },
+      {
+        "left": 5.25,
+        "right": 5.6,
+        "count": 0,
+        "density": 0.019236614525350804
+      },
+      {
+        "left": 5.6,
+        "right": 5.949999999999999,
+        "count": 0,
+        "density": 0.0161680791175793
+      },
+      {
+        "left": 5.949999999999999,
+        "right": 6.3,
+        "count": 3,
+        "density": 0.014777882351076086
+      },
+      {
+        "left": 6.3,
+        "right": 6.6499999999999995,
+        "count": 0,
+        "density": 0.013398627745731284
+      },
+      {
+        "left": 6.6499999999999995,
+        "right": 7.0,
+        "count": 1,
+        "density": 0.012012901451751965
+      }
+    ],
+    "observed_employment_days": [
+      {
+        "left": 309.0,
+        "right": 487.4,
+        "count": 2,
+        "density": 0.00011742313189932235
+      },
+      {
+        "left": 487.4,
+        "right": 665.8,
+        "count": 0,
+        "density": 0.00010507243770907863
+      },
+      {
+        "left": 665.8,
+        "right": 844.2,
+        "count": 1,
+        "density": 8.981025109040472e-05
+      },
+      {
+        "left": 844.2,
+        "right": 1022.6,
+        "count": 0,
+        "density": 8.077796410930414e-05
+      },
+      {
+        "left": 1022.6,
+        "right": 1201.0,
+        "count": 1,
+        "density": 8.05389683254603e-05
+      },
+      {
+        "left": 1201.0,
+        "right": 1379.4,
+        "count": 1,
+        "density": 8.864519286150535e-05
+      },
+      {
+        "left": 1379.4,
+        "right": 1557.8,
+        "count": 0,
+        "density": 0.00010776858791054464
+      },
+      {
+        "left": 1557.8,
+        "right": 1736.2,
+        "count": 1,
+        "density": 0.0001451112290076521
+      },
+      {
+        "left": 1736.2,
+        "right": 1914.6000000000001,
+        "count": 2,
+        "density": 0.00021062718928224186
+      },
+      {
+        "left": 1914.6000000000001,
+        "right": 2093.0,
+        "count": 1,
+        "density": 0.000312100790980266
+      },
+      {
+        "left": 2093.0,
+        "right": 2271.4,
+        "count": 2,
+        "density": 0.0004427767025510039
+      },
+      {
+        "left": 2271.4,
+        "right": 2449.8,
+        "count": 8,
+        "density": 0.000571650404291435
+      },
+      {
+        "left": 2449.8,
+        "right": 2628.2000000000003,
+        "count": 7,
+        "density": 0.0006546031584396156
+      },
+      {
+        "left": 2628.2000000000003,
+        "right": 2806.6,
+        "count": 6,
+        "density": 0.0006595694942561322
+      },
+      {
+        "left": 2806.6,
+        "right": 2985.0,
+        "count": 8,
+        "density": 0.0005833153856742684
+      },
+      {
+        "left": 2985.0,
+        "right": 3163.4,
+        "count": 4,
+        "density": 0.0004541634345499833
+      },
+      {
+        "left": 3163.4,
+        "right": 3341.8,
+        "count": 0,
+        "density": 0.0003210759873137754
+      },
+      {
+        "left": 3341.8,
+        "right": 3520.2000000000003,
+        "count": 1,
+        "density": 0.00022679158101315158
+      },
+      {
+        "left": 3520.2000000000003,
+        "right": 3698.6,
+        "count": 1,
+        "density": 0.00018266402685017518
+      },
+      {
+        "left": 3698.6,
+        "right": 3877.0,
+        "count": 2,
+        "density": 0.0001708952478039613
+      }
+    ]
+  },
+  "categories": {
+    "Position": [
+      {
+        "level": "Production Technician I",
+        "count": 91,
+        "n": 218,
+        "share": 0.41743119266055045,
+        "interval": [
+          0.3539529793526895,
+          0.48376896770186256
+        ]
+      },
+      {
+        "level": "(other)",
+        "count": 56,
+        "n": 218,
+        "share": 0.25688073394495414,
+        "interval": [
+          0.20344281889678406,
+          0.31873846965273045
+        ]
+      },
+      {
+        "level": "Production Technician II",
+        "count": 42,
+        "n": 218,
+        "share": 0.1926605504587156,
+        "interval": [
+          0.1458122805519991,
+          0.2501527445955004
+        ]
+      },
+      {
+        "level": "Area Sales Manager",
+        "count": 18,
+        "n": 218,
+        "share": 0.08256880733944955,
+        "interval": [
+          0.05286511968449607,
+          0.12672916820240626
+        ]
+      },
+      {
+        "level": "Production Manager",
+        "count": 11,
+        "n": 218,
+        "share": 0.05045871559633028,
+        "interval": [
+          0.02840580744281379,
+          0.08808034874308102
+        ]
+      }
+    ],
+    "Department": [
+      {
+        "level": "Production",
+        "count": 145,
+        "n": 218,
+        "share": 0.6651376146788991,
+        "interval": [
+          0.6001088111535309,
+          0.7244472947373648
+        ]
+      },
+      {
+        "level": "IT/IS",
+        "count": 35,
+        "n": 218,
+        "share": 0.16055045871559634,
+        "interval": [
+          0.11776296464909229,
+          0.21509392879739964
+        ]
+      },
+      {
+        "level": "Sales",
+        "count": 21,
+        "n": 218,
+        "share": 0.0963302752293578,
+        "interval": [
+          0.06387095568217216,
+          0.1427696743623048
+        ]
+      },
+      {
+        "level": "(other)",
+        "count": 17,
+        "n": 218,
+        "share": 0.0779816513761468,
+        "interval": [
+          0.04925541313507275,
+          0.12132342736597135
+        ]
+      }
+    ],
+    "EmploymentStatus": [
+      {
+        "level": "Active",
+        "count": 129,
+        "n": 218,
+        "share": 0.591743119266055,
+        "interval": [
+          0.5254564426327014,
+          0.6548525050844628
+        ]
+      },
+      {
+        "level": "Voluntarily Terminated",
+        "count": 65,
+        "n": 218,
+        "share": 0.2981651376146789,
+        "interval": [
+          0.24136208922026825,
+          0.3619582258019701
+        ]
+      },
+      {
+        "level": "(other)",
+        "count": 12,
+        "n": 218,
+        "share": 0.05504587155963303,
+        "interval": [
+          0.0317655767319435,
+          0.09373602683980953
+        ]
+      },
+      {
+        "level": "Leave of Absence",
+        "count": 12,
+        "n": 218,
+        "share": 0.05504587155963303,
+        "interval": [
+          0.0317655767319435,
+          0.09373602683980953
+        ]
+      }
+    ],
+    "RecruitmentSource": [
+      {
+        "level": "Indeed",
+        "count": 80,
+        "n": 218,
+        "share": 0.3669724770642202,
+        "interval": [
+          0.30581002716597305,
+          0.43274199864413865
+        ]
+      },
+      {
+        "level": "Diversity Job Fair",
+        "count": 36,
+        "n": 218,
+        "share": 0.1651376146788991,
+        "interval": [
+          0.12173288009530023,
+          0.22013946073704996
+        ]
+      },
+      {
+        "level": "LinkedIn",
+        "count": 33,
+        "n": 218,
+        "share": 0.15137614678899083,
+        "interval": [
+          0.1098639559467385,
+          0.204962042728037
+        ]
+      },
+      {
+        "level": "Word of Mouth",
+        "count": 27,
+        "n": 218,
+        "share": 0.12385321100917432,
+        "interval": [
+          0.0865320606374582,
+          0.174201253722168
+        ]
+      },
+      {
+        "level": "Monster.com",
+        "count": 18,
+        "n": 218,
+        "share": 0.08256880733944955,
+        "interval": [
+          0.05286511968449607,
+          0.12672916820240626
+        ]
+      },
+      {
+        "level": "Employee Referral",
+        "count": 14,
+        "n": 218,
+        "share": 0.06422018348623854,
+        "interval": [
+          0.03863652350327944,
+          0.10489597484019002
+        ]
+      },
+      {
+        "level": "Website Banner Ads",
+        "count": 10,
+        "n": 218,
+        "share": 0.045871559633027525,
+        "interval": [
+          0.02510451175434196,
+          0.08236619704569463
+        ]
+      }
+    ],
+    "PerformanceScore": [
+      {
+        "level": "Fully Meets",
+        "count": 175,
+        "n": 218,
+        "share": 0.8027522935779816,
+        "interval": [
+          0.7448851029751388,
+          0.8501344244915033
+        ]
+      },
+      {
+        "level": "Exceeds",
+        "count": 25,
+        "n": 218,
+        "share": 0.11467889908256881,
+        "interval": [
+          0.07889421559254661,
+          0.16380820399536322
+        ]
+      },
+      {
+        "level": "PIP",
+        "count": 10,
+        "n": 218,
+        "share": 0.045871559633027525,
+        "interval": [
+          0.02510451175434196,
+          0.08236619704569463
+        ]
+      }
+    ],
+    "Termd": [
+      {
+        "level": "0",
+        "count": 146,
+        "n": 218,
+        "share": 0.6697247706422018,
+        "interval": [
+          0.604827110271999,
+          0.728744443004755
+        ]
+      },
+      {
+        "level": "1",
+        "count": 72,
+        "n": 218,
+        "share": 0.3302752293577982,
+        "interval": [
+          0.27125555699524495,
+          0.395172889728001
+        ]
+      }
+    ]
+  },
+  "temporal": {
+    "DateofHire": {
+      "2011-01": 14,
+      "2014-09": 12
+    },
+    "DateofTermination": {},
+    "LastPerformanceReview_Date": {
+      "2017-01": 15,
+      "2017-07": 12,
+      "2017-08": 10,
+      "2017-10": 10,
+      "2017-12": 10,
+      "2019-01": 61,
+      "2019-02": 31
+    }
+  },
+  "durations": {
+    "observed_employment_days": {
+      "start": "DateofHire",
+      "end": "DateofTermination",
+      "negative_intervals_omitted": 0,
+      "missing_endpoint": 170,
+      "unit": "calendar_days"
+    }
+  },
+  "associations": [
+    {
+      "left": "PayRate",
+      "right": "EngagementSurvey",
+      "metric": "pearson",
+      "n": 218,
+      "value": 0.029365586043409247
+    },
+    {
+      "left": "PayRate",
+      "right": "EmpSatisfaction",
+      "metric": "pearson",
+      "n": 218,
+      "value": 0.001858547996466378
+    },
+    {
+      "left": "PayRate",
+      "right": "SpecialProjectsCount",
+      "metric": "pearson",
+      "n": 218,
+      "value": 0.4556458323237156
+    },
+    {
+      "left": "PayRate",
+      "right": "DaysLateLast30",
+      "metric": "pearson",
+      "n": 218,
+      "value": 0.12791188641848578
+    },
+    {
+      "left": "PayRate",
+      "right": "observed_employment_days",
+      "metric": "pearson",
+      "n": 48,
+      "value": -0.36017862841935394
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "EmpSatisfaction",
+      "metric": "pearson",
+      "n": 218,
+      "value": -0.06161772197793338
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "SpecialProjectsCount",
+      "metric": "pearson",
+      "n": 218,
+      "value": 0.01738346926196
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "DaysLateLast30",
+      "metric": "pearson",
+      "n": 218,
+      "value": -0.16310329708182203
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "observed_employment_days",
+      "metric": "pearson",
+      "n": 48,
+      "value": -0.08954223841060117
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "SpecialProjectsCount",
+      "metric": "pearson",
+      "n": 218,
+      "value": -0.01605468131268052
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "DaysLateLast30",
+      "metric": "pearson",
+      "n": 218,
+      "value": -0.15491257791941168
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "observed_employment_days",
+      "metric": "pearson",
+      "n": 48,
+      "value": 0.14492488884582677
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "DaysLateLast30",
+      "metric": "pearson",
+      "n": 218,
+      "value": -0.06748298949910934
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "observed_employment_days",
+      "metric": "pearson",
+      "n": 48,
+      "value": -0.5013908124246321
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "observed_employment_days",
+      "metric": "pearson",
+      "n": 48,
+      "value": -0.07677864988838798
+    },
+    {
+      "left": "PayRate",
+      "right": "EngagementSurvey",
+      "metric": "spearman",
+      "n": 218,
+      "value": 0.01601754249859941
+    },
+    {
+      "left": "PayRate",
+      "right": "EmpSatisfaction",
+      "metric": "spearman",
+      "n": 218,
+      "value": -0.02411938108062355
+    },
+    {
+      "left": "PayRate",
+      "right": "SpecialProjectsCount",
+      "metric": "spearman",
+      "n": 218,
+      "value": 0.4624668551958714
+    },
+    {
+      "left": "PayRate",
+      "right": "DaysLateLast30",
+      "metric": "spearman",
+      "n": 218,
+      "value": 0.12873270603619671
+    },
+    {
+      "left": "PayRate",
+      "right": "observed_employment_days",
+      "metric": "spearman",
+      "n": 48,
+      "value": -0.0472656117752047
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "EmpSatisfaction",
+      "metric": "spearman",
+      "n": 218,
+      "value": -0.06495368323694314
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "SpecialProjectsCount",
+      "metric": "spearman",
+      "n": 218,
+      "value": 0.024066291017255836
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "DaysLateLast30",
+      "metric": "spearman",
+      "n": 218,
+      "value": -0.1029246165851707
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "observed_employment_days",
+      "metric": "spearman",
+      "n": 48,
+      "value": -0.016138870887543892
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "SpecialProjectsCount",
+      "metric": "spearman",
+      "n": 218,
+      "value": -0.033169471983330735
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "DaysLateLast30",
+      "metric": "spearman",
+      "n": 218,
+      "value": -0.12665871450021088
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "observed_employment_days",
+      "metric": "spearman",
+      "n": 48,
+      "value": 0.11614404129581034
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "DaysLateLast30",
+      "metric": "spearman",
+      "n": 218,
+      "value": 0.013295422401455955
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "observed_employment_days",
+      "metric": "spearman",
+      "n": 48,
+      "value": -0.43074913256886727
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "observed_employment_days",
+      "metric": "spearman",
+      "n": 48,
+      "value": -0.041547414052912505
+    },
+    {
+      "left": "Position",
+      "right": "Department",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.7717067551697767
+    },
+    {
+      "left": "Position",
+      "right": "EmploymentStatus",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.20812474743981896
+    },
+    {
+      "left": "Position",
+      "right": "RecruitmentSource",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.2768463180426954
+    },
+    {
+      "left": "Position",
+      "right": "PerformanceScore",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.1388625119649857
+    },
+    {
+      "left": "Position",
+      "right": "Termd",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.2594111701405677
+    },
+    {
+      "left": "Department",
+      "right": "EmploymentStatus",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.19136908783373138
+    },
+    {
+      "left": "Department",
+      "right": "RecruitmentSource",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.29769520396008864
+    },
+    {
+      "left": "Department",
+      "right": "PerformanceScore",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.10716143307851292
+    },
+    {
+      "left": "Department",
+      "right": "Termd",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.2268405282749704
+    },
+    {
+      "left": "EmploymentStatus",
+      "right": "RecruitmentSource",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.19138994369207127
+    },
+    {
+      "left": "EmploymentStatus",
+      "right": "PerformanceScore",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.13488165245801356
+    },
+    {
+      "left": "EmploymentStatus",
+      "right": "Termd",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.9692850828270129
+    },
+    {
+      "left": "RecruitmentSource",
+      "right": "PerformanceScore",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.5383715402432742
+    },
+    {
+      "left": "RecruitmentSource",
+      "right": "Termd",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.2585973563471429
+    },
+    {
+      "left": "PerformanceScore",
+      "right": "Termd",
+      "metric": "cramers_v",
+      "n": 218,
+      "value": 0.07294979910749495
+    },
+    {
+      "left": "PayRate",
+      "right": "Position",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.8555935927665674
+    },
+    {
+      "left": "PayRate",
+      "right": "Department",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.4790287690498708
+    },
+    {
+      "left": "PayRate",
+      "right": "EmploymentStatus",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.09690251772333086
+    },
+    {
+      "left": "PayRate",
+      "right": "RecruitmentSource",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.14469833586896835
+    },
+    {
+      "left": "PayRate",
+      "right": "PerformanceScore",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.03551561967276015
+    },
+    {
+      "left": "PayRate",
+      "right": "Termd",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.036023221874420905
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "Position",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.0764118844109938
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "Department",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.048718514493068986
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "EmploymentStatus",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.04949156365973967
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "RecruitmentSource",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.12868775120404108
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "PerformanceScore",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.0770754150059408
+    },
+    {
+      "left": "EngagementSurvey",
+      "right": "Termd",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.011410013980225758
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "Position",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.02723933528612752
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "Department",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.005632093270034749
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "EmploymentStatus",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.014068265433731394
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "RecruitmentSource",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.05182599859785501
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "PerformanceScore",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.03691212544916151
+    },
+    {
+      "left": "EmpSatisfaction",
+      "right": "Termd",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.005660141088520115
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "Position",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.18805981205221847
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "Department",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.2372737641093095
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "EmploymentStatus",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.021401542603439568
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "RecruitmentSource",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.03195199748778136
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "PerformanceScore",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.01147953732803772
+    },
+    {
+      "left": "SpecialProjectsCount",
+      "right": "Termd",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.010703323105128587
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "Position",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.05335177661750819
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "Department",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.04316589050197181
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "EmploymentStatus",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.006807592237955504
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "RecruitmentSource",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.07551617878520032
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "PerformanceScore",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.1338836193291379
+    },
+    {
+      "left": "DaysLateLast30",
+      "right": "Termd",
+      "metric": "binned_mutual_information_nats",
+      "n": 218,
+      "value": 0.0007765963450039187
+    },
+    {
+      "left": "observed_employment_days",
+      "right": "Position",
+      "metric": "binned_mutual_information_nats",
+      "n": 48,
+      "value": 0.24499440177486173
+    },
+    {
+      "left": "observed_employment_days",
+      "right": "Department",
+      "metric": "binned_mutual_information_nats",
+      "n": 48,
+      "value": 0.18303102443183294
+    },
+    {
+      "left": "observed_employment_days",
+      "right": "EmploymentStatus",
+      "metric": "binned_mutual_information_nats",
+      "n": 48,
+      "value": 0.04913956511489723
+    },
+    {
+      "left": "observed_employment_days",
+      "right": "RecruitmentSource",
+      "metric": "binned_mutual_information_nats",
+      "n": 48,
+      "value": 0.2955173819080294
+    },
+    {
+      "left": "observed_employment_days",
+      "right": "PerformanceScore",
+      "metric": "binned_mutual_information_nats",
+      "n": 48,
+      "value": null
+    },
+    {
+      "left": "observed_employment_days",
+      "right": "Termd",
+      "metric": "binned_mutual_information_nats",
+      "n": 48,
+      "value": null
+    }
+  ],
+  "conditional": [
+    {
+      "field": "PayRate",
+      "target": "Termd",
+      "group": "0",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 146,
+        "mean": 33.800410958904116,
+        "std": 16.656138844559937,
+        "min": 14.0,
+        "percentiles": {
+          "1": 14.45,
+          "5": 15.05,
+          "25": 20.0,
+          "50": 25.5,
+          "75": 53.0,
+          "95": 59.28,
+          "99": 64.55000000000001,
+          "100": 80.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 14.0,
+        "whisker_high": 80.0,
+        "median_interval_95": [
+          23.0,
+          29.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 14.0,
+          "right": 17.3,
+          "count": 23,
+          "density": 0.04097510499508116
+        },
+        {
+          "left": 17.3,
+          "right": 20.6,
+          "count": 15,
+          "density": 0.039164171479428266
+        },
+        {
+          "left": 20.6,
+          "right": 23.9,
+          "count": 24,
+          "density": 0.03510495235470614
+        },
+        {
+          "left": 23.9,
+          "right": 27.2,
+          "count": 18,
+          "density": 0.028633587900792425
+        },
+        {
+          "left": 27.2,
+          "right": 30.5,
+          "count": 8,
+          "density": 0.020780442136880947
+        },
+        {
+          "left": 30.5,
+          "right": 33.8,
+          "count": 0,
+          "density": 0.013619248488963768
+        },
+        {
+          "left": 33.8,
+          "right": 37.099999999999994,
+          "count": 3,
+          "density": 0.008880344289033679
+        },
+        {
+          "left": 37.099999999999994,
+          "right": 40.4,
+          "count": 2,
+          "density": 0.007013324706767869
+        },
+        {
+          "left": 40.4,
+          "right": 43.7,
+          "count": 2,
+          "density": 0.007621514289758246
+        },
+        {
+          "left": 43.7,
+          "right": 47.0,
+          "count": 4,
+          "density": 0.010213827075470487
+        },
+        {
+          "left": 47.0,
+          "right": 50.3,
+          "count": 4,
+          "density": 0.014055988562622834
+        },
+        {
+          "left": 50.3,
+          "right": 53.599999999999994,
+          "count": 7,
+          "density": 0.017511546787364825
+        },
+        {
+          "left": 53.599999999999994,
+          "right": 56.9,
+          "count": 26,
+          "density": 0.01843237519367016
+        },
+        {
+          "left": 56.9,
+          "right": 60.199999999999996,
+          "count": 4,
+          "density": 0.015910333508397514
+        },
+        {
+          "left": 60.199999999999996,
+          "right": 63.5,
+          "count": 3,
+          "density": 0.01123266909796439
+        },
+        {
+          "left": 63.5,
+          "right": 66.8,
+          "count": 2,
+          "density": 0.006610845750108122
+        },
+        {
+          "left": 66.8,
+          "right": 70.1,
+          "count": 0,
+          "density": 0.0034012937528143717
+        },
+        {
+          "left": 70.1,
+          "right": 73.4,
+          "count": 0,
+          "density": 0.0017351708881698318
+        },
+        {
+          "left": 73.4,
+          "right": 76.69999999999999,
+          "count": 0,
+          "density": 0.0011270440494411508
+        },
+        {
+          "left": 76.69999999999999,
+          "right": 80.0,
+          "count": 1,
+          "density": 0.0010065177228667855
+        }
+      ]
+    },
+    {
+      "field": "PayRate",
+      "target": "Termd",
+      "group": "1",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 72,
+        "mean": 28.190555555555555,
+        "std": 12.445114419982147,
+        "min": 14.0,
+        "percentiles": {
+          "1": 14.71,
+          "5": 16.55,
+          "25": 20.0,
+          "50": 23.75,
+          "75": 29.0,
+          "95": 55.0,
+          "99": 59.51500000000002,
+          "100": 62.0
+        },
+        "iqr_outliers": 13,
+        "whisker_low": 14.0,
+        "whisker_high": 40.1,
+        "median_interval_95": [
+          22.0,
+          25.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 14.0,
+          "right": 16.4,
+          "count": 4,
+          "density": 0.04501324497768416
+        },
+        {
+          "left": 16.4,
+          "right": 18.8,
+          "count": 7,
+          "density": 0.046994301074018745
+        },
+        {
+          "left": 18.8,
+          "right": 21.2,
+          "count": 14,
+          "density": 0.048859175265782116
+        },
+        {
+          "left": 21.2,
+          "right": 23.6,
+          "count": 11,
+          "density": 0.048054795752691296
+        },
+        {
+          "left": 23.6,
+          "right": 26.0,
+          "count": 9,
+          "density": 0.04336556419239229
+        },
+        {
+          "left": 26.0,
+          "right": 28.4,
+          "count": 6,
+          "density": 0.03549322466810907
+        },
+        {
+          "left": 28.4,
+          "right": 30.8,
+          "count": 5,
+          "density": 0.026375700768569287
+        },
+        {
+          "left": 30.8,
+          "right": 33.2,
+          "count": 0,
+          "density": 0.01807904587932318
+        },
+        {
+          "left": 33.2,
+          "right": 35.599999999999994,
+          "count": 1,
+          "density": 0.011968687339535815
+        },
+        {
+          "left": 35.599999999999994,
+          "right": 38.0,
+          "count": 0,
+          "density": 0.008406483537204497
+        },
+        {
+          "left": 38.0,
+          "right": 40.4,
+          "count": 2,
+          "density": 0.0069520808694580865
+        },
+        {
+          "left": 40.4,
+          "right": 42.8,
+          "count": 0,
+          "density": 0.0068293359485240915
+        },
+        {
+          "left": 42.8,
+          "right": 45.2,
+          "count": 2,
+          "density": 0.007328260927727701
+        },
+        {
+          "left": 45.2,
+          "right": 47.6,
+          "count": 1,
+          "density": 0.007974614933252194
+        },
+        {
+          "left": 47.6,
+          "right": 50.0,
+          "count": 2,
+          "density": 0.008532673543518167
+        },
+        {
+          "left": 50.0,
+          "right": 52.4,
+          "count": 2,
+          "density": 0.008946171659271527
+        },
+        {
+          "left": 52.4,
+          "right": 54.8,
+          "count": 0,
+          "density": 0.009233639067083839
+        },
+        {
+          "left": 54.8,
+          "right": 57.199999999999996,
+          "count": 3,
+          "density": 0.0093985370981315
+        },
+        {
+          "left": 57.199999999999996,
+          "right": 59.6,
+          "count": 2,
+          "density": 0.00944084100333537
+        },
+        {
+          "left": 59.6,
+          "right": 62.0,
+          "count": 1,
+          "density": 0.009420288161053732
+        }
+      ]
+    },
+    {
+      "field": "EngagementSurvey",
+      "target": "Termd",
+      "group": "0",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 146,
+        "mean": 3.378630136986301,
+        "std": 1.256792101501216,
+        "min": 1.04,
+        "percentiles": {
+          "1": 1.0545,
+          "5": 1.1524999999999999,
+          "25": 2.395,
+          "50": 3.615,
+          "75": 4.515,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.04,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.04,
+          3.9
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.04,
+          "right": 1.238,
+          "count": 9,
+          "density": 0.19461237131084014
+        },
+        {
+          "left": 1.238,
+          "right": 1.436,
+          "count": 2,
+          "density": 0.19306924400233705
+        },
+        {
+          "left": 1.436,
+          "right": 1.6340000000000001,
+          "count": 5,
+          "density": 0.19237134742881598
+        },
+        {
+          "left": 1.6340000000000001,
+          "right": 1.832,
+          "count": 5,
+          "density": 0.19488040087710945
+        },
+        {
+          "left": 1.832,
+          "right": 2.0300000000000002,
+          "count": 7,
+          "density": 0.20083703863646804
+        },
+        {
+          "left": 2.0300000000000002,
+          "right": 2.228,
+          "count": 6,
+          "density": 0.20826939266942374
+        },
+        {
+          "left": 2.228,
+          "right": 2.426,
+          "count": 4,
+          "density": 0.21428995931610412
+        },
+        {
+          "left": 2.426,
+          "right": 2.624,
+          "count": 10,
+          "density": 0.21654783211518408
+        },
+        {
+          "left": 2.624,
+          "right": 2.822,
+          "count": 7,
+          "density": 0.21462608906788325
+        },
+        {
+          "left": 2.822,
+          "right": 3.02,
+          "count": 4,
+          "density": 0.21071499566458393
+        },
+        {
+          "left": 3.02,
+          "right": 3.218,
+          "count": 6,
+          "density": 0.20876216059619482
+        },
+        {
+          "left": 3.218,
+          "right": 3.4160000000000004,
+          "count": 6,
+          "density": 0.2119826236920947
+        },
+        {
+          "left": 3.4160000000000004,
+          "right": 3.6140000000000003,
+          "count": 2,
+          "density": 0.22102263732605573
+        },
+        {
+          "left": 3.6140000000000003,
+          "right": 3.8120000000000003,
+          "count": 12,
+          "density": 0.23477515492959022
+        },
+        {
+          "left": 3.8120000000000003,
+          "right": 4.01,
+          "count": 6,
+          "density": 0.2533603906035983
+        },
+        {
+          "left": 4.01,
+          "right": 4.208,
+          "count": 7,
+          "density": 0.2805562006522737
+        },
+        {
+          "left": 4.208,
+          "right": 4.406000000000001,
+          "count": 7,
+          "density": 0.32164474743367233
+        },
+        {
+          "left": 4.406000000000001,
+          "right": 4.604,
+          "count": 8,
+          "density": 0.37636037751181267
+        },
+        {
+          "left": 4.604,
+          "right": 4.802,
+          "count": 4,
+          "density": 0.4325955908741162
+        },
+        {
+          "left": 4.802,
+          "right": 5.0,
+          "count": 29,
+          "density": 0.4692264957968926
+        }
+      ]
+    },
+    {
+      "field": "EngagementSurvey",
+      "target": "Termd",
+      "group": "1",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 72,
+        "mean": 3.3327777777777774,
+        "std": 1.3350963695999385,
+        "min": 1.03,
+        "percentiles": {
+          "1": 1.0797,
+          "5": 1.171,
+          "25": 1.995,
+          "50": 3.515,
+          "75": 4.6425,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.03,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.02,
+          3.97
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.03,
+          "right": 1.2285,
+          "count": 5,
+          "density": 0.2525740747181589
+        },
+        {
+          "left": 1.2285,
+          "right": 1.427,
+          "count": 4,
+          "density": 0.2450363995768191
+        },
+        {
+          "left": 1.427,
+          "right": 1.6255,
+          "count": 2,
+          "density": 0.23159289719729997
+        },
+        {
+          "left": 1.6255,
+          "right": 1.8239999999999998,
+          "count": 3,
+          "density": 0.2150322311215086
+        },
+        {
+          "left": 1.8239999999999998,
+          "right": 2.0225,
+          "count": 5,
+          "density": 0.1986468439638493
+        },
+        {
+          "left": 2.0225,
+          "right": 2.221,
+          "count": 1,
+          "density": 0.18558739726021306
+        },
+        {
+          "left": 2.221,
+          "right": 2.4195,
+          "count": 0,
+          "density": 0.1781427660624995
+        },
+        {
+          "left": 2.4195,
+          "right": 2.618,
+          "count": 4,
+          "density": 0.17723642413974405
+        },
+        {
+          "left": 2.618,
+          "right": 2.8164999999999996,
+          "count": 2,
+          "density": 0.1822282602326656
+        },
+        {
+          "left": 2.8164999999999996,
+          "right": 3.0149999999999997,
+          "count": 1,
+          "density": 0.1912685172601301
+        },
+        {
+          "left": 3.0149999999999997,
+          "right": 3.2135,
+          "count": 6,
+          "density": 0.20224840388603452
+        },
+        {
+          "left": 3.2135,
+          "right": 3.412,
+          "count": 2,
+          "density": 0.21383776712110403
+        },
+        {
+          "left": 3.412,
+          "right": 3.6105,
+          "count": 3,
+          "density": 0.22614641637468835
+        },
+        {
+          "left": 3.6105,
+          "right": 3.809,
+          "count": 2,
+          "density": 0.24092575200830735
+        },
+        {
+          "left": 3.809,
+          "right": 4.007499999999999,
+          "count": 6,
+          "density": 0.26123625671513856
+        },
+        {
+          "left": 4.007499999999999,
+          "right": 4.2059999999999995,
+          "count": 3,
+          "density": 0.29012210411279427
+        },
+        {
+          "left": 4.2059999999999995,
+          "right": 4.4045,
+          "count": 3,
+          "density": 0.3283206586868357
+        },
+        {
+          "left": 4.4045,
+          "right": 4.603,
+          "count": 1,
+          "density": 0.37175985943693557
+        },
+        {
+          "left": 4.603,
+          "right": 4.8015,
+          "count": 5,
+          "density": 0.41108666734824834
+        },
+        {
+          "left": 4.8015,
+          "right": 5.0,
+          "count": 14,
+          "density": 0.43475367809188686
+        }
+      ]
+    },
+    {
+      "field": "EmpSatisfaction",
+      "target": "Termd",
+      "group": "0",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 146,
+        "mean": 3.8972602739726026,
+        "std": 0.9877138497721132,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.45,
+          "5": 3.0,
+          "25": 3.0,
+          "50": 4.0,
+          "75": 5.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          4.0,
+          4.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 2,
+          "density": 0.028982728497293424
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.024484847725464075
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.021667999120525736
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.02592486368466724
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.03566359083025097
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 5,
+          "density": 0.04686543189688571
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.06701683178687556
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.12053031348048315
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.22310919358598708
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.34054461279359555
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 52,
+          "density": 0.3977555488329459
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.3589217883259518
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.27899041751071063
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.24144151845654704
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.26512401070292024
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 34,
+          "density": 0.30889631125224626
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.35866515404833244
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.45925192833440726
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.626512278427721
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 53,
+          "density": 0.7696506307061893
+        }
+      ]
+    },
+    {
+      "field": "EmpSatisfaction",
+      "target": "Termd",
+      "group": "1",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 72,
+        "mean": 3.9166666666666665,
+        "std": 0.8680559467917741,
+        "min": 2.0,
+        "percentiles": {
+          "1": 2.0,
+          "5": 3.0,
+          "25": 3.0,
+          "50": 4.0,
+          "75": 5.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 2.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          4.0,
+          4.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 2.0,
+          "right": 2.15,
+          "count": 2,
+          "density": 0.08182273094737406
+        },
+        {
+          "left": 2.15,
+          "right": 2.3,
+          "count": 0,
+          "density": 0.09584068260112465
+        },
+        {
+          "left": 2.3,
+          "right": 2.45,
+          "count": 0,
+          "density": 0.13126141711004577
+        },
+        {
+          "left": 2.45,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.1930542767643483
+        },
+        {
+          "left": 2.6,
+          "right": 2.75,
+          "count": 0,
+          "density": 0.27161001840308374
+        },
+        {
+          "left": 2.75,
+          "right": 2.9,
+          "count": 0,
+          "density": 0.34062365427654545
+        },
+        {
+          "left": 2.9,
+          "right": 3.05,
+          "count": 24,
+          "density": 0.37083803763779793
+        },
+        {
+          "left": 3.05,
+          "right": 3.2,
+          "count": 0,
+          "density": 0.3521408117548884
+        },
+        {
+          "left": 3.2,
+          "right": 3.3499999999999996,
+          "count": 0,
+          "density": 0.3044323780606601
+        },
+        {
+          "left": 3.3499999999999996,
+          "right": 3.5,
+          "count": 0,
+          "density": 0.26585301255311844
+        },
+        {
+          "left": 3.5,
+          "right": 3.65,
+          "count": 0,
+          "density": 0.26619490221680403
+        },
+        {
+          "left": 3.65,
+          "right": 3.8,
+          "count": 0,
+          "density": 0.30619439027496087
+        },
+        {
+          "left": 3.8,
+          "right": 3.95,
+          "count": 0,
+          "density": 0.3585498716168313
+        },
+        {
+          "left": 3.95,
+          "right": 4.1,
+          "count": 24,
+          "density": 0.3906498565661958
+        },
+        {
+          "left": 4.1,
+          "right": 4.25,
+          "count": 0,
+          "density": 0.39269424815249165
+        },
+        {
+          "left": 4.25,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.38801830518393365
+        },
+        {
+          "left": 4.4,
+          "right": 4.55,
+          "count": 0,
+          "density": 0.41450035038506233
+        },
+        {
+          "left": 4.55,
+          "right": 4.699999999999999,
+          "count": 0,
+          "density": 0.48984601798260013
+        },
+        {
+          "left": 4.699999999999999,
+          "right": 4.85,
+          "count": 0,
+          "density": 0.5902334908984457
+        },
+        {
+          "left": 4.85,
+          "right": 5.0,
+          "count": 22,
+          "density": 0.6623082132803534
+        }
+      ]
+    },
+    {
+      "field": "SpecialProjectsCount",
+      "target": "Termd",
+      "group": "0",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 146,
+        "mean": 1.4931506849315068,
+        "std": 2.5629901054404662,
+        "min": 0.0,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "25": 0.0,
+          "50": 0.0,
+          "75": 3.75,
+          "95": 6.75,
+          "99": 7.550000000000011,
+          "100": 8.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 0.0,
+        "whisker_high": 8.0,
+        "median_interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 0.0,
+          "right": 0.4,
+          "count": 107,
+          "density": 0.5940731458763279
+        },
+        {
+          "left": 0.4,
+          "right": 0.8,
+          "count": 0,
+          "density": 0.5006737227580017
+        },
+        {
+          "left": 0.8,
+          "right": 1.2000000000000002,
+          "count": 0,
+          "density": 0.3559678841195646
+        },
+        {
+          "left": 1.2000000000000002,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.21429244590678834
+        },
+        {
+          "left": 1.6,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.1106340188403218
+        },
+        {
+          "left": 2.0,
+          "right": 2.4000000000000004,
+          "count": 1,
+          "density": 0.05134585938624005
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.8000000000000003,
+          "count": 0,
+          "density": 0.0252268229742652
+        },
+        {
+          "left": 2.8000000000000003,
+          "right": 3.2,
+          "count": 1,
+          "density": 0.018308245192481233
+        },
+        {
+          "left": 3.2,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.021271955730664146
+        },
+        {
+          "left": 3.6,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.029341902821594212
+        },
+        {
+          "left": 4.0,
+          "right": 4.4,
+          "count": 4,
+          "density": 0.039923849302800435
+        },
+        {
+          "left": 4.4,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.05085192021148905
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.2,
+          "count": 11,
+          "density": 0.06028545773632673
+        },
+        {
+          "left": 5.2,
+          "right": 5.6000000000000005,
+          "count": 0,
+          "density": 0.06715923302285114
+        },
+        {
+          "left": 5.6000000000000005,
+          "right": 6.0,
+          "count": 0,
+          "density": 0.07074331177430743
+        },
+        {
+          "left": 6.0,
+          "right": 6.4,
+          "count": 14,
+          "density": 0.07034979434709022
+        },
+        {
+          "left": 6.4,
+          "right": 6.800000000000001,
+          "count": 0,
+          "density": 0.06575078719397998
+        },
+        {
+          "left": 6.800000000000001,
+          "right": 7.2,
+          "count": 6,
+          "density": 0.05815061276774332
+        },
+        {
+          "left": 7.2,
+          "right": 7.6000000000000005,
+          "count": 0,
+          "density": 0.050301493704816985
+        },
+        {
+          "left": 7.6000000000000005,
+          "right": 8.0,
+          "count": 2,
+          "density": 0.04534753633234589
+        }
+      ]
+    },
+    {
+      "field": "SpecialProjectsCount",
+      "target": "Termd",
+      "group": "1",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 72,
+        "mean": 0.7361111111111112,
+        "std": 1.9135768113228566,
+        "min": 0.0,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "25": 0.0,
+          "50": 0.0,
+          "75": 0.0,
+          "95": 5.450000000000003,
+          "99": 7.0,
+          "100": 7.0
+        },
+        "iqr_outliers": 10,
+        "whisker_low": 0.0,
+        "whisker_high": 0.0,
+        "median_interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 0.0,
+          "right": 0.35,
+          "count": 62,
+          "density": 0.8124219757775046
+        },
+        {
+          "left": 0.35,
+          "right": 0.7,
+          "count": 0,
+          "density": 0.6793776798400603
+        },
+        {
+          "left": 0.7,
+          "right": 1.0499999999999998,
+          "count": 0,
+          "density": 0.475131567150885
+        },
+        {
+          "left": 1.0499999999999998,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.27816501057402787
+        },
+        {
+          "left": 1.4,
+          "right": 1.75,
+          "count": 0,
+          "density": 0.13711478999197793
+        },
+        {
+          "left": 1.75,
+          "right": 2.0999999999999996,
+          "count": 0,
+          "density": 0.05863638311223014
+        },
+        {
+          "left": 2.0999999999999996,
+          "right": 2.4499999999999997,
+          "count": 0,
+          "density": 0.024857291039057573
+        },
+        {
+          "left": 2.4499999999999997,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.014836045002112417
+        },
+        {
+          "left": 2.8,
+          "right": 3.15,
+          "count": 1,
+          "density": 0.014718624905195014
+        },
+        {
+          "left": 3.15,
+          "right": 3.5,
+          "count": 0,
+          "density": 0.017867992857710208
+        },
+        {
+          "left": 3.5,
+          "right": 3.8499999999999996,
+          "count": 0,
+          "density": 0.021864440386792822
+        },
+        {
+          "left": 3.8499999999999996,
+          "right": 4.199999999999999,
+          "count": 2,
+          "density": 0.025801955925573834
+        },
+        {
+          "left": 4.199999999999999,
+          "right": 4.55,
+          "count": 0,
+          "density": 0.029067829359353575
+        },
+        {
+          "left": 4.55,
+          "right": 4.8999999999999995,
+          "count": 0,
+          "density": 0.03125445754853845
+        },
+        {
+          "left": 4.8999999999999995,
+          "right": 5.25,
+          "count": 3,
+          "density": 0.03234084499471563
+        },
+        {
+          "left": 5.25,
+          "right": 5.6,
+          "count": 0,
+          "density": 0.033193567028904455
+        },
+        {
+          "left": 5.6,
+          "right": 5.949999999999999,
+          "count": 0,
+          "density": 0.03538141139017334
+        },
+        {
+          "left": 5.949999999999999,
+          "right": 6.3,
+          "count": 1,
+          "density": 0.03985799948230051
+        },
+        {
+          "left": 6.3,
+          "right": 6.6499999999999995,
+          "count": 0,
+          "density": 0.04557155882734684
+        },
+        {
+          "left": 6.6499999999999995,
+          "right": 7.0,
+          "count": 3,
+          "density": 0.049681431948396915
+        }
+      ]
+    },
+    {
+      "field": "DaysLateLast30",
+      "target": "Termd",
+      "group": "0",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 146,
+        "mean": 0.9041095890410958,
+        "std": 1.5639418241375622,
+        "min": 0.0,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "25": 0.0,
+          "50": 0.0,
+          "75": 1.0,
+          "95": 4.0,
+          "99": 6.0,
+          "100": 6.0
+        },
+        "iqr_outliers": 27,
+        "whisker_low": 0.0,
+        "whisker_high": 2.0,
+        "median_interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 0.0,
+          "right": 0.3,
+          "count": 99,
+          "density": 0.9042949860035169
+        },
+        {
+          "left": 0.3,
+          "right": 0.6,
+          "count": 0,
+          "density": 0.7196960639909269
+        },
+        {
+          "left": 0.6,
+          "right": 0.8999999999999999,
+          "count": 0,
+          "density": 0.46576525207995767
+        },
+        {
+          "left": 0.8999999999999999,
+          "right": 1.2,
+          "count": 12,
+          "density": 0.260014411250988
+        },
+        {
+          "left": 1.2,
+          "right": 1.5,
+          "count": 0,
+          "density": 0.14140058954759363
+        },
+        {
+          "left": 1.5,
+          "right": 1.7999999999999998,
+          "count": 0,
+          "density": 0.08769719283290678
+        },
+        {
+          "left": 1.7999999999999998,
+          "right": 2.1,
+          "count": 8,
+          "density": 0.06646754676165924
+        },
+        {
+          "left": 2.1,
+          "right": 2.4,
+          "count": 0,
+          "density": 0.060088695597207226
+        },
+        {
+          "left": 2.4,
+          "right": 2.6999999999999997,
+          "count": 0,
+          "density": 0.06359418722255344
+        },
+        {
+          "left": 2.6999999999999997,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.07290749523801175
+        },
+        {
+          "left": 3.0,
+          "right": 3.3,
+          "count": 14,
+          "density": 0.07941173069314619
+        },
+        {
+          "left": 3.3,
+          "right": 3.5999999999999996,
+          "count": 0,
+          "density": 0.07650402810313146
+        },
+        {
+          "left": 3.5999999999999996,
+          "right": 3.9,
+          "count": 0,
+          "density": 0.06593945187124342
+        },
+        {
+          "left": 3.9,
+          "right": 4.2,
+          "count": 6,
+          "density": 0.05381880532117042
+        },
+        {
+          "left": 4.2,
+          "right": 4.5,
+          "count": 0,
+          "density": 0.04404345144811416
+        },
+        {
+          "left": 4.5,
+          "right": 4.8,
+          "count": 0,
+          "density": 0.03744446606678996
+        },
+        {
+          "left": 4.8,
+          "right": 5.1,
+          "count": 4,
+          "density": 0.03371220570955685
+        },
+        {
+          "left": 5.1,
+          "right": 5.3999999999999995,
+          "count": 0,
+          "density": 0.0325093846996085
+        },
+        {
+          "left": 5.3999999999999995,
+          "right": 5.7,
+          "count": 0,
+          "density": 0.03334043305167022
+        },
+        {
+          "left": 5.7,
+          "right": 6.0,
+          "count": 3,
+          "density": 0.034682955843580485
+        }
+      ]
+    },
+    {
+      "field": "DaysLateLast30",
+      "target": "Termd",
+      "group": "1",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 72,
+        "mean": 0.6944444444444444,
+        "std": 1.4304425483723746,
+        "min": 0.0,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "25": 0.0,
+          "50": 0.0,
+          "75": 0.25,
+          "95": 4.0,
+          "99": 5.5800000000000125,
+          "100": 7.0
+        },
+        "iqr_outliers": 18,
+        "whisker_low": 0.0,
+        "whisker_high": 0.0,
+        "median_interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 0.0,
+          "right": 0.35,
+          "count": 54,
+          "density": 0.9355698942424115
+        },
+        {
+          "left": 0.35,
+          "right": 0.7,
+          "count": 0,
+          "density": 0.701480581966527
+        },
+        {
+          "left": 0.7,
+          "right": 1.0499999999999998,
+          "count": 3,
+          "density": 0.4045346711267352
+        },
+        {
+          "left": 1.0499999999999998,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.19956878045183518
+        },
+        {
+          "left": 1.4,
+          "right": 1.75,
+          "count": 0,
+          "density": 0.1114130339937358
+        },
+        {
+          "left": 1.75,
+          "right": 2.0999999999999996,
+          "count": 7,
+          "density": 0.08504671370738032
+        },
+        {
+          "left": 2.0999999999999996,
+          "right": 2.4499999999999997,
+          "count": 0,
+          "density": 0.07194882482171223
+        },
+        {
+          "left": 2.4499999999999997,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.05849823566807286
+        },
+        {
+          "left": 2.8,
+          "right": 3.15,
+          "count": 3,
+          "density": 0.047850522740874264
+        },
+        {
+          "left": 3.15,
+          "right": 3.5,
+          "count": 0,
+          "density": 0.04184728971928464
+        },
+        {
+          "left": 3.5,
+          "right": 3.8499999999999996,
+          "count": 0,
+          "density": 0.03891898664654023
+        },
+        {
+          "left": 3.8499999999999996,
+          "right": 4.199999999999999,
+          "count": 3,
+          "density": 0.03577283971391987
+        },
+        {
+          "left": 4.199999999999999,
+          "right": 4.55,
+          "count": 0,
+          "density": 0.029850093481619308
+        },
+        {
+          "left": 4.55,
+          "right": 4.8999999999999995,
+          "count": 0,
+          "density": 0.022254083750824608
+        },
+        {
+          "left": 4.8999999999999995,
+          "right": 5.25,
+          "count": 1,
+          "density": 0.01547125769177722
+        },
+        {
+          "left": 5.25,
+          "right": 5.6,
+          "count": 0,
+          "density": 0.010400193612474443
+        },
+        {
+          "left": 5.6,
+          "right": 5.949999999999999,
+          "count": 0,
+          "density": 0.007748349306561521
+        },
+        {
+          "left": 5.949999999999999,
+          "right": 6.3,
+          "count": 0,
+          "density": 0.008799405978535905
+        },
+        {
+          "left": 6.3,
+          "right": 6.6499999999999995,
+          "count": 0,
+          "density": 0.013077718863497945
+        },
+        {
+          "left": 6.6499999999999995,
+          "right": 7.0,
+          "count": 1,
+          "density": 0.01709137965853667
+        }
+      ]
+    },
+    {
+      "field": "observed_employment_days",
+      "target": "Termd",
+      "group": "1",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 48,
+        "mean": 2469.1458333333335,
+        "std": 740.9509987411185,
+        "min": 309.0,
+        "percentiles": {
+          "1": 370.1,
+          "5": 850.95,
+          "25": 2278.5,
+          "50": 2599.5,
+          "75": 2857.5,
+          "95": 3524.9999999999995,
+          "99": 3804.15,
+          "100": 3877.0
+        },
+        "iqr_outliers": 6,
+        "whisker_low": 1665.0,
+        "whisker_high": 3722.0,
+        "median_interval_95": [
+          2379.0,
+          2788.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 309.0,
+          "right": 487.4,
+          "count": 2,
+          "density": 0.00011742313189932235
+        },
+        {
+          "left": 487.4,
+          "right": 665.8,
+          "count": 0,
+          "density": 0.00010507243770907863
+        },
+        {
+          "left": 665.8,
+          "right": 844.2,
+          "count": 1,
+          "density": 8.981025109040472e-05
+        },
+        {
+          "left": 844.2,
+          "right": 1022.6,
+          "count": 0,
+          "density": 8.077796410930414e-05
+        },
+        {
+          "left": 1022.6,
+          "right": 1201.0,
+          "count": 1,
+          "density": 8.05389683254603e-05
+        },
+        {
+          "left": 1201.0,
+          "right": 1379.4,
+          "count": 1,
+          "density": 8.864519286150535e-05
+        },
+        {
+          "left": 1379.4,
+          "right": 1557.8,
+          "count": 0,
+          "density": 0.00010776858791054464
+        },
+        {
+          "left": 1557.8,
+          "right": 1736.2,
+          "count": 1,
+          "density": 0.0001451112290076521
+        },
+        {
+          "left": 1736.2,
+          "right": 1914.6000000000001,
+          "count": 2,
+          "density": 0.00021062718928224186
+        },
+        {
+          "left": 1914.6000000000001,
+          "right": 2093.0,
+          "count": 1,
+          "density": 0.000312100790980266
+        },
+        {
+          "left": 2093.0,
+          "right": 2271.4,
+          "count": 2,
+          "density": 0.0004427767025510039
+        },
+        {
+          "left": 2271.4,
+          "right": 2449.8,
+          "count": 8,
+          "density": 0.000571650404291435
+        },
+        {
+          "left": 2449.8,
+          "right": 2628.2000000000003,
+          "count": 7,
+          "density": 0.0006546031584396156
+        },
+        {
+          "left": 2628.2000000000003,
+          "right": 2806.6,
+          "count": 6,
+          "density": 0.0006595694942561322
+        },
+        {
+          "left": 2806.6,
+          "right": 2985.0,
+          "count": 8,
+          "density": 0.0005833153856742684
+        },
+        {
+          "left": 2985.0,
+          "right": 3163.4,
+          "count": 4,
+          "density": 0.0004541634345499833
+        },
+        {
+          "left": 3163.4,
+          "right": 3341.8,
+          "count": 0,
+          "density": 0.0003210759873137754
+        },
+        {
+          "left": 3341.8,
+          "right": 3520.2000000000003,
+          "count": 1,
+          "density": 0.00022679158101315158
+        },
+        {
+          "left": 3520.2000000000003,
+          "right": 3698.6,
+          "count": 1,
+          "density": 0.00018266402685017518
+        },
+        {
+          "left": 3698.6,
+          "right": 3877.0,
+          "count": 2,
+          "density": 0.0001708952478039613
+        }
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "(other)",
+      "label": "0",
+      "type": "label_rate",
+      "count": 44,
+      "n": 56,
+      "rate": 0.7857142857142857,
+      "interval": [
+        0.6618053643659488,
+        0.8729409575090435
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "(other)",
+      "label": "1",
+      "type": "label_rate",
+      "count": 12,
+      "n": 56,
+      "rate": 0.21428571428571427,
+      "interval": [
+        0.1270590424909565,
+        0.33819463563405117
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "Area Sales Manager",
+      "label": "0",
+      "type": "label_rate",
+      "count": 16,
+      "n": 18,
+      "rate": 0.8888888888888888,
+      "interval": [
+        0.672002348698212,
+        0.9689804773543876
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "Production Manager",
+      "label": "(other)",
+      "type": "label_rate",
+      "count": 11,
+      "n": 11,
+      "rate": 1.0,
+      "interval": [
+        0.7411670330319684,
+        1.0
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "Production Technician I",
+      "label": "0",
+      "type": "label_rate",
+      "count": 59,
+      "n": 91,
+      "rate": 0.6483516483516484,
+      "interval": [
+        0.5460584088751161,
+        0.7386272163327987
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "Production Technician I",
+      "label": "1",
+      "type": "label_rate",
+      "count": 32,
+      "n": 91,
+      "rate": 0.3516483516483517,
+      "interval": [
+        0.2613727836672014,
+        0.4539415911248841
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "Production Technician II",
+      "label": "0",
+      "type": "label_rate",
+      "count": 20,
+      "n": 42,
+      "rate": 0.47619047619047616,
+      "interval": [
+        0.3335960123070547,
+        0.6227753586865502
+      ]
+    },
+    {
+      "field": "Position",
+      "target": "Termd",
+      "group": "Production Technician II",
+      "label": "1",
+      "type": "label_rate",
+      "count": 22,
+      "n": 42,
+      "rate": 0.5238095238095238,
+      "interval": [
+        0.3772246413134498,
+        0.6664039876929454
+      ]
+    },
+    {
+      "field": "Department",
+      "target": "Termd",
+      "group": "(other)",
+      "label": "0",
+      "type": "label_rate",
+      "count": 12,
+      "n": 17,
+      "rate": 0.7058823529411765,
+      "interval": [
+        0.4686688993346016,
+        0.8672001038970478
+      ]
+    },
+    {
+      "field": "Department",
+      "target": "Termd",
+      "group": "IT/IS",
+      "label": "0",
+      "type": "label_rate",
+      "count": 28,
+      "n": 35,
+      "rate": 0.8,
+      "interval": [
+        0.6410838693433439,
+        0.8995755352620137
+      ]
+    },
+    {
+      "field": "Department",
+      "target": "Termd",
+      "group": "Production",
+      "label": "0",
+      "type": "label_rate",
+      "count": 87,
+      "n": 145,
+      "rate": 0.6,
+      "interval": [
+        0.5186737027335638,
+        0.6761644843533797
+      ]
+    },
+    {
+      "field": "Department",
+      "target": "Termd",
+      "group": "Production",
+      "label": "1",
+      "type": "label_rate",
+      "count": 58,
+      "n": 145,
+      "rate": 0.4,
+      "interval": [
+        0.3238355156466203,
+        0.4813262972664363
+      ]
+    },
+    {
+      "field": "Department",
+      "target": "Termd",
+      "group": "Sales",
+      "label": "0",
+      "type": "label_rate",
+      "count": 19,
+      "n": 21,
+      "rate": 0.9047619047619048,
+      "interval": [
+        0.7108586092608176,
+        0.9734812325619255
+      ]
+    },
+    {
+      "field": "EmploymentStatus",
+      "target": "Termd",
+      "group": "(other)",
+      "label": "(other)",
+      "type": "label_rate",
+      "count": 12,
+      "n": 12,
+      "rate": 1.0,
+      "interval": [
+        0.7575059933447592,
+        1.0
+      ]
+    },
+    {
+      "field": "EmploymentStatus",
+      "target": "Termd",
+      "group": "Active",
+      "label": "0",
+      "type": "label_rate",
+      "count": 129,
+      "n": 129,
+      "rate": 1.0,
+      "interval": [
+        0.9710823800431216,
+        1.0
+      ]
+    },
+    {
+      "field": "EmploymentStatus",
+      "target": "Termd",
+      "group": "Leave of Absence",
+      "label": "0",
+      "type": "label_rate",
+      "count": 12,
+      "n": 12,
+      "rate": 1.0,
+      "interval": [
+        0.7575059933447592,
+        1.0
+      ]
+    },
+    {
+      "field": "EmploymentStatus",
+      "target": "Termd",
+      "group": "Voluntarily Terminated",
+      "label": "1",
+      "type": "label_rate",
+      "count": 65,
+      "n": 65,
+      "rate": 1.0,
+      "interval": [
+        0.9441984686771432,
+        1.0
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Diversity Job Fair",
+      "label": "0",
+      "type": "label_rate",
+      "count": 22,
+      "n": 36,
+      "rate": 0.6111111111111112,
+      "interval": [
+        0.44864459096605147,
+        0.75215126934629
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Diversity Job Fair",
+      "label": "1",
+      "type": "label_rate",
+      "count": 14,
+      "n": 36,
+      "rate": 0.3888888888888889,
+      "interval": [
+        0.24784873065371,
+        0.5513554090339485
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Employee Referral",
+      "label": "0",
+      "type": "label_rate",
+      "count": 13,
+      "n": 14,
+      "rate": 0.9285714285714286,
+      "interval": [
+        0.6853129557584889,
+        0.9872777847521093
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Indeed",
+      "label": "0",
+      "type": "label_rate",
+      "count": 56,
+      "n": 80,
+      "rate": 0.7,
+      "interval": [
+        0.5923184607866026,
+        0.7893542873991866
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Indeed",
+      "label": "1",
+      "type": "label_rate",
+      "count": 24,
+      "n": 80,
+      "rate": 0.3,
+      "interval": [
+        0.21064571260081338,
+        0.4076815392133974
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "LinkedIn",
+      "label": "0",
+      "type": "label_rate",
+      "count": 26,
+      "n": 33,
+      "rate": 0.7878787878787878,
+      "interval": [
+        0.6224835500784931,
+        0.8932397846697919
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Monster.com",
+      "label": "1",
+      "type": "label_rate",
+      "count": 11,
+      "n": 18,
+      "rate": 0.6111111111111112,
+      "interval": [
+        0.3861904160223791,
+        0.7969475342783638
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Website Banner Ads",
+      "label": "(other)",
+      "type": "label_rate",
+      "count": 10,
+      "n": 10,
+      "rate": 1.0,
+      "interval": [
+        0.7224672001371107,
+        1.0
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Word of Mouth",
+      "label": "0",
+      "type": "label_rate",
+      "count": 16,
+      "n": 27,
+      "rate": 0.5925925925925926,
+      "interval": [
+        0.4072670096806468,
+        0.7548524292560443
+      ]
+    },
+    {
+      "field": "RecruitmentSource",
+      "target": "Termd",
+      "group": "Word of Mouth",
+      "label": "1",
+      "type": "label_rate",
+      "count": 11,
+      "n": 27,
+      "rate": 0.4074074074074074,
+      "interval": [
+        0.24514757074395555,
+        0.592732990319353
+      ]
+    },
+    {
+      "field": "PerformanceScore",
+      "target": "Termd",
+      "group": "Exceeds",
+      "label": "0",
+      "type": "label_rate",
+      "count": 19,
+      "n": 25,
+      "rate": 0.76,
+      "interval": [
+        0.5657031664457093,
+        0.8850368630659855
+      ]
+    },
+    {
+      "field": "PerformanceScore",
+      "target": "Termd",
+      "group": "Fully Meets",
+      "label": "0",
+      "type": "label_rate",
+      "count": 115,
+      "n": 175,
+      "rate": 0.6571428571428571,
+      "interval": [
+        0.5841190855293741,
+        0.7234158695234296
+      ]
+    },
+    {
+      "field": "PerformanceScore",
+      "target": "Termd",
+      "group": "Fully Meets",
+      "label": "1",
+      "type": "label_rate",
+      "count": 60,
+      "n": 175,
+      "rate": 0.34285714285714286,
+      "interval": [
+        0.2765841304765703,
+        0.415880914470626
+      ]
+    },
+    {
+      "field": "PerformanceScore",
+      "target": "Termd",
+      "group": "PIP",
+      "label": "(other)",
+      "type": "label_rate",
+      "count": 10,
+      "n": 10,
+      "rate": 1.0,
+      "interval": [
+        0.7224672001371107,
+        1.0
+      ]
+    }
+  ]
+}

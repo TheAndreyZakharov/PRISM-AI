@@ -1,0 +1,155 @@
+{
+  "source_id": "hrmd-recruitment",
+  "title": "HRMD Recruitment Data",
+  "run_id": "b4-v4",
+  "created_on": "2026-12-12",
+  "purpose": "Primary educational reference for funnel transitions, channels, costs and recruitment timing.",
+  "restriction": "The acquired workbook has no explicit shortlist or 90-day retention field. Derive dated measures only after verifying definitions, cutoff and denominators.",
+  "source_terms": "Companion site is CC BY-NC-ND 4.0. Verify whether the pinned workbook states separate terms.",
+  "artifacts": [
+    {
+      "url": "https://raw.githubusercontent.com/yuvijen/Datasets/cdf938000a8f356cc723c5bc0ecc92ce593fd7d3/04-HRMD/7%20Recruitment%20Data.xlsx",
+      "file": "downloads/hrmd-recruitment/cdf938000a8f356cc723c5bc0ecc92ce593fd7d3/7 Recruitment Data.xlsx",
+      "sha256": "sha256:53c0dc349d339e1248c306fed1ef816eda441ae97ba3196d790acf06eaf9d543",
+      "version": "commit:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3",
+      "obtained_on": "2026-12-12",
+      "bytes": 56805,
+      "rows": 505
+    }
+  ],
+  "profile_policy": "data/sources/profile_policy.yml",
+  "policy_sha256": "sha256:80be9b630c139e4e8ea75781396c42cebe2d964dd3c61b9ddc737549253d53a7",
+  "toolchain": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "plotly": "6.9.0",
+    "ipykernel": "7.4.0",
+    "nbconvert": "7.16.6",
+    "openpyxl": "3.1.5"
+  },
+  "python_version": "3.12.13",
+  "code_sha256": {
+    "profile_reports.py": "sha256:477b7d4d5291eda48165e39747e8a02cc4a4375d7896f438abfd9c5e955dff32",
+    "profile_notebooks.py": "sha256:00367699878805957d26e4703ac09175b9962e4c43745e03425fe5110dfb5483",
+    "profile_charts.py": "sha256:fc86681c7f3597d4de0565a0d7a1cc7a7e2b600a161a40821dd8128d8c28b771",
+    "profile_statistics.py": "sha256:7bd812edffec27ea5faaf14d5d87cc5a8ecdd77a382a435204fba919a3199bf5",
+    "profile_inputs.py": "sha256:5e4591d727565e3114a862b608058d3651ed10d5381b2f9a05534a8211679269",
+    "source_diagnostics.py": "sha256:9851c86eb6567d34affb2d6c65e990dd939ddf08857fa31d958bba262f2062d9",
+    "source_splits.py": "sha256:de679a25478e7cc87de196e8402831d5729e7dea97e776734a8b63209c6ce443"
+  },
+  "command": "./.venv/bin/python -m ml profile --run-id b4-v4 --source hrmd-recruitment",
+  "tables": [
+    {
+      "id": "hrmd",
+      "train_rows": 350,
+      "duplicate_rows": 0,
+      "fields": 16,
+      "inputs": [
+        {
+          "version": "commit:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3",
+          "file": "downloads/hrmd-recruitment/cdf938000a8f356cc723c5bc0ecc92ce593fd7d3/7 Recruitment Data.xlsx",
+          "table": "Recruitmentdata",
+          "sha256": "sha256:53c0dc349d339e1248c306fed1ef816eda441ae97ba3196d790acf06eaf9d543",
+          "rows": 500
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:498487b021cd675a197843c6a05b0c1841bdf27832d8b3f10fdc6dc9f0a73a7f",
+      "profile": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json",
+      "dictionary": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/field_dictionary.csv",
+      "associations": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-hrmd/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "No vacancy ID. Date, department and title are context, not evidence that two rows belong to the same vacancy.",
+        "The cost amount is reported in source units. The currency and unit of observation are not independently verified."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/missingness.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/missingness.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/distributions.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/distributions.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/ranges.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/ranges.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/ranges.json"
+        },
+        {
+          "kind": "categories",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/categories.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/categories.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/categories.json"
+        },
+        {
+          "kind": "monthly",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/monthly.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/monthly.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/monthly.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/pearson.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/pearson.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/spearman.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/spearman.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/spearman.json"
+        },
+        {
+          "kind": "cramers_v",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/cramers_v.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/cramers_v.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/cramers_v.json"
+        },
+        {
+          "kind": "binned_mutual_information_nats",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/binned_mutual_information_nats.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/binned_mutual_information_nats.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/binned_mutual_information_nats.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/conditional_ranges.png",
+          "svg": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/conditional_ranges.svg",
+          "data": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/conditional_ranges.json"
+        },
+        {
+          "kind": "ridge-binned-prediction",
+          "png": "reports/models/source-diagnostic/b4-v4-hrmd/ridge-binned-prediction.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-hrmd/ridge-binned-prediction.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-hrmd/ridge-binned-prediction.json"
+        },
+        {
+          "kind": "catboost-binned-prediction",
+          "png": "reports/models/source-diagnostic/b4-v4-hrmd/catboost-binned-prediction.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-hrmd/catboost-binned-prediction.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-hrmd/catboost-binned-prediction.json"
+        },
+        {
+          "kind": "residuals",
+          "png": "reports/models/source-diagnostic/b4-v4-hrmd/residuals.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-hrmd/residuals.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-hrmd/residuals.json"
+        }
+      ]
+    }
+  ],
+  "reference_only": false
+}

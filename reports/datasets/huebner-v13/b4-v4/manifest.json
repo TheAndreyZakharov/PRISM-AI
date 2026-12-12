@@ -1,0 +1,170 @@
+{
+  "source_id": "huebner-v13",
+  "title": "HR Dataset v13 and companion data dictionary",
+  "run_id": "b4-v4",
+  "created_on": "2026-12-12",
+  "purpose": "Optional check of duration calculation and event censoring.",
+  "restriction": "Exclude names, geographic and protected fields from modeling. Require a defined cutoff before computing retention.",
+  "source_terms": "Public instructional repository. Verify data-specific terms for the chosen revision.",
+  "artifacts": [
+    {
+      "url": "https://raw.githubusercontent.com/RHuebner1972/HRDatasets/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13.csv",
+      "file": "downloads/huebner-v13/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13.csv",
+      "sha256": "sha256:c8ce5739286c10d1f0feea3859864aec554db04bb96d71f1c2e8d4aaea034cc7",
+      "version": "commit:71f24acc8c48ab26cd7a6277369c6b060123044e",
+      "obtained_on": "2026-12-12",
+      "bytes": 78735,
+      "rows": 310
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RHuebner1972/HRDatasets/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13_DataDictionary.csv",
+      "file": "downloads/huebner-v13/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13_DataDictionary.csv",
+      "sha256": "sha256:1a30612c01d14b9d83be9f968457e8d7bf35d04df8d6cd6b57f787c3b37d9f00",
+      "version": "commit:71f24acc8c48ab26cd7a6277369c6b060123044e",
+      "obtained_on": "2026-12-12",
+      "bytes": 2635,
+      "rows": 34
+    }
+  ],
+  "profile_policy": "data/sources/profile_policy.yml",
+  "policy_sha256": "sha256:80be9b630c139e4e8ea75781396c42cebe2d964dd3c61b9ddc737549253d53a7",
+  "toolchain": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "plotly": "6.9.0",
+    "ipykernel": "7.4.0",
+    "nbconvert": "7.16.6",
+    "openpyxl": "3.1.5"
+  },
+  "python_version": "3.12.13",
+  "code_sha256": {
+    "profile_reports.py": "sha256:477b7d4d5291eda48165e39747e8a02cc4a4375d7896f438abfd9c5e955dff32",
+    "profile_notebooks.py": "sha256:00367699878805957d26e4703ac09175b9962e4c43745e03425fe5110dfb5483",
+    "profile_charts.py": "sha256:fc86681c7f3597d4de0565a0d7a1cc7a7e2b600a161a40821dd8128d8c28b771",
+    "profile_statistics.py": "sha256:7bd812edffec27ea5faaf14d5d87cc5a8ecdd77a382a435204fba919a3199bf5",
+    "profile_inputs.py": "sha256:5e4591d727565e3114a862b608058d3651ed10d5381b2f9a05534a8211679269",
+    "source_diagnostics.py": "sha256:9851c86eb6567d34affb2d6c65e990dd939ddf08857fa31d958bba262f2062d9",
+    "source_splits.py": "sha256:de679a25478e7cc87de196e8402831d5729e7dea97e776734a8b63209c6ce443"
+  },
+  "command": "./.venv/bin/python -m ml profile --run-id b4-v4 --source huebner-v13",
+  "tables": [
+    {
+      "id": "huebner",
+      "train_rows": 218,
+      "duplicate_rows": 0,
+      "fields": 35,
+      "inputs": [
+        {
+          "version": "commit:71f24acc8c48ab26cd7a6277369c6b060123044e",
+          "file": "downloads/huebner-v13/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13.csv",
+          "table": "HRDataset_v13.csv",
+          "sha256": "sha256:c8ce5739286c10d1f0feea3859864aec554db04bb96d71f1c2e8d4aaea034cc7",
+          "rows": 310
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:d03f0fe45750294dbb3a8b0e2869942ee3021584887f743b9d50d853bde1b5f1",
+      "profile": "reports/datasets/huebner-v13/b4-v4/huebner/profile.json",
+      "dictionary": "reports/datasets/huebner-v13/b4-v4/huebner/field_dictionary.csv",
+      "associations": "reports/datasets/huebner-v13/b4-v4/huebner/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-huebner/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "A marked termination has no fixed outcome horizon without an observation cutoff.",
+        "Observed case-study termination flag with no common forecast horizon. Employment status and dates of termination are excluded as direct proxies."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/missingness.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/missingness.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/distributions.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/distributions.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/ranges.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/ranges.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/ranges.json"
+        },
+        {
+          "kind": "categories",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/categories.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/categories.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/categories.json"
+        },
+        {
+          "kind": "monthly",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/monthly.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/monthly.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/monthly.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/pearson.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/pearson.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/spearman.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/spearman.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/spearman.json"
+        },
+        {
+          "kind": "cramers_v",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/cramers_v.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/cramers_v.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/cramers_v.json"
+        },
+        {
+          "kind": "binned_mutual_information_nats",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/binned_mutual_information_nats.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/binned_mutual_information_nats.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/binned_mutual_information_nats.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/conditional_ranges.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/conditional_ranges.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/conditional_ranges.json"
+        },
+        {
+          "kind": "conditional_rates",
+          "png": "reports/datasets/huebner-v13/b4-v4/huebner/conditional_rates.png",
+          "svg": "reports/datasets/huebner-v13/b4-v4/huebner/conditional_rates.svg",
+          "data": "reports/datasets/huebner-v13/b4-v4/huebner/conditional_rates.json"
+        },
+        {
+          "kind": "logistic-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-huebner/logistic-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-huebner/logistic-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-huebner/logistic-confusion.json"
+        },
+        {
+          "kind": "catboost-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-huebner/catboost-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-huebner/catboost-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-huebner/catboost-confusion.json"
+        },
+        {
+          "kind": "quality_curves",
+          "png": "reports/models/source-diagnostic/b4-v4-huebner/quality_curves.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-huebner/quality_curves.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-huebner/quality_curves.json"
+        }
+      ]
+    }
+  ],
+  "reference_only": false
+}

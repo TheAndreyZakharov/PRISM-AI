@@ -1,0 +1,209 @@
+schema_version: 1
+seed: 20261030
+min_group_size: 10
+tables:
+  pipeline:
+    roles:
+      id: [ID, Name]
+      candidate: [Resume]
+      vacancy: [Role, Job_Description]
+      selection: [Transcript, Reason_for_decision]
+      target: [decision]
+    categories: [Role, decision]
+    lengths: [Resume, Job_Description, Transcript]
+    canonical: {Role: role_family_label, Job_Description: vacancy_text, Resume: resume_text}
+    diagnostic:
+      kind: classification
+      target: decision
+      features: [Role, Resume__words, Job_Description__words]
+      limitation: Publisher decision only. Text lengths are used to avoid exposing or learning directly from unverified resume content. Transcript and decision rationale stay excluded.
+  ranking:
+    roles:
+      id: [address, online_links, company_urls, extra_curricular_organization_links]
+      protected/audit: [age_requirement]
+      candidate: [career_objective, skills, educational_institution_name, degree_names, passing_years, educational_results, result_types, major_field_of_studies, professional_company_names, start_dates, end_dates, positions, locations, responsibilities, extra_curricular_activity_types, extra_curricular_organization_names, role_positions, languages, proficiency_levels, certification_providers, certification_skills, issue_dates, expiry_dates]
+      vacancy: [job_position_name, educationaL_requirements, experiencere_requirement, responsibilities.1, skills_required]
+      selection: [related_skils_in_job]
+      target: [matched_score]
+    numeric: [matched_score]
+    categories: [job_position_name]
+    lengths: [skills, positions, degree_names, responsibilities, skills_required, responsibilities.1]
+    units: {matched_score: source_match_score}
+    canonical: {matched_score: source_match_score, job_position_name: role_title}
+    diagnostic:
+      kind: regression
+      target: matched_score
+      features: [skills__words, positions__words, degree_names__words, responsibilities__words, skills_required__words, responsibilities.1__words]
+      limitation: This is the score shipped by the publisher. Its generation method is unverified and the direct overlap field is excluded. Metrics use held-out vacancy template groups.
+  fair-selection:
+    roles:
+      id: [Candidate_ID]
+      protected/audit: [Gender, Age, Location]
+      candidate: [Education_Level, Experience_Years, Certifications_Count, Previous_Companies, Expected_Salary]
+      vacancy: [Job_Role_Applied]
+      selection: [Skill_Score, Aptitude_Test_Score, Technical_Test_Score, Communication_Score, Interview_Score]
+      target: [Hiring_Decision]
+    numeric: [Experience_Years, Skill_Score, Aptitude_Test_Score, Technical_Test_Score, Communication_Score, Certifications_Count, Previous_Companies, Interview_Score, Expected_Salary]
+    categories: [Education_Level, Job_Role_Applied, Hiring_Decision]
+    units: {Experience_Years: years, Expected_Salary: source_currency_unconfirmed}
+    canonical: {Experience_Years: experience_years, Hiring_Decision: source_hiring_decision}
+    diagnostic:
+      kind: classification
+      target: Hiring_Decision
+      features: [Education_Level, Job_Role_Applied, Experience_Years, Skill_Score, Aptitude_Test_Score, Technical_Test_Score, Communication_Score, Certifications_Count, Previous_Companies, Interview_Score]
+      limitation: Local diagnostic of the recorded selection label. The source provenance remains unverified and demographic fields are excluded.
+  employees:
+    roles:
+      id: [EmpID, FirstName, LastName, Supervisor, ADEmail]
+      protected/audit: [DOB, GenderCode, RaceDesc, MaritalDesc, State, LocationCode]
+      vacancy: [Title, BusinessUnit, EmployeeType, PayZone, EmployeeClassificationType, DepartmentType, Division, JobFunctionDescription]
+      post_hire: [StartDate, ExitDate, EmployeeStatus, TerminationType, TerminationDescription, Current Employee Rating]
+      target: [Performance Score]
+    numeric: [Current Employee Rating]
+    categories: [EmployeeStatus, EmployeeType, EmployeeClassificationType, DepartmentType, Division, Performance Score]
+    dates: {StartDate: '%d-%b-%y', ExitDate: '%d-%b-%y'}
+    durations: {observed_employment_days: [StartDate, ExitDate]}
+    canonical: {StartDate: employment_start_date, ExitDate: employment_exit_date, Performance Score: source_performance_category}
+    diagnostic:
+      kind: classification
+      target: Performance Score
+      features: [EmployeeType, EmployeeClassificationType, DepartmentType, Division]
+      limitation: Simulated contemporaneous performance category. Other performance ratings and termination fields stay excluded.
+  surveys:
+    roles:
+      id: [Employee ID]
+      post_hire: [Survey Date, Satisfaction Score, Work-Life Balance Score]
+      target: [Engagement Score]
+    numeric: [Engagement Score, Satisfaction Score, Work-Life Balance Score]
+    dates: {Survey Date: '%d-%m-%Y'}
+    units: {Engagement Score: ordinal_points, Satisfaction Score: ordinal_points, Work-Life Balance Score: ordinal_points}
+    canonical: {Engagement Score: source_engagement_score}
+    diagnostic:
+      kind: regression
+      target: Engagement Score
+      features: [Satisfaction Score, Work-Life Balance Score]
+      limitation: Concurrent simulated survey association only. No temporal prediction claim.
+  training:
+    roles:
+      id: [Employee ID, Trainer]
+      protected/audit: [Location]
+      post_hire: [Training Date, Training Program Name, Training Type, Training Duration(Days)]
+      cost/time: [Training Cost]
+      target: [Training Outcome]
+    numeric: [Training Duration(Days), Training Cost]
+    categories: [Training Program Name, Training Type, Training Outcome]
+    dates: {Training Date: '%d-%b-%y'}
+    units: {Training Duration(Days): days, Training Cost: training_currency_unconfirmed}
+    canonical: {Training Duration(Days): training_duration_days, Training Cost: source_training_cost}
+    diagnostic:
+      kind: classification
+      target: Training Outcome
+      features: [Training Program Name, Training Type, Training Duration(Days)]
+      limitation: Simulated training outcome. Training expenditure is independent of recruiting cost.
+  employee-source-applicants:
+    roles:
+      id: [Applicant ID, First Name, Last Name, Phone Number, Email, Address]
+      protected/audit: [Gender, Date of Birth, City, State, Zip Code, Country]
+      candidate: [Education Level, Years of Experience, Desired Salary]
+      vacancy: [Job Title]
+      selection: [Application Date]
+      target: [Status]
+    numeric: [Years of Experience, Desired Salary]
+    categories: [Education Level, Job Title, Status]
+    dates: {Application Date: '%d-%b-%y'}
+    units: {Years of Experience: years, Desired Salary: source_currency_unconfirmed}
+    canonical: {Years of Experience: experience_years, Application Date: application_date, Status: source_application_status}
+    diagnostic:
+      kind: classification
+      target: Status
+      features: [Education Level, Years of Experience, Desired Salary, Job Title]
+      limitation: Distribution of observed application states at the publisher snapshot. It is not a transition likelihood.
+  attrition:
+    roles:
+      id: [EmployeeID, SupervisorID, SupervisorName]
+      protected/audit: [DateOfBirth, Gender, DiversityCategory]
+      vacancy: [Department, JobTitle, SupervisorLevel, HireSource]
+      post_hire: [DateOfHire, ProjectsAssigned, ProjectsCompleted, PerformanceRating, Salary, Bonus, YearsAtCompany, YearsInCurrentRole, TrainingHours, OvertimeHours, Absences, EmployeeEngagementScore, TerminationDate, ReasonForLeaving, LastPromotionDate, SeniorLeader, TeamSize, PromotionCount, WorkFromHomeDays, PerformanceImprovementPlan, YearsSinceLastTraining, JobSatisfactionScore, RetentionRisk, SkillsAssessmentScore, InternalPromotion, WorkHoursPerWeek, StressLevelScore]
+      cost/time: [RecruitmentCost, TimeToFillPosition]
+      target: [EmploymentStatus]
+    numeric: [ProjectsAssigned, ProjectsCompleted, PerformanceRating, Salary, Bonus, YearsAtCompany, YearsInCurrentRole, TrainingHours, OvertimeHours, Absences, EmployeeEngagementScore, TeamSize, PromotionCount, WorkFromHomeDays, YearsSinceLastTraining, JobSatisfactionScore, SkillsAssessmentScore, RecruitmentCost, TimeToFillPosition, WorkHoursPerWeek, StressLevelScore]
+    categories: [Department, JobTitle, EmploymentStatus, SupervisorLevel, HireSource, SeniorLeader, RetentionRisk, PerformanceImprovementPlan, InternalPromotion]
+    dates: {DateOfHire: '%d-%m-%Y', TerminationDate: '%d-%m-%Y', LastPromotionDate: '%d-%m-%Y'}
+    durations: {observed_employment_days: [DateOfHire, TerminationDate]}
+    units: {RecruitmentCost: source_currency_unconfirmed, TimeToFillPosition: source_time_unit_unconfirmed, Salary: source_currency_unconfirmed, Bonus: source_currency_unconfirmed, PerformanceRating: ordinal_points}
+    canonical: {DateOfHire: employment_start_date, TerminationDate: employment_exit_date, EmploymentStatus: source_employment_status, PerformanceRating: source_performance_rating}
+    diagnostic:
+      kind: classification
+      target: EmploymentStatus
+      features: [Department, JobTitle, HireSource]
+      limitation: Snapshot state. Termination dates, termination reasons and post-hire outcomes are excluded from its features.
+  screening-200k:
+    roles:
+      id: [candidate_id]
+      protected/audit: [age]
+      candidate: [education_level, university_tier, cgpa, internships, projects, programming_languages, certifications, experience_years, hackathons, research_papers, skills_score, soft_skills_score, resume_length_words]
+      vacancy: [company_type]
+      target: [hired]
+    numeric: [cgpa, internships, projects, certifications, experience_years, hackathons, research_papers, skills_score, soft_skills_score, resume_length_words]
+    categories: [education_level, university_tier, company_type, hired]
+    units: {experience_years: years, resume_length_words: words}
+    canonical: {experience_years: experience_years, resume_length_words: resume_length_words, hired: source_hiring_decision}
+    diagnostic:
+      kind: classification
+      target: hired
+      features: [education_level, university_tier, company_type, cgpa, internships, projects, certifications, experience_years, hackathons, research_papers, skills_score, soft_skills_score, resume_length_words]
+      limitation: Synthetic hiring label. No applicant employment outcomes or resume documents are available.
+  hrmd:
+    roles:
+      id: [Employee ID]
+      protected/audit: [Gender]
+      vacancy: [Department, Job Title]
+      selection: [Job Posting Date, Hire Date, Recruitment Source, Candidate Experience Points, Interviews Conducted, Offers Made, Offers Accepted, Internal Hire]
+      post_hire: [Join Date, Exit Date, Status]
+      target: [Recruitment Cost]
+    numeric: [Recruitment Cost, Interviews Conducted, Offers Made, Offers Accepted, Candidate Experience Points]
+    categories: [Department, Job Title, Status, Recruitment Source, Internal Hire]
+    dates: {Job Posting Date: xlsx-date, Hire Date: xlsx-date, Join Date: xlsx-date, Exit Date: xlsx-date}
+    durations:
+      source_posting_to_hire_days: [Job Posting Date, Hire Date]
+      source_hire_to_join_days: [Hire Date, Join Date]
+      observed_employment_days: [Join Date, Exit Date]
+    units: {Recruitment Cost: source_currency_unconfirmed}
+    canonical: {Job Posting Date: source_posted_date, Hire Date: source_hire_date, Join Date: source_join_date, Exit Date: employment_exit_date, Recruitment Cost: source_recruitment_cost}
+    diagnostic:
+      kind: regression
+      target: Recruitment Cost
+      features: [Department, Job Title, Recruitment Source, Internal Hire]
+      limitation: The cost amount is reported in source units. The currency and unit of observation are not independently verified.
+  huebner:
+    roles:
+      id: [Employee_Name, EmpID, ManagerName, ManagerID]
+      protected/audit: [MarriedID, MaritalStatusID, GenderID, FromDiversityJobFairID, State, Zip, DOB, Sex, MaritalDesc, CitizenDesc, HispanicLatino, RaceDesc]
+      vacancy: [DeptID, PositionID, Position, Department, RecruitmentSource]
+      post_hire: [EmpStatusID, PerfScoreID, PayRate, DateofHire, DateofTermination, TermReason, EmploymentStatus, PerformanceScore, EngagementSurvey, EmpSatisfaction, SpecialProjectsCount, LastPerformanceReview_Date, DaysLateLast30]
+      target: [Termd]
+    numeric: [PayRate, EngagementSurvey, EmpSatisfaction, SpecialProjectsCount, DaysLateLast30]
+    categories: [Position, Department, EmploymentStatus, RecruitmentSource, PerformanceScore, Termd]
+    dates: {DateofHire: '%m/%d/%Y', DateofTermination: '%m/%d/%Y', LastPerformanceReview_Date: '%m/%d/%Y'}
+    durations: {observed_employment_days: [DateofHire, DateofTermination]}
+    units: {PayRate: source_currency_unconfirmed}
+    canonical: {DateofHire: employment_start_date, DateofTermination: employment_exit_date, Termd: source_termination_flag}
+    diagnostic:
+      kind: classification
+      target: Termd
+      features: [Position, Department, RecruitmentSource]
+      limitation: Observed case-study termination flag with no common forecast horizon. Employment status and dates of termination are excluded as direct proxies.
+  skillspan:
+    roles:
+      id: [idx]
+      vacancy: [tokens]
+      target: [tags_skill]
+    lengths: [tokens]
+    canonical: {tokens: source_job_sentence_tokens, tags_skill: skill_BIO_tags}
+    diagnostic:
+      kind: classification
+      target: source_skill_token_label
+      features: [token_length, is_digit, is_title_case, contains_hyphen, is_upper_case]
+      token_columns: [tokens, tags_skill]
+      limitation: English token-level BIO annotations reduced to skill or outside for a shape-only diagnostic. No hiring targets. Token identities are excluded.
+    limitation: Published token-level annotations. Keep the source split and do not convert these annotations into a hiring outcome.

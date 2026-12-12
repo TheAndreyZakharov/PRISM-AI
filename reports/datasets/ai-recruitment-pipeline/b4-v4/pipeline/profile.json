@@ -1,0 +1,2286 @@
+{
+  "rows": 7122,
+  "duplicate_rows": 0,
+  "fields": [
+    {
+      "field": "ID",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 7120,
+      "constant": false,
+      "duplicate_nonempty": 2
+    },
+    {
+      "field": "Name",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 6231,
+      "constant": false,
+      "duplicate_nonempty": 891
+    },
+    {
+      "field": "Role",
+      "role": "vacancy",
+      "canonical": "role_family_label",
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 45,
+      "constant": false,
+      "duplicate_nonempty": 7077,
+      "spelling_variant_count": 7
+    },
+    {
+      "field": "Transcript",
+      "role": "selection",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 7122,
+      "constant": false,
+      "duplicate_nonempty": 0
+    },
+    {
+      "field": "Resume",
+      "role": "candidate",
+      "canonical": "resume_text",
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 7122,
+      "constant": false,
+      "duplicate_nonempty": 0
+    },
+    {
+      "field": "decision",
+      "role": "target",
+      "canonical": null,
+      "kind": "category",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2,
+      "constant": false,
+      "duplicate_nonempty": 7120,
+      "spelling_variant_count": 0
+    },
+    {
+      "field": "Reason_for_decision",
+      "role": "selection",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 418,
+      "constant": false,
+      "duplicate_nonempty": 6704
+    },
+    {
+      "field": "Job_Description",
+      "role": "vacancy",
+      "canonical": "vacancy_text",
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2412,
+      "constant": false,
+      "duplicate_nonempty": 4710
+    }
+  ],
+  "numeric": {
+    "Resume__words": {
+      "count": 7122,
+      "mean": 387.42558270148834,
+      "std": 68.90691785314587,
+      "min": 5.0,
+      "percentiles": {
+        "1": 86.21000000000001,
+        "5": 296.0,
+        "25": 359.0,
+        "50": 389.5,
+        "75": 422.0,
+        "95": 484.9499999999998,
+        "99": 551.0,
+        "100": 726.0
+      },
+      "iqr_outliers": 395,
+      "whisker_low": 265.0,
+      "whisker_high": 516.0,
+      "median_interval_95": [
+        388.0,
+        391.0
+      ]
+    },
+    "Job_Description__words": {
+      "count": 7122,
+      "mean": 53.64462229710755,
+      "std": 131.3040989483982,
+      "min": 9.0,
+      "percentiles": {
+        "1": 9.0,
+        "5": 11.0,
+        "25": 16.0,
+        "50": 18.0,
+        "75": 21.0,
+        "95": 499.0,
+        "99": 591.0,
+        "100": 723.0
+      },
+      "iqr_outliers": 650,
+      "whisker_low": 9.0,
+      "whisker_high": 28.0,
+      "median_interval_95": [
+        18.0,
+        18.0
+      ]
+    },
+    "Transcript__words": {
+      "count": 7122,
+      "mean": 700.3027239539455,
+      "std": 125.251714724584,
+      "min": 51.0,
+      "percentiles": {
+        "1": 148.42000000000002,
+        "5": 515.05,
+        "25": 645.0,
+        "50": 709.0,
+        "75": 773.0,
+        "95": 871.0,
+        "99": 963.0,
+        "100": 1222.0
+      },
+      "iqr_outliers": 269,
+      "whisker_low": 455.0,
+      "whisker_high": 965.0,
+      "median_interval_95": [
+        706.0,
+        712.0
+      ]
+    }
+  },
+  "histograms": {
+    "Resume__words": [
+      {
+        "left": 5.0,
+        "right": 41.05,
+        "count": 18,
+        "density": 9.08513018758736e-05
+      },
+      {
+        "left": 41.05,
+        "right": 77.1,
+        "count": 42,
+        "density": 0.00013758112723897569
+      },
+      {
+        "left": 77.1,
+        "right": 113.14999999999999,
+        "count": 35,
+        "density": 0.0001400275609935663
+      },
+      {
+        "left": 113.14999999999999,
+        "right": 149.2,
+        "count": 34,
+        "density": 0.00012434643983272244
+      },
+      {
+        "left": 149.2,
+        "right": 185.25,
+        "count": 23,
+        "density": 9.999726952849432e-05
+      },
+      {
+        "left": 185.25,
+        "right": 221.29999999999998,
+        "count": 24,
+        "density": 0.00010347623190519846
+      },
+      {
+        "left": 221.29999999999998,
+        "right": 257.34999999999997,
+        "count": 32,
+        "density": 0.00021003593744270375
+      },
+      {
+        "left": 257.34999999999997,
+        "right": 293.4,
+        "count": 129,
+        "density": 0.0006934237677873793
+      },
+      {
+        "left": 293.4,
+        "right": 329.45,
+        "count": 412,
+        "density": 0.0021802896249666567
+      },
+      {
+        "left": 329.45,
+        "right": 365.5,
+        "count": 1348,
+        "density": 0.0051530589837699235
+      },
+      {
+        "left": 365.5,
+        "right": 401.54999999999995,
+        "count": 2207,
+        "density": 0.00732158262533804
+      },
+      {
+        "left": 401.54999999999995,
+        "right": 437.59999999999997,
+        "count": 1628,
+        "density": 0.006013442310220643
+      },
+      {
+        "left": 437.59999999999997,
+        "right": 473.65,
+        "count": 717,
+        "density": 0.003201084449832297
+      },
+      {
+        "left": 473.65,
+        "right": 509.69999999999993,
+        "count": 275,
+        "density": 0.0013395942395897636
+      },
+      {
+        "left": 509.69999999999993,
+        "right": 545.75,
+        "count": 115,
+        "density": 0.0005487871326302941
+      },
+      {
+        "left": 545.75,
+        "right": 581.8,
+        "count": 57,
+        "density": 0.000244364357283978
+      },
+      {
+        "left": 581.8,
+        "right": 617.8499999999999,
+        "count": 19,
+        "density": 9.617908419609546e-05
+      },
+      {
+        "left": 617.8499999999999,
+        "right": 653.9,
+        "count": 5,
+        "density": 2.9296843152880314e-05
+      },
+      {
+        "left": 653.9,
+        "right": 689.9499999999999,
+        "count": 1,
+        "density": 7.782011801067913e-06
+      },
+      {
+        "left": 689.9499999999999,
+        "right": 726.0,
+        "count": 1,
+        "density": 4.049740835365365e-06
+      }
+    ],
+    "Job_Description__words": [
+      {
+        "left": 9.0,
+        "right": 44.7,
+        "count": 6629,
+        "density": 0.02021243738938065
+      },
+      {
+        "left": 44.7,
+        "right": 80.4,
+        "count": 0,
+        "density": 0.00560762543294634
+      },
+      {
+        "left": 80.4,
+        "right": 116.10000000000001,
+        "count": 2,
+        "density": 0.00025683294276005576
+      },
+      {
+        "left": 116.10000000000001,
+        "right": 151.8,
+        "count": 0,
+        "density": 3.94963965881063e-06
+      },
+      {
+        "left": 151.8,
+        "right": 187.5,
+        "count": 1,
+        "density": 2.3551894101262814e-06
+      },
+      {
+        "left": 187.5,
+        "right": 223.20000000000002,
+        "count": 0,
+        "density": 1.691819391611953e-06
+      },
+      {
+        "left": 223.20000000000002,
+        "right": 258.90000000000003,
+        "count": 1,
+        "density": 3.894761015651669e-06
+      },
+      {
+        "left": 258.90000000000003,
+        "right": 294.6,
+        "count": 2,
+        "density": 5.2905454317694775e-06
+      },
+      {
+        "left": 294.6,
+        "right": 330.3,
+        "count": 0,
+        "density": 1.6553687082693034e-06
+      },
+      {
+        "left": 330.3,
+        "right": 366.0,
+        "count": 0,
+        "density": 3.914379465610556e-07
+      },
+      {
+        "left": 366.0,
+        "right": 401.70000000000005,
+        "count": 0,
+        "density": 8.60299785674394e-06
+      },
+      {
+        "left": 401.70000000000005,
+        "right": 437.40000000000003,
+        "count": 8,
+        "density": 6.667794846166205e-05
+      },
+      {
+        "left": 437.40000000000003,
+        "right": 473.1,
+        "count": 56,
+        "density": 0.0002109362715586711
+      },
+      {
+        "left": 473.1,
+        "right": 508.80000000000007,
+        "count": 92,
+        "density": 0.0003547324955103608
+      },
+      {
+        "left": 508.80000000000007,
+        "right": 544.5,
+        "count": 122,
+        "density": 0.0004465539732862945
+      },
+      {
+        "left": 544.5,
+        "right": 580.2,
+        "count": 117,
+        "density": 0.0004113831791069657
+      },
+      {
+        "left": 580.2,
+        "right": 615.9000000000001,
+        "count": 57,
+        "density": 0.00024975212029298695
+      },
+      {
+        "left": 615.9000000000001,
+        "right": 651.6,
+        "count": 28,
+        "density": 0.0001181414138251717
+      },
+      {
+        "left": 651.6,
+        "right": 687.3000000000001,
+        "count": 6,
+        "density": 3.909754186311305e-05
+      },
+      {
+        "left": 687.3000000000001,
+        "right": 723.0,
+        "count": 1,
+        "density": 9.20201338090287e-06
+      }
+    ],
+    "Transcript__words": [
+      {
+        "left": 51.0,
+        "right": 109.55,
+        "count": 44,
+        "density": 0.00010111583959997168
+      },
+      {
+        "left": 109.55,
+        "right": 168.1,
+        "count": 37,
+        "density": 7.871417978060137e-05
+      },
+      {
+        "left": 168.1,
+        "right": 226.64999999999998,
+        "count": 10,
+        "density": 4.454423155386161e-05
+      },
+      {
+        "left": 226.64999999999998,
+        "right": 285.2,
+        "count": 23,
+        "density": 4.415840549818085e-05
+      },
+      {
+        "left": 285.2,
+        "right": 343.75,
+        "count": 13,
+        "density": 4.202113315324232e-05
+      },
+      {
+        "left": 343.75,
+        "right": 402.29999999999995,
+        "count": 23,
+        "density": 7.089284851502014e-05
+      },
+      {
+        "left": 402.29999999999995,
+        "right": 460.84999999999997,
+        "count": 58,
+        "density": 0.00018393972309821983
+      },
+      {
+        "left": 460.84999999999997,
+        "right": 519.4,
+        "count": 169,
+        "density": 0.00048585397659308777
+      },
+      {
+        "left": 519.4,
+        "right": 577.9499999999999,
+        "count": 420,
+        "density": 0.001093663416176501
+      },
+      {
+        "left": 577.9499999999999,
+        "right": 636.5,
+        "count": 811,
+        "density": 0.002114337186019083
+      },
+      {
+        "left": 636.5,
+        "right": 695.05,
+        "count": 1535,
+        "density": 0.0033700469501474046
+      },
+      {
+        "left": 695.05,
+        "right": 753.5999999999999,
+        "count": 1690,
+        "density": 0.0037528548226445925
+      },
+      {
+        "left": 753.5999999999999,
+        "right": 812.15,
+        "count": 1329,
+        "density": 0.0029850809720310093
+      },
+      {
+        "left": 812.15,
+        "right": 870.6999999999999,
+        "count": 600,
+        "density": 0.0016308298926818467
+      },
+      {
+        "left": 870.6999999999999,
+        "right": 929.25,
+        "count": 234,
+        "density": 0.0006852577584649347
+      },
+      {
+        "left": 929.25,
+        "right": 987.8,
+        "count": 78,
+        "density": 0.00024945769602468864
+      },
+      {
+        "left": 987.8,
+        "right": 1046.35,
+        "count": 27,
+        "density": 8.68265643683809e-05
+      },
+      {
+        "left": 1046.35,
+        "right": 1104.8999999999999,
+        "count": 12,
+        "density": 3.408598242442566e-05
+      },
+      {
+        "left": 1104.8999999999999,
+        "right": 1163.45,
+        "count": 5,
+        "density": 1.544070575846361e-05
+      },
+      {
+        "left": 1163.45,
+        "right": 1222.0,
+        "count": 4,
+        "density": 1.0297015210294404e-05
+      }
+    ]
+  },
+  "categories": {
+    "Role": [
+      {
+        "level": "(other)",
+        "count": 2869,
+        "n": 7122,
+        "share": 0.40283628194327437,
+        "interval": [
+          0.39150071042441265,
+          0.4142766131382915
+        ]
+      },
+      {
+        "level": "Data Scientist",
+        "count": 392,
+        "n": 7122,
+        "share": 0.055040718899185624,
+        "interval": [
+          0.04998000676565527,
+          0.060581175850254285
+        ]
+      },
+      {
+        "level": "Software Engineer",
+        "count": 335,
+        "n": 7122,
+        "share": 0.04703734905925302,
+        "interval": [
+          0.04235972951097975,
+          0.05220334247353404
+        ]
+      },
+      {
+        "level": "Data Engineer",
+        "count": 334,
+        "n": 7122,
+        "share": 0.046896939062061216,
+        "interval": [
+          0.04222636366364551,
+          0.05205603971329994
+        ]
+      },
+      {
+        "level": "Product Manager",
+        "count": 312,
+        "n": 7122,
+        "share": 0.04380791912384162,
+        "interval": [
+          0.039295460634782516,
+          0.04881223337565931
+        ]
+      },
+      {
+        "level": "Data Analyst",
+        "count": 258,
+        "n": 7122,
+        "share": 0.03622577927548441,
+        "interval": [
+          0.03213022706142935,
+          0.04082136214032175
+        ]
+      },
+      {
+        "level": "UI Engineer",
+        "count": 244,
+        "n": 7122,
+        "share": 0.034260039314799214,
+        "interval": [
+          0.03028033724343899,
+          0.03874189145235526
+        ]
+      },
+      {
+        "level": "data engineer",
+        "count": 221,
+        "n": 7122,
+        "share": 0.031030609379387813,
+        "interval": [
+          0.027249435843124496,
+          0.03531741487859779
+        ]
+      },
+      {
+        "level": "software engineer",
+        "count": 218,
+        "n": 7122,
+        "share": 0.030609379387812413,
+        "interval": [
+          0.026854916579356868,
+          0.034869928319660376
+        ]
+      },
+      {
+        "level": "product manager",
+        "count": 211,
+        "n": 7122,
+        "share": 0.02962650940746981,
+        "interval": [
+          0.025935157216489285,
+          0.033825007429549525
+        ]
+      },
+      {
+        "level": "DevOps Engineer",
+        "count": 209,
+        "n": 7122,
+        "share": 0.029345689413086212,
+        "interval": [
+          0.02567257635029875,
+          0.03352625108060337
+        ]
+      },
+      {
+        "level": "data scientist",
+        "count": 208,
+        "n": 7122,
+        "share": 0.029205279415894413,
+        "interval": [
+          0.025541321299771304,
+          0.03337683752356248
+        ]
+      },
+      {
+        "level": "Digital Marketing Specialist",
+        "count": 203,
+        "n": 7122,
+        "share": 0.02850322942993541,
+        "interval": [
+          0.024885406523078055,
+          0.032629409262413984
+        ]
+      },
+      {
+        "level": "Content Writer",
+        "count": 200,
+        "n": 7122,
+        "share": 0.02808199943836001,
+        "interval": [
+          0.024492152224409005,
+          0.032180657738378
+        ]
+      },
+      {
+        "level": "Robotics Engineer",
+        "count": 194,
+        "n": 7122,
+        "share": 0.02723953945520921,
+        "interval": [
+          0.023706329075292715,
+          0.03128246924208421
+        ]
+      },
+      {
+        "level": "Cloud Architect",
+        "count": 191,
+        "n": 7122,
+        "share": 0.02681830946363381,
+        "interval": [
+          0.023313770467955696,
+          0.030833022026716183
+        ]
+      },
+      {
+        "level": "QA Engineer",
+        "count": 177,
+        "n": 7122,
+        "share": 0.02485256950294861,
+        "interval": [
+          0.021485129914145765,
+          0.02873230207456927
+        ]
+      },
+      {
+        "level": "Cloud Engineer",
+        "count": 173,
+        "n": 7122,
+        "share": 0.02429092951418141,
+        "interval": [
+          0.020963716266331422,
+          0.02813104129211022
+        ]
+      },
+      {
+        "level": "Machine Learning Engineer",
+        "count": 173,
+        "n": 7122,
+        "share": 0.02429092951418141,
+        "interval": [
+          0.020963716266331422,
+          0.02813104129211022
+        ]
+      }
+    ],
+    "decision": [
+      {
+        "level": "reject",
+        "count": 3579,
+        "n": 7122,
+        "share": 0.5025273799494524,
+        "interval": [
+          0.4909170265288576,
+          0.5141350084073726
+        ]
+      },
+      {
+        "level": "select",
+        "count": 3543,
+        "n": 7122,
+        "share": 0.4974726200505476,
+        "interval": [
+          0.4858649915926274,
+          0.5090829734711424
+        ]
+      }
+    ]
+  },
+  "temporal": {},
+  "durations": {},
+  "associations": [
+    {
+      "left": "Resume__words",
+      "right": "Job_Description__words",
+      "metric": "pearson",
+      "n": 7122,
+      "value": 0.0021085835530601895
+    },
+    {
+      "left": "Resume__words",
+      "right": "Transcript__words",
+      "metric": "pearson",
+      "n": 7122,
+      "value": 0.18242689895575412
+    },
+    {
+      "left": "Job_Description__words",
+      "right": "Transcript__words",
+      "metric": "pearson",
+      "n": 7122,
+      "value": -0.054322717329752954
+    },
+    {
+      "left": "Resume__words",
+      "right": "Job_Description__words",
+      "metric": "spearman",
+      "n": 7122,
+      "value": -0.1528900422167761
+    },
+    {
+      "left": "Resume__words",
+      "right": "Transcript__words",
+      "metric": "spearman",
+      "n": 7122,
+      "value": 0.1468143783336558
+    },
+    {
+      "left": "Job_Description__words",
+      "right": "Transcript__words",
+      "metric": "spearman",
+      "n": 7122,
+      "value": -0.03291634038671281
+    },
+    {
+      "left": "Role",
+      "right": "decision",
+      "metric": "cramers_v",
+      "n": 7122,
+      "value": 0.07370249576570607
+    },
+    {
+      "left": "Resume__words",
+      "right": "Role",
+      "metric": "binned_mutual_information_nats",
+      "n": 7122,
+      "value": 0.07471250336495998
+    },
+    {
+      "left": "Resume__words",
+      "right": "decision",
+      "metric": "binned_mutual_information_nats",
+      "n": 7122,
+      "value": 0.0034486491225515087
+    },
+    {
+      "left": "Job_Description__words",
+      "right": "Role",
+      "metric": "binned_mutual_information_nats",
+      "n": 7122,
+      "value": 0.21764763063071135
+    },
+    {
+      "left": "Job_Description__words",
+      "right": "decision",
+      "metric": "binned_mutual_information_nats",
+      "n": 7122,
+      "value": 0.000357401155956949
+    },
+    {
+      "left": "Transcript__words",
+      "right": "Role",
+      "metric": "binned_mutual_information_nats",
+      "n": 7122,
+      "value": 0.04050818056118022
+    },
+    {
+      "left": "Transcript__words",
+      "right": "decision",
+      "metric": "binned_mutual_information_nats",
+      "n": 7122,
+      "value": 0.01045713894573548
+    }
+  ],
+  "conditional": [
+    {
+      "field": "Resume__words",
+      "target": "decision",
+      "group": "reject",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 3579,
+        "mean": 390.9019279128248,
+        "std": 71.47066571907631,
+        "min": 35.0,
+        "percentiles": {
+          "1": 111.78,
+          "5": 294.0,
+          "25": 359.0,
+          "50": 391.0,
+          "75": 424.0,
+          "95": 505.0,
+          "99": 571.4399999999996,
+          "100": 726.0
+        },
+        "iqr_outliers": 231,
+        "whisker_low": 262.0,
+        "whisker_high": 521.0,
+        "median_interval_95": [
+          389.0,
+          393.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 35.0,
+          "right": 69.55,
+          "count": 24,
+          "density": 0.0001642131086792531
+        },
+        {
+          "left": 69.55,
+          "right": 104.1,
+          "count": 7,
+          "density": 0.00010869851931620975
+        },
+        {
+          "left": 104.1,
+          "right": 138.64999999999998,
+          "count": 20,
+          "density": 0.00013793954240174473
+        },
+        {
+          "left": 138.64999999999998,
+          "right": 173.2,
+          "count": 19,
+          "density": 0.00013723955854630417
+        },
+        {
+          "left": 173.2,
+          "right": 207.75,
+          "count": 9,
+          "density": 9.785366982350811e-05
+        },
+        {
+          "left": 207.75,
+          "right": 242.29999999999998,
+          "count": 12,
+          "density": 0.0001513067787995199
+        },
+        {
+          "left": 242.29999999999998,
+          "right": 276.84999999999997,
+          "count": 42,
+          "density": 0.0004465595883563907
+        },
+        {
+          "left": 276.84999999999997,
+          "right": 311.4,
+          "count": 124,
+          "density": 0.001264941750133643
+        },
+        {
+          "left": 311.4,
+          "right": 345.95,
+          "count": 334,
+          "density": 0.0032694164021854987
+        },
+        {
+          "left": 345.95,
+          "right": 380.5,
+          "count": 868,
+          "density": 0.006295036149857625
+        },
+        {
+          "left": 380.5,
+          "right": 415.04999999999995,
+          "count": 1014,
+          "density": 0.007143765418592398
+        },
+        {
+          "left": 415.04999999999995,
+          "right": 449.59999999999997,
+          "count": 592,
+          "density": 0.00490852027340003
+        },
+        {
+          "left": 449.59999999999997,
+          "right": 484.15,
+          "count": 252,
+          "density": 0.002437676801993646
+        },
+        {
+          "left": 484.15,
+          "right": 518.6999999999999,
+          "count": 125,
+          "density": 0.0011736966613522589
+        },
+        {
+          "left": 518.6999999999999,
+          "right": 553.25,
+          "count": 78,
+          "density": 0.0006513377410138811
+        },
+        {
+          "left": 553.25,
+          "right": 587.8,
+          "count": 38,
+          "density": 0.0003413361751889094
+        },
+        {
+          "left": 587.8,
+          "right": 622.3499999999999,
+          "count": 16,
+          "density": 0.00014804309862339127
+        },
+        {
+          "left": 622.3499999999999,
+          "right": 656.9,
+          "count": 3,
+          "density": 4.5134592352696785e-05
+        },
+        {
+          "left": 656.9,
+          "right": 691.4499999999999,
+          "count": 1,
+          "density": 1.2593551453643872e-05
+        },
+        {
+          "left": 691.4499999999999,
+          "right": 726.0,
+          "count": 1,
+          "density": 8.250675816574927e-06
+        }
+      ]
+    },
+    {
+      "field": "Resume__words",
+      "target": "decision",
+      "group": "select",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 3543,
+        "mean": 383.91391476150153,
+        "std": 66.04094760088792,
+        "min": 5.0,
+        "percentiles": {
+          "1": 80.42,
+          "5": 297.0,
+          "25": 359.0,
+          "50": 388.0,
+          "75": 419.0,
+          "95": 469.0,
+          "99": 511.0,
+          "100": 617.0
+        },
+        "iqr_outliers": 151,
+        "whisker_low": 269.0,
+        "whisker_high": 509.0,
+        "median_interval_95": [
+          386.0,
+          390.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 5.0,
+          "right": 35.6,
+          "count": 2,
+          "density": 7.53235913430645e-05
+        },
+        {
+          "left": 35.6,
+          "right": 66.2,
+          "count": 30,
+          "density": 0.00019494635980388784
+        },
+        {
+          "left": 66.2,
+          "right": 96.80000000000001,
+          "count": 17,
+          "density": 0.00017043675098804247
+        },
+        {
+          "left": 96.80000000000001,
+          "right": 127.4,
+          "count": 12,
+          "density": 0.00012672161907309064
+        },
+        {
+          "left": 127.4,
+          "right": 158.0,
+          "count": 15,
+          "density": 0.00011148188120978022
+        },
+        {
+          "left": 158.0,
+          "right": 188.60000000000002,
+          "count": 4,
+          "density": 6.829898703374554e-05
+        },
+        {
+          "left": 188.60000000000002,
+          "right": 219.20000000000002,
+          "count": 9,
+          "density": 7.497502317298224e-05
+        },
+        {
+          "left": 219.20000000000002,
+          "right": 249.8,
+          "count": 8,
+          "density": 0.00014348347341207869
+        },
+        {
+          "left": 249.8,
+          "right": 280.40000000000003,
+          "count": 40,
+          "density": 0.0004260621965447547
+        },
+        {
+          "left": 280.40000000000003,
+          "right": 311.0,
+          "count": 91,
+          "density": 0.0011981893585751866
+        },
+        {
+          "left": 311.0,
+          "right": 341.6,
+          "count": 305,
+          "density": 0.003252554495309193
+        },
+        {
+          "left": 341.6,
+          "right": 372.20000000000005,
+          "count": 733,
+          "density": 0.006306063816264489
+        },
+        {
+          "left": 372.20000000000005,
+          "right": 402.8,
+          "count": 951,
+          "density": 0.007845382095842065
+        },
+        {
+          "left": 402.8,
+          "right": 433.40000000000003,
+          "count": 738,
+          "density": 0.006458177065558028
+        },
+        {
+          "left": 433.40000000000003,
+          "right": 464.0,
+          "count": 369,
+          "density": 0.00370676521415211
+        },
+        {
+          "left": 464.0,
+          "right": 494.6,
+          "count": 148,
+          "density": 0.0016278580555409566
+        },
+        {
+          "left": 494.6,
+          "right": 525.2,
+          "count": 44,
+          "density": 0.0005775420326204811
+        },
+        {
+          "left": 525.2,
+          "right": 555.8000000000001,
+          "count": 17,
+          "density": 0.00019776885034797286
+        },
+        {
+          "left": 555.8000000000001,
+          "right": 586.4,
+          "count": 6,
+          "density": 7.566414562766806e-05
+        },
+        {
+          "left": 586.4,
+          "right": 617.0,
+          "count": 4,
+          "density": 4.204354967193035e-05
+        }
+      ]
+    },
+    {
+      "field": "Job_Description__words",
+      "target": "decision",
+      "group": "reject",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 3579,
+        "mean": 53.04386700195585,
+        "std": 130.444161164507,
+        "min": 9.0,
+        "percentiles": {
+          "1": 9.0,
+          "5": 11.0,
+          "25": 16.0,
+          "50": 18.0,
+          "75": 21.0,
+          "95": 498.0,
+          "99": 589.0,
+          "100": 671.0
+        },
+        "iqr_outliers": 322,
+        "whisker_low": 9.0,
+        "whisker_high": 28.0,
+        "median_interval_95": [
+          18.0,
+          18.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 9.0,
+          "right": 42.1,
+          "count": 3336,
+          "density": 0.020908020610037006
+        },
+        {
+          "left": 42.1,
+          "right": 75.2,
+          "count": 0,
+          "density": 0.006751407298482207
+        },
+        {
+          "left": 75.2,
+          "right": 108.30000000000001,
+          "count": 1,
+          "density": 0.0005002532324505439
+        },
+        {
+          "left": 108.30000000000001,
+          "right": 141.4,
+          "count": 0,
+          "density": 8.853497334656337e-06
+        },
+        {
+          "left": 141.4,
+          "right": 174.5,
+          "count": 0,
+          "density": 2.951889800043206e-07
+        },
+        {
+          "left": 174.5,
+          "right": 207.60000000000002,
+          "count": 0,
+          "density": 2.0274220735179337e-06
+        },
+        {
+          "left": 207.60000000000002,
+          "right": 240.70000000000002,
+          "count": 1,
+          "density": 6.413896831913126e-06
+        },
+        {
+          "left": 240.70000000000002,
+          "right": 273.8,
+          "count": 1,
+          "density": 8.14403918348366e-06
+        },
+        {
+          "left": 273.8,
+          "right": 306.90000000000003,
+          "count": 1,
+          "density": 6.41389683191312e-06
+        },
+        {
+          "left": 306.90000000000003,
+          "right": 340.0,
+          "count": 0,
+          "density": 2.037875783233333e-06
+        },
+        {
+          "left": 340.0,
+          "right": 373.1,
+          "count": 0,
+          "density": 1.0718401559620858e-06
+        },
+        {
+          "left": 373.1,
+          "right": 406.20000000000005,
+          "count": 0,
+          "density": 1.4427582226802365e-05
+        },
+        {
+          "left": 406.20000000000005,
+          "right": 439.3,
+          "count": 6,
+          "density": 7.201405843275246e-05
+        },
+        {
+          "left": 439.3,
+          "right": 472.40000000000003,
+          "count": 21,
+          "density": 0.00018974205362876559
+        },
+        {
+          "left": 472.40000000000003,
+          "right": 505.5,
+          "count": 42,
+          "density": 0.00032769326339253206
+        },
+        {
+          "left": 505.5,
+          "right": 538.6,
+          "count": 50,
+          "density": 0.00042310174893825115
+        },
+        {
+          "left": 538.6,
+          "right": 571.7,
+          "count": 62,
+          "density": 0.00044173907729811915
+        },
+        {
+          "left": 571.7,
+          "right": 604.8000000000001,
+          "count": 36,
+          "density": 0.0003075685108791186
+        },
+        {
+          "left": 604.8000000000001,
+          "right": 637.9,
+          "count": 13,
+          "density": 0.00015206635152029802
+        },
+        {
+          "left": 637.9,
+          "right": 671.0,
+          "count": 9,
+          "density": 8.818891807667966e-05
+        }
+      ]
+    },
+    {
+      "field": "Job_Description__words",
+      "target": "decision",
+      "group": "select",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 3543,
+        "mean": 54.25148179508891,
+        "std": 132.18273644096286,
+        "min": 9.0,
+        "percentiles": {
+          "1": 9.0,
+          "5": 11.0,
+          "25": 16.0,
+          "50": 18.0,
+          "75": 21.0,
+          "95": 500.0,
+          "99": 592.5799999999999,
+          "100": 723.0
+        },
+        "iqr_outliers": 328,
+        "whisker_low": 9.0,
+        "whisker_high": 28.0,
+        "median_interval_95": [
+          18.0,
+          18.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 9.0,
+          "right": 44.7,
+          "count": 3293,
+          "density": 0.019896215595468645
+        },
+        {
+          "left": 44.7,
+          "right": 80.4,
+          "count": 0,
+          "density": 0.0058247431329095664
+        },
+        {
+          "left": 80.4,
+          "right": 116.10000000000001,
+          "count": 1,
+          "density": 0.00031739360397437606
+        },
+        {
+          "left": 116.10000000000001,
+          "right": 151.8,
+          "count": 0,
+          "density": 5.91489412619681e-06
+        },
+        {
+          "left": 151.8,
+          "right": 187.5,
+          "count": 1,
+          "density": 4.462126242439953e-06
+        },
+        {
+          "left": 187.5,
+          "right": 223.20000000000002,
+          "count": 0,
+          "density": 1.6748467438651672e-06
+        },
+        {
+          "left": 223.20000000000002,
+          "right": 258.90000000000003,
+          "count": 0,
+          "density": 9.4249838498275e-08
+        },
+        {
+          "left": 258.90000000000003,
+          "right": 294.6,
+          "count": 0,
+          "density": 7.794593249670237e-10
+        },
+        {
+          "left": 294.6,
+          "right": 330.3,
+          "count": 0,
+          "density": 1.5589186499340475e-09
+        },
+        {
+          "left": 330.3,
+          "right": 366.0,
+          "count": 0,
+          "density": 2.1578075337039596e-07
+        },
+        {
+          "left": 366.0,
+          "right": 401.70000000000005,
+          "count": 0,
+          "density": 6.681175126818568e-06
+        },
+        {
+          "left": 401.70000000000005,
+          "right": 437.40000000000003,
+          "count": 2,
+          "density": 7.152810389481227e-05
+        },
+        {
+          "left": 437.40000000000003,
+          "right": 473.1,
+          "count": 35,
+          "density": 0.00023633384904823892
+        },
+        {
+          "left": 473.1,
+          "right": 508.80000000000007,
+          "count": 44,
+          "density": 0.00036991608735740145
+        },
+        {
+          "left": 508.80000000000007,
+          "right": 544.5,
+          "count": 68,
+          "density": 0.00046711709144741374
+        },
+        {
+          "left": 544.5,
+          "right": 580.2,
+          "count": 54,
+          "density": 0.0004035574628235016
+        },
+        {
+          "left": 580.2,
+          "right": 615.9000000000001,
+          "count": 29,
+          "density": 0.0002438836706969626
+        },
+        {
+          "left": 615.9000000000001,
+          "right": 651.6,
+          "count": 12,
+          "density": 0.00011122219376341461
+        },
+        {
+          "left": 651.6,
+          "right": 687.3000000000001,
+          "count": 3,
+          "density": 3.7738428247318965e-05
+        },
+        {
+          "left": 687.3000000000001,
+          "right": 723.0,
+          "count": 1,
+          "density": 1.2509850951900278e-05
+        }
+      ]
+    },
+    {
+      "field": "Transcript__words",
+      "target": "decision",
+      "group": "reject",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 3579,
+        "mean": 684.2928192232467,
+        "std": 125.77730718250928,
+        "min": 57.0,
+        "percentiles": {
+          "1": 136.78,
+          "5": 492.0,
+          "25": 627.0,
+          "50": 697.0,
+          "75": 760.0,
+          "95": 854.0,
+          "99": 919.0,
+          "100": 1186.0
+        },
+        "iqr_outliers": 119,
+        "whisker_low": 428.0,
+        "whisker_high": 956.0,
+        "median_interval_95": [
+          693.0,
+          700.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 57.0,
+          "right": 113.45,
+          "count": 26,
+          "density": 0.00011810279659927765
+        },
+        {
+          "left": 113.45,
+          "right": 169.9,
+          "count": 17,
+          "density": 8.13300795522684e-05
+        },
+        {
+          "left": 169.9,
+          "right": 226.35000000000002,
+          "count": 5,
+          "density": 4.632763291187912e-05
+        },
+        {
+          "left": 226.35000000000002,
+          "right": 282.8,
+          "count": 13,
+          "density": 5.3365979615703146e-05
+        },
+        {
+          "left": 282.8,
+          "right": 339.25,
+          "count": 10,
+          "density": 5.709928109335952e-05
+        },
+        {
+          "left": 339.25,
+          "right": 395.70000000000005,
+          "count": 13,
+          "density": 9.885238719951898e-05
+        },
+        {
+          "left": 395.70000000000005,
+          "right": 452.15000000000003,
+          "count": 46,
+          "density": 0.00025129836980194244
+        },
+        {
+          "left": 452.15000000000003,
+          "right": 508.6,
+          "count": 96,
+          "density": 0.0005541820568985225
+        },
+        {
+          "left": 508.6,
+          "right": 565.05,
+          "count": 213,
+          "density": 0.0011442201495467865
+        },
+        {
+          "left": 565.05,
+          "right": 621.5,
+          "count": 405,
+          "density": 0.0020802272253529516
+        },
+        {
+          "left": 621.5,
+          "right": 677.95,
+          "count": 665,
+          "density": 0.0031933708831628957
+        },
+        {
+          "left": 677.95,
+          "right": 734.4000000000001,
+          "count": 851,
+          "density": 0.00376503383626586
+        },
+        {
+          "left": 734.4000000000001,
+          "right": 790.85,
+          "count": 641,
+          "density": 0.003088468766457361
+        },
+        {
+          "left": 790.85,
+          "right": 847.3000000000001,
+          "count": 370,
+          "density": 0.0018952355297401646
+        },
+        {
+          "left": 847.3000000000001,
+          "right": 903.75,
+          "count": 155,
+          "density": 0.000880266344117085
+        },
+        {
+          "left": 903.75,
+          "right": 960.2,
+          "count": 35,
+          "density": 0.000286539890151231
+        },
+        {
+          "left": 960.2,
+          "right": 1016.6500000000001,
+          "count": 12,
+          "density": 8.199974916729765e-05
+        },
+        {
+          "left": 1016.6500000000001,
+          "right": 1073.1,
+          "count": 5,
+          "density": 2.806171568901549e-05
+        },
+        {
+          "left": 1073.1,
+          "right": 1129.55,
+          "count": 0,
+          "density": 6.729009361048927e-06
+        },
+        {
+          "left": 1129.55,
+          "right": 1186.0,
+          "count": 1,
+          "density": 4.080168511577871e-06
+        }
+      ]
+    },
+    {
+      "field": "Transcript__words",
+      "target": "decision",
+      "group": "select",
+      "type": "numeric_by_label",
+      "summary": {
+        "count": 3543,
+        "mean": 716.4753034151848,
+        "std": 122.6316455642776,
+        "min": 51.0,
+        "percentiles": {
+          "1": 153.52,
+          "5": 546.1,
+          "25": 660.0,
+          "50": 720.0,
+          "75": 784.0,
+          "95": 887.0,
+          "99": 986.0,
+          "100": 1222.0
+        },
+        "iqr_outliers": 124,
+        "whisker_low": 474.0,
+        "whisker_high": 969.0,
+        "median_interval_95": [
+          716.0,
+          724.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 51.0,
+          "right": 109.55,
+          "count": 20,
+          "density": 9.462614538858022e-05
+        },
+        {
+          "left": 109.55,
+          "right": 168.1,
+          "count": 19,
+          "density": 7.730790469777153e-05
+        },
+        {
+          "left": 168.1,
+          "right": 226.64999999999998,
+          "count": 4,
+          "density": 3.983329832504158e-05
+        },
+        {
+          "left": 226.64999999999998,
+          "right": 285.2,
+          "count": 9,
+          "density": 3.3950482352797256e-05
+        },
+        {
+          "left": 285.2,
+          "right": 343.75,
+          "count": 4,
+          "density": 2.9386356793056166e-05
+        },
+        {
+          "left": 343.75,
+          "right": 402.29999999999995,
+          "count": 9,
+          "density": 3.934194118184974e-05
+        },
+        {
+          "left": 402.29999999999995,
+          "right": 460.84999999999997,
+          "count": 8,
+          "density": 8.734078851805033e-05
+        },
+        {
+          "left": 460.84999999999997,
+          "right": 519.4,
+          "count": 49,
+          "density": 0.0003224761908351524
+        },
+        {
+          "left": 519.4,
+          "right": 577.9499999999999,
+          "count": 165,
+          "density": 0.0008770862796744374
+        },
+        {
+          "left": 577.9499999999999,
+          "right": 636.5,
+          "count": 344,
+          "density": 0.001879068506871465
+        },
+        {
+          "left": 636.5,
+          "right": 695.05,
+          "count": 735,
+          "density": 0.0032660399715231316
+        },
+        {
+          "left": 695.05,
+          "right": 753.5999999999999,
+          "count": 873,
+          "density": 0.0038878740108597865
+        },
+        {
+          "left": 753.5999999999999,
+          "right": 812.15,
+          "count": 738,
+          "density": 0.003257194774990666
+        },
+        {
+          "left": 812.15,
+          "right": 870.6999999999999,
+          "count": 328,
+          "density": 0.0018149277527946038
+        },
+        {
+          "left": 870.6999999999999,
+          "right": 929.25,
+          "count": 141,
+          "density": 0.0008087444412140368
+        },
+        {
+          "left": 929.25,
+          "right": 987.8,
+          "count": 62,
+          "density": 0.00034264056174409196
+        },
+        {
+          "left": 987.8,
+          "right": 1046.35,
+          "count": 17,
+          "density": 0.0001248532491482377
+        },
+        {
+          "left": 1046.35,
+          "right": 1104.8999999999999,
+          "count": 10,
+          "density": 5.2307990884286656e-05
+        },
+        {
+          "left": 1104.8999999999999,
+          "right": 1163.45,
+          "count": 5,
+          "density": 2.7553273975135814e-05
+        },
+        {
+          "left": 1163.45,
+          "right": 1222.0,
+          "count": 3,
+          "density": 1.686537797163122e-05
+        }
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "(other)",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 1390,
+      "n": 2869,
+      "rate": 0.48448936911815965,
+      "interval": [
+        0.46623527372401175,
+        0.5027849450121331
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "(other)",
+      "label": "select",
+      "type": "label_rate",
+      "count": 1479,
+      "n": 2869,
+      "rate": 0.5155106308818403,
+      "interval": [
+        0.49721505498786694,
+        0.5337647262759883
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Cloud Architect",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 92,
+      "n": 191,
+      "rate": 0.4816753926701571,
+      "interval": [
+        0.4118763984393767,
+        0.552196956162008
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Cloud Architect",
+      "label": "select",
+      "type": "label_rate",
+      "count": 99,
+      "n": 191,
+      "rate": 0.518324607329843,
+      "interval": [
+        0.44780304383799213,
+        0.5881236015606235
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Cloud Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 108,
+      "n": 173,
+      "rate": 0.6242774566473989,
+      "interval": [
+        0.5501464716033039,
+        0.693009179151643
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Cloud Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 65,
+      "n": 173,
+      "rate": 0.37572254335260113,
+      "interval": [
+        0.306990820848357,
+        0.44985352839669607
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Content Writer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 101,
+      "n": 200,
+      "rate": 0.505,
+      "interval": [
+        0.43627000033527485,
+        0.5735415464009526
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Content Writer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 99,
+      "n": 200,
+      "rate": 0.495,
+      "interval": [
+        0.4264584535990475,
+        0.5637299996647251
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Data Analyst",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 120,
+      "n": 258,
+      "rate": 0.46511627906976744,
+      "interval": [
+        0.4052116442137428,
+        0.5260444674766287
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Data Analyst",
+      "label": "select",
+      "type": "label_rate",
+      "count": 138,
+      "n": 258,
+      "rate": 0.5348837209302325,
+      "interval": [
+        0.4739555325233713,
+        0.5947883557862572
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Data Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 184,
+      "n": 334,
+      "rate": 0.5508982035928144,
+      "interval": [
+        0.49727677005462495,
+        0.6033621512864209
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Data Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 150,
+      "n": 334,
+      "rate": 0.4491017964071856,
+      "interval": [
+        0.39663784871357916,
+        0.5027232299453751
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Data Scientist",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 191,
+      "n": 392,
+      "rate": 0.4872448979591837,
+      "interval": [
+        0.4381287455245949,
+        0.5366086151606846
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Data Scientist",
+      "label": "select",
+      "type": "label_rate",
+      "count": 201,
+      "n": 392,
+      "rate": 0.5127551020408163,
+      "interval": [
+        0.46339138483931547,
+        0.5618712544754051
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "DevOps Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 99,
+      "n": 209,
+      "rate": 0.47368421052631576,
+      "interval": [
+        0.4070783258706703,
+        0.541240013700255
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "DevOps Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 110,
+      "n": 209,
+      "rate": 0.5263157894736842,
+      "interval": [
+        0.45875998629974496,
+        0.5929216741293297
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Digital Marketing Specialist",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 93,
+      "n": 203,
+      "rate": 0.458128078817734,
+      "interval": [
+        0.3910010678470868,
+        0.5268103801241011
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Digital Marketing Specialist",
+      "label": "select",
+      "type": "label_rate",
+      "count": 110,
+      "n": 203,
+      "rate": 0.541871921182266,
+      "interval": [
+        0.4731896198758989,
+        0.6089989321529132
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Machine Learning Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 103,
+      "n": 173,
+      "rate": 0.5953757225433526,
+      "interval": [
+        0.5209344049834946,
+        0.6656734200144877
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Machine Learning Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 70,
+      "n": 173,
+      "rate": 0.4046242774566474,
+      "interval": [
+        0.3343265799855123,
+        0.47906559501650525
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Product Manager",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 163,
+      "n": 312,
+      "rate": 0.5224358974358975,
+      "interval": [
+        0.467075755416399,
+        0.5772502809826031
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Product Manager",
+      "label": "select",
+      "type": "label_rate",
+      "count": 149,
+      "n": 312,
+      "rate": 0.4775641025641026,
+      "interval": [
+        0.422749719017397,
+        0.5329242445836011
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "QA Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 98,
+      "n": 177,
+      "rate": 0.5536723163841808,
+      "interval": [
+        0.4800708933868669,
+        0.6249935101182975
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "QA Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 79,
+      "n": 177,
+      "rate": 0.4463276836158192,
+      "interval": [
+        0.37500648988170243,
+        0.519929106613133
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Robotics Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 86,
+      "n": 194,
+      "rate": 0.44329896907216493,
+      "interval": [
+        0.375168426071244,
+        0.5136314234085415
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Robotics Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 108,
+      "n": 194,
+      "rate": 0.5567010309278351,
+      "interval": [
+        0.4863685765914585,
+        0.624831573928756
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Software Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 163,
+      "n": 335,
+      "rate": 0.48656716417910445,
+      "interval": [
+        0.4335006847864493,
+        0.539938220737911
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "Software Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 172,
+      "n": 335,
+      "rate": 0.5134328358208955,
+      "interval": [
+        0.46006177926208897,
+        0.5664993152135507
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "UI Engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 125,
+      "n": 244,
+      "rate": 0.5122950819672131,
+      "interval": [
+        0.44987422449488884,
+        0.5743348002120742
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "UI Engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 119,
+      "n": 244,
+      "rate": 0.48770491803278687,
+      "interval": [
+        0.42566519978792566,
+        0.550125775505111
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "data engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 115,
+      "n": 221,
+      "rate": 0.5203619909502263,
+      "interval": [
+        0.45471222979852594,
+        0.5853159751740157
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "data engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 106,
+      "n": 221,
+      "rate": 0.4796380090497738,
+      "interval": [
+        0.4146840248259844,
+        0.5452877702014741
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "data scientist",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 113,
+      "n": 208,
+      "rate": 0.5432692307692307,
+      "interval": [
+        0.47540198257029914,
+        0.6095672208151225
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "data scientist",
+      "label": "select",
+      "type": "label_rate",
+      "count": 95,
+      "n": 208,
+      "rate": 0.4567307692307692,
+      "interval": [
+        0.39043277918487745,
+        0.5245980174297008
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "product manager",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 112,
+      "n": 211,
+      "rate": 0.5308056872037915,
+      "interval": [
+        0.46352073976679775,
+        0.5969889964422166
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "product manager",
+      "label": "select",
+      "type": "label_rate",
+      "count": 99,
+      "n": 211,
+      "rate": 0.46919431279620855,
+      "interval": [
+        0.40301100355778346,
+        0.5364792602332022
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "software engineer",
+      "label": "reject",
+      "type": "label_rate",
+      "count": 123,
+      "n": 218,
+      "rate": 0.5642201834862385,
+      "interval": [
+        0.4978480426354622,
+        0.6283682207665527
+      ]
+    },
+    {
+      "field": "Role",
+      "target": "decision",
+      "group": "software engineer",
+      "label": "select",
+      "type": "label_rate",
+      "count": 95,
+      "n": 218,
+      "rate": 0.43577981651376146,
+      "interval": [
+        0.37163177923344715,
+        0.5021519573645378
+      ]
+    }
+  ]
+}

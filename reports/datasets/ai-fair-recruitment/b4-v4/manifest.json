@@ -1,0 +1,155 @@
+{
+  "source_id": "ai-fair-recruitment",
+  "title": "Ai Fair recrutment Dataset",
+  "run_id": "b4-v4",
+  "created_on": "2026-12-12",
+  "purpose": "Local diagnostic and audit evaluation contingent on verifying permitted use of the data and labels.",
+  "restriction": "Exclude protected attributes from prediction inputs. Keep this source out of generator calibration and published row-level outputs while provenance or usage terms are unresolved.",
+  "source_terms": "Unknown",
+  "artifacts": [
+    {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/roiiith/ai-fair-recrutment-dataset?datasetVersionNumber=1",
+      "file": "downloads/ai-fair-recruitment/v1/source.zip",
+      "sha256": "sha256:fa5d5dd790d7135905c08e7fa8711a49ec7390cdd26ce6e51ee5fb02b2ab09b0",
+      "version": "v1",
+      "obtained_on": "2026-12-12",
+      "bytes": 2509248,
+      "rows": 121200
+    }
+  ],
+  "profile_policy": "data/sources/profile_policy.yml",
+  "policy_sha256": "sha256:80be9b630c139e4e8ea75781396c42cebe2d964dd3c61b9ddc737549253d53a7",
+  "toolchain": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "plotly": "6.9.0",
+    "ipykernel": "7.4.0",
+    "nbconvert": "7.16.6",
+    "openpyxl": "3.1.5"
+  },
+  "python_version": "3.12.13",
+  "code_sha256": {
+    "profile_reports.py": "sha256:477b7d4d5291eda48165e39747e8a02cc4a4375d7896f438abfd9c5e955dff32",
+    "profile_notebooks.py": "sha256:00367699878805957d26e4703ac09175b9962e4c43745e03425fe5110dfb5483",
+    "profile_charts.py": "sha256:fc86681c7f3597d4de0565a0d7a1cc7a7e2b600a161a40821dd8128d8c28b771",
+    "profile_statistics.py": "sha256:7bd812edffec27ea5faaf14d5d87cc5a8ecdd77a382a435204fba919a3199bf5",
+    "profile_inputs.py": "sha256:5e4591d727565e3114a862b608058d3651ed10d5381b2f9a05534a8211679269",
+    "source_diagnostics.py": "sha256:9851c86eb6567d34affb2d6c65e990dd939ddf08857fa31d958bba262f2062d9",
+    "source_splits.py": "sha256:de679a25478e7cc87de196e8402831d5729e7dea97e776734a8b63209c6ce443"
+  },
+  "command": "./.venv/bin/python -m ml profile --run-id b4-v4 --source ai-fair-recruitment",
+  "tables": [
+    {
+      "id": "fair-selection",
+      "train_rows": 84840,
+      "duplicate_rows": 839,
+      "fields": 16,
+      "inputs": [
+        {
+          "version": "v1",
+          "file": "data/raw/ai-fair-recruitment/v1/fair_recrutment_dataset final.csv",
+          "table": "fair_recrutment_dataset final.csv",
+          "sha256": "sha256:44bbae47d025298a1dad89891d7de194f086866a3b98d91e306c93536798d616",
+          "rows": 121200
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:762059871453b36edc0b6097f47dfdf98fd2ba05390dfc942e869f49c02170eb",
+      "profile": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/profile.json",
+      "dictionary": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/field_dictionary.csv",
+      "associations": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-fair-selection/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "Job role is not a unique vacancy. Assessment-profile matching cannot detect changed scores of pseudonymous candidates.",
+        "Local diagnostic of the recorded selection label. The source provenance remains unverified and demographic fields are excluded."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/missingness.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/missingness.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/distributions.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/distributions.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/ranges.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/ranges.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/ranges.json"
+        },
+        {
+          "kind": "categories",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/categories.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/categories.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/categories.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/pearson.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/pearson.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/spearman.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/spearman.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/spearman.json"
+        },
+        {
+          "kind": "cramers_v",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/cramers_v.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/cramers_v.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/cramers_v.json"
+        },
+        {
+          "kind": "binned_mutual_information_nats",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/binned_mutual_information_nats.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/binned_mutual_information_nats.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/binned_mutual_information_nats.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/conditional_ranges.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/conditional_ranges.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/conditional_ranges.json"
+        },
+        {
+          "kind": "conditional_rates",
+          "png": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/conditional_rates.png",
+          "svg": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/conditional_rates.svg",
+          "data": "reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/conditional_rates.json"
+        },
+        {
+          "kind": "logistic-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-fair-selection/logistic-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-fair-selection/logistic-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-fair-selection/logistic-confusion.json"
+        },
+        {
+          "kind": "catboost-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-fair-selection/catboost-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-fair-selection/catboost-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-fair-selection/catboost-confusion.json"
+        },
+        {
+          "kind": "quality_curves",
+          "png": "reports/models/source-diagnostic/b4-v4-fair-selection/quality_curves.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-fair-selection/quality_curves.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-fair-selection/quality_curves.json"
+        }
+      ]
+    }
+  ],
+  "reference_only": false
+}

@@ -1,0 +1,473 @@
+{
+  "source_id": "synthetic-employee-records",
+  "title": "Employee/HR Dataset (All in One)",
+  "run_id": "b4-v4",
+  "created_on": "2026-12-12",
+  "purpose": "Partial baselines for performance and tenure given an observation date. Profile the applicant and employee tables separately.",
+  "restriction": "Training Cost is a development expense. Do not link employees to applicants via names or ID similarities.",
+  "source_terms": "CC0: Public Domain",
+  "artifacts": [
+    {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/ravindrasinghrana/employeedataset?datasetVersionNumber=2",
+      "file": "downloads/synthetic-employee-records/v2/source.zip",
+      "sha256": "sha256:323b8f50f5488dd2da9abddc32ccb9038cfc5c97deb96e54c43d6d849573d59c",
+      "version": "v2",
+      "obtained_on": "2026-12-12",
+      "bytes": 532825,
+      "rows": 12000
+    }
+  ],
+  "profile_policy": "data/sources/profile_policy.yml",
+  "policy_sha256": "sha256:80be9b630c139e4e8ea75781396c42cebe2d964dd3c61b9ddc737549253d53a7",
+  "toolchain": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "plotly": "6.9.0",
+    "ipykernel": "7.4.0",
+    "nbconvert": "7.16.6",
+    "openpyxl": "3.1.5"
+  },
+  "python_version": "3.12.13",
+  "code_sha256": {
+    "profile_reports.py": "sha256:477b7d4d5291eda48165e39747e8a02cc4a4375d7896f438abfd9c5e955dff32",
+    "profile_notebooks.py": "sha256:00367699878805957d26e4703ac09175b9962e4c43745e03425fe5110dfb5483",
+    "profile_charts.py": "sha256:fc86681c7f3597d4de0565a0d7a1cc7a7e2b600a161a40821dd8128d8c28b771",
+    "profile_statistics.py": "sha256:7bd812edffec27ea5faaf14d5d87cc5a8ecdd77a382a435204fba919a3199bf5",
+    "profile_inputs.py": "sha256:5e4591d727565e3114a862b608058d3651ed10d5381b2f9a05534a8211679269",
+    "source_diagnostics.py": "sha256:9851c86eb6567d34affb2d6c65e990dd939ddf08857fa31d958bba262f2062d9",
+    "source_splits.py": "sha256:de679a25478e7cc87de196e8402831d5729e7dea97e776734a8b63209c6ce443"
+  },
+  "command": "./.venv/bin/python -m ml profile --run-id b4-v4 --source synthetic-employee-records",
+  "tables": [
+    {
+      "id": "employees",
+      "train_rows": 2100,
+      "duplicate_rows": 0,
+      "fields": 26,
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/employee_data.csv",
+          "table": "employee_data.csv",
+          "sha256": "sha256:1a06f192e6aa3dbd1c573831d33e57cf10b74fdc2df87023093ddad0d4880385",
+          "rows": 3000
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:0cdb3a65dc3bea7e55bc1d330ecba8d14d92c3fabc6448a9bf6de9f7e1075353",
+      "profile": "reports/datasets/synthetic-employee-records/b4-v4/employees/profile.json",
+      "dictionary": "reports/datasets/synthetic-employee-records/b4-v4/employees/field_dictionary.csv",
+      "associations": "reports/datasets/synthetic-employee-records/b4-v4/employees/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-employees/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "Simulation of employee history. No verified link to applicant IDs.",
+        "Simulated contemporaneous performance category. Other performance ratings and termination fields stay excluded."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/missingness.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/missingness.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/distributions.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/distributions.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/ranges.json"
+        },
+        {
+          "kind": "categories",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/categories.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/categories.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/categories.json"
+        },
+        {
+          "kind": "monthly",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/monthly.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/monthly.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/monthly.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/pearson.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/pearson.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/spearman.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/spearman.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/spearman.json"
+        },
+        {
+          "kind": "cramers_v",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/cramers_v.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/cramers_v.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/cramers_v.json"
+        },
+        {
+          "kind": "binned_mutual_information_nats",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/binned_mutual_information_nats.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/binned_mutual_information_nats.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/binned_mutual_information_nats.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/conditional_ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/conditional_ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/conditional_ranges.json"
+        },
+        {
+          "kind": "conditional_rates",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employees/conditional_rates.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employees/conditional_rates.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employees/conditional_rates.json"
+        },
+        {
+          "kind": "logistic-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-employees/logistic-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-employees/logistic-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-employees/logistic-confusion.json"
+        },
+        {
+          "kind": "catboost-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-employees/catboost-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-employees/catboost-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-employees/catboost-confusion.json"
+        },
+        {
+          "kind": "quality_curves",
+          "png": "reports/models/source-diagnostic/b4-v4-employees/quality_curves.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-employees/quality_curves.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-employees/quality_curves.json"
+        }
+      ]
+    },
+    {
+      "id": "surveys",
+      "train_rows": 2100,
+      "duplicate_rows": 0,
+      "fields": 5,
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/employee_engagement_survey_data.csv",
+          "table": "employee_engagement_survey_data.csv",
+          "sha256": "sha256:b2c5cd78f6a14b962e6bf74cdad90da842313e221c0e8f02e5c3d281b2c5416b",
+          "rows": 3000
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:27ba424700803b9b83d320dfed7e8293b74b695986ed9bbcce62b1096edd5fe3",
+      "profile": "reports/datasets/synthetic-employee-records/b4-v4/surveys/profile.json",
+      "dictionary": "reports/datasets/synthetic-employee-records/b4-v4/surveys/field_dictionary.csv",
+      "associations": "reports/datasets/synthetic-employee-records/b4-v4/surveys/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-surveys/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "Reuse the employee partition through Employee ID. Keep it as a separate survey table.",
+        "Concurrent simulated survey association only. No temporal prediction claim."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/missingness.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/missingness.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/distributions.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/distributions.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/ranges.json"
+        },
+        {
+          "kind": "monthly",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/monthly.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/monthly.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/monthly.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/pearson.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/pearson.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/spearman.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/spearman.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/spearman.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/surveys/conditional_ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/surveys/conditional_ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/surveys/conditional_ranges.json"
+        },
+        {
+          "kind": "ridge-binned-prediction",
+          "png": "reports/models/source-diagnostic/b4-v4-surveys/ridge-binned-prediction.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-surveys/ridge-binned-prediction.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-surveys/ridge-binned-prediction.json"
+        },
+        {
+          "kind": "catboost-binned-prediction",
+          "png": "reports/models/source-diagnostic/b4-v4-surveys/catboost-binned-prediction.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-surveys/catboost-binned-prediction.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-surveys/catboost-binned-prediction.json"
+        },
+        {
+          "kind": "residuals",
+          "png": "reports/models/source-diagnostic/b4-v4-surveys/residuals.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-surveys/residuals.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-surveys/residuals.json"
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "train_rows": 2100,
+      "duplicate_rows": 0,
+      "fields": 9,
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/training_and_development_data.csv",
+          "table": "training_and_development_data.csv",
+          "sha256": "sha256:2b16b25d4a49ed95b995c991422612b4abd1433499d3c3eef8ae51ae23db44e0",
+          "rows": 3000
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:6704284531569ec62a0a640a5f30eec7a226501062569ea4de41b8c36e046f64",
+      "profile": "reports/datasets/synthetic-employee-records/b4-v4/training/profile.json",
+      "dictionary": "reports/datasets/synthetic-employee-records/b4-v4/training/field_dictionary.csv",
+      "associations": "reports/datasets/synthetic-employee-records/b4-v4/training/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-training/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "Reuse the employee partition through Employee ID. Training costs are not recruitment costs.",
+        "Simulated training outcome. Training expenditure is independent of recruiting cost."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/missingness.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/missingness.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/distributions.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/distributions.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/ranges.json"
+        },
+        {
+          "kind": "categories",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/categories.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/categories.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/categories.json"
+        },
+        {
+          "kind": "monthly",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/monthly.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/monthly.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/monthly.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/pearson.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/pearson.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/spearman.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/spearman.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/spearman.json"
+        },
+        {
+          "kind": "cramers_v",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/cramers_v.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/cramers_v.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/cramers_v.json"
+        },
+        {
+          "kind": "binned_mutual_information_nats",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/binned_mutual_information_nats.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/binned_mutual_information_nats.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/binned_mutual_information_nats.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/conditional_ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/conditional_ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/conditional_ranges.json"
+        },
+        {
+          "kind": "conditional_rates",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/training/conditional_rates.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/training/conditional_rates.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/training/conditional_rates.json"
+        },
+        {
+          "kind": "logistic-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-training/logistic-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-training/logistic-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-training/logistic-confusion.json"
+        },
+        {
+          "kind": "catboost-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-training/catboost-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-training/catboost-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-training/catboost-confusion.json"
+        },
+        {
+          "kind": "quality_curves",
+          "png": "reports/models/source-diagnostic/b4-v4-training/quality_curves.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-training/quality_curves.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-training/quality_curves.json"
+        }
+      ]
+    },
+    {
+      "id": "employee-source-applicants",
+      "train_rows": 2100,
+      "duplicate_rows": 0,
+      "fields": 18,
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/recruitment_data.csv",
+          "table": "recruitment_data.csv",
+          "sha256": "sha256:7e3989c57975f54693f0955759ee167a89d2489b2a3db5593484a4a15b55d42a",
+          "rows": 3000
+        }
+      ],
+      "split_manifest": "data/processed/source_splits/v1/manifest.json",
+      "split_sha256": "sha256:86174dc8150a2f3c4e736542cd4074c895fd1aaed8936bc9c7534a8bf309e9f0",
+      "profile": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/profile.json",
+      "dictionary": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/field_dictionary.csv",
+      "associations": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/associations.csv",
+      "diagnostic": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/evaluation.json",
+      "diagnostic_status": "completed",
+      "design_limitations": [
+        "Applicant IDs have their own namespace even when the numbers coincide with employee identifiers.",
+        "Distribution of observed application states at the publisher snapshot. It is not a transition likelihood."
+      ],
+      "charts": [
+        {
+          "kind": "missingness",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/missingness.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/missingness.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/missingness.json"
+        },
+        {
+          "kind": "distributions",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/distributions.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/distributions.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/distributions.json"
+        },
+        {
+          "kind": "ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/ranges.json"
+        },
+        {
+          "kind": "categories",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/categories.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/categories.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/categories.json"
+        },
+        {
+          "kind": "monthly",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/monthly.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/monthly.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/monthly.json"
+        },
+        {
+          "kind": "pearson",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/pearson.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/pearson.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/pearson.json"
+        },
+        {
+          "kind": "spearman",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/spearman.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/spearman.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/spearman.json"
+        },
+        {
+          "kind": "cramers_v",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/cramers_v.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/cramers_v.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/cramers_v.json"
+        },
+        {
+          "kind": "binned_mutual_information_nats",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/binned_mutual_information_nats.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/binned_mutual_information_nats.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/binned_mutual_information_nats.json"
+        },
+        {
+          "kind": "conditional_ranges",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/conditional_ranges.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/conditional_ranges.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/conditional_ranges.json"
+        },
+        {
+          "kind": "conditional_rates",
+          "png": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/conditional_rates.png",
+          "svg": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/conditional_rates.svg",
+          "data": "reports/datasets/synthetic-employee-records/b4-v4/employee-source-applicants/conditional_rates.json"
+        },
+        {
+          "kind": "logistic-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/logistic-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/logistic-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/logistic-confusion.json"
+        },
+        {
+          "kind": "catboost-confusion",
+          "png": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/catboost-confusion.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/catboost-confusion.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/catboost-confusion.json"
+        },
+        {
+          "kind": "quality_curves",
+          "png": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/quality_curves.png",
+          "svg": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/quality_curves.svg",
+          "data": "reports/models/source-diagnostic/b4-v4-employee-source-applicants/quality_curves.json"
+        }
+      ]
+    }
+  ],
+  "reference_only": false
+}

@@ -1,0 +1,1777 @@
+{
+  "rows": 2100,
+  "duplicate_rows": 0,
+  "fields": [
+    {
+      "field": "Employee ID",
+      "role": "id",
+      "canonical": null,
+      "kind": "text_or_identifier",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 2100,
+      "constant": false,
+      "duplicate_nonempty": 0
+    },
+    {
+      "field": "Survey Date",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "date",
+      "unit": "source_value",
+      "missing": 0,
+      "distinct": 366,
+      "constant": false,
+      "duplicate_nonempty": 1734,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "Engagement Score",
+      "role": "target",
+      "canonical": "source_engagement_score",
+      "kind": "number",
+      "unit": "ordinal_points",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 2095,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "Satisfaction Score",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "ordinal_points",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 2095,
+      "invalid_nonempty": 0
+    },
+    {
+      "field": "Work-Life Balance Score",
+      "role": "post_hire",
+      "canonical": null,
+      "kind": "number",
+      "unit": "ordinal_points",
+      "missing": 0,
+      "distinct": 5,
+      "constant": false,
+      "duplicate_nonempty": 2095,
+      "invalid_nonempty": 0
+    }
+  ],
+  "numeric": {
+    "Engagement Score": {
+      "count": 2100,
+      "mean": 2.946190476190476,
+      "std": 1.443376144504868,
+      "min": 1.0,
+      "percentiles": {
+        "1": 1.0,
+        "5": 1.0,
+        "25": 2.0,
+        "50": 3.0,
+        "75": 4.0,
+        "95": 5.0,
+        "99": 5.0,
+        "100": 5.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 1.0,
+      "whisker_high": 5.0,
+      "median_interval_95": [
+        3.0,
+        3.0
+      ]
+    },
+    "Satisfaction Score": {
+      "count": 2100,
+      "mean": 3.0404761904761903,
+      "std": 1.4131283188213135,
+      "min": 1.0,
+      "percentiles": {
+        "1": 1.0,
+        "5": 1.0,
+        "25": 2.0,
+        "50": 3.0,
+        "75": 4.0,
+        "95": 5.0,
+        "99": 5.0,
+        "100": 5.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 1.0,
+      "whisker_high": 5.0,
+      "median_interval_95": [
+        3.0,
+        3.0
+      ]
+    },
+    "Work-Life Balance Score": {
+      "count": 2100,
+      "mean": 2.974285714285714,
+      "std": 1.4166725584823228,
+      "min": 1.0,
+      "percentiles": {
+        "1": 1.0,
+        "5": 1.0,
+        "25": 2.0,
+        "50": 3.0,
+        "75": 4.0,
+        "95": 5.0,
+        "99": 5.0,
+        "100": 5.0
+      },
+      "iqr_outliers": 0,
+      "whisker_low": 1.0,
+      "whisker_high": 5.0,
+      "median_interval_95": [
+        3.0,
+        3.0
+      ]
+    }
+  },
+  "histograms": {
+    "Engagement Score": [
+      {
+        "left": 1.0,
+        "right": 1.2,
+        "count": 471,
+        "density": 0.521311400868561
+      },
+      {
+        "left": 1.2,
+        "right": 1.4,
+        "count": 0,
+        "density": 0.36897345067822607
+      },
+      {
+        "left": 1.4,
+        "right": 1.6,
+        "count": 0,
+        "density": 0.21117916951440557
+      },
+      {
+        "left": 1.6,
+        "right": 1.8,
+        "count": 0,
+        "density": 0.1665291303621695
+      },
+      {
+        "left": 1.8,
+        "right": 2.0,
+        "count": 0,
+        "density": 0.2167551916806967
+      },
+      {
+        "left": 2.0,
+        "right": 2.2,
+        "count": 412,
+        "density": 0.2538078710372108
+      },
+      {
+        "left": 2.2,
+        "right": 2.4000000000000004,
+        "count": 0,
+        "density": 0.21337514067893407
+      },
+      {
+        "left": 2.4000000000000004,
+        "right": 2.6,
+        "count": 0,
+        "density": 0.14860179590076036
+      },
+      {
+        "left": 2.6,
+        "right": 2.8,
+        "count": 0,
+        "density": 0.14602589053006584
+      },
+      {
+        "left": 2.8,
+        "right": 3.0,
+        "count": 0,
+        "density": 0.2062614646950548
+      },
+      {
+        "left": 3.0,
+        "right": 3.2,
+        "count": 397,
+        "density": 0.2443018548933789
+      },
+      {
+        "left": 3.2,
+        "right": 3.4000000000000004,
+        "count": 0,
+        "density": 0.20596816288495767
+      },
+      {
+        "left": 3.4000000000000004,
+        "right": 3.6,
+        "count": 0,
+        "density": 0.14477489744929053
+      },
+      {
+        "left": 3.6,
+        "right": 3.8000000000000003,
+        "count": 0,
+        "density": 0.14527901683316843
+      },
+      {
+        "left": 3.8000000000000003,
+        "right": 4.0,
+        "count": 0,
+        "density": 0.20844533054617648
+      },
+      {
+        "left": 4.0,
+        "right": 4.2,
+        "count": 399,
+        "density": 0.25520231016406036
+      },
+      {
+        "left": 4.2,
+        "right": 4.4,
+        "count": 0,
+        "density": 0.2479708340739362
+      },
+      {
+        "left": 4.4,
+        "right": 4.6,
+        "count": 0,
+        "density": 0.26023788436018525
+      },
+      {
+        "left": 4.6,
+        "right": 4.800000000000001,
+        "count": 0,
+        "density": 0.35990325190613565
+      },
+      {
+        "left": 4.800000000000001,
+        "right": 5.0,
+        "count": 421,
+        "density": 0.475095950942625
+      }
+    ],
+    "Satisfaction Score": [
+      {
+        "left": 1.0,
+        "right": 1.2,
+        "count": 414,
+        "density": 0.46595455265397967
+      },
+      {
+        "left": 1.2,
+        "right": 1.4,
+        "count": 0,
+        "density": 0.324849394420583
+      },
+      {
+        "left": 1.4,
+        "right": 1.6,
+        "count": 0,
+        "density": 0.182056004282613
+      },
+      {
+        "left": 1.6,
+        "right": 1.8,
+        "count": 0,
+        "density": 0.1482209834203127
+      },
+      {
+        "left": 1.8,
+        "right": 2.0,
+        "count": 0,
+        "density": 0.20384734530903775
+      },
+      {
+        "left": 2.0,
+        "right": 2.2,
+        "count": 387,
+        "density": 0.24292221433398192
+      },
+      {
+        "left": 2.2,
+        "right": 2.4000000000000004,
+        "count": 0,
+        "density": 0.20283744420193797
+      },
+      {
+        "left": 2.4000000000000004,
+        "right": 2.6,
+        "count": 0,
+        "density": 0.1408000716157869
+      },
+      {
+        "left": 2.6,
+        "right": 2.8,
+        "count": 0,
+        "density": 0.14738944050912647
+      },
+      {
+        "left": 2.8,
+        "right": 3.0,
+        "count": 0,
+        "density": 0.2211309793385327
+      },
+      {
+        "left": 3.0,
+        "right": 3.2,
+        "count": 425,
+        "density": 0.2663894844488719
+      },
+      {
+        "left": 3.2,
+        "right": 3.4000000000000004,
+        "count": 0,
+        "density": 0.22235420828260122
+      },
+      {
+        "left": 3.4000000000000004,
+        "right": 3.6,
+        "count": 0,
+        "density": 0.1529254573142965
+      },
+      {
+        "left": 3.6,
+        "right": 3.8000000000000003,
+        "count": 0,
+        "density": 0.15703445485123171
+      },
+      {
+        "left": 3.8000000000000003,
+        "right": 4.0,
+        "count": 0,
+        "density": 0.2346979797844688
+      },
+      {
+        "left": 4.0,
+        "right": 4.2,
+        "count": 448,
+        "density": 0.28938234878594166
+      },
+      {
+        "left": 4.2,
+        "right": 4.4,
+        "count": 0,
+        "density": 0.2721132464198074
+      },
+      {
+        "left": 4.4,
+        "right": 4.6,
+        "count": 0,
+        "density": 0.26953617055863144
+      },
+      {
+        "left": 4.6,
+        "right": 4.800000000000001,
+        "count": 0,
+        "density": 0.3669519560382329
+      },
+      {
+        "left": 4.800000000000001,
+        "right": 5.0,
+        "count": 426,
+        "density": 0.4886062634300237
+      }
+    ],
+    "Work-Life Balance Score": [
+      {
+        "left": 1.0,
+        "right": 1.2,
+        "count": 437,
+        "density": 0.4908933499256823
+      },
+      {
+        "left": 1.2,
+        "right": 1.4,
+        "count": 0,
+        "density": 0.34298045620303397
+      },
+      {
+        "left": 1.4,
+        "right": 1.6,
+        "count": 0,
+        "density": 0.1932415396074108
+      },
+      {
+        "left": 1.6,
+        "right": 1.8,
+        "count": 0,
+        "density": 0.15798590406468055
+      },
+      {
+        "left": 1.8,
+        "right": 2.0,
+        "count": 0,
+        "density": 0.21679238788245409
+      },
+      {
+        "left": 2.0,
+        "right": 2.2,
+        "count": 412,
+        "density": 0.2579637178757874
+      },
+      {
+        "left": 2.2,
+        "right": 2.4000000000000004,
+        "count": 0,
+        "density": 0.21531935127263616
+      },
+      {
+        "left": 2.4000000000000004,
+        "right": 2.6,
+        "count": 0,
+        "density": 0.14832861825037186
+      },
+      {
+        "left": 2.6,
+        "right": 2.8,
+        "count": 0,
+        "density": 0.1514466582617983
+      },
+      {
+        "left": 2.8,
+        "right": 3.0,
+        "count": 0,
+        "density": 0.22395388478554
+      },
+      {
+        "left": 3.0,
+        "right": 3.2,
+        "count": 430,
+        "density": 0.26884766572899604
+      },
+      {
+        "left": 3.2,
+        "right": 3.4000000000000004,
+        "count": 0,
+        "density": 0.22391320225771108
+      },
+      {
+        "left": 3.4000000000000004,
+        "right": 3.6,
+        "count": 0,
+        "density": 0.15126385506256376
+      },
+      {
+        "left": 3.6,
+        "right": 3.8000000000000003,
+        "count": 0,
+        "density": 0.1479200725218466
+      },
+      {
+        "left": 3.8000000000000003,
+        "right": 4.0,
+        "count": 0,
+        "density": 0.21556165054753887
+      },
+      {
+        "left": 4.0,
+        "right": 4.2,
+        "count": 410,
+        "density": 0.2649983598486382
+      },
+      {
+        "left": 4.2,
+        "right": 4.4,
+        "count": 0,
+        "density": 0.25148974518785927
+      },
+      {
+        "left": 4.4,
+        "right": 4.6,
+        "count": 0,
+        "density": 0.25482404013851034
+      },
+      {
+        "left": 4.6,
+        "right": 4.800000000000001,
+        "count": 0,
+        "density": 0.35217358013373457
+      },
+      {
+        "left": 4.800000000000001,
+        "right": 5.0,
+        "count": 411,
+        "density": 0.47010196044320596
+      }
+    ]
+  },
+  "categories": {},
+  "temporal": {
+    "Survey Date": {
+      "2022-08": 135,
+      "2022-09": 157,
+      "2022-10": 203,
+      "2022-11": 167,
+      "2022-12": 190,
+      "2023-01": 169,
+      "2023-02": 165,
+      "2023-03": 166,
+      "2023-04": 176,
+      "2023-05": 183,
+      "2023-06": 160,
+      "2023-07": 195,
+      "2023-08": 34
+    }
+  },
+  "durations": {},
+  "associations": [
+    {
+      "left": "Engagement Score",
+      "right": "Satisfaction Score",
+      "metric": "pearson",
+      "n": 2100,
+      "value": -0.011077574507798232
+    },
+    {
+      "left": "Engagement Score",
+      "right": "Work-Life Balance Score",
+      "metric": "pearson",
+      "n": 2100,
+      "value": 0.018894213112092367
+    },
+    {
+      "left": "Satisfaction Score",
+      "right": "Work-Life Balance Score",
+      "metric": "pearson",
+      "n": 2100,
+      "value": -0.020897852201566206
+    },
+    {
+      "left": "Engagement Score",
+      "right": "Satisfaction Score",
+      "metric": "spearman",
+      "n": 2100,
+      "value": -0.010880634591075926
+    },
+    {
+      "left": "Engagement Score",
+      "right": "Work-Life Balance Score",
+      "metric": "spearman",
+      "n": 2100,
+      "value": 0.019356122790887248
+    },
+    {
+      "left": "Satisfaction Score",
+      "right": "Work-Life Balance Score",
+      "metric": "spearman",
+      "n": 2100,
+      "value": -0.020492005898267215
+    }
+  ],
+  "conditional": [
+    {
+      "field": "Satisfaction Score",
+      "target": "Engagement Score",
+      "group": "(0.999, 2.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 801,
+        "mean": 2.9712858926342074,
+        "std": 1.444099882076456,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 175,
+          "density": 0.4377114143938009
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.3540257922908542
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.2556613988527709
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.2073768257983664
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.21043269913889304
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 155,
+          "density": 0.2185798099658343
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.2009513744639553
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.17518135418432584
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.17511907337930005
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.20048280452009717
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 155,
+          "density": 0.2160400968851478
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.1998479857700773
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.17348549519154285
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.17282412835259234
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20161640677653442
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 150,
+          "density": 0.23361740858048452
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.25868993239855215
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.30066057139744734
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.37242286674503333
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 166,
+          "density": 0.43527256091439004
+        }
+      ]
+    },
+    {
+      "field": "Satisfaction Score",
+      "target": "Engagement Score",
+      "group": "(2.0, 3.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 425,
+        "mean": 2.9458823529411764,
+        "std": 1.455110783338129,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 97,
+          "density": 0.4155207069941592
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.35985959645150334
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.28708990107079363
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.23712547468114303
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.21815485650931277
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 83,
+          "density": 0.21079246400343343
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.1980843920361831
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.18375349870573085
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.180480966532126
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.18839214699479775
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 78,
+          "density": 0.19364683169160135
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.1875527359024526
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.17898130194023582
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.18323638915174337
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.2037718551073918
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 80,
+          "density": 0.2325441556303746
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.26616678854450987
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.3103653402355158
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3629002305043989
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 87,
+          "density": 0.4015803673125935
+        }
+      ]
+    },
+    {
+      "field": "Satisfaction Score",
+      "target": "Engagement Score",
+      "group": "(3.0, 4.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 448,
+        "mean": 2.888392857142857,
+        "std": 1.4550841537639652,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 111,
+          "density": 0.4523299060384144
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.38745271294617595
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.3016304215694484
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.24075114610672946
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.21544215585186374
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 84,
+          "density": 0.20532924900393265
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.1917191780276351
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.17759436823192865
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.1755329127686222
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.18516538159681112
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 81,
+          "density": 0.19180337950659093
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.18661322825772106
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.1793688747920066
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.18594402472537966
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.2084274758327034
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 88,
+          "density": 0.23597688887791293
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.2635802386148053
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.29840848904021267
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.34184063085413563
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 84,
+          "density": 0.37508933735696987
+        }
+      ]
+    },
+    {
+      "field": "Satisfaction Score",
+      "target": "Engagement Score",
+      "group": "(4.0, 5.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 426,
+        "mean": 2.960093896713615,
+        "std": 1.421119356865137,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 88,
+          "density": 0.3848698257321639
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.33298825577578195
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.26897363732633617
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.23198508850798555
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.22596473377631535
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 90,
+          "density": 0.22591378541715446
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.21322363906290864
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.19571452425759575
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.1912651904907312
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.20086255806746345
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 83,
+          "density": 0.20693368279649416
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.19803314626758595
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.18483235190913247
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.18611878491756165
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20579108047827144
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 81,
+          "density": 0.23304479936328246
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.26289376498284894
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.30312305604558176
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.35418081277470453
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 84,
+          "density": 0.3932872820501007
+        }
+      ]
+    },
+    {
+      "field": "Work-Life Balance Score",
+      "target": "Engagement Score",
+      "group": "(0.999, 2.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 849,
+        "mean": 2.8975265017667846,
+        "std": 1.4464028272727423,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 202,
+          "density": 0.47972569714882124
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.384533393667211
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.27202084451847625
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.21515454740396034
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.21594745495417197
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 167,
+          "density": 0.22360113512017799
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.2035904855408625
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.17386378052654008
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.17054419212683292
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.1944166334040801
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 158,
+          "density": 0.20962465052306434
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.1935893118441954
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.16829836041944057
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.1700413331641353
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20126073391293423
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 160,
+          "density": 0.23277158613404622
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.25243759082025125
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.28531399618672354
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3479698854878678
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 162,
+          "density": 0.4052943870962065
+        }
+      ]
+    },
+    {
+      "field": "Work-Life Balance Score",
+      "target": "Engagement Score",
+      "group": "(2.0, 3.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 430,
+        "mean": 2.9627906976744187,
+        "std": 1.4766280582092728,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 103,
+          "density": 0.4297932094441168
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.3711847703697568
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.291887611188926
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.23249384116053246
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.20442361776887308
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 75,
+          "density": 0.19242961006230047
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.18118338967169326
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.17207007963398396
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.17387481624750467
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.1847777143126295
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 79,
+          "density": 0.1916838465708292
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.187127760632161
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.17989157659888563
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.1846140763105545
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.20519910682512033
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 81,
+          "density": 0.23514392519005253
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.2718258927808028
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.319867612855446
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3752849096300284
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 92,
+          "density": 0.4152426327458028
+        }
+      ]
+    },
+    {
+      "field": "Work-Life Balance Score",
+      "target": "Engagement Score",
+      "group": "(3.0, 4.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 410,
+        "mean": 2.995121951219512,
+        "std": 1.4432968269946447,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 84,
+          "density": 0.3759254986172353
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.3286121530179069
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.2689470803877824
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.232119560538308
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.22289924659131585
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 85,
+          "density": 0.2206989656605288
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.20941416037916993
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.1948593563995274
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.19153053138979903
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.19971798333182234
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 80,
+          "density": 0.20420385537162164
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.19491030950698185
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.1807210788719613
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.17855849502401863
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.19443076657728928
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 71,
+          "density": 0.2227957459237739
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.26153957285065527
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.3153638977874428
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3785369942797113
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 90,
+          "density": 0.42421474749314714
+        }
+      ]
+    },
+    {
+      "field": "Work-Life Balance Score",
+      "target": "Engagement Score",
+      "group": "(4.0, 5.0]",
+      "type": "target_by_group",
+      "summary": {
+        "count": 411,
+        "mean": 2.980535279805353,
+        "std": 1.4036922411620865,
+        "min": 1.0,
+        "percentiles": {
+          "1": 1.0,
+          "5": 1.0,
+          "25": 2.0,
+          "50": 3.0,
+          "75": 4.0,
+          "95": 5.0,
+          "99": 5.0,
+          "100": 5.0
+        },
+        "iqr_outliers": 0,
+        "whisker_low": 1.0,
+        "whisker_high": 5.0,
+        "median_interval_95": [
+          3.0,
+          3.0
+        ]
+      },
+      "bins": [
+        {
+          "left": 1.0,
+          "right": 1.2,
+          "count": 82,
+          "density": 0.37317666207238964
+        },
+        {
+          "left": 1.2,
+          "right": 1.4,
+          "count": 0,
+          "density": 0.32231889188910673
+        },
+        {
+          "left": 1.4,
+          "right": 1.6,
+          "count": 0,
+          "density": 0.26003863124059023
+        },
+        {
+          "left": 1.6,
+          "right": 1.8,
+          "count": 0,
+          "density": 0.2249869846915949
+        },
+        {
+          "left": 1.8,
+          "right": 2.0,
+          "count": 0,
+          "density": 0.22057396560278797
+        },
+        {
+          "left": 2.0,
+          "right": 2.2,
+          "count": 85,
+          "density": 0.22153085403327508
+        },
+        {
+          "left": 2.2,
+          "right": 2.4000000000000004,
+          "count": 0,
+          "density": 0.20942015105814146
+        },
+        {
+          "left": 2.4000000000000004,
+          "right": 2.6,
+          "count": 0,
+          "density": 0.19259260531477304
+        },
+        {
+          "left": 2.6,
+          "right": 2.8,
+          "count": 0,
+          "density": 0.18932402519306407
+        },
+        {
+          "left": 2.8,
+          "right": 3.0,
+          "count": 0,
+          "density": 0.20046019035907436
+        },
+        {
+          "left": 3.0,
+          "right": 3.2,
+          "count": 80,
+          "density": 0.20812506111779153
+        },
+        {
+          "left": 3.2,
+          "right": 3.4000000000000004,
+          "count": 0,
+          "density": 0.20126640643152538
+        },
+        {
+          "left": 3.4000000000000004,
+          "right": 3.6,
+          "count": 0,
+          "density": 0.19166622124826566
+        },
+        {
+          "left": 3.6,
+          "right": 3.8000000000000003,
+          "count": 0,
+          "density": 0.19838368258052788
+        },
+        {
+          "left": 3.8000000000000003,
+          "right": 4.0,
+          "count": 0,
+          "density": 0.22313620304305812
+        },
+        {
+          "left": 4.0,
+          "right": 4.2,
+          "count": 87,
+          "density": 0.2513575272116613
+        },
+        {
+          "left": 4.2,
+          "right": 4.4,
+          "count": 0,
+          "density": 0.2759852987283703
+        },
+        {
+          "left": 4.4,
+          "right": 4.6,
+          "count": 0,
+          "density": 0.3065742281109393
+        },
+        {
+          "left": 4.6,
+          "right": 4.800000000000001,
+          "count": 0,
+          "density": 0.3479115132694561
+        },
+        {
+          "left": 4.800000000000001,
+          "right": 5.0,
+          "count": 77,
+          "density": 0.38117089680360733
+        }
+      ]
+    }
+  ]
+}

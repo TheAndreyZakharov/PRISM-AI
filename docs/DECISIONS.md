@@ -229,3 +229,33 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Compare selected training counts against the source manifest, detect membership tampering, and prove that the installed package set can fit a synthetic diagnostic and write report formats.
 - Related results — [R023](./RESULTS.md#r023--profiling-inputs-and-local-analysis-tools-verified)
 - Related decisions — [014](#014--keep-notebook-tools-in-the-project-virtual-environment), [017](#017--freeze-row-grouping-before-profiling)
+
+### 020 — Publish aggregates under an explicit field policy
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, § 5.1, define table-specific statistics and publication scope
+- Decision — Retain source semantics in a versioned field policy. Export numeric summaries, missingness, grouped category frequencies and time aggregates from the frozen train fold. Require a support of ten for named categories and conditional groups. Use Wilson intervals for proportions and binomial order statistics for medians when the sample supports them.
+- Rationale — The same heading can represent a different value or stage across sources. The policy records known units, forecast availability, permitted fields and mappings. The exported summaries preserve observed ranges, IQR counts and missing endpoints without including row-level records or text.
+- Alternatives — A universal column mapping would conflate source labels. Unrestricted categorical display would expose rare source values. Removing extremes before profiling would alter the evidence for generator tails.
+- Consequences — ESCO and Ashby have reference reports with provenance and scope. The other acquired sources have train profiles. B6 decides which aggregate can support each synthetic parameter after verifying population, definition and applicability.
+- Verification plan — Test publication and date rules, count train inputs against B3, and verify every report and evidence interval.
+
+### 021 — Compare source diagnostics on independent folds
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, §§ 5.1 and 7.1, evaluate usable source targets
+- Decision — Compare Logistic Regression or Ridge against CatBoost using explicit per-table diagnostic inputs. Fit on train, choose CatBoost iteration count on the selection fold and calibrate classification probabilities on the calibration fold before evaluating the group-held-out test. Fit separate earlier-to-later diagnostics where dates support the split. Use character-shape features for SkillSpan and keep memberships at sentence-group level.
+- Rationale — The target represents only its source definition. Source rules exclude identifiers, protected fields and direct answer proxies. Keeping model selection and calibration separate supports interpretation of held-out scores. Shape features provide a narrowly scoped diagnostic of skill tagging without exposing source tokens.
+- Alternatives — A single score pooled across sources would combine unrelated targets. A model using decision rationale could learn the recorded answer. Original word features could identify source phrases and would change the scope of the SkillSpan result.
+- Consequences — The reports describe predictability within the observed datasets. Benchmark numbers cannot verify the generator, business impact or equal treatment in deployment.
+- Verification plan — Compare all diagnostic result manifests, check temporal runs outside final test and confirm target definitions and declared inputs.
+
+### 022 — Make interactive reports self-contained with readable plot data
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, § 5.1, generate reviewable outputs and execute local notebooks
+- Decision — Inline Plotly in charted reports, emit histogram values as ordinary numeric arrays and keep adjacent JSON data for review. Generate notebook cells with repository formatting and execute each notebook using the local kernel. Keep trial runs in the repository's ignored local archive.
+- Rationale — Self-contained reports open offline and numeric arrays can be inspected without decoding. The first export produced packed arrays that triggered the existing secret scan. Readable chart values allow that scan to keep its normal scope. Checked notebook templates keep reruns consistent with the repository checks.
+- Alternatives — Loading Plotly from a CDN would require network access. Excluding generated HTML from scanning would remove coverage for the report contents.
+- Consequences — Each charted source report includes its own Plotly runtime. The report index links to separate chart and notebook artifacts.
+- Verification plan — Open a generated chart, check the companion data, scan the complete release and inspect each notebook's execution counts.
