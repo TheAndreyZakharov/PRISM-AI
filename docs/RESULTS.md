@@ -457,6 +457,19 @@
 - Follow-up — Run the full multiseed stage and target comparison on D3, including the chronological diagnostic and neural model.
 - Related entries — [039](./DECISIONS.md#039--fix-baseline-comparators-selection-splits-and-model-acceptance-criteria)
 
+### R043 — Native model stack and full development inputs verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.1–7.2, configure native dependencies and validate text and matrix contracts
+- Kind — Intermediate
+- Action — Installed the locked training group, diagnosed the XGBoost dynamic library failure, installed pinned OpenMP within the project and repeated native fitting checks. Verified the pinned E5 download and ran offline Metal embedding for synthetic engineering texts. Built the three neural architectures, checked their gradients and prepared all ten stage and fold matrices through D1.
+- Outcome — XGBoost, LightGBM and CatBoost fit and predict locally. Optuna reopened a two-trial local SQLite study. MLP, FT-Transformer and multitask FT-Transformer passed forward and backward checks on CPU and Metal. The local E5 fixture produced 768-dimensional vectors and cosine scores of 0.8567 and 0.8264 for the two engineering examples. Matrix row counts match D1, with separate arrays for potential and observed targets. The E5 development cache is running with per-shard checkpoints.
+- Full baselines — Fitted and verified the 50 baseline artifacts on the full train and validation selection. Ridge MAE for Q is 0.1703 on 15,000 match snapshots and 0.1400 on 1,031 offer snapshots. The stage sample populations differ. The full input matrices and baseline artifact digests agree with their manifests. [Full baseline results](../reports/models/training/v1/full-baselines.json)
+- Evidence — [Environment and inputs](../reports/models/training/v1/environment.md), `.local/logs/d3-native-and-neural-smoke.log`, `.local/logs/d3-e5-acquire.log`, `.local/logs/d3-e5-smoke.log` and `.local/logs/d3-stage-data.log`.
+- Repository verification — All 81 tests, static checks, desktop build, Rust checks and the secret scan passed. The pinned files, native smoke, report paths and ten matrix checksums were verified. Full log is in `.local/logs/d3-foundation-check.log`.
+- Follow-up — Complete the local vector cache and run the full classical and neural comparisons on the development matrices.
+- Related entries — [040](./DECISIONS.md#040--pin-the-native-training-stack-and-the-offline-multilingual-encoder)
+
 ### R041 — Stage preprocessing replay and evidence guards verified
 
 - Date and phase — 2026-12-12, phase D

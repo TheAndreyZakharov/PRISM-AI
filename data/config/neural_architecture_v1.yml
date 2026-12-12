@@ -1,0 +1,22 @@
+version: recruitment_neural_v1
+mlp:
+  hidden_widths: [256, 128, 64]
+  dropout: 0.20
+  category_dimension: 16
+ft_transformer:
+  model_dimension: 128
+  blocks: 4
+  attention_heads: 8
+  dropout: 0.10
+  feedforward_multiplier: 4
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 512
+  max_epochs: 100
+  early_stopping_patience: 10
+  huber_delta: 1.0
+primary_target_heads: [P, R12, A, V]
+direct_quality_target: Q
+binary_targets: [R12, A]

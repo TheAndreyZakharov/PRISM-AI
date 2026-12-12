@@ -1,0 +1,18 @@
+version: text_embedding_v1
+repository: intfloat/multilingual-e5-base
+revision: git:d13f1b27baf31030b7fd040960d60d909913633f
+required_files:
+  - config.json
+  - model.safetensors
+  - sentencepiece.bpe.model
+  - special_tokens_map.json
+  - tokenizer.json
+  - tokenizer_config.json
+prefixes:
+  vacancy: 'query: '
+  resume: 'passage: '
+pooling: attention_masked_mean
+normalize: l2
+dimension: 768
+max_tokens: 512
+batch_size: 64

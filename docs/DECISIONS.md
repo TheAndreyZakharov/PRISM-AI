@@ -436,3 +436,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — The full experiment will use common splits, five seeds and at least 30 classical trials per family and task. The smoke run measures preparation and baseline inference locally. A measured packet size of 512 is the starting point for the full run. Neural and classical runtime measurements will be reported for their actual estimators.
 - Verification plan — Pause after a subset of model jobs, resume with intact checksums, compare against an independent run, and verify the fitted parameters reproduce scikit-learn predictions.
 - Evidence — [Frozen protocol](../reports/models/baseline/v1/protocol.md) and [baseline benchmark](../reports/models/baseline/v1/validation.md).
+
+### 040 — Pin the native training stack and the offline multilingual encoder
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.1–7.2, prepare local native dependencies, fixed text vectors and full development inputs
+- Decision — Use a locked model-training dependency group and a checksum-verified project-local LLVM OpenMP runtime. Run training through native Apple Silicon libraries and use local Metal for supported PyTorch work. Pin multilingual E5 by full repository revision and load only verified Safetensors and tokenizer files. Materialize common train and selection inputs once through the verified D1 preprocessing code.
+- Rationale — The macOS wheels for XGBoost and LightGBM resolve OpenMP dynamically. The project-local library preserves the owner's system setup. A pinned text encoder avoids vector changes across runs and keeps resume and vacancy text local. Common matrices preserve the same confirmed features and separate observed from potential labels. Checkpointed text shards avoid repeating completed local encoding work.
+- Alternatives — A system OpenMP installation would affect the Mac outside the shared workspace. A remotely served or unpinned text model would weaken data locality and reproducibility. Fitting new text or model transformations on the final holdout would weaken the independent assessment.
+- Consequences — Full development matrices and text caches remain in the current repository. Only approved source configurations and aggregate evidence enter Git at this step. Reported checks verify runtime and architecture behavior. Final selection and calibration remain dependent on the full experiments.
+- Verification plan — Check imports, native fit and prediction, Optuna SQLite restoration, CPU and Metal gradients, E5 local similarity, asset hashes and the ten development matrix files.
+- Evidence — [Local training setup and input manifests](../reports/models/training/v1/environment.md).

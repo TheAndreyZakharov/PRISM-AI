@@ -66,3 +66,7 @@
 ## D2 — базовые модели и протокол оценки
 
 - [Протокол сравнения и допуска](models/baseline/v1/protocol.md) · [Проверочный прогон и графики](models/baseline/v1/validation.md) · [Метрики](models/baseline/v1/benchmark.json)
+
+## D3 — полное обучение
+
+- [Окружение, ревизия E5 и матрицы входов](models/training/v1/environment.md)

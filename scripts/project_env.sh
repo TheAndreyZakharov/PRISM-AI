@@ -19,5 +19,9 @@ export JUPYTERLAB_WORKSPACES_DIR="$PRISM_ROOT/.local/jupyter/lab-workspaces"
 export JUPYTER_PREFER_ENV_PATH=1
 export IPYTHONDIR="$PRISM_ROOT/.local/jupyter/ipython"
 export MPLCONFIGDIR="$XDG_CACHE_HOME/matplotlib"
+PRISM_OPENMP_DIR="$PRISM_ROOT/.local/native/openmp"
+if [[ -f "$PRISM_OPENMP_DIR/libomp.dylib" ]]; then
+    export DYLD_LIBRARY_PATH="$PRISM_OPENMP_DIR${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+fi
 mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$PRISM_ROOT/.local/jupyter"
 export RUSTUP_HOME="$PRISM_ROOT/.local/rustup"

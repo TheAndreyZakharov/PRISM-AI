@@ -39,6 +39,14 @@ dev = [
 generator-comparison = [
     "sdv>=1.30,<2",
 ]
+model-training = [
+    "lightgbm>=4.6,<5",
+    "optuna>=5,<6",
+    "sentencepiece>=0.2,<1",
+    "torch>=2.8,<3",
+    "transformers>=5,<6",
+    "xgboost>=3.1,<4",
+]
 
 [tool.ruff]
 cache-dir = ".local/cache/ruff"

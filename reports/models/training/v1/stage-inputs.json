@@ -1,0 +1,467 @@
+{
+  "code_sha256": "sha256:f8dafabc73357d4ca5ab9b731ee5c25a3281e9e261dcba4ca927b09c78602592",
+  "feature_contract_sha256": "sha256:9331b411c3db20d288a4ed8a50b914343d620c0e75dd5043cc9e92e84c808906",
+  "files": {
+    "train": {
+      "assessment": {
+        "categorical_features": [
+          "application_channel",
+          "assessment_evidence",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          3,
+          6,
+          3,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "assessment_score",
+          "experience_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          1378,
+          1057,
+          1883,
+          1928,
+          791
+        ],
+        "path": "train-assessment.npz",
+        "rows": 33447,
+        "sha256": "sha256:9105da41197591d5b1e2a2359787e592de163b9d718d4776a966d3866860e7a2",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "interview": {
+        "categorical_features": [
+          "application_channel",
+          "assessment_evidence",
+          "interview_evidence",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          4,
+          3,
+          6,
+          3,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "assessment_score",
+          "experience_score",
+          "interview_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          2811,
+          2214,
+          3766,
+          3854,
+          1633
+        ],
+        "path": "train-interview.npz",
+        "rows": 25687,
+        "sha256": "sha256:13730ac806b282d075f6c14732708225ae8dc0189e872b5005f7dd81424919c9",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "match": {
+        "categorical_features": [
+          "mandatory_evidence",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "experience_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          2811,
+          2214,
+          3766,
+          3854,
+          1633
+        ],
+        "path": "train-match.npz",
+        "rows": 140000,
+        "sha256": "sha256:cbecfd005398eed480538786f86be41f8d8503ae7a76ced4dfd232cc5e556bd0",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "offer": {
+        "categorical_features": [
+          "application_channel",
+          "assessment_evidence",
+          "interview_evidence",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          4,
+          3,
+          6,
+          3,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "assessment_score",
+          "experience_score",
+          "interview_score",
+          "match_score",
+          "offer_to_vacancy_midpoint",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          2811,
+          2214,
+          3766,
+          3854,
+          1633
+        ],
+        "path": "train-offer.npz",
+        "rows": 9680,
+        "sha256": "sha256:2545ac7387be4748df1a457d08da0746e8ebc3dac10e7796f92dd8f76e455658",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "screening": {
+        "categorical_features": [
+          "application_channel",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          6,
+          4,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "experience_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          2811,
+          2214,
+          3766,
+          3854,
+          1633
+        ],
+        "path": "train-screening.npz",
+        "rows": 134158,
+        "sha256": "sha256:74761fce3f0d67029939b9774fd2c5bd5c5fe4bd4ecaf36e151ce0184ac526c7",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      }
+    },
+    "validation_select": {
+      "assessment": {
+        "categorical_features": [
+          "application_channel",
+          "assessment_evidence",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          3,
+          6,
+          3,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "assessment_score",
+          "experience_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          159,
+          129,
+          222,
+          223,
+          94
+        ],
+        "path": "validation_select-assessment.npz",
+        "rows": 3540,
+        "sha256": "sha256:aff45b5cb4c01d8acc034853d0d3b648880d0e9988e6c13dc8f863992e2c86a1",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "interview": {
+        "categorical_features": [
+          "application_channel",
+          "assessment_evidence",
+          "interview_evidence",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          4,
+          3,
+          6,
+          3,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "assessment_score",
+          "experience_score",
+          "interview_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          298,
+          251,
+          415,
+          417,
+          184
+        ],
+        "path": "validation_select-interview.npz",
+        "rows": 2695,
+        "sha256": "sha256:ae579ec62b2ce70a12dd15ec36fc332e55a5821861f4b4a211b0b7ea3b07ea8d",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "match": {
+        "categorical_features": [
+          "mandatory_evidence",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "experience_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          298,
+          251,
+          415,
+          417,
+          184
+        ],
+        "path": "validation_select-match.npz",
+        "rows": 15000,
+        "sha256": "sha256:8a584bf1d20be325bbcf49812cac7577467e126873b0d7916b4793f8b483e5ec",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "offer": {
+        "categorical_features": [
+          "application_channel",
+          "assessment_evidence",
+          "interview_evidence",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          4,
+          3,
+          6,
+          3,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "assessment_score",
+          "experience_score",
+          "interview_score",
+          "match_score",
+          "offer_to_vacancy_midpoint",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          298,
+          251,
+          415,
+          417,
+          184
+        ],
+        "path": "validation_select-offer.npz",
+        "rows": 1031,
+        "sha256": "sha256:80437484da16680a46b6754fba3d8d9864d3ffa2ae359237f3bdc50cbd62f118",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      },
+      "screening": {
+        "categorical_features": [
+          "application_channel",
+          "mandatory_evidence",
+          "screening_result",
+          "vacancy_family",
+          "vacancy_seniority"
+        ],
+        "category_sizes": [
+          6,
+          6,
+          4,
+          8,
+          5
+        ],
+        "numeric_features": [
+          "experience_score",
+          "match_score",
+          "qualification_score",
+          "relevant_experience_months",
+          "skill_score",
+          "text_score",
+          "total_experience_months",
+          "vacancy_headcount"
+        ],
+        "observed_target_counts": [
+          298,
+          251,
+          415,
+          417,
+          184
+        ],
+        "path": "validation_select-screening.npz",
+        "rows": 14193,
+        "sha256": "sha256:6f413d2861362e1a35e8254a0424bc5ba70a9505b28859ab1bb7f21ecc2e0c4b",
+        "target_columns": [
+          "P",
+          "R12",
+          "A",
+          "V",
+          "Q"
+        ]
+      }
+    }
+  },
+  "preprocessors_sha256": "sha256:112c583aa086bc14cd3b8d93bd56de7412d185bd61be0947e446830fb29ff476",
+  "protocol_sha256": "sha256:ae42052cc17dd9c912d43ac0a4e6750dbea16fd83d20ab925be9a8443938566b",
+  "release_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6"
+}

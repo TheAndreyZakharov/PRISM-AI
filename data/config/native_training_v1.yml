@@ -1,0 +1,9 @@
+version: native_training_v1
+platform: macos-arm64
+openmp:
+  version: 23.1.7
+  variant: arm64_golden_gate
+  registry_repository: homebrew/core/libomp
+  archive_sha256: sha256:638c872c701a8b6f8a89dd9d4c77892798eeb8f1ca4462bd9b3755c73010db70
+  archive_member: libomp/23.1.7/lib/libomp.dylib
+  source: https://formulae.brew.sh/formula/libomp
