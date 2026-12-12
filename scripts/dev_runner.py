@@ -9,7 +9,7 @@ import sys
 import time
 from contextlib import ExitStack
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,13 @@ def stop_process(process: subprocess.Popen[bytes]) -> None:
         process.wait()
 
 
-def wait_for_http(url: str, process: subprocess.Popen[bytes], marker: bytes) -> None:
+def wait_for_http(
+    url: str,
+    process: subprocess.Popen[bytes],
+    marker: bytes,
+    *,
+    readiness: bool = False,
+) -> None:
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         if process.poll() is not None:
@@ -38,6 +44,12 @@ def wait_for_http(url: str, process: subprocess.Popen[bytes], marker: bytes) -> 
             with HTTP.open(url, timeout=1) as response:
                 if response.status == 200 and marker in response.read(8192):
                     return
+        except HTTPError as error:
+            with error:
+                if readiness and error.code == 503:
+                    raise RuntimeError(
+                        "The local API started but its profile database is unavailable or incompatible."
+                    ) from error
         except (URLError, TimeoutError, ConnectionError):
             pass
         time.sleep(0.15)
@@ -61,6 +73,18 @@ def start_desktop() -> int:
         except OSError as error:
             raise RuntimeError(f"Vite port {VITE_PORT} is unavailable.") from error
 
+    database = profile_path / "recruitment.sqlite3"
+    if not database.exists():
+        config = ROOT / "alembic.ini"
+        result = subprocess.run(
+            [sys.executable, "-m", "alembic", "-c", str(config), "upgrade", "head"],
+            cwd=ROOT,
+            env=env | {"PRISM_MIGRATION_DB": str(database)},
+            check=False,
+        )
+        if result.returncode != 0:
+            raise RuntimeError("Could not initialize the development database.")
+
     with ExitStack() as stack:
 
         def spawn(
@@ -75,13 +99,16 @@ def start_desktop() -> int:
         with socket.socket() as listener:
             listener.bind(("127.0.0.1", 0))
             listener.listen()
-            api_url = f"http://127.0.0.1:{listener.getsockname()[1]}"
+            port = listener.getsockname()[1]
+            api_url = f"http://127.0.0.1:{port}"
+            env["PRISM_API_PORT"] = str(port)
             fd = listener.fileno()
             api = spawn(
                 sys.executable, "-m", "services.api.dev", str(fd), pass_fds=(fd,)
             )
 
         wait_for_http(f"{api_url}/health", api, b'{"status":"ok"}')
+        wait_for_http(f"{api_url}/ready", api, b'"status":"ready"', readiness=True)
         print(f"Local API ready at {api_url}/health", flush=True)
         vite = spawn("npm", "run", "dev", "--workspace", "@prism-ai/desktop")
         wait_for_http(

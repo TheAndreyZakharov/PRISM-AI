@@ -1,0 +1,270 @@
+# Synthetic examples validated against the request and response schemas.
+- method: post
+  path: /v1/vacancies
+  request:
+    title: Инженер по подбору оборудования
+    role_family: engineering_selection
+    requirements:
+      criteria: [{ key: pump_selection, label: Подбор насосов, kind: skill, mandatory: true, weight: 1 }]
+      applicable_stages: [screening, interview]
+      reason: Первичная версия
+  status: '201'
+  response:
+    id: &vacancy '00000000-0000-4000-8000-000000000001'
+    title: Инженер по подбору оборудования
+    role_family: engineering_selection
+    status: draft
+    created_at: &at '2026-12-12T08:00:00Z'
+    archived_at: null
+    requirements_version: 1
+
+- method: post
+  path: /v1/vacancies/{vacancy_id}/requirements
+  request:
+    expected_version: 1
+    criteria: []
+    applicable_stages: [screening, assessment, interview]
+    reason: Добавлено практическое задание
+  status: '201'
+  response:
+    version: 2
+    criteria: []
+    applicable_stages: [screening, assessment, interview]
+    reason: Добавлено практическое задание
+    author: Рекрутер
+    available_at: *at
+
+- method: post
+  path: /v1/candidates
+  request: { display_name: Тестовый кандидат, source: synthetic }
+  status: '201'
+  response:
+    id: &candidate '00000000-0000-4000-8000-000000000002'
+    display_name: Тестовый кандидат
+    source: synthetic
+    created_at: *at
+    archived_at: null
+
+- method: post
+  path: /v1/applications
+  request: { candidate_id: *candidate, vacancy_id: *vacancy, source: synthetic, applied_at: *at }
+  status: '200'
+  response:
+    id: &application '00000000-0000-4000-8000-000000000003'
+    candidate_id: *candidate
+    vacancy_id: *vacancy
+    source: synthetic
+    applied_at: *at
+    stage: new
+    revision: 1
+    archived_at: null
+    requirements_version: 1
+
+- method: post
+  path: /v1/applications/{application_id}/events
+  request: { expected_revision: 1, action: transition, to_stage: screening, occurred_at: *at, reason: Первичный просмотр }
+  status: '201'
+  response:
+    id: &event '00000000-0000-4000-8000-000000000004'
+    application_id: *application
+    sequence: 2
+    application_revision: 2
+    event_type: transition
+    from_stage: new
+    to_stage: screening
+    occurred_at: *at
+    available_at: *at
+    operator: Рекрутер
+    reason: Первичный просмотр
+    skipped_stages: []
+    requirements_version: 1
+
+- method: post
+  path: /v1/applications/{application_id}/events
+  request: { expected_revision: 1, action: transition, to_stage: screening, occurred_at: *at, reason: Первичный просмотр }
+  status: '409'
+  response: { code: revision_conflict, message: Заявка изменилась, current_revision: 2 }
+
+- method: post
+  path: /v1/applications/{application_id}/assessments
+  request: &assessment { stage: screening, score_basis_points: 8500, source: expert, author: Эксперт, occurred_at: *at }
+  status: '201'
+  response:
+    <<: *assessment
+    id: *event
+    available_at: *at
+
+- method: post
+  path: /v1/candidates/{candidate_id}/contacts
+  request: &contact { application_id: *application, channel: phone, kind: follow_up, occurred_at: *at }
+  status: '201'
+  response:
+    <<: *contact
+    id: *event
+    candidate_id: *candidate
+    available_at: *at
+    operator: Рекрутер
+
+- method: post
+  path: /v1/tasks
+  request: { vacancy_id: *vacancy, title: Подготовить вопросы }
+  status: '201'
+  response:
+    id: *event
+    vacancy_id: *vacancy
+    title: Подготовить вопросы
+    status: open
+    priority: normal
+    created_at: *at
+
+- method: post
+  path: /v1/applications/{application_id}/outcomes
+  request: { expected_version: 0, probation_passed: true, source: supervisor, author: Руководитель, occurred_at: *at }
+  status: '201'
+  response:
+    id: *event
+    revision: 1
+    started_on: '2026-09-01'
+    available_at: *at
+    observed: { quality: null, performance: null, retention_12m: null, adaptation: 1, ramp_up_speed: null }
+
+- method: post
+  path: /v1/vacancies/{vacancy_id}/costs
+  request: &expense { category: advertising, currency: RUB, amount_minor: 1200000, incurred_on: '2026-12-10', source: fixture, source_ref: invoice-item-1 }
+  status: '200'
+  response:
+    <<: *expense
+    id: *event
+    amount_rub_kopecks: 1200000
+    fx_rate: null
+    fx_date: null
+    fx_source: null
+
+- method: get
+  path: /v1/candidates/{candidate_id}/documents
+  status: '200'
+  response:
+    - id: *event
+      candidate_id: *candidate
+      media_type: application/pdf
+      byte_size: 182001
+      review_state: confirmed
+      imported_at: *at
+      confirmed_at: *at
+
+- method: post
+  path: /v1/imports
+  media: multipart/form-data
+  request: { kind: resume, vacancy_id: *vacancy, files: [synthetic.pdf] }
+  status: '202'
+  response: &job
+    id: &job_id '00000000-0000-4000-8000-000000000005'
+    kind: import_preview
+    state: queued
+    progress_count: 0
+    total_count: 1
+    created_at: *at
+    finished_at: null
+    error: null
+    result: null
+
+- method: get
+  path: /v1/imports/{job_id}/preview
+  status: '200'
+  response:
+    revision: 1
+    items:
+      - { item_id: *event, action: update, existing_id: *candidate, fields: { display_name: Тестовый кандидат }, issues: [] }
+
+- method: post
+  path: /v1/imports/{job_id}/confirm
+  request:
+    expected_revision: 1
+    selected_items: [{ item_id: *event, existing_id: *candidate }]
+  status: '202'
+  response: { <<: *job, kind: import_commit }
+
+- method: post
+  path: /v1/applications/{application_id}/predictions
+  request: { expected_revision: 2, reason: Подтверждены новые сведения }
+  status: '202'
+  response: { <<: *job, kind: prediction }
+
+- method: post
+  path: /v1/predictions/{prediction_id}/explanation
+  request: { preview_id: *event }
+  status: '202'
+  response: { <<: *job, kind: explanation }
+
+- method: post
+  path: /v1/analytics
+  request: &analytics { metric: cost_per_hire, from: '2026-12-01', until: '2027-01-01', cutoff_at: *at }
+  status: '200'
+  response:
+    definition_version: metrics-v1
+    query: *analytics
+    unit: RUB
+    denominator: 3
+    records: 3
+    data_origin: synthetic
+    dataset_version: fixture-v1
+    series: [{ key: total, value: 7333.33, records: 3 }]
+
+- method: post
+  path: /v1/exports
+  request:
+    destination: local
+    format: json
+    selection: { vacancy_ids: [*vacancy], include: [events, tasks] }
+  status: '202'
+  response: { <<: *job, kind: export }
+
+- method: post
+  path: /v1/market/snapshots
+  request: { query: Инженерная сантехника, area: '2' }
+  status: '202'
+  response: { <<: *job, kind: market_capture }
+
+- method: patch
+  path: /v1/settings
+  request: { timezone: Europe/Moscow }
+  status: '200'
+  response:
+    display_name: Учебный профиль
+    timezone: Europe/Moscow
+    base_currency: RUB
+    cloudflare_enabled: false
+    cloudflare_secret_configured: false
+    horilla_secret_configured: false
+
+- method: post
+  path: /v1/storage/backups
+  request: { destination_handle: *event, encryption_handle: *job_id }
+  status: '202'
+  response: { <<: *job, kind: backup }
+
+- method: post
+  path: /v1/storage/restores
+  request: { source_handle: *event, encryption_handle: *job_id }
+  status: '202'
+  response: { <<: *job, kind: restore_validate }
+
+- method: get
+  path: /v1/jobs/{job_id}
+  status: '200'
+  response:
+    <<: *job
+    state: completed
+    progress_count: 1
+    finished_at: *at
+    result: { preview_available: true, succeeded: 1, failed: 0 }
+
+- method: post
+  path: /v1/jobs/{job_id}/cancel
+  status: '202'
+  response: { <<: *job, state: cancelled, finished_at: *at }
+
+- method: post
+  path: /v1/jobs/{job_id}/retry
+  status: '202'
+  response: { <<: *job, id: '00000000-0000-4000-8000-000000000006' }

@@ -12,11 +12,14 @@
   ],
   "scripts": {
     "lint": "eslint apps/desktop",
-    "format:check": "prettier --check 'apps/desktop/**/*.{ts,tsx,css,html}' eslint.config.mjs package.json"
+    "format:check": "prettier --check 'apps/desktop/**/*.{ts,tsx,css,html}' eslint.config.mjs package.json",
+    "contracts:generate": "openapi-typescript packages/contracts/openapi.yaml -o packages/contracts/api.generated.ts",
+    "contracts:check": "openapi-typescript packages/contracts/openapi.yaml -o packages/contracts/api.generated.ts --check"
   },
   "devDependencies": {
     "@eslint/js": "^10",
     "eslint": "^10",
+    "openapi-typescript": "7.13.0",
     "prettier": "^3",
     "typescript-eslint": "^8"
   }

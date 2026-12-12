@@ -93,3 +93,27 @@
 - Verification plan — Record multiple applications for one vacancy, submit the same expense source line twice and verify the unique row and total.
 - Related results — [R009](./RESULTS.md#r009--initial-sqlite-migration-accepted)
 - Related decisions — [007](#007--versioned-sqlite-schema-and-referential-integrity)
+
+### 009 — Contract-first API and reproducible client types
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A5 Publish API contracts and TypeScript types, § 2.3, define routes, inputs, errors and generated types
+- Decision — Maintain an OpenAPI 3.1 source in `packages/contracts`, validate synthetic examples against it, and generate client types with a locked openapi-typescript version. Define business operations before implementing their handlers at the corresponding stages.
+- Rationale — One documented contract gives the desktop, services and acceptance tests the same fields and operation semantics. Schema validation catches examples that no longer match. The generated file can be checked without changing the worktree.
+- Alternatives — Individually maintained client types could drift. Generating the full contract solely from the current FastAPI routes would omit the future operations or require placeholder business handlers.
+- Consequences — Use versioned domain routes, cursor pagination, replayable mutation keys, structured errors and typed jobs. Upload limits define the bytes and file count accepted before E3 processing. Future route implementations must preserve the contract or update its version, types and checks together.
+- Verification plan — Validate examples, check operation IDs and security declarations, regenerate types and build the consuming desktop.
+- Related results — [R010](./RESULTS.md#r010--openapi-and-example-validation), [R011](./RESULTS.md#r011--local-api-contract-and-readiness-accepted)
+- Related decisions — [005](#005--recruitment-stage-transitions-and-concurrency), [007](#007--versioned-sqlite-schema-and-referential-integrity)
+
+### 010 — Local readiness separate from model verification
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A5 Publish API contracts and TypeScript types, §§ 2.3 and 8.1, verify shell, API, database and model metadata compatibility
+- Decision — Keep a process-only health endpoint and a read-only readiness endpoint tied to SQLite revision 0001. Use an allowlisted Tauri command that calls only the local readiness endpoint on the port assigned at launch.
+- Rationale — A responsive process can still have an incompatible database. A dedicated readiness request distinguishes the two. A scoped native command keeps the webview independent of the API port and avoids adding a general-purpose network bridge. Metadata compatibility alone cannot establish that a model bundle is verified.
+- Alternatives — A process-only health check would admit an incompatible profile. Letting the renderer select arbitrary URLs would broaden native access. Treating an absent model as a database failure would prevent local profile startup.
+- Consequences — An empty migrated database can open the desktop with a separate model status. The launcher creates a database for a fresh development profile. Existing incompatible profiles report failure and remain available for migration and recovery work. The feature version is revisited when the D1 feature rules are frozen.
+- Verification plan — Check missing, invalid, incompatible and migrated SQLite files, compare model schema metadata, and launch the real native window on a new profile.
+- Related results — [R011](./RESULTS.md#r011--local-api-contract-and-readiness-accepted)
+- Related decisions — [007](#007--versioned-sqlite-schema-and-referential-integrity), [009](#009--contract-first-api-and-reproducible-client-types)

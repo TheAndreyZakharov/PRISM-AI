@@ -19,15 +19,21 @@
       }
     ],
     "security": {
-      "capabilities": [],
-      "csp": "default-src 'self'; style-src 'self'",
-      "devCsp": "default-src 'self'; connect-src 'self' ws://127.0.0.1:1420; style-src 'self' 'unsafe-inline'"
+      "capabilities": [
+        "default"
+      ],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self'",
+      "devCsp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; style-src 'self' 'unsafe-inline'"
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["app"],
-    "icon": ["icons/icon.icns"],
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/icon.icns"
+    ],
     "macOS": {
       "minimumSystemVersion": "13.0"
     }

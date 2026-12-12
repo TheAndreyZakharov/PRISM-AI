@@ -13,6 +13,7 @@ uv lock --check
 .venv/bin/python -m pytest
 npm run lint
 npm run format:check
+npm run contracts:check
 npm run build --workspace @prism-ai/desktop
 cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings

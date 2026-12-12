@@ -96,3 +96,25 @@
 - Evidence — [Storage ownership and verification](./RECRUITMENT_STORAGE.md), `.local/profiles/a4-acceptance/recruitment.sqlite3`, `.local/logs/a4-migration.log`, `.local/logs/a4-check.log`.
 - Follow-up — A5 describes the OpenAPI contract, generates client types and verifies compatibility with schema revision 0001. Application services still need explicit stage transition and retention operations at their implementation stages.
 - Related entries — [R008](#r008--initial-schema-review-and-test-run), [007](./DECISIONS.md#007--versioned-sqlite-schema-and-referential-integrity), [008](./DECISIONS.md#008--vacancy-cost-grain-and-time-representation)
+
+### R010 — OpenAPI and example validation
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A5 Publish API contracts and TypeScript types, § 2.3, validate wire schemas before native acceptance
+- Kind — Intermediate
+- Action — Authored and generated the API types, added synthetic request and response examples, and ran the focused contract tests with warnings treated as errors.
+- Outcome — openapi-typescript 7.13.0 generated the client types. The contract contains 37 paths and 55 operations. All 26 example cases passed validation. The complete focused suite of 29 tests also passed, including checks for the readiness schemas and missing or incompatible profiles.
+- Evidence — [OpenAPI source](../packages/contracts/openapi.yaml), [examples](../packages/contracts/examples.yaml), [tests](../tests/test_api_contract.py), `npm run contracts:generate`, `.venv/bin/python -m pytest -q -W error tests/test_api_contract.py`.
+- Follow-up — Verify the actual Tauri application against a fresh migrated profile and complete full checks.
+- Related entries — [009](./DECISIONS.md#009--contract-first-api-and-reproducible-client-types)
+
+### R011 — Local API contract and readiness accepted
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A5 Publish API contracts and TypeScript types, §§ 2.3 and 8.1, verify desktop and API with the migrated schema
+- Kind — Final
+- Action — Launched the desktop on a fresh acceptance profile, queried the live API, checked the localized readiness text in a captured window, closed the application and checked both service ports. Ran the full check script.
+- Outcome — A5 passed. The launcher migrated a fresh profile and the API returned HTTP 200 with API 1.0.0, database 0001 and feature schema features-v1. Model status was not installed, as expected at this stage. The macOS window displayed the successful database status via Tauri IPC. The normal close stopped Vite and the API. All 34 tests, generation drift checks, lint and formatting, Vite build and Rust checks passed.
+- Evidence — [API contract guide](./LOCAL_API_CONTRACT.md), `.local/profiles/a5-acceptance/recruitment.sqlite3`, `.local/logs/a5-desktop.log`, `.local/logs/a5-window.png`, `.local/logs/a5-check.log`, `curl` status and `lsof` for the loopback listeners.
+- Follow-up — B1 creates the source registry and verifies the project Jupyter kernel. The business routes described in OpenAPI are scheduled for E–G.
+- Related entries — [R010](#r010--openapi-and-example-validation), [009](./DECISIONS.md#009--contract-first-api-and-reproducible-client-types), [010](./DECISIONS.md#010--local-readiness-separate-from-model-verification)
