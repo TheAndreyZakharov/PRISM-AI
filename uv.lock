@@ -1769,10 +1769,16 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "alembic" },
+    { name = "defusedxml" },
     { name = "fastapi" },
+    { name = "openpyxl" },
     { name = "pydantic" },
+    { name = "pymupdf" },
+    { name = "python-docx" },
+    { name = "python-multipart" },
     { name = "pyyaml" },
     { name = "sqlalchemy" },
+    { name = "tesserocr" },
     { name = "uvicorn" },
 ]
 
@@ -1784,12 +1790,9 @@ analysis = [
     { name = "matplotlib" },
     { name = "nbconvert" },
     { name = "numpy" },
-    { name = "openpyxl" },
     { name = "pandas" },
     { name = "plotly" },
     { name = "pyarrow" },
-    { name = "pymupdf" },
-    { name = "python-docx" },
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "seaborn" },
@@ -1816,10 +1819,16 @@ model-training = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.16,<2" },
+    { name = "defusedxml", specifier = ">=0.7,<1" },
     { name = "fastapi", specifier = ">=0.115,<1" },
+    { name = "openpyxl", specifier = ">=3.1,<4" },
     { name = "pydantic", specifier = ">=2,<3" },
+    { name = "pymupdf", specifier = ">=1.26,<2" },
+    { name = "python-docx", specifier = ">=1.2,<2" },
+    { name = "python-multipart", specifier = ">=0.0.22,<1" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tesserocr", specifier = "==2.13.0" },
     { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 
@@ -1831,12 +1840,9 @@ analysis = [
     { name = "matplotlib", specifier = ">=3.9,<4" },
     { name = "nbconvert", specifier = ">=7.16,<7.17" },
     { name = "numpy", specifier = ">=2,<3" },
-    { name = "openpyxl", specifier = ">=3.1,<4" },
     { name = "pandas", specifier = ">=2.2,<3" },
     { name = "plotly", specifier = ">=6,<7" },
     { name = "pyarrow", specifier = ">=19,<27" },
-    { name = "pymupdf", specifier = ">=1.26,<2" },
-    { name = "python-docx", specifier = ">=1.2,<2" },
     { name = "scikit-learn", specifier = ">=1.10,<2" },
     { name = "scipy", specifier = ">=1.14,<2" },
     { name = "seaborn", specifier = ">=0.13,<0.14" },
@@ -2065,6 +2071,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/21/25/5473e46b179f8e8b4ad3aeeb36773d1701b7770eaf5e5bc2025c7303b598/python_json_logger-4.2.0.tar.gz", hash = "sha256:e371ebe22ec01e289850102091a2b1f6fc9e655c7f1f5f29073936756c290afa", size = 18211, upload-time = "2026-08-15T11:36:38.232Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/dc/55/6467fde553886cb293e41538f3a8b4e4fd4688c6df242cf982162d8367fb/python_json_logger-4.2.0-py3-none-any.whl", hash = "sha256:158a52126fcd6869e09574d2b66272666f3dc8f468c62637ef9a1fa883719cb9", size = 14988, upload-time = "2026-08-15T11:36:36.821Z" },
+]
+
+[[package]]
+name = "python-multipart"
+version = "0.0.34"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz", hash = "sha256:b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a", size = 52456, upload-time = "2026-11-16T10:40:38.261Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl", hash = "sha256:ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91", size = 32585, upload-time = "2026-11-16T10:40:37.119Z" },
 ]
 
 [[package]]
@@ -2574,6 +2589,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/80/1f/d0c49992ee34a211110ff0e1b3fbfbea52dac0a43774bf54690375fdf102/terminado-0.19.0.tar.gz", hash = "sha256:735bfd8122589505f79e3a4f4145b980bbcc2217fe8355afb07f157507e549a4", size = 46854, upload-time = "2026-12-09T19:03:55.263Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5a/4f/feeca4e73d7b4493f8ba7dad936d0a7f66b6c818320aaa4b4bd66b2b5748/terminado-0.19.0-py3-none-any.whl", hash = "sha256:ffaf84487b91737eb0a5e761786b6fdfba1d8f24f7b659c9a1d56bd31050882a", size = 21570, upload-time = "2026-12-09T19:03:52.917Z" },
+]
+
+[[package]]
+name = "tesserocr"
+version = "2.13.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/c5/be11a18c29f43369a3db8f418de81f98ca467783ddf8affadfacc16459fd/tesserocr-2.13.0.tar.gz", hash = "sha256:475460f736e5ac23dfcfbd414435581fa6eb0e849e80c816da2ff1b4af7d88ed", size = 80098, upload-time = "2026-11-12T09:45:24.88Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ee/3e/6c7008897d6b7f06a8bde309ee6250ca36746f80a178549496a7bcfca3fd/tesserocr-2.13.0-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:9a172c4ec8d2eca0236bac569c8355a11b7210e34b3bc41c0d9874b9b3b19b8f", size = 3629834, upload-time = "2026-11-12T09:43:52.249Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/de/6977e09718eae17f03e8dd2a3ef68e7da01a8556b57a8cc3706372f5bc0e/tesserocr-2.13.0-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:26c4a95bc2d269fa3db4ebdea0c985e7d153cefd7715f0e749924f0d51d14bb6", size = 4098504, upload-time = "2026-11-12T09:43:54.084Z" },
+    { url = "https://files.pythonhosted.org/packages/34/2e/ba8df464e8f5a022ab36a5ad6936200ea2226976c74e99b046c048b53c77/tesserocr-2.13.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b62bb5394e20cd94973c22d263750d03a14d5ed154989d76c095b710433c0683", size = 5272623, upload-time = "2026-11-12T09:43:55.928Z" },
+    { url = "https://files.pythonhosted.org/packages/81/1f/b856cc14973005ed41680bc1a9709a6c2ce5bff8eb9cead7bf3b365154f8/tesserocr-2.13.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a3e260356d153c080b1af169ea5858a3abfe71c86765b0aea32251295183dceb", size = 5601202, upload-time = "2026-11-12T09:43:58.224Z" },
+    { url = "https://files.pythonhosted.org/packages/20/ed/028e8a7f9862f13597e38da2db639c277a361b91d9a2e9bb6222248ba5d9/tesserocr-2.13.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:c694c0be5be0f7f68a10b4499eefd66b49b8424a405606eaa636c8a14282a93d", size = 6959342, upload-time = "2026-11-12T09:44:00.119Z" },
+    { url = "https://files.pythonhosted.org/packages/29/85/a830f1af6c24f8bf11d6ef6c650a8b4bd4536af2a93f1f082489189dd1b7/tesserocr-2.13.0-cp312-cp312-win_amd64.whl", hash = "sha256:2659f0ebd5b203e976a738140e1f9ccb25bb22cb672aa6a6efb809ae348551fd", size = 23168383, upload-time = "2026-11-12T09:44:03.99Z" },
 ]
 
 [[package]]

@@ -620,3 +620,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Shared forms apply the same rules wherever a recruiter acts. A single snapshot and application-scoped filters preserve counts and attribution for candidates with multiple applications. Revisions prevent one note edit from silently overwriting another.
 - Consequences — The overview shows both unique candidates and applications, with dated contact and task windows. Notes retain the recorded author, date and source and stay available when records are archived.
 - Verification plan — Check linked workflows with two applications, stale note changes, contact and task counts, database migrations, the generated API contract and the desktop build.
+
+### 060 — Bound local parsing and pin the Tesseract language data
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E3 Implement reviewed resume and vacancy imports, §§ 4.1–4.2, validate file formats and extract source material
+- Decision — Use the project-managed Python runtime for PyMuPDF, python-docx, openpyxl and Tesseract. Pin the Russian and English language files with SHA-256 checks and download them under the repository. Limit PDF input to 30 pages, OCR to 10 seconds per page, text to 200,000 characters and tables to 500 rows and 60 columns per file.
+- Rationale — A bundled OCR engine keeps recognition local and provides page confidence. Explicit resource limits keep malformed or unusual files from consuming unbounded memory and processing time. Format and archive checks reject ambiguous inputs before extraction. [Tesseract Python bindings](https://pypi.org/project/tesserocr/) · [Official language data](https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0)
+- Consequences — Desktop setup can verify the same language files on a subsequent run. The import parser exposes stable error codes and page-level OCR metadata. Extraction returns material for review.
+- Verification plan — Parse synthetic text, DOCX, PDF, CSV and XLSX files. Check English and Russian OCR on an image-only PDF, and check encrypted, malformed, empty and over-limit inputs.

@@ -731,3 +731,14 @@
 - Follow-up — Continue with E3 file import. Complete the links to the other feature screens and the cross-feature acceptance checks after those features are available. Predictions and other checks that require the trained bundle remain open.
 - Evidence — [Application workflow test](../tests/test_local_applications.py), `.local/logs/e2-workspace-check.log`.
 - Related entries — [059](./DECISIONS.md#059--share-recruitment-actions-across-the-workspace-and-keep-candidate-notes-versioned)
+
+### R065 — Local file formats and bilingual scan extraction verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E3 Implement reviewed resume and vacancy imports, §§ 4.1–4.2, validate and extract supported file formats
+- Kind — Intermediate
+- Outcome — Verified PDF text, DOCX paragraphs and tables, Windows-1251 text, quoted semicolon CSV, and XLSX. Tesseract 5.5.4 read Russian and English text from a synthetic image-only PDF and returned confidence for that page. The parser rejected encrypted and damaged PDF files, invalid Office containers, binary text, empty files, invalid MIME and over-limit PDF page counts.
+- Environment — The Tesseract wheel runs in the repository's `.venv/`. Both official language files passed the pinned checksum verification under `downloads/native/tesseract/`.
+- Evidence — [Parser tests](../tests/test_import_parsers.py), all three focused checks passed.
+- Follow-up — Persist private upload receipts, editable previews and atomic confirmation, and connect the native import screen.
+- Related entries — [060](./DECISIONS.md#060--bound-local-parsing-and-pin-the-tesseract-language-data)
