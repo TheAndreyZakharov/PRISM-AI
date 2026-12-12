@@ -562,6 +562,7 @@
 - Action — Compared five outcomes across the five fitted interview and offer seed pairs. Rendered the changes in MAE, RMSE, Brier, PR-AUC and calibration error with paired bootstrap intervals.
 - Outcome — Verified 25 comparisons on 1,031 shared applications, 60 intervals, ten fit manifest hashes and twelve SVG charts. All five original Q MAE estimates and intervals matched exactly. Mean Brier improved by 0.000087 for R12 and 0.000077 for A. Mean PR-AUC decreased by 0.00116 and 0.00343 respectively.
 - Repository verification — All 89 tests passed. The paired evaluator rejected an updated checksum with a changed R12 label and rejected a non-neighboring `match` to `offer` request.
+- Scale check — Replayed the R12 logistic baselines for matching and screening on 14,193 shared applications. The paired evaluator completed 1,000 draws for each of the three binary metrics in 14.10 seconds. Evidence in `.local/d3/paired-bootstrap-full-cohort-smoke-v1.json` and `.local/logs/d3-paired-bootstrap-full-cohort-smoke.log`.
 - Evidence — [Paired outcome metrics](../reports/models/training/v1/interview-offer-head-metrics.json), `.local/d3/interview-offer-outcomes-v2/figures`, `.local/logs/d3-paired-component-artifacts-v2.log` and `.local/logs/d3-paired-component-label-guard.log`.
 - Follow-up — Generate all four checkpoint comparisons when the stage-specific MTL fits are complete.
 - Related entries — [046](./DECISIONS.md#046--pair-individual-model-outcomes-across-neighboring-checkpoints)
