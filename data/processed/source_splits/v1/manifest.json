@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "release": "v1",
+  "policy": "data/sources/split_policy.yml",
+  "policy_sha256": "sha256:9b30d431c3c2a77875f9ff47052b2426260a684d8ee2704c0623424e5a2a8865",
+  "source_inventory_sha256": "sha256:a4d7e5a85d9ac881598c1277164cce4501af69fc23c1655dbe7cdf13a1304eba",
+  "seed": 20261030,
+  "target_fractions": {
+    "train": 0.7,
+    "validation_select": 0.075,
+    "validation_calibration": 0.075,
+    "test": 0.15
+  },
+  "tables": [
+    {
+      "id": "pipeline",
+      "source_id": "ai-recruitment-pipeline",
+      "inputs": [
+        {
+          "version": "v1",
+          "file": "data/raw/ai-recruitment-pipeline/v1/dataset.csv",
+          "table": "dataset.csv",
+          "sha256": "sha256:1db2e3c6178df3349e454c37cfffd0447fc5c635540762146c3f012896b1626e",
+          "rows": 10174
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 1526,
+        "train": 7122,
+        "validation_calibration": 763,
+        "validation_select": 763
+      },
+      "class_counts": {
+        "test": {
+          "reject": 767,
+          "select": 759
+        },
+        "train": {
+          "reject": 3579,
+          "select": 3543
+        },
+        "validation_calibration": {
+          "reject": 384,
+          "select": 379
+        },
+        "validation_select": {
+          "reject": 384,
+          "select": 379
+        }
+      },
+      "stratification_field": "decision",
+      "group_counts": {
+        "total": 3443,
+        "largest": 103,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "candidate-id": 10174,
+        "interview-text": 10174,
+        "resume-text": 10174,
+        "vacancy-text": 10174
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/pipeline.csv",
+      "membership_sha256": "sha256:1f9957034ad084ec98489cd70e1aec0471268b77d62a6a1122426754c3c7a862",
+      "temporal": null,
+      "limitation": "Exact text and published ID proxies. Meaning-preserving rewrites or inconsistent identifiers can evade them."
+    },
+    {
+      "id": "ranking",
+      "source_id": "resume-ranking",
+      "inputs": [
+        {
+          "version": "v1",
+          "file": "data/raw/resume-ranking/v1/resume_data_for_ranking.csv",
+          "table": "resume_data_for_ranking.csv",
+          "sha256": "sha256:31a3b4a40bda419908be9e0702b1d87d766887606a696b8312df742f485bfefe",
+          "rows": 9544
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 1364,
+        "train": 6817,
+        "validation_calibration": 681,
+        "validation_select": 682
+      },
+      "class_counts": {},
+      "stratification_field": null,
+      "group_counts": {
+        "total": 28,
+        "largest": 342,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "resume-profile": 9544,
+        "vacancy-profile": 9544
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/ranking.csv",
+      "membership_sha256": "sha256:8956ce61392042023d87aa4be65b9aec8407d4bfbeaca815c8225a29c78cd88b",
+      "temporal": null,
+      "limitation": "Source has no stable candidate or vacancy ID. Group by normalized professional profile and vacancy template."
+    },
+    {
+      "id": "fair-selection",
+      "source_id": "ai-fair-recruitment",
+      "inputs": [
+        {
+          "version": "v1",
+          "file": "data/raw/ai-fair-recruitment/v1/fair_recrutment_dataset final.csv",
+          "table": "fair_recrutment_dataset final.csv",
+          "sha256": "sha256:44bbae47d025298a1dad89891d7de194f086866a3b98d91e306c93536798d616",
+          "rows": 121200
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 18180,
+        "train": 84840,
+        "validation_calibration": 9090,
+        "validation_select": 9090
+      },
+      "class_counts": {
+        "test": {
+          "0": 13497,
+          "1": 4683
+        },
+        "train": {
+          "0": 62983,
+          "1": 21857
+        },
+        "validation_calibration": {
+          "0": 6748,
+          "1": 2342
+        },
+        "validation_select": {
+          "0": 6748,
+          "1": 2342
+        }
+      },
+      "stratification_field": "Hiring_Decision",
+      "group_counts": {
+        "total": 120000,
+        "largest": 2,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "assessment-profile": 121200,
+        "candidate-id": 121200
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/fair-selection.csv",
+      "membership_sha256": "sha256:762059871453b36edc0b6097f47dfdf98fd2ba05390dfc942e869f49c02170eb",
+      "temporal": null,
+      "limitation": "Job role is not a unique vacancy. Assessment-profile matching cannot detect changed scores of pseudonymous candidates."
+    },
+    {
+      "id": "employees",
+      "source_id": "synthetic-employee-records",
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/employee_data.csv",
+          "table": "employee_data.csv",
+          "sha256": "sha256:1a06f192e6aa3dbd1c573831d33e57cf10b74fdc2df87023093ddad0d4880385",
+          "rows": 3000
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 450,
+        "train": 2100,
+        "validation_calibration": 225,
+        "validation_select": 225
+      },
+      "class_counts": {},
+      "stratification_field": null,
+      "group_counts": {
+        "total": 3000,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "employee-id": 3000
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/employees.csv",
+      "membership_sha256": "sha256:0cdb3a65dc3bea7e55bc1d330ecba8d14d92c3fabc6448a9bf6de9f7e1075353",
+      "temporal": {
+        "event_field": "StartDate",
+        "date_format": "%d-%b-%y",
+        "status": "ready",
+        "first_validation_day": "2022-11-09",
+        "counts": {
+          "outside_development": 450,
+          "train": 2165,
+          "validation": 385
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "Simulation of employee history. No verified link to applicant IDs."
+    },
+    {
+      "id": "surveys",
+      "source_id": "synthetic-employee-records",
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/employee_engagement_survey_data.csv",
+          "table": "employee_engagement_survey_data.csv",
+          "sha256": "sha256:b2c5cd78f6a14b962e6bf74cdad90da842313e221c0e8f02e5c3d281b2c5416b",
+          "rows": 3000
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 450,
+        "train": 2100,
+        "validation_calibration": 225,
+        "validation_select": 225
+      },
+      "class_counts": {},
+      "stratification_field": null,
+      "group_counts": {
+        "total": 3000,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {},
+      "publisher_fold_counts": {},
+      "inherited_from": "employees",
+      "membership_path": ".local/source-splits/v1/surveys.csv",
+      "membership_sha256": "sha256:27ba424700803b9b83d320dfed7e8293b74b695986ed9bbcce62b1096edd5fe3",
+      "temporal": {
+        "event_field": "Survey Date",
+        "date_format": "%d-%m-%Y",
+        "status": "ready",
+        "first_validation_day": "2023-06-14",
+        "counts": {
+          "outside_development": 450,
+          "train": 2164,
+          "validation": 386
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "Reuse the employee partition through Employee ID. Keep it as a separate survey table."
+    },
+    {
+      "id": "training",
+      "source_id": "synthetic-employee-records",
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/training_and_development_data.csv",
+          "table": "training_and_development_data.csv",
+          "sha256": "sha256:2b16b25d4a49ed95b995c991422612b4abd1433499d3c3eef8ae51ae23db44e0",
+          "rows": 3000
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 450,
+        "train": 2100,
+        "validation_calibration": 225,
+        "validation_select": 225
+      },
+      "class_counts": {},
+      "stratification_field": null,
+      "group_counts": {
+        "total": 3000,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {},
+      "publisher_fold_counts": {},
+      "inherited_from": "employees",
+      "membership_path": ".local/source-splits/v1/training.csv",
+      "membership_sha256": "sha256:6704284531569ec62a0a640a5f30eec7a226501062569ea4de41b8c36e046f64",
+      "temporal": {
+        "event_field": "Training Date",
+        "date_format": "%d-%b-%y",
+        "status": "ready",
+        "first_validation_day": "2023-06-05",
+        "counts": {
+          "outside_development": 450,
+          "train": 2164,
+          "validation": 386
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "Reuse the employee partition through Employee ID. Training costs are not recruitment costs."
+    },
+    {
+      "id": "employee-source-applicants",
+      "source_id": "synthetic-employee-records",
+      "inputs": [
+        {
+          "version": "v2",
+          "file": "data/raw/synthetic-employee-records/v2/recruitment_data.csv",
+          "table": "recruitment_data.csv",
+          "sha256": "sha256:7e3989c57975f54693f0955759ee167a89d2489b2a3db5593484a4a15b55d42a",
+          "rows": 3000
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 450,
+        "train": 2100,
+        "validation_calibration": 225,
+        "validation_select": 225
+      },
+      "class_counts": {
+        "test": {
+          "applied": 92,
+          "in review": 89,
+          "interviewing": 88,
+          "offered": 92,
+          "rejected": 89
+        },
+        "train": {
+          "applied": 427,
+          "in review": 416,
+          "interviewing": 414,
+          "offered": 426,
+          "rejected": 417
+        },
+        "validation_calibration": {
+          "applied": 46,
+          "in review": 45,
+          "interviewing": 44,
+          "offered": 46,
+          "rejected": 44
+        },
+        "validation_select": {
+          "applied": 46,
+          "in review": 45,
+          "interviewing": 44,
+          "offered": 46,
+          "rejected": 44
+        }
+      },
+      "stratification_field": "Status",
+      "group_counts": {
+        "total": 3000,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "applicant-id": 3000
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/employee-source-applicants.csv",
+      "membership_sha256": "sha256:86174dc8150a2f3c4e736542cd4074c895fd1aaed8936bc9c7534a8bf309e9f0",
+      "temporal": {
+        "event_field": "Application Date",
+        "date_format": "%d-%b-%y",
+        "status": "ready",
+        "first_validation_day": "2023-07-22",
+        "counts": {
+          "outside_development": 450,
+          "train": 2143,
+          "validation": 407
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "Applicant IDs have their own namespace even when the numbers coincide with employee identifiers."
+    },
+    {
+      "id": "attrition",
+      "source_id": "attrition-leadership",
+      "inputs": [
+        {
+          "version": "v1",
+          "file": "data/raw/attrition-leadership/v1/hr analytics data - employees attrition and leadership impact.csv",
+          "table": "hr analytics data - employees attrition and leadership impact.csv",
+          "sha256": "sha256:2f915025f706ccbf3c7e85df8321748d04bc9a44bb5f66668183cdb108bea97a",
+          "rows": 50000
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 7500,
+        "train": 35000,
+        "validation_calibration": 3750,
+        "validation_select": 3750
+      },
+      "class_counts": {
+        "test": {
+          "active": 2501,
+          "on leave": 2505,
+          "terminated": 2494
+        },
+        "train": {
+          "active": 11668,
+          "on leave": 11692,
+          "terminated": 11640
+        },
+        "validation_calibration": {
+          "active": 1250,
+          "on leave": 1253,
+          "terminated": 1247
+        },
+        "validation_select": {
+          "active": 1250,
+          "on leave": 1253,
+          "terminated": 1247
+        }
+      },
+      "stratification_field": "EmploymentStatus",
+      "group_counts": {
+        "total": 50000,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "employee-id": 50000
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/attrition.csv",
+      "membership_sha256": "sha256:68432fd119603c010f05efea714bf0c72a7328b0e46c104ef3a61ea0a427608e",
+      "temporal": {
+        "event_field": "DateOfHire",
+        "date_format": "%d-%m-%Y",
+        "status": "ready",
+        "first_validation_day": "2023-08-05",
+        "counts": {
+          "outside_development": 7500,
+          "train": 36118,
+          "validation": 6382
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "Hire-date order is a sensitivity diagnostic only. Employment status describes the source snapshot."
+    },
+    {
+      "id": "screening-200k",
+      "source_id": "resume-screening-200k",
+      "inputs": [
+        {
+          "version": "v1",
+          "file": "data/raw/resume-screening-200k/v1/resume_dataset_200k_enhanced.csv",
+          "table": "resume_dataset_200k_enhanced.csv",
+          "sha256": "sha256:f4093128627c0afba6e25bdb9297740b506a4645a7ffb7b25959f92fc5d0aa2b",
+          "rows": 200000
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 30000,
+        "train": 140000,
+        "validation_calibration": 15000,
+        "validation_select": 15000
+      },
+      "class_counts": {
+        "test": {
+          "0": 8818,
+          "1": 21182
+        },
+        "train": {
+          "0": 41152,
+          "1": 98848
+        },
+        "validation_calibration": {
+          "0": 4409,
+          "1": 10591
+        },
+        "validation_select": {
+          "0": 4409,
+          "1": 10591
+        }
+      },
+      "stratification_field": "hired",
+      "group_counts": {
+        "total": 200000,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "candidate-id": 200000,
+        "professional-profile": 200000
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/screening-200k.csv",
+      "membership_sha256": "sha256:39f9ebb5d5d0ef6f87aef942c95d8599f1aa1bf4797bd0d1c10b85e2d00e4f7c",
+      "temporal": null,
+      "limitation": "Artificial decisions have no observed outcome. It does not contain vacancy IDs or chronological application data."
+    },
+    {
+      "id": "hrmd",
+      "source_id": "hrmd-recruitment",
+      "inputs": [
+        {
+          "version": "commit:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3",
+          "file": "downloads/hrmd-recruitment/cdf938000a8f356cc723c5bc0ecc92ce593fd7d3/7 Recruitment Data.xlsx",
+          "table": "Recruitmentdata",
+          "sha256": "sha256:53c0dc349d339e1248c306fed1ef816eda441ae97ba3196d790acf06eaf9d543",
+          "rows": 500
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 75,
+        "train": 350,
+        "validation_calibration": 37,
+        "validation_select": 38
+      },
+      "class_counts": {},
+      "stratification_field": null,
+      "group_counts": {
+        "total": 500,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "employee-id": 500
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/hrmd.csv",
+      "membership_sha256": "sha256:498487b021cd675a197843c6a05b0c1841bdf27832d8b3f10fdc6dc9f0a73a7f",
+      "temporal": {
+        "event_field": "Job Posting Date",
+        "date_format": "xlsx-date",
+        "status": "ready",
+        "first_validation_day": "2022-06-07",
+        "counts": {
+          "outside_development": 75,
+          "train": 360,
+          "validation": 65
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "No vacancy ID. Date, department and title are context, not evidence that two rows belong to the same vacancy."
+    },
+    {
+      "id": "huebner",
+      "source_id": "huebner-v13",
+      "inputs": [
+        {
+          "version": "commit:71f24acc8c48ab26cd7a6277369c6b060123044e",
+          "file": "downloads/huebner-v13/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13.csv",
+          "table": "HRDataset_v13.csv",
+          "sha256": "sha256:c8ce5739286c10d1f0feea3859864aec554db04bb96d71f1c2e8d4aaea034cc7",
+          "rows": 310
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "test": 46,
+        "train": 218,
+        "validation_calibration": 23,
+        "validation_select": 23
+      },
+      "class_counts": {
+        "test": {
+          "0": 31,
+          "1": 15
+        },
+        "train": {
+          "0": 146,
+          "1": 72
+        },
+        "validation_calibration": {
+          "0": 15,
+          "1": 8
+        },
+        "validation_select": {
+          "0": 15,
+          "1": 8
+        }
+      },
+      "stratification_field": "Termd",
+      "group_counts": {
+        "total": 310,
+        "largest": 1,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "employee-id": 310
+      },
+      "publisher_fold_counts": {},
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/huebner.csv",
+      "membership_sha256": "sha256:d03f0fe45750294dbb3a8b0e2869942ee3021584887f743b9d50d853bde1b5f1",
+      "temporal": {
+        "event_field": "DateofHire",
+        "date_format": "%m/%d/%Y",
+        "status": "ready",
+        "first_validation_day": "2015-01-05",
+        "counts": {
+          "outside_development": 46,
+          "train": 219,
+          "validation": 45
+        },
+        "overlap_groups": 0
+      },
+      "limitation": "A marked termination has no fixed outcome horizon without an observation cutoff."
+    },
+    {
+      "id": "skillspan",
+      "source_id": "skillspan",
+      "inputs": [
+        {
+          "version": "commit:4fa40df6be238454263cb625a724631aa918b5c5",
+          "file": "downloads/skillspan/4fa40df6be238454263cb625a724631aa918b5c5/train.json",
+          "table": "train.json",
+          "sha256": "sha256:5c4cf512b0069fb42cd246269a926b04dd74fe7909ac73b94fe9161b05516221",
+          "rows": 4800
+        },
+        {
+          "version": "commit:4fa40df6be238454263cb625a724631aa918b5c5",
+          "file": "downloads/skillspan/4fa40df6be238454263cb625a724631aa918b5c5/dev.json",
+          "table": "dev.json",
+          "sha256": "sha256:a27f3c644b7b27e8cc0300f338c0b766757b940a9f33f6c0751effc111130b64",
+          "rows": 3174
+        },
+        {
+          "version": "commit:4fa40df6be238454263cb625a724631aa918b5c5",
+          "file": "downloads/skillspan/4fa40df6be238454263cb625a724631aa918b5c5/test.json",
+          "table": "test.json",
+          "sha256": "sha256:fe2ca3282e5863043f45fb5b21b5033ac735951ee456890f5251679031b9fd50",
+          "rows": 3569
+        }
+      ],
+      "status": "ready",
+      "counts": {
+        "excluded_overlap": 7248,
+        "test": 3569,
+        "train": 504,
+        "validation_calibration": 111,
+        "validation_select": 111
+      },
+      "class_counts": {},
+      "stratification_field": null,
+      "group_counts": {
+        "total": 41,
+        "largest": 10672,
+        "overlaps": 0
+      },
+      "group_key_coverage": {
+        "sentence-id": 11543,
+        "sentence-text": 11543
+      },
+      "publisher_fold_counts": {
+        "test": 3569,
+        "train": 4800,
+        "validation": 3174
+      },
+      "inherited_from": null,
+      "membership_path": ".local/source-splits/v1/skillspan.csv",
+      "membership_sha256": "sha256:52f47002e50c9155574ece8e0085cea3ddb92a33ef990d040d8d031544398c1c",
+      "temporal": null,
+      "limitation": "Keep the complete published test fold. Treat repeated idx or normalized text as a group. If published validation loses its eligible groups, derive two validation partitions from the remaining development groups. This is a conservative diagnostic subset, not a reproduction of the paper benchmark."
+    }
+  ],
+  "references": [
+    {
+      "source_id": "ashby-recops-2026",
+      "version": "2026",
+      "scope": "Published cohort timing aggregates only"
+    },
+    {
+      "source_id": "esco-en",
+      "version": "1.2.1",
+      "scope": "English occupations and skills terminology for selected engineering queries"
+    },
+    {
+      "source_id": "hrmd-recruitment",
+      "sheet": "sheet2",
+      "scope": "Training program lookup only"
+    },
+    {
+      "source_id": "huebner-v13",
+      "filename": "HRDataset_v13_DataDictionary.csv",
+      "scope": "Version-matched field dictionary only"
+    }
+  ]
+}

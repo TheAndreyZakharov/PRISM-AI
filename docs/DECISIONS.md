@@ -193,3 +193,27 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Keep the delay and substitution reasons in the acquisition metadata and revisit any uncovered role or parameter when compiling B5 and B6 evidence.
 - Related results — [R018](./RESULTS.md#r018--availability-and-schema-discrepancies), [R019](./RESULTS.md#r019--source-inventory-accepted)
 - Related decisions — [013](#013--distinguish-publisher-metadata-from-acquired-source-evidence)
+
+### 017 — Freeze row grouping before profiling
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B3 Define reproducible source splits, §§ 3.2 and 7.1, define stable groups and distinct development folds
+- Decision — Assign connected identity and duplicate groups together using seed 20261030. Target 70/7.5/7.5/15 for train, model selection, calibration and test. Keep row memberships local and track checksums and counts.
+- Rationale — Row-level assignment can place the same resume, applicant identifier or vacancy template on both sides. The available source fields support a conservative connected-component grouping. Fixed development folds keep calibration independent from model selection.
+- Alternatives — Random ungrouped splitting would leak repeated records. Grouping every title as a vacancy would conflate unrelated openings in the HR tables. Applicant and employee data use different namespaces where common numeric IDs lack evidence of linkage.
+- Consequences — Training, survey and employee partitions agree for verified shared Employee ID keys. The synthetic applicant table stays independent. Ranking is evaluated against held-out vacancy templates. Dated tables carry a separate diagnostic split outside of final test.
+- Verification plan — Check every active group for overlap, compare output to a second run, and inspect published and temporal boundaries.
+- Related results — [R020](./RESULTS.md#r020--source-identity-and-date-probes), [R022](./RESULTS.md#r022--source-split-release-accepted)
+- Related decisions — [013](#013--distinguish-publisher-metadata-from-acquired-source-evidence), [015](#015--preserve-source-files-and-derive-a-row-free-inventory)
+
+### 018 — Preserve the SkillSpan test and rebuild eligible validation
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B3 Define reproducible source splits, § 7.1, handle publisher-fold overlap
+- Decision — Preserve the complete published SkillSpan test and exclude earlier records connected to it through exact normalized text or repeated indices. Repartition the retained development groups because none of the original validation groups remain eligible.
+- Rationale — The source indices repeat across files and identify multiple sentences, with no verified unique sentence or posting interpretation in the selected release. Dropping the grouping constraint would overstate disjointness. The complete published test remains unchanged.
+- Alternatives — Using the distributed folds directly permits exact sentence overlap. Grouping only by exact text keeps more development rows but leaves repeated index groups across partitions without evidence they are independent.
+- Consequences — The development subset is smaller and supports only bounded diagnostics. Its results must cite the pinned export and the resulting split instead of being presented as a reproduction of the article's exact evaluation.
+- Verification plan — Compare published test row counts and membership, assert no active group overlap, and preserve the rejected first-run evidence locally.
+- Related results — [R021](./RESULTS.md#r021--published-skillspan-overlap), [R022](./RESULTS.md#r022--source-split-release-accepted)
+- Related decisions — [017](#017--freeze-row-grouping-before-profiling)

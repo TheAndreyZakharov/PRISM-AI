@@ -1,0 +1,102 @@
+schema_version: 1
+release: v1
+seed: 20261030
+fractions: { train: 0.70, validation_select: 0.075, validation_calibration: 0.075, test: 0.15 }
+temporal_fraction: 0.15
+tables:
+  - id: pipeline
+    source_id: ai-recruitment-pipeline
+    member: dataset.csv
+    groups:
+      - { name: candidate-id, fields: [ID] }
+      - { name: resume-text, fields: [Resume] }
+      - { name: vacancy-text, fields: [Job_Description] }
+      - { name: interview-text, fields: [Transcript] }
+    stratify: decision
+    limitation: Exact text and published ID proxies. Meaning-preserving rewrites or inconsistent identifiers can evade them.
+  - id: ranking
+    source_id: resume-ranking
+    member: resume_data_for_ranking.csv
+    groups:
+      - { name: resume-profile, fields: [career_objective, skills, educational_institution_name, degree_names, major_field_of_studies, professional_company_names, positions, responsibilities, certification_skills], min_present: 3 }
+      - { name: vacancy-profile, fields: [job_position_name, responsibilities.1, skills_required], min_present: 2 }
+    limitation: Source has no stable candidate or vacancy ID. Group by normalized professional profile and vacancy template.
+  - id: fair-selection
+    source_id: ai-fair-recruitment
+    member: fair_recrutment_dataset final.csv
+    groups:
+      - { name: candidate-id, fields: [Candidate_ID] }
+      - { name: assessment-profile, fields: [Education_Level, Experience_Years, Skill_Score, Aptitude_Test_Score, Technical_Test_Score, Communication_Score, Certifications_Count, Previous_Companies, Interview_Score, Job_Role_Applied], min_present: 7 }
+    stratify: Hiring_Decision
+    limitation: Job role is not a unique vacancy. Assessment-profile matching cannot detect changed scores of pseudonymous candidates.
+  - id: employees
+    source_id: synthetic-employee-records
+    member: employee_data.csv
+    groups:
+      - { name: employee-id, fields: [EmpID] }
+    identity: EmpID
+    temporal: { field: StartDate, format: '%d-%b-%y' }
+    limitation: Simulation of employee history. No verified link to applicant IDs.
+  - id: surveys
+    source_id: synthetic-employee-records
+    member: employee_engagement_survey_data.csv
+    inherit: { table: employees, column: Employee ID }
+    temporal: { field: Survey Date, format: '%d-%m-%Y' }
+    limitation: Reuse the employee partition through Employee ID. Keep it as a separate survey table.
+  - id: training
+    source_id: synthetic-employee-records
+    member: training_and_development_data.csv
+    inherit: { table: employees, column: Employee ID }
+    temporal: { field: Training Date, format: '%d-%b-%y' }
+    limitation: Reuse the employee partition through Employee ID. Training costs are not recruitment costs.
+  - id: employee-source-applicants
+    source_id: synthetic-employee-records
+    member: recruitment_data.csv
+    groups:
+      - { name: applicant-id, fields: [Applicant ID] }
+    stratify: Status
+    temporal: { field: Application Date, format: '%d-%b-%y' }
+    limitation: Applicant IDs have their own namespace even when the numbers coincide with employee identifiers.
+  - id: attrition
+    source_id: attrition-leadership
+    member: hr analytics data - employees attrition and leadership impact.csv
+    groups:
+      - { name: employee-id, fields: [EmployeeID] }
+    stratify: EmploymentStatus
+    temporal: { field: DateOfHire, format: '%d-%m-%Y' }
+    limitation: Hire-date order is a sensitivity diagnostic only. Employment status describes the source snapshot.
+  - id: screening-200k
+    source_id: resume-screening-200k
+    member: resume_dataset_200k_enhanced.csv
+    groups:
+      - { name: candidate-id, fields: [candidate_id] }
+      - { name: professional-profile, fields: [education_level, university_tier, cgpa, internships, projects, programming_languages, certifications, experience_years, hackathons, research_papers, skills_score, soft_skills_score, resume_length_words], min_present: 10 }
+    stratify: hired
+    limitation: Artificial decisions have no observed outcome. It does not contain vacancy IDs or chronological application data.
+  - id: hrmd
+    source_id: hrmd-recruitment
+    sheet: Recruitmentdata
+    groups:
+      - { name: employee-id, fields: [Employee ID] }
+    temporal: { field: Job Posting Date, format: xlsx-date }
+    limitation: No vacancy ID. Date, department and title are context, not evidence that two rows belong to the same vacancy.
+  - id: huebner
+    source_id: huebner-v13
+    filename: HRDataset_v13.csv
+    groups:
+      - { name: employee-id, fields: [EmpID] }
+    stratify: Termd
+    temporal: { field: DateofHire, format: '%m/%d/%Y' }
+    limitation: A marked termination has no fixed outcome horizon without an observation cutoff.
+  - id: skillspan
+    source_id: skillspan
+    published: { train.json: train, dev.json: validation, test.json: test }
+    groups:
+      - { name: sentence-id, fields: [idx] }
+      - { name: sentence-text, fields: [tokens] }
+    limitation: Keep the complete published test fold. Treat repeated idx or normalized text as a group. If published validation loses its eligible groups, derive two validation partitions from the remaining development groups. This is a conservative diagnostic subset, not a reproduction of the paper benchmark.
+references:
+  - { source_id: ashby-recops-2026, version: '2026', scope: 'Published cohort timing aggregates only' }
+  - { source_id: esco-en, version: '1.2.1', scope: 'English occupations and skills terminology for selected engineering queries' }
+  - { source_id: hrmd-recruitment, sheet: sheet2, scope: 'Training program lookup only' }
+  - { source_id: huebner-v13, filename: HRDataset_v13_DataDictionary.csv, scope: 'Version-matched field dictionary only' }

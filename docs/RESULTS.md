@@ -206,3 +206,36 @@
 - Evidence — [Source inventory guide](./DATASETS.md), [acquisitions](../data/sources/acquisitions.yml), [manifest](../data/sources/inventory.json), [inventory checks](../tests/test_source_inventory.py), `.local/logs/b2-check.log` and the successful retry in `.local/logs/b2-check-retry.log`.
 - Follow-up — B3 freezes reproducible development and holdout memberships before deriving any distributions or fitting diagnostic models.
 - Related entries — [R017](#r017--registered-files-acquired), [R018](#r018--availability-and-schema-discrepancies), [015](./DECISIONS.md#015--preserve-source-files-and-derive-a-row-free-inventory), [016](./DECISIONS.md#016--apply-documented-fallbacks-for-restricted-and-incomplete-references)
+
+### R020 — Source identity and date probes
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B3 Define reproducible source splits, § 7.1, test source-specific identity and time keys
+- Kind — Intermediate
+- Action — Counted identifiers and normalized text proxies, compared date parsing across plausible formats, and checked the overlap of employee keys across related tables.
+- Outcome — The fair recruitment source has 120,000 distinct Candidate_ID values over 121,200 rows and requires grouping. The screening source has 200,000 distinct candidate IDs. Each employee survey and training table had all 3,000 known employee IDs. The applicant table uses a similarly numbered but unlinked namespace. Seven tables have usable date formats for separate temporal diagnostics.
+- Evidence — [Split policy](../data/sources/split_policy.yml) and [inventory](../data/sources/inventory.json).
+- Follow-up — Freeze memberships and verify every configured group.
+- Related entries — [017](./DECISIONS.md#017--freeze-row-grouping-before-profiling)
+
+### R021 — Published SkillSpan overlap
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B3 Define reproducible source splits, § 7.1, diagnose loss of eligible publisher validation
+- Kind — Intermediate
+- Action — Tested published partitions for exact sentence duplicates and repeated indices. Compared text-only grouping with the union of text and index groups.
+- Outcome — Train and test had 177 overlapping exact normalized texts. The first conservative split retained 3,569 test rows and 726 training rows, with no eligible original validation groups. Text-only grouping left more rows but could not rule out the repeated index groups, so it was not selected.
+- Evidence — `.local/logs/b3-split-initial.log`, `.local/logs/b3-split-initial.manifest.json`, `.local/source-splits/b3-initial/`.
+- Follow-up — Preserve test and assign two validation parts from the surviving development groups.
+- Related entries — [018](./DECISIONS.md#018--preserve-the-skillspan-test-and-rebuild-eligible-validation)
+
+### R022 — Source split release accepted
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B3 Define reproducible source splits, §§ 3.2 and 7.1, freeze and verify source partitions
+- Kind — Final
+- Action — Generated source split v1, verified source checksums and regenerated the memberships and manifest for comparison. Tested connected components, published-test preservation, chronological boundaries and checksum enforcement.
+- Outcome — B3 passed. Twelve partition assignments cover 415,271 source records with zero intersections among assigned group IDs. This total includes separate source tables and excluded records. Seven tables have temporal diagnostics. SkillSpan retains 3,569 original test records, 504 training records and two validation folds of 111 records each. Its 7,248 excluded records remain in the original local artifacts.
+- Evidence — [Split release manifest](../data/processed/source_splits/v1/manifest.json), `.local/logs/b3-split.log`, `.local/logs/b3-split-repeat.log` and `.local/logs/b3-check.log`.
+- Follow-up — B4 must read the locked memberships before fitting profile statistics, transformations or source diagnostic models.
+- Related entries — [R020](#r020--source-identity-and-date-probes), [R021](#r021--published-skillspan-overlap), [017](./DECISIONS.md#017--freeze-row-grouping-before-profiling), [018](./DECISIONS.md#018--preserve-the-skillspan-test-and-rebuild-eligible-validation)
