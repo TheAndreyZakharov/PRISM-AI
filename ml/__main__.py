@@ -9,7 +9,9 @@ def main() -> None:
             "Usage: python -m ml profile --run-id RUN_ID [--source SOURCE_ID]\n"
             "       python -m ml engineering-corpus [--check] [--output PATH]\n"
             "       python -m ml generator-evidence [--check] [--output PATH]\n"
-            "       python -m ml build-dataset [--profile acceptance|release] [--check] [--output PATH]"
+            "       python -m ml build [--profile acceptance|release] [--output PATH]\n"
+            "       python -m ml validate [--profile acceptance|release] [--output PATH]\n"
+            "       python -m ml train --run-id ID --preprocessors PATH [--resume] [--stop-after COUNT]"
         )
         return
     command = sys.argv.pop(1)
@@ -26,10 +28,16 @@ def main() -> None:
             from ml.data_generation.generator_evidence import main as generator_evidence
 
             generator_evidence()
-        case "build-dataset":
+        case "build" | "build-dataset" | "validate":
             from ml.data_generation.build_dataset import main as build_dataset
 
+            if command == "validate":
+                sys.argv.insert(1, "--check")
             build_dataset()
+        case "train":
+            from ml.training.benchmark import main as train
+
+            train()
         case _:
             raise SystemExit(f"Unknown command {command!r}.")
 

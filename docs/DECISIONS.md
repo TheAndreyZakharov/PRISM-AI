@@ -425,3 +425,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Feature preparation uses the immutable C6 manifest. The CLI reads model inputs only from development folds and checks release invariants separately. Explicit text masking covers recognizable labels. Proxy and fairness checks remain part of later model assessment. A separate chronological split purges shared people and vacancies before diagnostic fitting.
 - Verification plan — Check late and tied evidence, skip fallback, missing and zero values, unseen categories, text pairs and temporal membership. Repeat the full development fit and compare the output hashes.
 - Evidence — [Feature contract](../data/config/stage_features_v1.yml) and [preprocessing verification](../reports/models/preprocessing/v1/validation.md).
+
+### 039 — Fix baseline comparators, selection splits and model acceptance criteria
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D2 Define baselines and evaluation protocol, §§ 6.4 and 7.2–7.5, establish comparable models and verify checkpointed execution
+- Decision — Use a median dummy and Ridge for continuous outcomes and a prior dummy and regularized logistic regression for binary outcomes. Separate model selection, probability calibration and final assessment. Use stage-specific sample coverage, primary metrics and fixed eligibility and fairness thresholds. Represent smoke baseline parameters as inspectable JSON and save an atomic checkpoint per fitted model.
+- Rationale — A transparent baseline gives a reliable reference at each checkpoint. Separate validation purposes keep the test cohort independent of fitting and calibration. Explicit coverage and quality requirements determine when a prediction may be shown. JSON makes deterministic prediction replay possible without a serialized code object. Checking the dataset, feature contract and preprocessor hashes protects resumption from incompatible inputs.
+- Alternatives — A single pooled baseline would mix populations reached at different stages. Resuming without an input receipt could silently combine different model runs. Choosing thresholds after test results would weaken the decision protocol.
+- Consequences — The full experiment will use common splits, five seeds and at least 30 classical trials per family and task. The smoke run measures preparation and baseline inference locally. A measured packet size of 512 is the starting point for the full run. Neural and classical runtime measurements will be reported for their actual estimators.
+- Verification plan — Pause after a subset of model jobs, resume with intact checksums, compare against an independent run, and verify the fitted parameters reproduce scikit-learn predictions.
+- Evidence — [Frozen protocol](../reports/models/baseline/v1/protocol.md) and [baseline benchmark](../reports/models/baseline/v1/validation.md).

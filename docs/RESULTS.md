@@ -445,6 +445,18 @@
 - Follow-up — Apply the final professional-text projection and repeat the full fit.
 - Related entries — [038](./DECISIONS.md#038--use-a-common-stage-snapshot-and-train-only-transformations)
 
+### R042 — Baseline benchmark resumed and matched an independent run
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D2 Define baselines and evaluation protocol, §§ 6.4 and 7.2–7.5, check artifact writing, restoration and local resource use
+- Kind — Final
+- Action — Fitted 50 stage and target baselines from 2,048 train and 1,024 selection rows per stage. Paused after seven atomic model checkpoints, resumed the remaining jobs and compared all model and prediction digests with an independent run. Replaced the deprecated scikit-learn `C` argument with the equivalent `alpha` and repeated the pause and resume check.
+- Outcome — All 50 payload and prediction digests match across the original, independent and updated runs. Maximum serialized prediction error is 0. Resumption rejected a checkpoint with an altered metric. The final resumed command took 20.4 seconds and used about 869 MiB of peak resident memory. A batch of 512 rows had the lowest measured matrix prediction time. The benchmark used train and validation selection only. The final synthetic test remains reserved for the fixed model evaluation.
+- Evidence — [Protocol](../reports/models/baseline/v1/protocol.md), [validation report](../reports/models/baseline/v1/validation.md), [benchmark metrics](../reports/models/baseline/v1/benchmark.json), `.local/logs/d2-baseline-benchmark.log` and `.local/logs/d2-baseline-verified.log`.
+- Repository verification — All 79 tests, lint, formatting, contract checks, desktop build, Rust checks and the secret scan passed. The release validation command and baseline chart links were checked. Full log is in `.local/logs/d2-check.log`.
+- Follow-up — Run the full multiseed stage and target comparison on D3, including the chronological diagnostic and neural model.
+- Related entries — [039](./DECISIONS.md#039--fix-baseline-comparators-selection-splits-and-model-acceptance-criteria)
+
 ### R041 — Stage preprocessing replay and evidence guards verified
 
 - Date and phase — 2026-12-12, phase D

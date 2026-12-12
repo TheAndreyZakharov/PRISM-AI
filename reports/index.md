@@ -62,3 +62,7 @@
 ## D1 — подготовка признаков по этапам
 
 - [Правила доступности и покрытие](models/preprocessing/v1/validation.md) · [Манифест](models/preprocessing/v1/manifest.json)
+
+## D2 — базовые модели и протокол оценки
+
+- [Протокол сравнения и допуска](models/baseline/v1/protocol.md) · [Проверочный прогон и графики](models/baseline/v1/validation.md) · [Метрики](models/baseline/v1/benchmark.json)

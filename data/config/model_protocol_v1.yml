@@ -1,0 +1,66 @@
+version: recruitment_model_protocol_v1
+release: synthetic-v1
+feature_contract: stage_features_v1
+phases:
+  fitted_parameters: train
+  model_selection: validation_select
+  probability_calibration: validation_calibration
+  final_evaluation: test
+checkpoints: [match, screening, assessment, interview, offer]
+seeds: [20261030, 20261031, 20261101, 20261102, 20261103]
+application_targets:
+  P: {column: potential_P, kind: regression, primary: mae, max_absolute_error: 0.30}
+  R12: {column: potential_R12, kind: binary, primary: brier, maximum_brier: 0.25}
+  A: {column: potential_A, kind: binary, primary: brier, maximum_brier: 0.25}
+  V: {column: potential_V, kind: regression, primary: mae, max_absolute_error: 0.30}
+  Q: {column: potential_Q, kind: regression, primary: mae, max_absolute_error: 0.20}
+vacancy_targets:
+  cost: {column: filled_vacancy_cost_rub, kind: regression, primary: mae, transform: log1p}
+  time: {column: effective_time_to_fill_days, kind: regression, primary: mae, transform: log1p}
+other_evaluations:
+  ranking:
+    primary: ndcg_at_10
+    group: vacancy_id
+    comparison: match_score
+  survival:
+    primary: concordance_index
+    secondary: time_dependent_brier
+    minimum_exits: 100
+    minimum_censored: 100
+  observed_outcomes:
+    prefix: observed_
+    separate_from: potential
+baselines:
+  regression: {dummy: median, ridge_alpha: 1.0}
+  binary: {dummy: prior, logistic_alpha: 1.0, logistic_max_iter: 1000}
+  numeric_missing: explicit_mask
+  categorical_encoding: fixed_one_hot
+comparison:
+  classical: [random_forest, xgboost, lightgbm, catboost]
+  neural: [mlp, ft_transformer, multitask_ft_transformer]
+  source_holdout: frozen_until_final_evaluation
+  classical_trials_per_family_and_task: 30
+  search_storage: project_local_sqlite
+  stage_bootstrap: paired_by_application
+  bootstrap_replicates: 1000
+  quality_selection_tie_mae: 0.005
+acceptance:
+  minimum_application_rows_per_stage: 300
+  minimum_examples_per_binary_class: 50
+  minimum_vacancy_rows_per_stage: 100
+  minimum_prediction_coverage: 0.90
+  max_mae_over_stronger_baseline: 0.005
+  max_brier_over_stronger_baseline: 0.01
+  max_binary_ece: 0.08
+  max_relative_vacancy_mae: 1.05
+  max_ndcg_drop_from_baseline: 0.01
+  max_mean_counterfactual_delta: 0.01
+  max_counterfactual_delta: 0.05
+  ineligible_display: unavailable_with_reason
+smoke:
+  training_rows_per_stage: 2048
+  selection_rows_per_stage: 1024
+  checkpoint_interval_models: 1
+  inference_batches: [128, 256, 512]
+  preferred_inference_batch: 512
+  numerical_replay_absolute_tolerance: 1.0e-12
