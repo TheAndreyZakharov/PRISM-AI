@@ -2,6 +2,7 @@
 
 import os
 import re
+import secrets
 import signal
 import socket
 import subprocess
@@ -11,6 +12,8 @@ from contextlib import ExitStack
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, build_opener
+
+from services.api.db.profile import prepare_database, profile_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 VITE_PORT = 1420
@@ -61,11 +64,11 @@ def start_desktop() -> int:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", profile):
         raise RuntimeError("PRISM_DEV_PROFILE must be a simple profile name.")
     profile_root = ROOT / ".local/profiles"
-    profile_path = (profile_root / profile).resolve()
-    if profile_path.parent != profile_root:
+    profile_path = profile_root / profile
+    if profile_path.resolve().parent != profile_root:
         raise RuntimeError("The development profile must stay inside .local/profiles.")
-    profile_path.mkdir(parents=True, exist_ok=True)
     env = os.environ | {"PRISM_PROFILE_DIR": str(profile_path)}
+    env.pop("PRISM_API_SESSION", None)
 
     with socket.socket() as port_check:
         try:
@@ -73,25 +76,19 @@ def start_desktop() -> int:
         except OSError as error:
             raise RuntimeError(f"Vite port {VITE_PORT} is unavailable.") from error
 
-    database = profile_path / "recruitment.sqlite3"
-    if not database.exists():
-        config = ROOT / "alembic.ini"
-        result = subprocess.run(
-            [sys.executable, "-m", "alembic", "-c", str(config), "upgrade", "head"],
-            cwd=ROOT,
-            env=env | {"PRISM_MIGRATION_DB": str(database)},
-            check=False,
-        )
-        if result.returncode != 0:
-            raise RuntimeError("Could not initialize the development database.")
-
-    with ExitStack() as stack:
+    with profile_lock(profile_path), ExitStack() as stack:
+        prepare_database(profile_path, ROOT / "alembic.ini")
+        session = {"PRISM_API_SESSION": secrets.token_urlsafe(32)}
 
         def spawn(
-            *args: str, pass_fds: tuple[int, ...] = ()
+            *args: str, pass_fds: tuple[int, ...] = (), authenticated: bool = False
         ) -> subprocess.Popen[bytes]:
             process = subprocess.Popen(
-                args, cwd=ROOT, env=env, start_new_session=True, pass_fds=pass_fds
+                args,
+                cwd=ROOT,
+                env=env | session if authenticated else env,
+                start_new_session=True,
+                pass_fds=pass_fds,
             )
             stack.callback(stop_process, process)
             return process
@@ -104,7 +101,12 @@ def start_desktop() -> int:
             env["PRISM_API_PORT"] = str(port)
             fd = listener.fileno()
             api = spawn(
-                sys.executable, "-m", "services.api.dev", str(fd), pass_fds=(fd,)
+                sys.executable,
+                "-m",
+                "services.api.dev",
+                str(fd),
+                pass_fds=(fd,),
+                authenticated=True,
             )
 
         wait_for_http(f"{api_url}/health", api, b'{"status":"ok"}')
@@ -125,6 +127,7 @@ def start_desktop() -> int:
             "--no-watch",
             "--",
             "--locked",
+            authenticated=True,
         )
         while desktop.poll() is None:
             if api.poll() is not None or vite.poll() is not None:

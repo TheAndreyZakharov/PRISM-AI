@@ -655,3 +655,23 @@
 - Evidence — [Project training commands](../reports/models/training/v1/environment.md#команды-обучения-d3), `.local/logs/d3-project-cli-verification.log`, `.local/logs/d3-project-cli-evaluate.log`, `.local/logs/d3-project-cli-report-replay.log`, `.local/d3/reports/project-cli-development-v1` and `.local/d3/screening-mlp-comparison-v1.json`.
 - Follow-up — Verify the matching model sweep and use the complete development roster for evaluation.
 - Related entries — [053](./DECISIONS.md#053--route-development-training-and-evaluation-through-the-project-cli)
+
+### R058 — Training stopped with reusable artifacts and product work resumed
+
+- Date and phase — 2026-12-12, phases D–E
+- Step and plan reference — § 14, owner-directed transition from D3 to independent E1 work
+- Kind — Intermediate
+- Outcome — Stopped the three training workers and the two queued supervisors for the full report and the CPU pilot. Verified that the active worker processes had exited. The local directories retained 79 completed classical studies, 39 completed neural fits, current checkpoints and the Optuna database for the interrupted study.
+- Follow-up — Continue the independent product stages. The owner will resume training before the model-dependent evaluation and release checks.
+- Related entries — [054](./DECISIONS.md#054--continue-product-work-with-model-dependent-checks-deferred)
+
+### R059 — Native session and recoverable profile startup verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E1 Implement local persistence API and job queue, §§ 2.3 and 8.1, start a private profile and protect the native transport
+- Kind — Intermediate
+- Outcome — Started the native desktop executable and loopback API on a clean profile. Readiness reported revision `0001`. An unauthenticated business request returned `401`, and a browser-originated request returned `403`. The profile test retained a database row after closing and reopening the lock. The failed migration test retained both the original database and its recovery snapshot.
+- Repository verification — 33 focused Python tests, the native path test, Rust Clippy, frontend lint, contract type checks and the desktop web build passed. Tests covered request size and authorization.
+- Evidence — [Local profile and API tests](../tests/test_local_profile.py), `.local/logs/e1-foundation-desktop.log` and `.local/profiles/e1-foundation`.
+- Follow-up — Add durable job state and the first authenticated domain operations.
+- Related entries — [055](./DECISIONS.md#055--bind-the-local-api-to-a-native-session-and-lock-each-profile)

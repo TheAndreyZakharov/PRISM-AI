@@ -566,3 +566,21 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The project CLI provides a single place to discover the experiment commands. Direct delegation gives both entry points the same checkpoint, cohort and report publication checks.
 - Consequences — Training continues to save resumable local receipts. `evaluate` creates a new report ID, and its full mode registers only a verified complete development report.
 - Verification plan — Check command help, resume a classical study and a neural checkpoint, and run evaluation with a checked incomplete roster in both report modes.
+
+### 054 — Continue product work with model-dependent checks deferred
+
+- Date and phase — 2026-12-12, phases D–I
+- Step and plan reference — § 14, pause the D3 training queue and begin the independent E1 work
+- Decision — Follow the owner's revised implementation order. Stop active training and its pending supervisors, preserve the local artifacts, and carry out the independent work in stages E–I. Leave phase J outside the scope.
+- Rationale — Local recruitment operations, storage, UI and integration contracts can be built while the owner reserves a separate window for training. Preserving checkpoints keeps finished work reusable.
+- Consequences — D3 and the model-dependent deliverables and acceptance checks remain open. The existing training inputs, results and checkpoints remain in the project-local directories.
+- Verification plan — Identify the training processes, verify their termination and check that completed manifests and resumable checkpoints remain present.
+
+### 055 — Bind the local API to a native session and lock each profile
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E1 Implement local persistence API and job queue, §§ 2.3 and 8.1, prepare profile startup and the native API transport
+- Decision — Use a fresh bearer credential per launch and attach it in the Tauri bridge. Keep the API on an inherited IPv4 loopback socket and expose only fixed local API paths to the app window. Prepare the database under an exclusive profile lock and take a SQLite snapshot before upgrading an existing profile.
+- Rationale — The native bridge can isolate the credential from browser storage and apply a fixed destination. The lock prevents two processes from migrating the same profile. The snapshot keeps a recovery copy if an existing schema cannot be upgraded. [Tauri IPC](https://v2.tauri.app/develop/calling-rust/) · [OWASP REST access and request limits](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+- Consequences — The health and readiness probes report technical state over loopback. The business API requires the native session and bounds request size and rate. SQLite continues enforcing foreign keys and the desktop can report a startup failure to the operator.
+- Verification plan — Check a clean launch and restart, failed migration recovery, duplicate profile access, authorization, origin and oversized request handling, and the native path filter.
