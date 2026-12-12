@@ -47,10 +47,35 @@ unset APPLE_SIGNING_IDENTITY APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_
 unset APPLE_TEAM_ID APPLE_API_ISSUER APPLE_API_KEY APPLE_API_KEY_PATH APPLE_API_PRIVATE_KEY
 npm run tauri --workspace @prism-ai/desktop -- build --bundles app --ci -- --locked
 
-.venv/bin/pyinstaller     --noconfirm --onedir --name prism-api --target-arch arm64     --paths "$PRISM_ROOT" --workpath "$prism_work/work" --specpath "$prism_work"     --distpath "$prism_work/frozen"     --add-data "$PRISM_ROOT/alembic.ini:."     --add-data "$PRISM_ROOT/services/api/db/migrations:services/api/db/migrations"     --add-data "$PRISM_ROOT/data/config/text_embedding_v1.yml:data/config"     --add-data "$PRISM_ROOT/data/config/stage_features_v1.yml:data/config"     --add-data "$PRISM_ROOT/.local/d3/e5/acquisition.json:.local/d3/e5"     --add-data "$prism_ocr/eng.traineddata:tessdata"     --add-data "$prism_ocr/rus.traineddata:tessdata"     --hidden-import uvicorn.loops.asyncio --hidden-import uvicorn.protocols.http.h11_impl     --hidden-import uvicorn.lifespan.on --hidden-import sqlalchemy.dialects.sqlite.pysqlite     --hidden-import transformers.models.xlm_roberta.modeling_xlm_roberta     --hidden-import transformers.models.xlm_roberta.tokenization_xlm_roberta     --copy-metadata torch --copy-metadata transformers --copy-metadata sentencepiece     --exclude-module pytest --exclude-module IPython --exclude-module tensorflow     --exclude-module torchvision --exclude-module torchaudio --exclude-module matplotlib     --exclude-module sklearn --exclude-module pandas --exclude-module pyarrow     --exclude-module lightgbm --exclude-module catboost --exclude-module xgboost     "$PRISM_ROOT/services/api/standalone.py"
-.venv/bin/pyinstaller     --noconfirm --onedir --name prism-api --target-arch arm64     --paths "$PRISM_ROOT" --workpath "$prism_work/work" --specpath "$prism_work"     --distpath "$prism_work/frozen"     --add-data "$PRISM_ROOT/alembic.ini:."     --add-data "$PRISM_ROOT/services/api/db/migrations:services/api/db/migrations"     --add-data "$PRISM_ROOT/data/config/text_embedding_v1.yml:data/config"     --add-data "$PRISM_ROOT/data/config/stage_features_v1.yml:data/config"     --add-data "$PRISM_ROOT/.local/d3/e5/acquisition.json:.local/d3/e5"     --add-data "$prism_ocr/eng.traineddata:tessdata"     --add-data "$prism_ocr/rus.traineddata:tessdata"     --hidden-import uvicorn.loops.asyncio --hidden-import uvicorn.protocols.http.h11_impl     --hidden-import uvicorn.lifespan.on --hidden-import sqlalchemy.dialects.sqlite.pysqlite     --hidden-import transformers.models.xlm_roberta.modeling_xlm_roberta     --collect-data kernels     --copy-metadata torch --copy-metadata transformers --copy-metadata sentencepiece     --exclude-module pytest --exclude-module IPython --exclude-module tensorflow     --exclude-module torchvision --exclude-module torchaudio --exclude-module matplotlib     --exclude-module sklearn --exclude-module pandas --exclude-module pyarrow     --exclude-module lightgbm --exclude-module catboost --exclude-module xgboost     "$PRISM_ROOT/services/api/standalone.py"
-.venv/bin/pyinstaller     --noconfirm --onedir --name prism-api --target-arch arm64     --paths "$PRISM_ROOT" --workpath "$prism_work/work" --specpath "$prism_work"     --distpath "$prism_work/frozen"     --add-data "$PRISM_ROOT/alembic.ini:."     --add-data "$PRISM_ROOT/services/api/db/migrations:services/api/db/migrations"     --add-data "$PRISM_ROOT/data/config/text_embedding_v1.yml:data/config"     --add-data "$PRISM_ROOT/data/config/metric_definitions.yml:data/config"     --add-data "$PRISM_ROOT/.local/d3/e5/acquisition.json:.local/d3/e5"     --add-data "$prism_ocr/eng.traineddata:tessdata"     --add-data "$prism_ocr/rus.traineddata:tessdata"     --hidden-import uvicorn.loops.asyncio --hidden-import uvicorn.protocols.http.h11_impl     --hidden-import uvicorn.lifespan.on --hidden-import sqlalchemy.dialects.sqlite.pysqlite     --hidden-import transformers.models.xlm_roberta.modeling_xlm_roberta     --hidden-import transformers.models.xlm_roberta.tokenization_xlm_roberta     --copy-metadata torch --copy-metadata transformers --copy-metadata sentencepiece     --exclude-module pytest --exclude-module IPython --exclude-module tensorflow     --exclude-module torchvision --exclude-module torchaudio --exclude-module matplotlib     --exclude-module sklearn --exclude-module pandas --exclude-module pyarrow     --exclude-module lightgbm --exclude-module catboost --exclude-module xgboost     "$PRISM_ROOT/services/api/standalone.py"
-.venv/bin/pyinstaller     --noconfirm --onedir --name prism-api --target-arch arm64     --paths "$PRISM_ROOT" --workpath "$prism_work/work" --specpath "$prism_work"     --distpath "$prism_work/frozen"     --add-data "$PRISM_ROOT/alembic.ini:."     --add-data "$PRISM_ROOT/services/api/db/migrations:services/api/db/migrations"     --add-data "$PRISM_ROOT/data/config/text_embedding_v1.yml:data/config"     --add-data "$PRISM_ROOT/data/config/quality_labels_v1.yml:data/config"     --add-data "$PRISM_ROOT/.local/d3/e5/acquisition.json:.local/d3/e5"     --add-data "$prism_ocr/eng.traineddata:tessdata"     --add-data "$prism_ocr/rus.traineddata:tessdata"     --hidden-import uvicorn.loops.asyncio --hidden-import uvicorn.protocols.http.h11_impl     --hidden-import uvicorn.lifespan.on --hidden-import sqlalchemy.dialects.sqlite.pysqlite     --hidden-import transformers.models.xlm_roberta.modeling_xlm_roberta     --hidden-import transformers.models.xlm_roberta.tokenization_xlm_roberta     --copy-metadata torch --copy-metadata transformers --copy-metadata sentencepiece     --exclude-module pytest --exclude-module IPython --exclude-module tensorflow     --exclude-module torchvision --exclude-module torchaudio --exclude-module matplotlib     --exclude-module sklearn --exclude-module pandas --exclude-module pyarrow     --exclude-module lightgbm --exclude-module catboost --exclude-module xgboost     "$PRISM_ROOT/services/api/standalone.py"
+prism_freeze_args=(
+    --noconfirm --onedir --name prism-api --target-arch arm64
+    --paths "$PRISM_ROOT"
+    --workpath "$prism_work/work"
+    --specpath "$prism_work"
+    --distpath "$prism_work/frozen"
+    --add-data "$PRISM_ROOT/alembic.ini:."
+    --add-data "$PRISM_ROOT/services/api/db/migrations:services/api/db/migrations"
+    --add-data "$PRISM_ROOT/data/config/text_embedding_v1.yml:data/config"
+    --add-data "$PRISM_ROOT/data/config/stage_features_v1.yml:data/config"
+    --add-data "$PRISM_ROOT/data/config/metric_definitions.yml:data/config"
+    --add-data "$PRISM_ROOT/data/config/quality_labels_v1.yml:data/config"
+    --add-data "$PRISM_ROOT/.local/d3/e5/acquisition.json:.local/d3/e5"
+    --add-data "$prism_ocr/eng.traineddata:tessdata"
+    --add-data "$prism_ocr/rus.traineddata:tessdata"
+    --hidden-import uvicorn.loops.asyncio
+    --hidden-import uvicorn.protocols.http.h11_impl
+    --hidden-import uvicorn.lifespan.on
+    --hidden-import sqlalchemy.dialects.sqlite.pysqlite
+    --hidden-import transformers.models.xlm_roberta.modeling_xlm_roberta
+    --hidden-import transformers.models.xlm_roberta.tokenization_xlm_roberta
+    --collect-data kernels
+    --copy-metadata torch --copy-metadata transformers --copy-metadata sentencepiece
+    --exclude-module pytest --exclude-module IPython --exclude-module tensorflow
+    --exclude-module torchvision --exclude-module torchaudio --exclude-module matplotlib
+    --exclude-module sklearn --exclude-module pandas --exclude-module pyarrow
+    --exclude-module lightgbm --exclude-module catboost --exclude-module xgboost
+)
+env -u PYTHONPATH .venv/bin/pyinstaller "${prism_freeze_args[@]}" "$PRISM_ROOT/services/api/standalone.py"
 
 prism_staged="$prism_work/acceptance"
 mkdir "$prism_staged"

@@ -896,5 +896,13 @@
 - Step and plan reference — I1 Package the standalone arm64 app, § 13, local signature and frozen resources
 - Outcome — Produced an arm64 Tauri application bundle with an arm64 frozen API, OCR language packs, SQLite migrations, versioned metric data and the existing pinned E5 encoder. The bundle passes strict local code-signature verification and has an inventory with checksums. Early acceptance builds exposed missing metric YAML and a Transformers dependency-data file, which the package recipe now includes. A frozen resource tracker warning was addressed in the bootstrap.
 - Scope — The acceptance output is labeled separately under `dist/acceptance/`. The full model-enabled release remains open.
-- Evidence — [Packing script](../scripts/build_macos.sh), [resource manifest implementation](../scripts/bundle_manifest.py) and `.local/logs/i1-arm64-build-v4.log`.
+- Evidence — [Packing script](../scripts/build_macos.sh), [resource manifest implementation](../scripts/bundle_manifest.py) and `.local/logs/i1-arm64-build-v5.log`.
+- Related entries — [075](./DECISIONS.md#075--package-the-independent-application-in-a-versioned-local-acceptance-bundle).
+
+### R082 — Packaging invocation consolidated after the interrupted repeat build
+
+- Date and phase — 2026-12-12, phase I
+- Step and plan reference — I1 Package the standalone arm64 app, § 13, repeatability of the package recipe
+- Outcome — The v4 recipe invoked PyInstaller repeatedly with different resource lists. The build was stopped and its workspace retained. The replacement uses one argument array with all required data and a project-only Python module search path. The earlier acceptance bundles remain in their own directories.
+- Evidence — [Packaging arguments](../scripts/build_macos.sh), `.local/logs/i1-arm64-build-v4.log` and `.local/logs/i1-arm64-build-v5.log`.
 - Related entries — [075](./DECISIONS.md#075--package-the-independent-application-in-a-versioned-local-acceptance-bundle).
