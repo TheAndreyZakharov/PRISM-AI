@@ -51,7 +51,7 @@ export function useLocalWrite() {
   const [error, setError] = useState("");
 
   async function write<T>(
-    method: "POST" | "PATCH",
+    method: "POST" | "PATCH" | "DELETE",
     path: ApiPath,
     body: unknown,
     onSuccess: (value: T) => void,

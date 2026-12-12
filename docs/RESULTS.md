@@ -742,3 +742,14 @@
 - Evidence — [Parser tests](../tests/test_import_parsers.py), all three focused checks passed.
 - Follow-up — Persist private upload receipts, editable previews and atomic confirmation, and connect the native import screen.
 - Related entries — [060](./DECISIONS.md#060--bound-local-parsing-and-pin-the-tesseract-language-data)
+
+### R066 — Reviewed file import and confirmation verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E3 Implement reviewed resume and vacancy imports, §§ 4.1–4.2, complete the local upload, review and confirmation flow
+- Kind — Final for E3
+- Outcome — The integration test imported a valid resume in the same batch as a broken PDF, corrected the name before confirmation, verified replay and content-hash deduplication, and attached the confirmed candidate to an open vacancy. It checked the private original's permissions and exact bytes, the reviewed document fields, a duplicate row skip, a changed vacancy requirement version and removal of a discarded draft.
+- Repository verification — All 108 Python tests, frontend lint and formatting, the generated API contract, the desktop build and Rust Clippy passed. The native development app launched against a clean revision `0005` profile. Native picker and save interaction remain part of desktop acceptance.
+- Evidence — [Import workflow test](../tests/test_local_imports.py), `.local/logs/e3-reviewed-import-check.log` and `.local/logs/e3-native-preview.log`.
+- Follow-up — Complete candidate deletion and retention under E6, and verify vacancy link import in the market integration.
+- Related entries — [061](./DECISIONS.md#061--keep-import-drafts-private-and-confirm-each-selected-record-transactionally)

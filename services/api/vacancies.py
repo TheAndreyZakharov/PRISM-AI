@@ -231,31 +231,32 @@ def list_vacancies(
 def create_vacancy(
     request: Request, body: VacancyCreate, idempotency_key: IdempotencyKey
 ):
-    def write(db):
-        data = body.model_dump(exclude={"requirements"})
-        _check_fields(data)
-        company = db.execute(
-            select(company_profile.c.id).order_by(company_profile.c.id).limit(1)
-        ).scalar_one_or_none()
-        if company is None:
-            company = db.execute(
-                insert(company_profile)
-                .values(
-                    display_name="Организация",
-                    timezone="Europe/Moscow",
-                )
-                .returning(company_profile.c.id)
-            ).scalar_one()
-        confirmed = now_micros()
-        record_id = db.execute(
-            insert(vacancy)
-            .values(company_id=company, created_at=confirmed, **data)
-            .returning(vacancy.c.id)
-        ).scalar_one()
-        _insert_requirements(db, record_id, 1, body.requirements, confirmed)
-        return _view(_get(db, record_id))
+    return mutation(request, idempotency_key, body, lambda db: insert_vacancy(db, body))
 
-    return mutation(request, idempotency_key, body, write)
+
+def insert_vacancy(db, body: VacancyCreate):
+    data = body.model_dump(exclude={"requirements"})
+    _check_fields(data)
+    company = db.execute(
+        select(company_profile.c.id).order_by(company_profile.c.id).limit(1)
+    ).scalar_one_or_none()
+    if company is None:
+        company = db.execute(
+            insert(company_profile)
+            .values(
+                display_name="Организация",
+                timezone="Europe/Moscow",
+            )
+            .returning(company_profile.c.id)
+        ).scalar_one()
+    confirmed = now_micros()
+    record_id = db.execute(
+        insert(vacancy)
+        .values(company_id=company, created_at=confirmed, **data)
+        .returning(vacancy.c.id)
+    ).scalar_one()
+    _insert_requirements(db, record_id, 1, body.requirements, confirmed)
+    return _view(_get(db, record_id))
 
 
 @router.get("/{vacancy_id}")

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import Applications, { stageLabels } from "./Applications";
 import CandidateNotes from "./CandidateNotes";
+import CandidateDocuments from "./CandidateDocuments";
 import EntityPicker from "./EntityPicker";
 import Tasks from "./Tasks";
 import {
@@ -277,9 +278,6 @@ function CandidateDetails({
     "applications" | "contacts" | "tasks" | "documents" | "notes"
   >("applications");
   const detail = useResource<Candidate>(`/v1/candidates/${id}`);
-  const documents = useResource<S["Document"][]>(
-    part === "documents" ? `/v1/candidates/${id}/documents` : undefined,
-  );
   const { busy, error, write } = useLocalWrite();
   const record = detail.data;
   if (!record)
@@ -377,41 +375,13 @@ function CandidateDetails({
       {part === "contacts" && <Contacts candidate={record} />}
       {part === "notes" && <CandidateNotes candidate={record} />}
       {part === "tasks" && <Tasks scope={{ candidate: record }} inline />}
-      {part === "documents" && (
-        <section className="workspace-card editor">
-          <h3>Документы</h3>
-          {documents.error && (
-            <p className="problem" role="alert">
-              {documents.error}
-            </p>
-          )}
-          {documents.data?.length === 0 && (
-            <p>К карточке пока не прикреплены документы.</p>
-          )}
-          <ul className="record-list">
-            {documents.data?.map((document) => (
-              <li key={document.id}>
-                <strong>{document.media_type}</strong>
-                <small>
-                  {dateTime(document.imported_at)} ·{" "}
-                  {Math.ceil(document.byte_size / 1024)} КБ ·{" "}
-                  {document.review_state === "confirmed"
-                    ? "Проверен"
-                    : document.review_state === "failed"
-                      ? "Ошибка"
-                      : "Ожидает проверки"}
-                </small>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {part === "documents" && <CandidateDocuments candidateId={id} />}
     </section>
   );
 }
 
-export default function Candidates() {
-  const [selected, setSelected] = useState<string>();
+export default function Candidates({ initialId }: { initialId?: string }) {
+  const [selected, setSelected] = useState(initialId);
   const [editor, setEditor] = useState<Candidate | "new">();
   const [search, setSearch] = useState("");
   const [source, setSource] = useState("");

@@ -233,6 +233,19 @@ paths:
             application/octet-stream:
               schema: { type: string, format: binary }
         default: { $ref: '#/components/responses/Error' }
+  /v1/candidates/{candidate_id}/documents/{document_id}:
+    parameters:
+      - { $ref: '#/components/parameters/CandidateId' }
+      - { $ref: '#/components/parameters/DocumentId' }
+    get:
+      operationId: getReviewedCandidateDocument
+      responses:
+        '200':
+          description: Confirmed extracted text and fields from a local candidate document
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentDetail' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/candidates/{candidate_id}/contacts:
     parameters: [{ $ref: '#/components/parameters/CandidateId' }]
     get:
@@ -592,6 +605,24 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ImportPreview' }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: discardImportPreview
+      parameters:
+        - { $ref: '#/components/parameters/JobId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expected_revision]
+              properties:
+                expected_revision: { $ref: '#/components/schemas/Revision' }
+      responses:
+        '200':
+          description: Removed unconfirmed rows and their temporary files
         default: { $ref: '#/components/responses/Error' }
   /v1/imports/{job_id}/confirm:
     post:
@@ -1075,9 +1106,19 @@ components:
         byte_size: { type: integer, minimum: 1, maximum: 20000000 }
         language: { type: [string, 'null'] }
         parser_version: { type: [string, 'null'] }
+        original_name: { type: [string, 'null'] }
         review_state: { type: string, enum: [pending, confirmed, failed] }
         imported_at: { $ref: '#/components/schemas/Instant' }
         confirmed_at: { $ref: '#/components/schemas/ArchiveTime' }
+    DocumentDetail:
+      type: object
+      required: [id, original_name, text, fields, pages]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        original_name: { type: [string, 'null'] }
+        text: { type: [string, 'null'] }
+        fields: { type: object, additionalProperties: { type: [string, number, boolean, 'null'] } }
+        pages: { type: array, items: { $ref: '#/components/schemas/OcrPage' } }
     ContactInput:
       type: object
       required: [channel, kind, occurred_at]
@@ -1383,20 +1424,52 @@ components:
           items: { type: string, format: binary }
     ImportPreview:
       type: object
-      required: [revision, items]
+      required: [kind, revision, items]
       properties:
+        kind: { $ref: '#/components/schemas/ImportKind' }
         revision: { $ref: '#/components/schemas/Revision' }
+        vacancy_id: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
+        confirmed_at: { $ref: '#/components/schemas/ArchiveTime' }
+        discarded: { type: boolean }
         items:
+          type: array
+          items: { $ref: '#/components/schemas/ImportItem' }
+    ImportKind: { type: string, enum: [resume, vacancy_table, vacancy_text] }
+    OcrPage:
+      type: object
+      required: [number, method, confidence]
+      properties:
+        number: { type: integer, minimum: 1 }
+        method: { type: string, enum: [text, ocr] }
+        confidence: { type: [integer, 'null'], minimum: 0, maximum: 100 }
+    ImportItem:
+      type: object
+      required: [item_id, action, fields, issues, source_name, file_index]
+      properties:
+        item_id: { $ref: '#/components/schemas/Id' }
+        action: { type: string, enum: [create, update, skip, error] }
+        fields: { type: object, additionalProperties: { type: [string, number, boolean, 'null'] } }
+        issues: { type: array, items: { $ref: '#/components/schemas/Error' } }
+        existing_id: { $ref: '#/components/schemas/Id' }
+        source_name: { type: string }
+        file_index: { type: integer, minimum: 0 }
+        row_number: { type: [integer, 'null'], minimum: 1 }
+        columns: { type: array, items: { type: string } }
+        cells: { type: array, items: { type: string } }
+        column_mapping: { type: object, additionalProperties: { type: string } }
+        text: { type: string }
+        pages: { type: array, items: { $ref: '#/components/schemas/OcrPage' } }
+        confirmed: { type: boolean }
+        matches:
           type: array
           items:
             type: object
-            required: [item_id, action, fields, issues]
+            required: [id, name, reason, archived]
             properties:
-              item_id: { $ref: '#/components/schemas/Id' }
-              action: { type: string, enum: [create, update, skip, error] }
-              fields: { type: object, additionalProperties: { type: [string, number, boolean, 'null'] } }
-              issues: { type: array, items: { $ref: '#/components/schemas/Error' } }
-              existing_id: { $ref: '#/components/schemas/Id' }
+              id: { $ref: '#/components/schemas/Id' }
+              name: { type: string }
+              reason: { type: string, enum: [sha256, email, phone] }
+              archived: { type: boolean }
     ImportConfirm:
       type: object
       additionalProperties: false
@@ -1412,8 +1485,23 @@ components:
             properties:
               item_id: { $ref: '#/components/schemas/Id' }
               existing_id: { $ref: '#/components/schemas/Id' }
+              allow_shared_contact: { type: boolean }
               corrected_fields: { type: object, additionalProperties: { type: [string, number, boolean, 'null'] } }
         column_mapping: { type: object, additionalProperties: { type: string } }
+        file_column_mappings:
+          type: object
+          maxProperties: 20
+          additionalProperties: { type: object, additionalProperties: { type: string } }
+    ImportOutcome:
+      type: object
+      required: [item_id, action]
+      properties:
+        item_id: { $ref: '#/components/schemas/Id' }
+        action: { type: string, enum: [create, update, skip, error] }
+        record_id: { $ref: '#/components/schemas/Id' }
+        document_id: { $ref: '#/components/schemas/Id' }
+        application_id: { $ref: '#/components/schemas/Id' }
+        error: { $ref: '#/components/schemas/Error' }
     ExportInput:
       type: object
       additionalProperties: false
@@ -1534,6 +1622,11 @@ components:
                 download_available: { type: boolean }
                 succeeded: { type: integer, minimum: 0 }
                 failed: { type: integer, minimum: 0 }
+                item_count: { type: integer, minimum: 0 }
+                error_count: { type: integer, minimum: 0 }
+                preview_id: { $ref: '#/components/schemas/Id' }
+                revision: { $ref: '#/components/schemas/Revision' }
+                items: { type: array, items: { $ref: '#/components/schemas/ImportOutcome' } }
                 issues:
                   type: array
                   items:

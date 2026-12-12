@@ -172,9 +172,10 @@
   path: /v1/imports/{job_id}/preview
   status: '200'
   response:
+    kind: resume
     revision: 1
     items:
-      - { item_id: *event, action: update, existing_id: *candidate, fields: { display_name: Тестовый кандидат }, issues: [] }
+      - { item_id: *event, action: update, existing_id: *candidate, source_name: fixture.txt, file_index: 0, fields: { display_name: Тестовый кандидат }, issues: [] }
 
 - method: post
   path: /v1/imports/{job_id}/confirm

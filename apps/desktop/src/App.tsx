@@ -4,6 +4,7 @@ import type { components } from "../../../packages/contracts/api.generated";
 import Applications from "./Applications";
 import BackgroundJobs from "./BackgroundJobs";
 import Candidates from "./Candidates";
+import Imports from "./Imports";
 import Overview from "./Overview";
 import Tasks from "./Tasks";
 import Vacancies from "./Vacancies";
@@ -18,6 +19,7 @@ const sections = {
   candidates: { label: "Кандидаты", Component: Candidates },
   applications: { label: "Заявки", Component: Applications },
   tasks: { label: "Задачи", Component: Tasks },
+  imports: { label: "Импорт", Component: Imports },
   jobs: { label: "Фоновые задания", Component: BackgroundJobs },
 };
 
@@ -25,6 +27,12 @@ export default function App() {
   const [message, setMessage] = useState("Проверяем локальное хранилище…");
   const [ready, setReady] = useState(false);
   const [section, setSection] = useState<keyof typeof sections>("overview");
+  const [recordId, setRecordId] = useState<string>();
+
+  function open(next: keyof typeof sections, id?: string) {
+    setRecordId(id);
+    setSection(next);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -69,8 +77,6 @@ export default function App() {
         <p role="status">{message}</p>
       </main>
     );
-  const Screen =
-    section === "overview" ? undefined : sections[section].Component;
   return (
     <div className="recruiter-shell">
       <aside className="app-sidebar">
@@ -83,7 +89,7 @@ export default function App() {
             <button
               key={id}
               aria-current={section === id ? "page" : undefined}
-              onClick={() => setSection(id)}
+              onClick={() => open(id)}
             >
               {sections[id].label}
             </button>
@@ -91,7 +97,21 @@ export default function App() {
         </nav>
       </aside>
       <main className="workspace">
-        {Screen ? <Screen /> : <Overview open={setSection} />}
+        {section === "overview" ? (
+          <Overview open={open} />
+        ) : section === "imports" ? (
+          <Imports openRecord={open} />
+        ) : section === "vacancies" ? (
+          <Vacancies key={recordId ?? "list"} initialId={recordId} />
+        ) : section === "candidates" ? (
+          <Candidates key={recordId ?? "list"} initialId={recordId} />
+        ) : section === "applications" ? (
+          <Applications />
+        ) : section === "tasks" ? (
+          <Tasks />
+        ) : (
+          <BackgroundJobs />
+        )}
       </main>
     </div>
   );

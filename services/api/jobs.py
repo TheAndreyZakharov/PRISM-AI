@@ -40,6 +40,8 @@ JobHandler = Callable[["JobExecution", dict[str, Any]], dict[str, Any]]
 JOB_ERRORS = {
     "process_interrupted": "Задание прервано. Его можно повторить.",
     "job_failed": "Не удалось завершить задание.",
+    "stale_preview": "Предпросмотр изменился. Откройте его снова.",
+    "preview_unavailable": "Предпросмотр ещё не готов.",
 }
 
 
@@ -66,6 +68,7 @@ def job_view(row: RowMapping) -> dict[str, Any]:
 class JobExecution:
     def __init__(self, engine: Engine, job_id: str, attempt: int) -> None:
         self.engine = engine
+        self.job_id = job_id
         self.active = and_(
             import_job.c.id == job_id,
             import_job.c.attempt == attempt,
@@ -84,7 +87,9 @@ class JobExecution:
             )
 
     def finish(
-        self, result: dict[str, Any], save: Callable[[Connection], None] | None = None
+        self,
+        result: dict[str, Any],
+        save: Callable[[Connection], dict[str, Any] | None] | None = None,
     ) -> bool:
         """Commit the real local result and its job state in the same transaction."""
         with self.engine.begin() as db:
@@ -101,7 +106,13 @@ class JobExecution:
                 == 1
             )
             if changed and save is not None:
-                save(db)
+                saved_result = save(db)
+                if saved_result is not None:
+                    db.execute(
+                        update(import_job)
+                        .where(import_job.c.id == self.job_id)
+                        .values(result_data=saved_result)
+                    )
             return changed
 
     def fail(self, code: str) -> None:
@@ -138,7 +149,12 @@ class JobQueue:
             )
 
     def enqueue(
-        self, kind: JobKind, key: str, inputs: dict[str, Any]
+        self,
+        kind: JobKind,
+        key: str,
+        inputs: dict[str, Any],
+        *,
+        prepare: Callable[[str], None] | None = None,
     ) -> dict[str, Any]:
         with self.engine.begin() as db:
             row = (
@@ -175,6 +191,8 @@ class JobQueue:
                         "idempotency_conflict",
                         "Этот ключ уже использован для другого задания.",
                     )
+            elif prepare is not None:
+                prepare(row["id"])
         self.wake.set()
         return job_view(row)
 

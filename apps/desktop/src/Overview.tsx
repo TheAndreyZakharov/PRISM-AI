@@ -3,7 +3,8 @@ import { stageLabels } from "./Applications";
 import { dateTime, useResource } from "./workspace";
 
 type S = components["schemas"];
-type Destination = "vacancies" | "candidates" | "applications" | "tasks";
+type Destination =
+  "vacancies" | "candidates" | "applications" | "tasks" | "imports";
 
 export default function Overview({
   open,
@@ -74,9 +75,9 @@ export default function Overview({
                 </button>
                 <button
                   className="quiet-button"
-                  onClick={() => open("candidates")}
+                  onClick={() => open("imports")}
                 >
-                  Открыть кандидатов
+                  Импортировать резюме
                 </button>
               </div>
             </section>

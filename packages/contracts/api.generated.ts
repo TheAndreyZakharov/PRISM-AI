@@ -191,6 +191,25 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/candidates/{candidate_id}/documents/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+                document_id: components["parameters"]["DocumentId"];
+            };
+            cookie?: never;
+        };
+        get: operations["getReviewedCandidateDocument"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/candidates/{candidate_id}/contacts": {
         parameters: {
             query?: never;
@@ -462,7 +481,7 @@ export interface paths {
         get: operations["getImportPreview"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["discardImportPreview"];
         options?: never;
         head?: never;
         patch?: never;
@@ -849,10 +868,20 @@ export interface components {
             byte_size: number;
             language?: string | null;
             parser_version?: string | null;
+            original_name?: string | null;
             /** @enum {string} */
             review_state: "pending" | "confirmed" | "failed";
             imported_at: components["schemas"]["Instant"];
             confirmed_at?: components["schemas"]["ArchiveTime"];
+        };
+        DocumentDetail: {
+            id: components["schemas"]["Id"];
+            original_name: string | null;
+            text: string | null;
+            fields: {
+                [key: string]: string | number | boolean | null;
+            };
+            pages: components["schemas"]["OcrPage"][];
         };
         ContactInput: {
             application_id?: components["schemas"]["Id"] | null;
@@ -1075,16 +1104,47 @@ export interface components {
             files: string[];
         };
         ImportPreview: {
+            kind: components["schemas"]["ImportKind"];
             revision: components["schemas"]["Revision"];
-            items: {
-                item_id: components["schemas"]["Id"];
+            vacancy_id?: components["schemas"]["Id"] | null;
+            confirmed_at?: components["schemas"]["ArchiveTime"];
+            discarded?: boolean;
+            items: components["schemas"]["ImportItem"][];
+        };
+        /** @enum {string} */
+        ImportKind: "resume" | "vacancy_table" | "vacancy_text";
+        OcrPage: {
+            number: number;
+            /** @enum {string} */
+            method: "text" | "ocr";
+            confidence: number | null;
+        };
+        ImportItem: {
+            item_id: components["schemas"]["Id"];
+            /** @enum {string} */
+            action: "create" | "update" | "skip" | "error";
+            fields: {
+                [key: string]: string | number | boolean | null;
+            };
+            issues: components["schemas"]["Error"][];
+            existing_id?: components["schemas"]["Id"];
+            source_name: string;
+            file_index: number;
+            row_number?: number | null;
+            columns?: string[];
+            cells?: string[];
+            column_mapping?: {
+                [key: string]: string;
+            };
+            text?: string;
+            pages?: components["schemas"]["OcrPage"][];
+            confirmed?: boolean;
+            matches?: {
+                id: components["schemas"]["Id"];
+                name: string;
                 /** @enum {string} */
-                action: "create" | "update" | "skip" | "error";
-                fields: {
-                    [key: string]: string | number | boolean | null;
-                };
-                issues: components["schemas"]["Error"][];
-                existing_id?: components["schemas"]["Id"];
+                reason: "sha256" | "email" | "phone";
+                archived: boolean;
             }[];
         };
         ImportConfirm: {
@@ -1092,6 +1152,7 @@ export interface components {
             selected_items: {
                 item_id: components["schemas"]["Id"];
                 existing_id?: components["schemas"]["Id"];
+                allow_shared_contact?: boolean;
                 corrected_fields?: {
                     [key: string]: string | number | boolean | null;
                 };
@@ -1099,6 +1160,20 @@ export interface components {
             column_mapping?: {
                 [key: string]: string;
             };
+            file_column_mappings?: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+        };
+        ImportOutcome: {
+            item_id: components["schemas"]["Id"];
+            /** @enum {string} */
+            action: "create" | "update" | "skip" | "error";
+            record_id?: components["schemas"]["Id"];
+            document_id?: components["schemas"]["Id"];
+            application_id?: components["schemas"]["Id"];
+            error?: components["schemas"]["Error"];
         };
         ExportInput: {
             /** @enum {string} */
@@ -1202,6 +1277,11 @@ export interface components {
                 download_available?: boolean;
                 succeeded?: number;
                 failed?: number;
+                item_count?: number;
+                error_count?: number;
+                preview_id?: components["schemas"]["Id"];
+                revision?: components["schemas"]["Revision"];
+                items?: components["schemas"]["ImportOutcome"][];
                 issues?: {
                     item_id: components["schemas"]["Id"];
                     error: components["schemas"]["Error"];
@@ -1728,6 +1808,30 @@ export interface operations {
                 };
                 content: {
                     "application/octet-stream": string;
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getReviewedCandidateDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: components["parameters"]["CandidateId"];
+                document_id: components["parameters"]["DocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Confirmed extracted text and fields from a local candidate document */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentDetail"];
                 };
             };
             default: components["responses"]["Error"];
@@ -2380,6 +2484,36 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ImportPreview"];
                 };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    discardImportPreview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                job_id: components["parameters"]["JobId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    expected_revision: components["schemas"]["Revision"];
+                };
+            };
+        };
+        responses: {
+            /** @description Removed unconfirmed rows and their temporary files */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             default: components["responses"]["Error"];
         };

@@ -649,7 +649,7 @@ function VacancyDetails({
   );
 }
 
-export default function Vacancies() {
+export default function Vacancies({ initialId }: { initialId?: string }) {
   const [page, setPage] = useState<Page>();
   const [cursor, setCursor] = useState<string>();
   const [problem, setProblem] = useState("");
@@ -659,6 +659,22 @@ export default function Vacancies() {
   const [refresh, setRefresh] = useState(0);
   const [selected, setSelected] = useState<Vacancy>();
   const [editor, setEditor] = useState<"new" | "edit">();
+
+  useEffect(() => {
+    if (!initialId) return;
+    let stopped = false;
+    void localApi<Vacancy>(`/v1/vacancies/${initialId}`).then(
+      (record) => {
+        if (!stopped) setSelected(record);
+      },
+      (error: unknown) => {
+        if (!stopped) setProblem(errorText(error));
+      },
+    );
+    return () => {
+      stopped = true;
+    };
+  }, [initialId]);
 
   useEffect(() => {
     let stopped = false;

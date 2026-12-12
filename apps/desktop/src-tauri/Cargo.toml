@@ -9,5 +9,6 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-reqwest = { version = "0.13", default-features = false, features = ["json"] }
+tauri-plugin-dialog = "2"
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "stream"] }
 serde_json = "1"

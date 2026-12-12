@@ -143,6 +143,9 @@ resume_document = Table(
     Column("language", Text),
     Column("parser_version", Text),
     Column("extracted_text", Text),
+    Column("original_name", Text),
+    Column("extracted_fields", JSON(none_as_null=True)),
+    Column("ocr_pages", JSON(none_as_null=True)),
     Column("review_state", String(20), nullable=False, server_default="pending"),
     timestamp("imported_at"),
     timestamp("confirmed_at", nullable=True),
@@ -557,6 +560,29 @@ operation_receipt = Table(
     Column("fingerprint", String(64), nullable=False),
     Column("response", JSON(none_as_null=True)),
     timestamp("created_at"),
+)
+
+import_review = Table(
+    "import_review",
+    metadata,
+    Column(
+        "job_id",
+        String(36),
+        ForeignKey("import_job.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("revision", Integer, nullable=False, server_default="1"),
+    Column("payload", JSON(none_as_null=True), nullable=False),
+    timestamp("confirmed_at", nullable=True),
+    CheckConstraint("revision >= 1", name="positive_revision"),
+)
+
+vacancy_import_reference = Table(
+    "vacancy_import_reference",
+    metadata,
+    Column("external_key", String(64), primary_key=True),
+    reference("vacancy_id", "vacancy.id", cascade=True),
+    Column("content_hash", String(64), nullable=False),
 )
 
 market_snapshot = Table(

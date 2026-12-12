@@ -150,6 +150,30 @@ ul.record-list {
   gap: 0.4rem;
   flex-wrap: wrap;
 }
+.import-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+}
+.import-row button {
+  justify-self: stretch;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.import-row button[aria-current] {
+  background: #e4f0e8;
+}
+.preview-text {
+  overflow: auto;
+  max-height: 24rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #f5f8f6;
+}
 .record-tabs button[aria-current] {
   background: #e4f0e8;
   color: var(--accent);

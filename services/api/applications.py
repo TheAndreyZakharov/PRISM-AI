@@ -382,58 +382,61 @@ def create_application(
     body: ApplicationInput,
     idempotency_key: IdempotencyKey,
 ):
-    def write(db):
-        candidate_id, vacancy_id = str(body.candidate_id), str(body.vacancy_id)
-        previous = (
-            db.execute(
-                select(application).where(
-                    application.c.candidate_id == candidate_id,
-                    application.c.vacancy_id == vacancy_id,
-                )
-            )
-            .mappings()
-            .one_or_none()
-        )
-        if previous is not None:
-            return {"status": 200, "item": _view(previous)}
-        person, role = (
-            row_by_id(db, candidate, candidate_id),
-            row_by_id(db, vacancy, vacancy_id),
-        )
-        if (
-            person["archived_at"] is not None
-            or role["archived_at"] is not None
-            or role["status"] != "open"
-        ):
-            raise ApiError(
-                409,
-                "invalid_transition",
-                "Выберите активного кандидата и открытую вакансию.",
-            )
-        confirmed = now_micros()
-        occurred = event_time(body.applied_at, confirmed)
-        version = db.execute(select(latest_requirements(vacancy_id))).scalar_one()
-        row = (
-            db.execute(
-                insert(application)
-                .values(
-                    candidate_id=candidate_id,
-                    vacancy_id=vacancy_id,
-                    requirements_version=version,
-                    applied_at=occurred,
-                    source=body.source,
-                )
-                .returning(application)
-            )
-            .mappings()
-            .one()
-        )
-        _append(db, row, "created", None, "Подтверждён отклик", occurred, confirmed)
-        return {"status": 201, "item": _view(row)}
-
-    result = mutation(request, idempotency_key, body, write)
+    result = mutation(
+        request, idempotency_key, body, lambda db: insert_application(db, body)
+    )
     response.status_code = result["status"]
     return result["item"]
+
+
+def insert_application(db, body: ApplicationInput):
+    candidate_id, vacancy_id = str(body.candidate_id), str(body.vacancy_id)
+    previous = (
+        db.execute(
+            select(application).where(
+                application.c.candidate_id == candidate_id,
+                application.c.vacancy_id == vacancy_id,
+            )
+        )
+        .mappings()
+        .one_or_none()
+    )
+    if previous is not None:
+        return {"status": 200, "item": _view(previous)}
+    person, role = (
+        row_by_id(db, candidate, candidate_id),
+        row_by_id(db, vacancy, vacancy_id),
+    )
+    if (
+        person["archived_at"] is not None
+        or role["archived_at"] is not None
+        or role["status"] != "open"
+    ):
+        raise ApiError(
+            409,
+            "invalid_transition",
+            "Выберите активного кандидата и открытую вакансию.",
+        )
+    confirmed = now_micros()
+    occurred = event_time(body.applied_at, confirmed)
+    version = db.execute(select(latest_requirements(vacancy_id))).scalar_one()
+    row = (
+        db.execute(
+            insert(application)
+            .values(
+                candidate_id=candidate_id,
+                vacancy_id=vacancy_id,
+                requirements_version=version,
+                applied_at=occurred,
+                source=body.source,
+            )
+            .returning(application)
+        )
+        .mappings()
+        .one()
+    )
+    _append(db, row, "created", None, "Подтверждён отклик", occurred, confirmed)
+    return {"status": 201, "item": _view(row)}
 
 
 @router.get("/{application_id}")

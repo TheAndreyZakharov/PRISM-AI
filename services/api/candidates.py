@@ -303,6 +303,7 @@ def list_documents(request: Request, candidate_id: UUID):
                     "byte_size",
                     "language",
                     "parser_version",
+                    "original_name",
                     "review_state",
                 )
             }
@@ -312,6 +313,30 @@ def list_documents(request: Request, candidate_id: UUID):
             }
             for row in records
         ]
+
+
+@router.get("/{candidate_id}/documents/{document_id}")
+def get_document(request: Request, candidate_id: UUID, document_id: UUID):
+    with engine_for(request).connect() as db:
+        row = (
+            db.execute(
+                select(resume_document).where(
+                    resume_document.c.candidate_id == str(candidate_id),
+                    resume_document.c.id == str(document_id),
+                )
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if row is None:
+            raise ApiError(404, "not_found", "Документ не найден.")
+        return {
+            "id": row["id"],
+            "original_name": row["original_name"],
+            "text": row["extracted_text"],
+            "fields": row["extracted_fields"] or {},
+            "pages": row["ocr_pages"] or [],
+        }
 
 
 @router.get("/{candidate_id}/contacts")

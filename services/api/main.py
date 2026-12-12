@@ -1,5 +1,6 @@
 import os
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 from threading import Event, Thread
 from typing import Literal
@@ -14,6 +15,11 @@ from services.api.access import LocalAccess, error_response
 from services.api.applications import router as applications_router
 from services.api.candidates import router as candidates_router
 from services.api.db.engine import sqlite_engine
+from services.api.importing.confirmation import publish_review
+from services.api.importing.review import build_review
+from services.api.importing.routes import document_router
+from services.api.importing.routes import router as importing_router
+from services.api.importing.storage import DocumentStorage
 from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
 from services.api.operations import ApiError
@@ -38,7 +44,16 @@ def create_app(
         if database and inspect_profile(database).status == "ready"
         else None
     )
-    queue = JobQueue(engine, job_handlers) if engine else None
+    documents = DocumentStorage(database.parent) if database and engine else None
+    handlers = (
+        {
+            "import_preview": partial(build_review, storage=documents),
+            "import_commit": partial(publish_review, storage=documents),
+        }
+        if documents
+        else {}
+    )
+    queue = JobQueue(engine, handlers | (job_handlers or {})) if engine else None
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -69,6 +84,7 @@ def create_app(
         lifespan=lifespan,
     )
     app.state.jobs = queue
+    app.state.documents = documents
     app.add_middleware(LocalAccess, session_token=session_token)
     app.include_router(jobs_router)
     app.include_router(vacancies_router)
@@ -76,6 +92,8 @@ def create_app(
     app.include_router(tasks_router)
     app.include_router(applications_router)
     app.include_router(overview_router)
+    app.include_router(importing_router)
+    app.include_router(document_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):
