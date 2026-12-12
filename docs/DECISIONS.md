@@ -69,3 +69,27 @@
 - Verification plan — Review the late-entry and requirements revision examples now. Verify unchanged historical inputs on D1.
 - Related results — [R007](./RESULTS.md#r007--recruitment-workflow-reviewed)
 - Related decisions — [005](#005--recruitment-stage-transitions-and-concurrency)
+
+### 007 — Versioned SQLite schema and referential integrity
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A4 Add the recruitment schema and initial migration, §§ 2.2 and 8.1, define the storage model and migration
+- Decision — Keep named constraints in SQLAlchemy metadata, store the reviewed DDL in Alembic revision 0001 and enable foreign keys on each SQLite connection. Use composite keys to keep applications, requirement versions and dependent rows in the correct vacancy.
+- Rationale — A fixed migration can reproduce the initial database after the application model evolves. SQLite can enforce ownership, duplicate prevention and valid ranges even when data comes from different service operations. Triggers make requirement versions and stage events append-only while permitting profile retention operations.
+- Alternatives — Creating tables from the latest metadata at every launch would discard schema history. Relying on service checks for all uniqueness and ownership rules would permit inconsistent records through other writers.
+- Consequences — Future schema changes need explicit revisions. Stage transition eligibility, optimistic concurrency commands and file operations will be enforced by the service layer. Database migration currently targets an explicit profile path.
+- Verification plan — Migrate a fresh file, compare metadata with the migrated schema, exercise constraints and candidate deletion, and test the downgrade and re-upgrade on disposable synthetic storage.
+- Related results — [R008](./RESULTS.md#r008--initial-schema-review-and-test-run), [R009](./RESULTS.md#r009--initial-sqlite-migration-accepted)
+- Related decisions — [005](#005--recruitment-stage-transitions-and-concurrency), [006](#006--availability-cutoffs-and-versioned-facts)
+
+### 008 — Vacancy cost grain and time representation
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A4 Add the recruitment schema and initial migration, §§ 2.2, 6.5 and 11, choose monetary and temporal storage
+- Decision — Store one expense per vacancy and source line, represent amounts in integer minor units with exchange rate provenance, and store event instants as UTC microseconds.
+- Rationale — Vacancy-level expenses avoid duplicating cost when a vacancy has multiple applications. Integer amounts retain the exact currency precision. UTC instants give unambiguous ordering independently of the profile timezone.
+- Alternatives — Storing costs per applicant would confuse the cost denominator. Binary floating-point amounts would lose precision. Local timestamp strings would make repeated clock times ambiguous.
+- Consequences — Analytics must aggregate expenses before joining vacancy-level hiring statistics. The API converts timestamps and calendar dates at its boundary.
+- Verification plan — Record multiple applications for one vacancy, submit the same expense source line twice and verify the unique row and total.
+- Related results — [R009](./RESULTS.md#r009--initial-sqlite-migration-accepted)
+- Related decisions — [007](#007--versioned-sqlite-schema-and-referential-integrity)

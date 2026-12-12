@@ -1,0 +1,25 @@
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy import URL, create_engine, event
+from sqlalchemy.engine import Engine
+
+
+def sqlite_engine(path: Path) -> Engine:
+    database = path.resolve()
+    engine = create_engine(
+        URL.create("sqlite", database=str(database)),
+        connect_args={"autocommit": False},
+    )
+
+    @event.listens_for(engine, "connect")
+    def enable_foreign_keys(connection: sqlite3.Connection, _record: Any) -> None:
+        original_autocommit = connection.autocommit
+        connection.autocommit = True
+        try:
+            connection.execute("PRAGMA foreign_keys = ON").close()
+        finally:
+            connection.autocommit = original_autocommit
+
+    return engine

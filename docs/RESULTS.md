@@ -74,3 +74,25 @@
 - Evidence — [Recruitment workflow](./RECRUITMENT_WORKFLOW.md), A3 and § 2.1 in the [plan](./DEVELOPMENT_PLAN.md), `.local/logs/a3-workflow-check.log`, `git diff --check`.
 - Follow-up — A4 implements the first schema and tests its migration on fresh SQLite storage. Runtime enforcement remains for the steps that implement persistence, API operations and feature snapshots.
 - Related entries — [005](./DECISIONS.md#005--recruitment-stage-transitions-and-concurrency), [006](./DECISIONS.md#006--availability-cutoffs-and-versioned-facts)
+
+### R008 — Initial schema review and test run
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A4 Add the recruitment schema and initial migration, § 2.2, review generated DDL and run focused checks
+- Kind — Intermediate
+- Action — Generated the initial Alembic draft, reviewed ownership constraints and added the stage-event vacancy and requirement version references. Added append-only triggers and exercised the migration tests.
+- Outcome — The focused tests passed. SQLAlchemy warned that the result tuple adapter was deprecated. The test was changed to use rows directly and the duplicate expense case was extended to cover two applications for one vacancy.
+- Evidence — [SQLite metadata](../services/api/db/schema.py), [migration](../services/api/db/migrations/versions/0001_initial_recruitment_schema.py), [schema tests](../tests/test_recruitment_schema.py), preserved initial candidate under `.local/profiles/a4-regeneration/`.
+- Follow-up — Repeat acceptance against a fresh profile and run the suite with warnings treated as errors.
+- Related entries — [007](./DECISIONS.md#007--versioned-sqlite-schema-and-referential-integrity)
+
+### R009 — Initial SQLite migration accepted
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A4 Add the recruitment schema and initial migration, §§ 2.2, 6.5 and 8.1, verify the fresh SQLite database
+- Kind — Final
+- Action — Applied revision 0001 to a new repository-local SQLite file and ran Alembic's comparison and the project check suite. Exercised the schema, including a downgrade and re-upgrade in a disposable profile.
+- Outcome — A4 passed. Alembic reported 0001 at head and no new upgrade operations. Five tests passed with warnings treated as errors, including two distinct vacancies for one candidate, duplicate pair rejection, foreign key checks on two connections, immutable history, candidate deletion and cost deduplication with multiple applications. The full project check also passed.
+- Evidence — [Storage ownership and verification](./RECRUITMENT_STORAGE.md), `.local/profiles/a4-acceptance/recruitment.sqlite3`, `.local/logs/a4-migration.log`, `.local/logs/a4-check.log`.
+- Follow-up — A5 describes the OpenAPI contract, generates client types and verifies compatibility with schema revision 0001. Application services still need explicit stage transition and retention operations at their implementation stages.
+- Related entries — [R008](#r008--initial-schema-review-and-test-run), [007](./DECISIONS.md#007--versioned-sqlite-schema-and-referential-integrity), [008](./DECISIONS.md#008--vacancy-cost-grain-and-time-representation)
