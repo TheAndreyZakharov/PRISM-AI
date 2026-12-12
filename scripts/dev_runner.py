@@ -1,7 +1,6 @@
 """Run the development services for the lifetime of the Tauri command."""
 
 import os
-import re
 import secrets
 import signal
 import socket
@@ -14,6 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, build_opener
 
 from services.api.db.profile import prepare_database, profile_lock
+from services.api.storage.activation import PROFILE_NAME, selected_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 VITE_PORT = 1420
@@ -59,9 +59,8 @@ def wait_for_http(
     raise RuntimeError(f"Timed out waiting for {url}.")
 
 
-def start_desktop() -> int:
-    profile = os.environ.get("PRISM_DEV_PROFILE", "dev")
-    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", profile):
+def start_desktop(profile: str) -> int:
+    if not PROFILE_NAME.fullmatch(profile):
         raise RuntimeError("PRISM_DEV_PROFILE must be a simple profile name.")
     profile_root = ROOT / ".local/profiles"
     profile_path = profile_root / profile
@@ -136,6 +135,18 @@ def start_desktop() -> int:
         return desktop.returncode
 
 
+def run_desktop() -> int:
+    home = ROOT / ".local/profiles"
+    selection = selected_profile(home)
+    profile = os.environ.get("PRISM_DEV_PROFILE") or selection or "dev"
+    while True:
+        result = start_desktop(profile)
+        next_profile = selected_profile(home)
+        if not next_profile or next_profile == selection or next_profile == profile:
+            return result
+        selection, profile = next_profile, next_profile
+
+
 def interrupt(_signum: int, _frame: object) -> None:
     raise KeyboardInterrupt
 
@@ -143,7 +154,7 @@ def interrupt(_signum: int, _frame: object) -> None:
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, interrupt)
     try:
-        raise SystemExit(start_desktop())
+        raise SystemExit(run_desktop())
     except KeyboardInterrupt:
         raise SystemExit(130) from None
     except (OSError, RuntimeError) as error:

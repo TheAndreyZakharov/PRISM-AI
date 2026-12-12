@@ -7,6 +7,7 @@ import BackgroundJobs from "./BackgroundJobs";
 import Candidates from "./Candidates";
 import Imports from "./Imports";
 import Overview from "./Overview";
+import Settings from "./Settings";
 import Tasks from "./Tasks";
 import Vacancies from "./Vacancies";
 import "./App.css";
@@ -22,6 +23,7 @@ const sections = {
   tasks: { label: "Задачи", Component: Tasks },
   analytics: { label: "Графики", Component: Analytics },
   imports: { label: "Импорт", Component: Imports },
+  settings: { label: "Настройки", Component: Settings },
   jobs: { label: "Фоновые задания", Component: BackgroundJobs },
 };
 
@@ -121,6 +123,8 @@ export default function App() {
           />
         ) : section === "tasks" ? (
           <Tasks />
+        ) : section === "settings" ? (
+          <Settings />
         ) : (
           <BackgroundJobs />
         )}

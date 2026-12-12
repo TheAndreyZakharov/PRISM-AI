@@ -665,3 +665,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The snapshot and its references describe one point in time. Authentication covers the header and the content and allows interrupted writes to remain unpublished. A new directory keeps the active profile available during validation. [Python SQLite backup](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup) · [Authenticated encryption](https://cryptography.io/en/latest/hazmat/primitives/symmetric-encryption/#cryptography.hazmat.primitives.ciphers.modes.GCM)
 - Consequences — Backups can include the current SQLite data, originals and unfinished import drafts. The format records its schema revision and every file's byte size and SHA-256. A password alone does not mark a restore ready to use.
 - Verification plan — Restore a synthetic profile with a linked original, compare original bytes and database IDs, reject incorrect passwords and altered content, and verify cancellation keeps previous copies available.
+
+### 065 — Separate backup validation, profile activation and personal-data erasure
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E6 Add data export backup and recovery, § 11, connect desktop storage controls and local export
+- Decision — Issue single-use password handles in session memory. Use native file dialogs and atomic transfers for portable copies. Switch to a verified profile through a persisted selection after explicit confirmation and restart. Cascade personal-data deletion from an archived candidate, remove linked artifacts and invalidate local export packages containing the deleted record.
+- Rationale — Persistent job inputs can be inspected or restored without a reusable password. Keeping activation separate preserves a usable profile during validation. Explicit selection and field mapping make the export suitable for review before external use.
+- Consequences — Storage controls expose disk usage, encrypted copies, verified restoration and cache cleanup. Exports use stable external identifiers and a manifest. The deletion audit records its type and outcome without candidate details. Copies previously saved by the owner retain their original content.
+- Verification plan — Exercise export and linked original bytes, password handles, encrypted download and reupload, explicit selection of a restored profile, old profile availability and erasure of only the selected candidate and its artifacts.

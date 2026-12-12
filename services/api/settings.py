@@ -1,0 +1,129 @@
+"""Local operator and profile settings with a separate native secret boundary."""
+
+from typing import Annotated
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from fastapi import APIRouter, Request
+from pydantic import Field, model_validator
+from sqlalchemy import insert, select, update
+
+from services.api.db.schema import company_profile
+from services.api.local_store import LocalModel, Text, engine_for, mutation
+from services.api.operations import IdempotencyKey
+
+router = APIRouter(prefix="/v1/settings")
+DEFAULTS = {
+    "display_name": "Организация",
+    "timezone": "Europe/Moscow",
+    "base_currency": "RUB",
+}
+CONFIG_KEYS = {
+    "market_contact",
+    "cloudflare_enabled",
+    "cloudflare_account_id",
+    "cloudflare_gateway_id",
+    "horilla_base_url",
+}
+
+
+class SettingsUpdate(LocalModel):
+    display_name: Text | None = None
+    timezone: Annotated[str, Field(min_length=1, max_length=100)] | None = None
+    base_currency: Annotated[str, Field(pattern=r"^RUB$")] | None = None
+    market_contact: (
+        Annotated[str, Field(max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")]
+        | None
+    ) = None
+    cloudflare_enabled: bool | None = None
+    cloudflare_account_id: (
+        Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")] | None
+    ) = None
+    cloudflare_gateway_id: (
+        Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")] | None
+    ) = None
+    horilla_base_url: Annotated[str, Field(max_length=400)] | None = None
+
+    @model_validator(mode="after")
+    def validate_settings(self):
+        if not self.model_fields_set:
+            raise ValueError("Choose at least one setting.")
+        if self.timezone:
+            try:
+                ZoneInfo(self.timezone)
+            except (ZoneInfoNotFoundError, ValueError) as error:
+                raise ValueError("Invalid IANA timezone.") from error
+        if self.horilla_base_url:
+            url = urlsplit(self.horilla_base_url)
+            local = url.hostname in {"127.0.0.1", "localhost", "::1"}
+            if (
+                not url.hostname
+                or url.username
+                or url.password
+                or url.query
+                or url.fragment
+                or (url.scheme != "https" and (url.scheme != "http" or not local))
+            ):
+                raise ValueError("Horilla requires an HTTPS URL or local HTTP.")
+        return self
+
+
+def _profile(db):
+    return (
+        db.execute(select(company_profile).order_by(company_profile.c.id).limit(1))
+        .mappings()
+        .one_or_none()
+    )
+
+
+def _view(row):
+    profile = {key: row[key] for key in DEFAULTS} if row else DEFAULTS
+    preferences = row["settings"] if row else {}
+    return (
+        profile
+        | {
+            key: preferences.get(key)
+            for key in CONFIG_KEYS
+            if key != "cloudflare_enabled"
+        }
+        | {
+            "cloudflare_enabled": bool(preferences.get("cloudflare_enabled")),
+            "cloudflare_secret_configured": False,
+            "horilla_secret_configured": False,
+        }
+    )
+
+
+@router.get("")
+def read_settings(request: Request):
+    with engine_for(request).connect() as db:
+        return _view(_profile(db))
+
+
+@router.patch("")
+def save_settings(
+    request: Request, body: SettingsUpdate, idempotency_key: IdempotencyKey
+):
+    def save(db):
+        old = _profile(db)
+        fields = body.model_dump(exclude_unset=True)
+        columns = {
+            key: value
+            for key, value in fields.items()
+            if key in DEFAULTS and value is not None
+        }
+        settings = (old["settings"] if old else {}) | {
+            key: value for key, value in fields.items() if key in CONFIG_KEYS
+        }
+        statement = (
+            update(company_profile)
+            .where(company_profile.c.id == old["id"])
+            .values(settings=settings, **columns)
+            if old
+            else insert(company_profile).values(
+                **(DEFAULTS | columns), settings=settings
+            )
+        )
+        return _view(db.execute(statement.returning(company_profile)).mappings().one())
+
+    return mutation(request, idempotency_key, body, save)

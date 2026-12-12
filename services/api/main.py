@@ -29,6 +29,13 @@ from services.api.operations import ApiError
 from services.api.outcomes import router as outcomes_router
 from services.api.overview import router as overview_router
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
+from services.api.settings import router as settings_router
+from services.api.storage.exports import build_export
+from services.api.storage.exports import router as exports_router
+from services.api.storage.maintenance import ProfileMaintenance
+from services.api.storage.retention import delete_candidate_job, resume_cleanup
+from services.api.storage.retention import router as retention_router
+from services.api.storage.routes import router as storage_router
 from services.api.tasks import router as tasks_router
 from services.api.vacancies import router as vacancies_router
 
@@ -49,6 +56,7 @@ def create_app(
         else None
     )
     documents = DocumentStorage(database.parent) if database and engine else None
+    maintenance = ProfileMaintenance(database.parent) if database and engine else None
     handlers = (
         {
             "import_preview": partial(build_review, storage=documents),
@@ -57,6 +65,16 @@ def create_app(
         if documents
         else {}
     )
+    if maintenance:
+        handlers |= {
+            "backup": maintenance.backup,
+            "restore_validate": maintenance.restore,
+            "restore_activate": maintenance.activate,
+            "export": partial(build_export, profile=maintenance.profile),
+            "candidate_deletion": partial(
+                delete_candidate_job, profile=maintenance.profile
+            ),
+        }
     queue = JobQueue(engine, handlers | (job_handlers or {})) if engine else None
 
     @asynccontextmanager
@@ -65,6 +83,8 @@ def create_app(
             yield
             return
         queue.recover()
+        if maintenance:
+            resume_cleanup(queue.engine, maintenance.profile)
         stopped = Event()
         worker = Thread(
             target=queue.serve, args=(stopped,), daemon=True, name="prism-local-jobs"
@@ -89,6 +109,7 @@ def create_app(
     )
     app.state.jobs = queue
     app.state.documents = documents
+    app.state.maintenance = maintenance
     app.add_middleware(LocalAccess, session_token=session_token)
     app.include_router(jobs_router)
     app.include_router(vacancies_router)
@@ -102,6 +123,10 @@ def create_app(
     app.include_router(costs_router)
     app.include_router(outcomes_router)
     app.include_router(analytics_router)
+    app.include_router(storage_router)
+    app.include_router(exports_router)
+    app.include_router(settings_router)
+    app.include_router(retention_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

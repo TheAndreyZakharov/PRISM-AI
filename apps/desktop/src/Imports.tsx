@@ -82,7 +82,7 @@ const matchReasons = {
 };
 const pageSize = 25;
 
-function useJob(id: string | undefined) {
+export function useJob(id: string | undefined) {
   const [current, setCurrent] = useState<{
     id: string;
     job?: Job;

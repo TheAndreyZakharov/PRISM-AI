@@ -12,6 +12,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 JSON_LIMIT = 1_048_576
 UPLOAD_REQUEST_LIMIT = 101_000_000
+RESTORE_REQUEST_LIMIT = 8_000_000_100
 PUBLIC_PATHS = {"/health", "/ready"}
 
 
@@ -64,16 +65,15 @@ class LocalAccess:
             await response(scope, receive, send)
             return
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
-            limit = (
-                UPLOAD_REQUEST_LIMIT
-                if request.url.path == "/v1/imports"
-                else JSON_LIMIT
-            )
+            limit = {
+                "/v1/imports": UPLOAD_REQUEST_LIMIT,
+                "/v1/storage/restore-files": RESTORE_REQUEST_LIMIT,
+            }.get(request.url.path, JSON_LIMIT)
             length = headers.get("content-length")
             if length is not None and (
                 not length.isascii()
                 or not length.isdecimal()
-                or len(length) > 9
+                or len(length) > len(str(limit))
                 or int(length) > limit
             ):
                 await self._too_large(scope, receive, send)

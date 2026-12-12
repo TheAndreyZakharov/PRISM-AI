@@ -265,6 +265,15 @@ paths:
       operationId: requestCandidateDeletion
       description: Requires confirmation in the desktop client. Deletion reconciles linked files, caches and indexes.
       parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirmation_name]
+              properties:
+                confirmation_name: { $ref: '#/components/schemas/Text' }
       responses:
         '202': { $ref: '#/components/responses/Job' }
         '409': { $ref: '#/components/responses/Error' }
@@ -926,6 +935,97 @@ paths:
       responses:
         '202': { $ref: '#/components/responses/Job' }
         '409': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/storage/status:
+    get:
+      operationId: getStorageStatus
+      responses:
+        '200':
+          description: Private profile path and disk usage
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [profile_path, profile_bytes, free_bytes, components]
+                properties:
+                  profile_path: { type: string }
+                  profile_bytes: { type: integer, minimum: 0 }
+                  free_bytes: { type: integer, minimum: 0 }
+                  components: { type: object, additionalProperties: { type: integer, minimum: 0 } }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/storage/password-handles:
+    post:
+      operationId: createSessionPasswordHandle
+      description: The credential stays in memory for a single storage operation.
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string, format: password, minLength: 12, maxLength: 512 }
+      responses:
+        '201':
+          description: Ephemeral password handle
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [handle]
+                properties:
+                  handle: { $ref: '#/components/schemas/Id' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/storage/restore-files:
+    post:
+      operationId: uploadPortableBackup
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: { type: string, format: binary }
+      responses:
+        '201':
+          description: Private source file handle for restore validation
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [source_handle, byte_size]
+                properties:
+                  source_handle: { $ref: '#/components/schemas/Id' }
+                  byte_size: { type: integer, minimum: 1 }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/storage/backups/{job_id}/download:
+    get:
+      operationId: downloadPortableBackup
+      parameters: [{ $ref: '#/components/parameters/JobId' }]
+      responses:
+        '200':
+          description: Authenticated encrypted portable copy
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/storage/cleanup:
+    post:
+      operationId: cleanStorageCache
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [older_than_days]
+              properties:
+                older_than_days: { type: integer, minimum: 1, maximum: 3650 }
+      responses:
+        '200':
+          description: Removed stale local exports and market snapshots
         default: { $ref: '#/components/responses/Error' }
   /v1/jobs:
     get:
@@ -1934,6 +2034,13 @@ components:
                 preview_id: { $ref: '#/components/schemas/Id' }
                 revision: { $ref: '#/components/schemas/Revision' }
                 items: { type: array, items: { $ref: '#/components/schemas/ImportOutcome' } }
+                file_count: { type: integer, minimum: 0 }
+                byte_size: { type: integer, minimum: 0 }
+                profile_id: { $ref: '#/components/schemas/Id' }
+                restore_ready: { type: boolean }
+                restart_required: { type: boolean }
+                removed: { type: boolean }
+                file_cleanup_complete: { type: boolean }
                 issues:
                   type: array
                   items:

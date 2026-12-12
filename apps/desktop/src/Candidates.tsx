@@ -1,9 +1,11 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import Applications, { stageLabels } from "./Applications";
 import CandidateNotes from "./CandidateNotes";
 import CandidateDocuments from "./CandidateDocuments";
 import EntityPicker from "./EntityPicker";
+import { useJob } from "./Imports";
+import { RecordExport } from "./Settings";
 import Tasks from "./Tasks";
 import {
   dateTime,
@@ -269,16 +271,25 @@ function CandidateDetails({
   id,
   edit,
   changed,
+  removed,
 }: {
   id: string;
   edit: (candidate: Candidate) => void;
   changed: () => void;
+  removed: () => void;
 }) {
   const [part, setPart] = useState<
     "applications" | "contacts" | "tasks" | "documents" | "notes"
   >("applications");
   const detail = useResource<Candidate>(`/v1/candidates/${id}`);
   const { busy, error, write } = useLocalWrite();
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [deletion, setDeletion] = useState<string>();
+  const deletionStatus = useJob(deletion);
+  useEffect(() => {
+    if (deletionStatus.job?.result?.removed) removed();
+  }, [deletionStatus.job?.result?.removed, removed]);
   const record = detail.data;
   if (!record)
     return (
@@ -347,7 +358,72 @@ function CandidateDetails({
           <button className="quiet-button" disabled={busy} onClick={archive}>
             {record.archived_at ? "Восстановить" : "В архив"}
           </button>
+          <button
+            className="quiet-button"
+            onClick={() => setExportOpen(!exportOpen)}
+          >
+            Выгрузка карточки
+          </button>
+          {record.archived_at && (
+            <button
+              className="quiet-button"
+              onClick={() => setDeleteOpen(!deleteOpen)}
+            >
+              Удалить окончательно
+            </button>
+          )}
         </div>
+        {deleteOpen && record.archived_at && (
+          <form
+            className="editor inset-editor"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (deletion && deletionStatus.job?.state !== "failed") return;
+              const form = new FormData(event.currentTarget);
+              void write<S["Job"]>(
+                "DELETE",
+                `/v1/candidates/${record.id}`,
+                {
+                  confirmation_name: formValue(form, "confirmation"),
+                },
+                (job) => setDeletion(job.id),
+              );
+            }}
+          >
+            <p>
+              Будут удалены карточка, связанные заявки, документы, контакты и
+              результаты. Ранее сохранённые копии и выгрузки содержат данные на
+              дату создания.
+            </p>
+            <label>
+              Введите имя кандидата
+              <input name="confirmation" required autoComplete="off" />
+            </label>
+            <div className="editor-actions">
+              <button
+                className="primary-button"
+                disabled={
+                  busy || (!!deletion && deletionStatus.job?.state !== "failed")
+                }
+              >
+                Подтвердить удаление
+              </button>
+              <button
+                type="button"
+                className="quiet-button"
+                onClick={() => setDeleteOpen(false)}
+              >
+                Отмена
+              </button>
+            </div>
+            {deletionStatus.job?.error && (
+              <p className="problem" role="alert">
+                {deletionStatus.job.error.message}
+              </p>
+            )}
+          </form>
+        )}
+        {exportOpen && <RecordExport candidateId={record.id} />}
         <nav className="record-tabs" aria-label="Разделы карточки кандидата">
           {(
             [
@@ -573,6 +649,10 @@ export default function Candidates({ initialId }: { initialId?: string }) {
               id={selected}
               edit={setEditor}
               changed={list.refresh}
+              removed={() => {
+                setSelected(undefined);
+                list.refresh();
+              }}
             />
           )
         )}

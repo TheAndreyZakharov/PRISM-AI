@@ -42,6 +42,22 @@ JOB_ERRORS = {
     "job_failed": "Не удалось завершить задание.",
     "stale_preview": "Предпросмотр изменился. Откройте его снова.",
     "preview_unavailable": "Предпросмотр ещё не готов.",
+    "backup_password_expired": "Введите пароль заново на странице хранилища.",
+    "backup_authentication": "Пароль неверен или данные копии повреждены.",
+    "backup_truncated": "Файл резервной копии обрывается.",
+    "backup_format": "Формат резервной копии не поддерживается.",
+    "backup_manifest": "Оглавление резервной копии повреждено.",
+    "backup_database_integrity": "База копии не прошла проверку целостности.",
+    "backup_integrity": "Контрольная сумма вложения в копии отличается.",
+    "backup_file_reference": "Вложение в копии не соответствует базе.",
+    "invalid_backup_path": "В резервной копии найден недопустимый путь.",
+    "invalid_backup_password": "Введите пароль длиной от 12 символов.",
+    "backup_size": "Копия превышает допустимый объём.",
+    "restore_validation": "Копия повреждена или база не прошла пробную миграцию.",
+    "restore_source_missing": "Выберите файл резервной копии заново.",
+    "restore_not_ready": "Сначала проверьте резервную копию.",
+    "profile_file_changed": "Вложение профиля отличается от записи в базе.",
+    "unsupported_database": "Версия базы или копии не поддерживается.",
 }
 
 
@@ -84,6 +100,15 @@ class JobExecution:
                     .values(progress_count=count, total_count=total)
                 ).rowcount
                 == 1
+            )
+
+    def is_active(self) -> bool:
+        with self.engine.connect() as db:
+            return (
+                db.execute(
+                    select(import_job.c.id).where(self.active)
+                ).scalar_one_or_none()
+                is not None
             )
 
     def finish(

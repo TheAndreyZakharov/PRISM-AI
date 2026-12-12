@@ -9,6 +9,10 @@ fn main() {
         "select_import_files",
         "save_document_copy",
         "save_analytics_report",
+        "select_restore_file",
+        "save_profile_backup",
+        "restart_with_profile",
+        "save_selection_export",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("Could not build PRISM-AI");

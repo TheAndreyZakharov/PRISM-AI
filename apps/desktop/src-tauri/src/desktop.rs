@@ -1,5 +1,6 @@
 use std::time::Duration;
 use tauri_plugin_dialog::DialogExt;
+use tokio::io::AsyncWriteExt;
 
 fn local_client() -> Result<reqwest::Client, &'static str> {
     reqwest::Client::builder()
@@ -225,6 +226,165 @@ async fn save_analytics_report(
 }
 
 #[tauri::command]
+async fn select_restore_file(
+    app: tauri::AppHandle,
+    idempotency_key: String,
+) -> Result<Option<serde_json::Value>, &'static str> {
+    let file = app
+        .dialog()
+        .file()
+        .set_title("Выберите зашифрованную резервную копию")
+        .add_filter("Копия PRISM-AI", &["prism-backup"])
+        .blocking_pick_file();
+    let Some(file) = file else {
+        return Ok(None);
+    };
+    let path = file.into_path().map_err(|_| "restore_file_unavailable")?;
+    let file = tokio::fs::File::open(path)
+        .await
+        .map_err(|_| "restore_file_unavailable")?;
+    let metadata = file
+        .metadata()
+        .await
+        .map_err(|_| "restore_file_unavailable")?;
+    if !metadata.is_file() || !(1..=8_000_000_100).contains(&metadata.len()) {
+        return Err("restore_file_unavailable");
+    }
+    let port = api_port()?;
+    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let response = local_client()?
+        .post(format!("http://127.0.0.1:{port}/v1/storage/restore-files"))
+        .timeout(Duration::from_secs(900))
+        .bearer_auth(token)
+        .header("Content-Type", "application/octet-stream")
+        .header("Content-Length", metadata.len())
+        .header("Idempotency-Key", idempotency_key)
+        .body(file)
+        .send()
+        .await
+        .map_err(|_| "api_unreachable")?;
+    let status = response.status().as_u16();
+    let body: serde_json::Value = response.json().await.map_err(|_| "api_invalid_response")?;
+    Ok(Some(serde_json::json!({"status": status, "body": body})))
+}
+
+#[tauri::command]
+async fn save_profile_backup(app: tauri::AppHandle, job_id: String) -> Result<bool, &'static str> {
+    if job_id.contains('/') {
+        return Err("api_invalid_path");
+    }
+    download_storage_package(
+        app,
+        format!("/v1/storage/backups/{job_id}/download"),
+        "Сохранить зашифрованную резервную копию",
+        format!("PRISM-AI-{job_id}.prism-backup"),
+    )
+    .await
+}
+
+#[tauri::command]
+async fn save_selection_export(
+    app: tauri::AppHandle,
+    job_id: String,
+) -> Result<bool, &'static str> {
+    if job_id.contains('/') {
+        return Err("api_invalid_path");
+    }
+    download_storage_package(
+        app,
+        format!("/v1/exports/{job_id}/download"),
+        "Сохранить выгрузку записей",
+        format!("PRISM-AI-{job_id}.zip"),
+    )
+    .await
+}
+
+async fn download_storage_package(
+    app: tauri::AppHandle,
+    path: String,
+    title: &str,
+    filename: String,
+) -> Result<bool, &'static str> {
+    if !api_path_allowed(&path) {
+        return Err("api_invalid_path");
+    }
+    let port = api_port()?;
+    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let mut response = local_client()?
+        .get(format!("http://127.0.0.1:{port}{path}"))
+        .timeout(Duration::from_secs(900))
+        .bearer_auth(token)
+        .send()
+        .await
+        .map_err(|_| "api_unreachable")?;
+    let size = response
+        .content_length()
+        .filter(|size| (1..=8_000_000_100).contains(size))
+        .ok_or("backup_unavailable")?;
+    if !response.status().is_success() {
+        return Err("backup_unavailable");
+    }
+    let destination = app
+        .dialog()
+        .file()
+        .set_title(title)
+        .set_file_name(filename)
+        .blocking_save_file();
+    let Some(destination) = destination else {
+        return Ok(false);
+    };
+    let destination = destination.into_path().map_err(|_| "backup_unavailable")?;
+    let parent = destination.parent().ok_or("backup_unavailable")?;
+    let staging = tempfile::NamedTempFile::new_in(parent).map_err(|_| "backup_unavailable")?;
+    let mut output = tokio::fs::File::from_std(staging.reopen().map_err(|_| "backup_unavailable")?);
+    let mut copied = 0u64;
+    while let Some(chunk) = response.chunk().await.map_err(|_| "backup_unavailable")? {
+        copied += chunk.len() as u64;
+        if copied > size {
+            return Err("backup_unavailable");
+        }
+        output
+            .write_all(&chunk)
+            .await
+            .map_err(|_| "backup_unavailable")?;
+    }
+    if copied != size {
+        return Err("backup_unavailable");
+    }
+    output.sync_all().await.map_err(|_| "backup_unavailable")?;
+    drop(output);
+    staging
+        .persist(destination)
+        .map_err(|_| "backup_unavailable")?;
+    Ok(true)
+}
+
+#[tauri::command]
+async fn restart_with_profile(app: tauri::AppHandle, job_id: String) -> Result<(), &'static str> {
+    let path = format!("/v1/jobs/{job_id}");
+    if !api_path_allowed(&path) || job_id.contains('/') {
+        return Err("api_invalid_path");
+    }
+    let port = api_port()?;
+    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let response = local_client()?
+        .get(format!("http://127.0.0.1:{port}{path}"))
+        .bearer_auth(token)
+        .send()
+        .await
+        .map_err(|_| "api_unreachable")?;
+    let job: serde_json::Value = response.json().await.map_err(|_| "api_invalid_response")?;
+    if job["kind"] != "restore_activate"
+        || job["state"] != "completed"
+        || job["result"]["restart_required"] != true
+    {
+        return Err("restore_not_ready");
+    }
+    app.exit(0);
+    Ok(())
+}
+
+#[tauri::command]
 async fn local_api_request(
     method: String,
     path: String,
@@ -277,7 +437,11 @@ pub fn run() {
             local_api_request,
             select_import_files,
             save_document_copy,
-            save_analytics_report
+            save_analytics_report,
+            select_restore_file,
+            save_profile_backup,
+            restart_with_profile,
+            save_selection_export
         ])
         .run(tauri::generate_context!())
         .expect("Could not run PRISM-AI");

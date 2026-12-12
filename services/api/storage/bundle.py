@@ -19,6 +19,7 @@ from alembic.script import ScriptDirectory
 from services.api.db.profile import prepare_database
 from services.api.db.schema import metadata
 from services.api.importing.parsers import MAX_FILE_BYTES, MAX_FILES
+from services.api.operations import now_micros
 from services.api.storage.encryption import (
     CHUNK_BYTES,
     MAX_BUNDLE_BYTES,
@@ -397,6 +398,18 @@ def restore_bundle(
             _inspect_database(unpacked / DATABASE, manifest, current=False)
             prepare_database(unpacked, config)
             _inspect_database(unpacked / DATABASE, manifest, current=True)
+            with closing(sqlite3.connect(unpacked / DATABASE)) as db, db:
+                db.execute(
+                    "UPDATE import_job SET state='failed', result_code='process_interrupted', "
+                    "finished_at=? WHERE state IN ('queued', 'running')",
+                    (now_micros(),),
+                )
+                db.execute(
+                    "UPDATE import_job SET result_data=json_remove(result_data, '$.artifact_id', "
+                    "'$.download_available', '$.restore_ready', '$.restart_required') "
+                    "WHERE kind IN ('backup', 'restore_validate', 'restore_activate', 'export') "
+                    "AND result_data IS NOT NULL"
+                )
         except (BadZipFile, RuntimeError, sqlite3.DatabaseError) as error:
             raise BackupProblem(
                 "restore_validation",

@@ -787,3 +787,13 @@
 - Evidence — [Portable profile backup test](../tests/test_profile_backup.py).
 - Follow-up — Connect password and file selection, background work, restore activation, data export, retention and deletion through the settings workspace.
 - Related entries — [064](./DECISIONS.md#064--authenticate-portable-backups-before-opening-an-isolated-restored-profile)
+
+### R070 — Desktop storage actions and offline profile workflow verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E6 Add data export backup and recovery, § 11, publish the storage controls and verify the local flow
+- Kind — Final for E6
+- Outcome — Exported a selected candidate and exact original with a mapping and checksum manifest, downloaded and reuploaded an encrypted copy, validated a new profile, and selected it explicitly while the original profile remained available. The deletion flow required archive and name confirmation, removed the selected original and invalidated its export. The unrelated candidate and previously created backup were still available.
+- Verification — The workflow ran against the local API without external services. All 112 Python tests, frontend type checks and build, generated contract and Rust Clippy passed. Native file chooser and profile restart click-through remain in desktop acceptance.
+- Evidence — [Storage workflow test](../tests/test_storage_workflows.py) · [Portable backup tests](../tests/test_profile_backup.py), `.local/logs/e6-storage-check.log`.
+- Related entries — [065](./DECISIONS.md#065--separate-backup-validation-profile-activation-and-personal-data-erasure)
