@@ -54,3 +54,7 @@
 ## C5 — сравнение пяти генераторов
 
 - [Протокол и результаты](synthetic/v1/generator_comparison/results.md) · [Графики в HTML](synthetic/v1/generator_comparison/comparison.html) · [Выполненный ноутбук](../notebooks/synthetic/generator-comparison-v1.ipynb)
+
+## C6 — полный выпуск синтетических данных
+
+- [Проверка 200 000 заявок](synthetic/v1/release/validation.md) · [Агрегаты и графики](synthetic/v1/release/realism.html) · [Манифест](../data/synthetic/v1/manifest.json)

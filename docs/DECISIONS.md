@@ -403,3 +403,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — The frozen release input hashes remain those in the development freeze. C6 will verify the 200,000-application output, source-compatible distributions and role and stage coverage. The final plotted comparison, aggregate results and notebook remain reproducible in the project.
 - Verification plan — Check holdout artifact digests, preserve both evaluation folds, validate the executed notebook and compare the release input hashes before generation.
 - Evidence — [Holdout comparison and generator selection](../reports/synthetic/v1/generator_comparison/results.md).
+
+### 037 — Validate the full release and keep the synthetic test for model assessment
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C6 Release the synthetic dataset, §§ 5.2–5.4, verify relational data, source fidelity and release replay
+- Decision — Publish the 200,000-application release and its manifest under `data/synthetic/v1/`. Track the Snappy Parquet through LFS. Rebuild the full release independently from the same revision. Use the training partition for the matching-feature diagnostics, correlations and source-shape comparisons. Use all partitions for schema, membership, chronology and coverage checks.
+- Rationale — A full replay tests the actual release path and partition scale. Comparing compatible experience bands preserves the role mix specified by the project. The source HRMD and synthetic delay use different operational start points, so the report gives each distribution and measures. No input profile supplied evidence to justify winsorizing in-scope experience months. Binary source probes are retained as diagnostics because their labels have different meanings from the operational funnel endpoints.
+- Alternatives — Comparing unstratified experience would blend distribution fidelity with intentional role and seniority proportions. Evaluating predictive models during C6 would open the final test before the phase D model selection is fixed. Checking row counts alone would miss membership or key changes.
+- Consequences — The release manifest fixes the data profile, versions and file hashes for D1. The standalone report records the synthetic development limitations and the separate fairness audit population.
+- Verification plan — Verify bitwise replay, actual stored split membership, capped offer occupancy, evidence cutoff, all retention states and release data access in the repository.
+- Evidence — [Release manifest](../data/synthetic/v1/manifest.json) and [validation report](../reports/synthetic/v1/release/validation.md).

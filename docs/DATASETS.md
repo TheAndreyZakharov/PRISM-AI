@@ -106,3 +106,17 @@ source scripts/project_env.sh
 ./.venv/bin/python -m ml.data_generation.synthetic_population --check
 ./.venv/bin/python -m ml.data_generation.synthetic_population --profile acceptance
 ```
+
+## Выпуск synthetic-v1
+
+Полный связанный выпуск хранится в `data/synthetic/v1/`. Основная когорта содержит 200 000 заявок, 75 000 кандидатов и 30 000 вакансий. Для выбора и калибровки моделей используются две отдельные validation-группы по 15 000 заявок. 1 200 контрфактических пар хранятся в отдельном Parquet. [Манифест с файлами и контрольными суммами](../data/synthetic/v1/manifest.json) · [Проверка выпуска](../reports/synthetic/v1/release/validation.md) · [Сравнение генераторов](../reports/synthetic/v1/generator_comparison/results.md)
+
+Для обучения и анализа открыть выпуск из локального репозитория. После получения файлов через Git LFS проверить контрольные суммы и состав выборок.
+
+```bash
+source scripts/project_env.sh
+git lfs pull --include='data/synthetic/v1/**'
+./.venv/bin/python -m ml build-dataset --profile release --check
+```
+
+Профилировать train и использовать закреплённые группы для выбора и калибровки. Итоговую test-группу открывать для оценки моделей после фиксации параметров по разделу 7 [плана разработки](./DEVELOPMENT_PLAN.md#7-экспериментальный-ml-конвейер).

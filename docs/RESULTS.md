@@ -421,3 +421,15 @@
 - Repository verification — All 75 tests, static checks, build and secret scan passed. The charts, document links and executed notebook were verified. The holdout evaluator accepted the published freeze and rejected an uncommitted copy. Full log is in `.local/logs/c5-verified-check.log`.
 - Follow-up — Generate and independently validate the release of 200,000 applications in C6.
 - Related entries — [036](./DECISIONS.md#036--use-the-operational-dag-for-the-200000-application-release)
+
+### R039 — Full synthetic release generated and independently verified
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C6 Release the synthetic dataset, §§ 5.2–5.4, generate, replay and profile the final data
+- Kind — Final
+- Action — Verified the C5 freeze hashes, generated the canonical release, read the Parquet back through the checker and reproduced it in a separate project directory. Computed training-only fidelity and early score diagnostics, rendered the report and executed the release notebook.
+- Outcome — All 46 files including the manifest matched the independent full replay by bytes and SHA-256. There are 75,000 candidates, 30,000 vacancies, 200,000 applications in four disjoint partitions of 140,000, 15,000, 15,000 and 30,000, and 1,200 separate fairness pairs. Training covers 4,684 confirmed starts and 1,633 complete observed Q values. Retention has 1,513 positive, 701 negative and 2,470 unknown outcomes among these starts. Experience band KS ranges from 0.0049 to 0.0153. The largest direction-free ROC AUC among the five initial scores for the train hiring label is 0.5544.
+- Evidence — [Release manifest](../data/synthetic/v1/manifest.json), [replay evidence](../reports/synthetic/v1/release/replay.json), [report and charts](../reports/synthetic/v1/release/validation.md), `.local/logs/c6-release-generation.log`, `.local/logs/c6-release-replay.log` and `.local/logs/c6-notebook.log`.
+- Repository verification — All 75 tests, static checks, build and secret scan passed. The 45 staged LFS pointers match every release digest and file size. Links, rendered charts and completed notebook outputs were verified. Full repository log is in `.local/logs/c6-check.log`.
+- Follow-up — Load and verify this exact release in D1. Build stage-specific model inputs from confirmed evidence and keep the test fold unavailable during selection and calibration.
+- Related entries — [037](./DECISIONS.md#037--validate-the-full-release-and-keep-the-synthetic-test-for-model-assessment)
