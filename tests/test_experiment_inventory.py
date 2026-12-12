@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 np = pytest.importorskip("numpy")
@@ -6,6 +8,7 @@ pytest.importorskip("pyarrow")
 pytest.importorskip("sklearn")
 
 from ml.evaluation.prediction import binary_metrics  # noqa: E402
+from ml.modeling import full_baselines  # noqa: E402
 from ml.modeling.experiment_inventory import _verify_epochs, _verify_metrics  # noqa: E402
 
 
@@ -42,3 +45,49 @@ def test_audit_rejects_a_checkpoint_improvement_after_patience_runs_out():
     manifest.update(best_epoch=5, best_validation_loss=0.3)
     with pytest.raises(ValueError, match="continued past early stopping"):
         _verify_epochs(manifest, settings, "offer")
+
+
+def test_observed_baselines_fit_only_available_labels_for_each_head(
+    tmp_path, monkeypatch
+):
+    protocol = full_baselines.read_yaml(full_baselines.PROTOCOL_FILE)
+    protocol["checkpoints"] = ["match"]
+    protocol["application_targets"] = {
+        key: protocol["application_targets"][key] for key in ("P", "R12")
+    }
+    metadata = {"category_sizes": [], "target_columns": ["R12", "P"]}
+    outcomes = {
+        "train": [[0, np.nan], [1, 0.4], [1, 0.8], [np.nan, 1.0]],
+        "validation_select": [[0, 0.5], [1, np.nan], [np.nan, 0.7]],
+    }
+
+    def load_stage(_, fold, stage):
+        assert stage == "match"
+        labels = np.asarray(outcomes[fold])
+        rows = len(labels)
+        return {
+            "observed": labels,
+            "numeric": np.arange(rows).reshape(rows, 1),
+            "missing": np.zeros((rows, 1)),
+            "categorical": np.empty((rows, 0), dtype=int),
+        }, metadata
+
+    monkeypatch.setattr(full_baselines, "read_yaml", lambda _: protocol)
+    monkeypatch.setattr(full_baselines, "load_stage", load_stage)
+    (tmp_path / "manifest.json").write_text("{}", encoding="utf-8")
+    output = tmp_path / "observed"
+    full_baselines.run(tmp_path, output, label_origin="observed")
+    result = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    assert result["label_origin"] == "observed"
+    assert set(result["results"]) == {
+        f"match/{target}/{family}"
+        for target in ("P", "R12")
+        for family in ("dummy", "linear")
+    }
+    for row in result["results"].values():
+        assert row["train_rows"] == 3
+        assert row["validation_rows"] == row["metric"]["eligible_n"] == 2
+    assert result["results"]["match/P/dummy"]["metric"]["mae"] == pytest.approx(0.2)
+    assert result["results"]["match/R12/dummy"]["metric"]["brier"] == pytest.approx(
+        5 / 18
+    )

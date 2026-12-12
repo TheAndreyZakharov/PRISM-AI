@@ -603,3 +603,16 @@
 - Evidence — [Chronological cohort counts and source report links](../reports/models/training/v1/development_checks.md#временная-проверка), [paired head metrics](../reports/models/training/v1/assessment-interview-head-metrics.json), `.local/d3/assessment-interview-outcomes-v1/figures`, `.local/logs/d3-temporal-evidence-replay.log` and `.local/logs/d3-assessment-interview-replay.log`.
 - Follow-up — Compare matching to screening and screening to assessment once the corresponding five MTL fits are complete.
 - Related entries — [R025](#r025--source-profile-release-b4-v4-verified), [046](./DECISIONS.md#046--pair-individual-model-outcomes-across-neighboring-checkpoints)
+
+### R054 — Observed-outcome baselines fitted on labeled rows
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, fit and verify baselines for the observed-label experiment
+- Kind — Intermediate
+- Action — Fitted 50 dummy and linear baselines over five checkpoints and five observed targets. Used only rows with an available value for the target during training and scoring. Added an observed series to the development report using the same stage matrices as the masked neural runs.
+- Outcome — At the offer checkpoint, 1,633 training and 184 selection applications had all observed Q components. Ridge MAE was 0.14139 and the median baseline MAE was 0.15992. At assessment, 791 and 94 applications had observed Q and the corresponding errors were 0.13663 and 0.14076. Coverage and model metrics for each component are recorded separately.
+- Verification — Recomputed the primary metric and checked labeled support and role totals for all 50 observed baselines. Checked the 50 prediction charts and verified that refitting the potential baselines reproduced all 50 metrics and artifact files exactly. The report rejected a potential manifest passed as the observed comparator and rejected a changed metric in an observed receipt.
+- Repository verification — All 95 Python tests, frontend lint and contracts, the desktop web build and Rust checks passed.
+- Evidence — [Observed baseline metrics](../reports/models/training/v1/observed-baselines.json), `.local/d3/observed-baselines-v1`, `.local/d3/observed-baselines-diagnostics-v1`, `.local/logs/d3-observed-baseline-diagnostics-v1.log`, `.local/logs/d3-potential-baselines-replay-v1.log`, `.local/logs/d3-baselines-checked-report-replay.log` and `.local/logs/d3-observed-baselines-repository-check.log`.
+- Follow-up — Include the observed neural comparison on these cohorts in the complete development report.
+- Related entries — [049](./DECISIONS.md#049--fit-a-baseline-on-each-available-observed-outcome)

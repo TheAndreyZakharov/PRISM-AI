@@ -46,8 +46,7 @@ def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _by_role(kind: str, records, actual, predicted) -> dict:
-    family = records["role_family"]
+def _by_role(kind: str, family, actual, predicted) -> dict:
     return {
         value.decode("ascii"): measure(
             kind, actual[family == value], predicted[family == value]
@@ -244,7 +243,7 @@ def _neural(stage, runs, cohort, targets, source, output):
         )
 
 
-def _baselines(stage, manifest, cohort, targets, source, output):
+def _baselines(stage, manifest, cohort, targets, source, output, origin):
     for key, spec in manifest["results"].items():
         current, target, family = key.split("/")
         if current != stage:
@@ -252,16 +251,29 @@ def _baselines(stage, manifest, cohort, targets, source, output):
         path = (source / spec["path"]).resolve()
         if not path.is_relative_to(source) or digest(path) != spec["sha256"]:
             raise ValueError(f"Changed portable baseline at {key}.")
-        folder = Path("baselines") / f"{stage}-{target}-{family}"
+        group = "baselines" if origin == "potential" else "observed-baselines"
+        folder = Path(group) / f"{stage}-{target}-{family}"
         destination = output / folder
         destination.mkdir(parents=True)
         kind, primary = (targets[target][key] for key in ("kind", "primary"))
-        actual = cohort.actual("potential", target)
-        scores = portable_predict(_read(path)["parameters"], cohort.numeric)
-        result = {**spec, "by_role": _by_role(kind, cohort.records, actual, scores)}
-        if target == "Q":
+        labels = cohort.actual(origin, target)
+        known = np.isfinite(labels)
+        actual = labels[known]
+        if spec["validation_rows"] != len(actual):
+            raise ValueError(f"Changed {origin} baseline cohort at {key}.")
+        scores = portable_predict(_read(path)["parameters"], cohort.numeric[known])
+        metrics = measure(kind, actual, scores)
+        if metrics != spec["metric"]:
+            raise ValueError(f"Changed {origin} baseline metrics at {key}.")
+        result = {
+            **spec,
+            "by_role": _by_role(
+                kind, cohort.records["role_family"][known], actual, scores
+            ),
+        }
+        if origin == "potential" and target == "Q":
             result["vacancy_ranking"] = _ranking(
-                actual, scores, cohort.records["vacancy_id"]
+                actual, scores, cohort.records["vacancy_id"][known]
             )
             ranking_chart(
                 destination / "ranking.svg", {family: result["vacancy_ranking"]}
@@ -270,9 +282,7 @@ def _baselines(stage, manifest, cohort, targets, source, output):
         predictions_chart(
             destination / "predictions.svg", [(target, kind, actual, scores)]
         )
-        yield _row(
-            stage, target, family, "potential", None, spec["metric"], primary, folder
-        )
+        yield _row(stage, target, family, origin, None, metrics, primary, folder)
 
 
 def _vacancy(stage, manifest, cohort, outcomes, source, output):
@@ -375,7 +385,17 @@ def _register_report(index: Path, output: Path) -> None:
     index.write_text("".join(sections).rstrip() + "\n", encoding="utf-8")
 
 
-def run(data, classical, neural, baselines, vacancy, output, *, partial):
+def run(
+    data,
+    classical,
+    neural,
+    baselines,
+    vacancy,
+    output,
+    *,
+    partial,
+    observed_baselines=None,
+):
     protocol = read_yaml(PROTOCOL_FILE)
     full = inventory(data, classical, neural)
     pending = {kind: len(full[kind]["pending"]) for kind in ("classical", "neural")}
@@ -383,7 +403,15 @@ def run(data, classical, neural, baselines, vacancy, output, *, partial):
         raise ValueError(
             f"Scheduled development comparisons remain incomplete: {pending}."
         )
-    reference = _read(baselines / "manifest.json")
+    if not partial and observed_baselines is None:
+        raise ValueError("The full report requires the observed-outcome baselines.")
+    baseline_sources = {"potential": baselines}
+    if observed_baselines is not None:
+        baseline_sources["observed"] = observed_baselines
+    references = {
+        origin: _read(source / "manifest.json")
+        for origin, source in baseline_sources.items()
+    }
     cost_time = _read(vacancy / "manifest.json")
     release_path = DEFAULT_RELEASE / "manifest.json"
     data_hash = full["stage_data_sha256"]
@@ -394,11 +422,15 @@ def run(data, classical, neural, baselines, vacancy, output, *, partial):
         for stage, target, family in product(stages, targets, ("dummy", "linear"))
     }
     if (
-        reference["stage_data_sha256"] != data_hash
-        or reference["protocol_sha256"] != digest(PROTOCOL_FILE)
+        any(
+            reference["stage_data_sha256"] != data_hash
+            or reference["protocol_sha256"] != digest(PROTOCOL_FILE)
+            or reference.get("label_origin", "potential") != origin
+            or set(reference["results"]) != baseline_tasks
+            for origin, reference in references.items()
+        )
         or cost_time["stage_matrices_sha256"] != data_hash
         or cost_time["release_sha256"] != digest(release_path)
-        or set(reference["results"]) != baseline_tasks
         or set(cost_time["results"]) != set(stages)
     ):
         raise ValueError(
@@ -412,7 +444,18 @@ def run(data, classical, neural, baselines, vacancy, output, *, partial):
     rows = []
     for stage in stages:
         cohort = Cohort(data, stage)
-        rows.extend(_baselines(stage, reference, cohort, targets, baselines, output))
+        for origin, reference in references.items():
+            rows.extend(
+                _baselines(
+                    stage,
+                    reference,
+                    cohort,
+                    targets,
+                    baseline_sources[origin],
+                    output,
+                    origin,
+                )
+            )
         rows.extend(
             _classical(
                 stage,
@@ -495,6 +538,9 @@ def main() -> None:
     parser.add_argument(
         "--partial", action="store_true", help="Write an interim local report."
     )
+    parser.add_argument(
+        "--observed-baselines", type=Path, default=LOCAL / "observed-baselines-v1"
+    )
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", args.run_id):
         raise SystemExit("Run IDs require lowercase letters, digits and hyphens.")
@@ -502,13 +548,23 @@ def main() -> None:
         getattr(args, field).resolve()
         for field in ("data", "classical", "neural", "baselines", "vacancy")
     ]
-    if any(not path.is_relative_to(LOCAL) for path in inputs):
+    observed_baselines = args.observed_baselines.resolve()
+    if any(not path.is_relative_to(LOCAL) for path in (*inputs, observed_baselines)):
         raise SystemExit("Use project-local D3 training inputs.")
     parent = LOCAL / "reports" if args.partial else REPORTS / "models" / "training"
     output = parent.resolve() / args.run_id
     if not output.is_relative_to(ROOT):
         raise SystemExit("Report output must stay inside the project.")
-    run(*inputs, output, partial=args.partial)
+    run(
+        *inputs,
+        output,
+        partial=args.partial,
+        observed_baselines=(
+            None
+            if args.partial and not observed_baselines.exists()
+            else observed_baselines
+        ),
+    )
 
 
 if __name__ == "__main__":

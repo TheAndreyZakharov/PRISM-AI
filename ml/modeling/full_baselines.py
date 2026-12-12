@@ -18,7 +18,7 @@ from ml.training.baselines import (
 )
 
 
-def run(matrices: Path, output: Path) -> None:
+def run(matrices: Path, output: Path, *, label_origin: str = "potential") -> None:
     protocol = read_yaml(PROTOCOL_FILE)
     output.mkdir(parents=True, exist_ok=False)
     reports = {}
@@ -26,29 +26,41 @@ def run(matrices: Path, output: Path) -> None:
     for stage in protocol["checkpoints"]:
         training, metadata = load_stage(matrices, "train", stage)
         validation, validation_spec = load_stage(matrices, "validation_select", stage)
-        if validation_spec["category_sizes"] != metadata["category_sizes"]:
-            raise ValueError("Selection and training categorical schema differs.")
+        if any(
+            validation_spec[key] != metadata[key]
+            for key in ("category_sizes", "target_columns")
+        ):
+            raise ValueError("Selection and training schemas differ.")
+        train_outcomes, selection_outcomes = (
+            fold[label_origin] for fold in (training, validation)
+        )
         x_train = tabular_matrix(training, metadata["category_sizes"]).astype(
             np.float64
         )
         x_valid = tabular_matrix(validation, metadata["category_sizes"]).astype(
             np.float64
         )
-        for index, (target, rule) in enumerate(protocol["application_targets"].items()):
+        for target, rule in protocol["application_targets"].items():
+            index = metadata["target_columns"].index(target)
+            trained = train_outcomes[:, index]
+            selected = selection_outcomes[:, index]
+            known_train, known_select = np.isfinite(trained), np.isfinite(selected)
+            train_inputs, validation_inputs = (
+                x_train[known_train],
+                x_valid[known_select],
+            )
             for family in ("dummy", "linear"):
                 estimator, model = fit_baseline(
-                    x_train,
-                    training["potential"][:, index],
+                    train_inputs,
+                    trained[known_train],
                     rule["kind"],
                     family,
                     protocol["baselines"],
                 )
-                predictions = portable_predict(model, x_valid)
-                compared = reference_predict(estimator, rule["kind"], x_valid)
+                predictions = portable_predict(model, validation_inputs)
+                compared = reference_predict(estimator, rule["kind"], validation_inputs)
                 np.testing.assert_allclose(predictions, compared, atol=1e-12, rtol=0)
-                metrics = measure(
-                    rule["kind"], validation["potential"][:, index], predictions
-                )
+                metrics = measure(rule["kind"], selected[known_select], predictions)
                 artifact = output / f"{stage}-{target}-{family}.json"
                 write_json(
                     artifact, {"stage": stage, "target": target, "parameters": model}
@@ -57,15 +69,16 @@ def run(matrices: Path, output: Path) -> None:
                     "metric": metrics,
                     "path": artifact.name,
                     "sha256": digest(artifact),
-                    "train_rows": len(x_train),
-                    "validation_rows": len(x_valid),
+                    "train_rows": len(train_inputs),
+                    "validation_rows": len(validation_inputs),
                 }
-        print(f"Completed full development baselines at {stage}.", flush=True)
+        print(f"Completed {label_origin} development baselines at {stage}.", flush=True)
     write_json(
         output / "manifest.json",
         {
             "stage_data_sha256": digest(matrices / "manifest.json"),
             "protocol_sha256": digest(PROTOCOL_FILE),
+            "label_origin": label_origin,
             "fit_seconds": perf_counter() - start,
             "results": reports,
         },
@@ -76,11 +89,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--label-origin", choices=("potential", "observed"), default="potential"
+    )
     args = parser.parse_args()
     data, output = args.data.resolve(), args.output.resolve()
     if any(not path.is_relative_to(ROOT / ".local" / "d3") for path in (data, output)):
         raise SystemExit("Use input and output paths under .local/d3.")
-    run(data, output)
+    run(data, output, label_origin=args.label_origin)
 
 
 if __name__ == "__main__":

@@ -529,7 +529,7 @@ ROI=\frac{Saving-C_{system}}{C_{system}}\times100\%.
 
 ### 7.2. Сравниваемые модели и собственная нейросеть
 
-- [ ] Для каждого целевого набора и каждого временного этапа создать baseline: Dummy, Logistic Regression для бинарных целей и Ridge Regression для непрерывных.
+- [x] Для каждого целевого набора и каждого временного этапа создать baseline: Dummy, Logistic Regression для бинарных целей и Ridge Regression для непрерывных. [Потенциальные исходы](../reports/models/training/v1/full-baselines.json) · [Наблюдаемые исходы](../reports/models/training/v1/observed-baselines.json) · [Стоимость и срок](../reports/models/training/v1/vacancy-models.json).
 - [ ] На каноническом синтетическом датасете обучить и оценить Random Forest, XGBoost, LightGBM и CatBoost на одинаковых splits и метриках; сохранять не менее 30 trials гиперпараметров Optuna на каждую библиотеку и задачу.
 - [ ] Реализовать и обучать нейросетевые модели на PyTorch 2.x; зафиксировать точную версию Python/PyTorch/CUDA-неприменимость для macOS arm64, lock-файл и версии всех библиотек обучения и inference.
 - [ ] Обучить собственный MLP на тех же признаках: числовые признаки стандартизировать по train; категории кодировать embedding-слоями; текстовые поля подать как заранее вычисленные multilingual sentence embeddings; слои `input -> Linear(256) -> GELU -> Dropout(0.20) -> Linear(128) -> GELU -> Dropout(0.20) -> Linear(64) -> GELU`.

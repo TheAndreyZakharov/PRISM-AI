@@ -521,3 +521,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The B5 benchmark checks explicit evidence excerpts. The complete document benchmark measures how the same approaches handle longer role-specific texts, partial evidence and the ranking of applications within each vacancy. Grouping unobserved outcomes with mismatches would overstate negative class support.
 - Consequences — Metrics include resolved evidence classes, missing-text coverage, role families and a subgroup with resume text unseen during training. Text identity overlaps are recorded because synthetic vacancies can share requirement templates. The final synthetic holdout remains reserved for the fixed evaluation.
 - Verification plan — Verify the fixed label vocabulary and document keys, compare batched NDCG against the existing vacancy evaluation, and check all coverage counts and the reproducible text-model artifact.
+
+### 049 — Fit a baseline on each available observed outcome
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, supply baseline comparators for the observed-label experiment
+- Decision — Fit the existing dummy, logistic and Ridge baselines separately for observed outcomes, using the frozen stage features and the availability mask for each target. Require both baseline manifests in the completed comparison.
+- Rationale — Observed post-hire measurements have different support for each target. A baseline fitted on available labels uses the same information and evaluation rows as the corresponding neural head. Comparing that head to a baseline fitted on potential outcomes would change the prediction task.
+- Consequences — The report records the labeled train and selection counts per target. Observed Q comparisons use rows with all four measured components, and observed outcomes have their own metric series.
+- Verification plan — Replay portable model predictions on labeled rows, verify role coverage and preserve the frozen potential baseline results exactly.
