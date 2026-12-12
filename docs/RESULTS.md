@@ -129,3 +129,14 @@
 - Evidence — [Original mark](../apps/desktop/assets/prism-ai-icon.png), [ICNS](../apps/desktop/src-tauri/icons/icon.icns), `.local/logs/brand-window.png`, `.local/logs/brand-desktop.log`, `.local/logs/brand-check.log`, `iconutil` and `sips`.
 - Follow-up — Verify the installed bundle icon during stage I. Continue B1 source registry and notebook setup.
 - Related entries — [R006](#r006--desktop-and-api-bootstrap-accepted), [011](./DECISIONS.md#011--graphite-and-bronze-desktop-identity)
+
+### R013 — New icon confirmed in the macOS Dock
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Desktop shell follow-up, §§ 1.1 and 13, verify the separately rendered macOS Dock tile
+- Kind — Final
+- Action — Reproduced the stale native asset after the branding change, declared the icon inputs in Cargo's build script, rebuilt and inspected the live Dock tile on the test profile.
+- Outcome — Before the fix, the old ICNS was embedded and the new one was absent. After the fix, the rebuilt executable contained the new ICNS and no longer contained the old sequence. The sole PRISM-AI Dock tile displayed the bronze prism. The desktop closed normally and the project checks passed.
+- Evidence — [Rust build script](../apps/desktop/src-tauri/build.rs), byte comparison of `target/debug/prism-ai` against the current and previous ICNS, `.local/logs/dock-icon.png`, `.local/logs/dock-desktop.log` and `.local/logs/dock-check.log`.
+- Follow-up — Cover the final packaged app again during stage I. Resume B1.
+- Related entries — [R012](#r012--desktop-branding-verified), [012](./DECISIONS.md#012--rebuild-the-executable-when-its-icons-change)

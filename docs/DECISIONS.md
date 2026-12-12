@@ -133,3 +133,15 @@
 Image source generated with the built-in ImageGen tool. Prompt below.
 
 > Use case: logo-brand. Generate one finished 1024×1024 macOS application icon for the original PRISM-AI recruiting application. Straight-on orthographic view, perfectly centered, with a near-black graphite rounded-square tile occupying about 84% of the canvas, symmetrical margins, and true alpha outside the tile. On the tile, create one unmistakable large three-facet triangular optical prism mark, made from three bold planar shapes separated by two wide graphite seams. Use muted warm bronze, pale copper and a tiny warm champagne edge highlight. Clear silhouette and large visual mass, legible in the Dock at 32 pixels. Understated premium macOS visual language, satin materials, subtle tonal depth, precise clean edges, calm contrast. Within the tile behind the emblem, use a smooth charcoal gradient, with no pattern. No blue, no yellow, no lettering, no words, no AI sparkle, no icons around it, no watermark, no mockup, no perspective on the tile, no cast shadows outside it. Deliver only the app icon, with cropped square composition and genuinely transparent corners.
+
+### 012 — Rebuild the executable when its icons change
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Desktop shell follow-up, §§ 1.1 and 13, correct the native Dock icon after an incremental build
+- Decision — Declare both native icon assets as inputs to the Rust build script.
+- Rationale — Before rebuilding, byte inspection showed the old ICNS still present in the debug executable and the new ICNS absent. Tauri reads the icon during code generation. The frontend asset can refresh independently of the native binary.
+- Alternatives — A one-off clean build would refresh existing output but would leave the incremental build defect. Setting a second native icon at runtime would duplicate Tauri's development icon path.
+- Consequences — Cargo rebuilds the application when the PNG or ICNS changes. The packaged app still gets its configured ICNS through Tauri's bundle configuration.
+- Verification plan — Inspect the rebuilt executable for both icon byte sequences, inspect Cargo's recorded inputs, and check the actual PRISM-AI Dock tile.
+- Related results — [R013](./RESULTS.md#r013--new-icon-confirmed-in-the-macos-dock)
+- Related decisions — [011](#011--graphite-and-bronze-desktop-identity)
