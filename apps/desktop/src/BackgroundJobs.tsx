@@ -16,6 +16,7 @@ const kinds: Record<Job["kind"], string> = {
   prediction: "Прогноз",
   explanation: "Пояснение",
   market_capture: "Снимок рынка",
+  horilla_export: "Экспорт в Horilla",
   candidate_deletion: "Удаление данных",
   backup: "Резервная копия",
   restore_validate: "Проверка копии",
@@ -117,7 +118,8 @@ export default function BackgroundJobs() {
           {page.items.map((job) => {
             const active = job.state === "queued" || job.state === "running";
             const retryable =
-              job.state === "failed" || job.state === "cancelled";
+              job.kind !== "horilla_export" &&
+              (job.state === "failed" || job.state === "cancelled");
             return (
               <li key={job.id} className="job-row">
                 <div>

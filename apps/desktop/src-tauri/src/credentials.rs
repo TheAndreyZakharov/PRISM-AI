@@ -148,6 +148,25 @@ pub async fn check_integration_connection(provider: String) -> Result<Value, &'s
 }
 
 #[tauri::command]
+pub async fn horilla_directory() -> Result<Value, &'static str> {
+    request("horilla", "/v1/integrations/horilla/directory", None, None).await
+}
+
+#[tauri::command]
+pub async fn confirm_horilla_export(
+    body: Value,
+    idempotency_key: String,
+) -> Result<Value, &'static str> {
+    request(
+        "horilla",
+        "/v1/integrations/horilla/exports",
+        Some(body),
+        Some(&idempotency_key),
+    )
+    .await
+}
+
+#[tauri::command]
 pub async fn open_cloudflare_privacy_settings() -> Result<(), &'static str> {
     let status = tauri::async_runtime::spawn_blocking(|| {
         std::process::Command::new("/usr/bin/open")

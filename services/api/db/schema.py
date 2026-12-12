@@ -685,6 +685,34 @@ market_snapshot = Table(
     Index(None, "provider", "query_key", "captured_at"),
 )
 
+horilla_vacancy_link = Table(
+    "horilla_vacancy_link",
+    metadata,
+    Column("destination", Text, primary_key=True),
+    Column(
+        "vacancy_id",
+        String(36),
+        ForeignKey("vacancy.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("remote_id", Integer, nullable=False),
+    CheckConstraint("remote_id > 0", name="positive_remote_id"),
+)
+
+horilla_application_link = Table(
+    "horilla_application_link",
+    metadata,
+    Column("destination", Text, primary_key=True),
+    Column(
+        "application_id",
+        String(36),
+        ForeignKey("application.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("remote_id", Integer, nullable=False),
+    CheckConstraint("remote_id > 0", name="positive_remote_id"),
+)
+
 metric_snapshot = Table(
     "metric_snapshot",
     metadata,

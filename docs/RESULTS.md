@@ -826,3 +826,14 @@
 - Remaining checks — The native login Keychain round trip is part of local acceptance. Cloudflare gateway settings, live credentials and all forecast-related work remain open. No live Cloudflare request was sent.
 - Evidence — [Synthetic connection checks](../tests/test_integration_connections.py) and `.local/logs/f3-credentials-check.log`.
 - Related entries — [068](./DECISIONS.md#068--keep-integration-credentials-in-the-profile-bound-macos-keychain-entry).
+
+### R074 — Horilla 2.5.0 selective export verified against the local server
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F4 Add the optional Horilla export adapter, § 10.3, preview, partial export, confirmed PDF, repeat and file fallback
+- Kind — Final for the independent F4 workflow
+- Outcome — The loopback server accepted a synthetic unpublished vacancy and a single candidate/application after separate PDF consent. A second export reused the remote ID and updated the stage to interview. A local change invalidated the old preview. The server left the synthetic candidate's gender unset. With the endpoint disconnected, the same selection produced a CSV package.
+- Coverage — The synthetic contract test simulated HTTP 500 after server writes and verified reconciliation to the stored vacancy and application. Current supported stages are new, screening, assessment, interview, hired and rejected. Offer and withdrawal, requirement details, historical events, notes and optional record groups use the existing file export. The schema advanced to 0008 for destination-scoped mappings.
+- Deferred — Forecast output and forecast-specific acceptance remain dependent on model results.
+- Evidence — [Integration test](../tests/test_horilla_export.py), `.local/logs/f4-horilla-live-check.log` and `.local/logs/f4-horilla-check.log`.
+- Related entries — [069](./DECISIONS.md#069--map-a-reviewed-local-export-to-private-horilla-recruitment-records).

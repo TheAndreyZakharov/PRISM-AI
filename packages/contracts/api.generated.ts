@@ -779,6 +779,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/integrations/horilla/directory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["readHorillaDirectories"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations/horilla/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewHorillaExport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations/horilla/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmHorillaExport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/settings": {
         parameters: {
             query?: never;
@@ -1581,12 +1629,7 @@ export interface components {
             destination: "local" | "horilla";
             /** @enum {string} */
             format: "csv" | "json" | "pdf" | "png";
-            selection?: {
-                vacancy_ids?: components["schemas"]["Id"][];
-                candidate_ids?: components["schemas"]["Id"][];
-                application_ids?: components["schemas"]["Id"][];
-                include?: ("events" | "contacts" | "tasks" | "predictions" | "notes" | "documents")[];
-            };
+            selection?: components["schemas"]["ExportSelection"];
             analytics_query?: components["schemas"]["AnalyticsQuery"];
             field_mapping?: {
                 [key: string]: string;
@@ -1665,6 +1708,77 @@ export interface components {
             /** @constant */
             status: "connected";
         };
+        ExportSelection: {
+            vacancy_ids?: components["schemas"]["Id"][];
+            candidate_ids?: components["schemas"]["Id"][];
+            application_ids?: components["schemas"]["Id"][];
+            include?: ("events" | "contacts" | "tasks" | "predictions" | "notes" | "documents")[];
+        };
+        HorillaDirectory: {
+            companies: {
+                id: number;
+                name: string;
+            }[];
+            positions: {
+                id: number;
+                name: string;
+            }[];
+        };
+        HorillaTransfer: {
+            selection: components["schemas"]["ExportSelection"];
+            company_id: number;
+            job_position_id: number;
+            /** Format: date */
+            start_date: string;
+            send_description?: boolean;
+            send_candidate_contacts?: boolean;
+            send_pdf?: boolean;
+        };
+        HorillaPreview: {
+            destination: string;
+            digest: string;
+            vacancies: {
+                external_id: components["schemas"]["Id"];
+                title: string;
+                description: string;
+                company_id: number;
+                job_position_id: number;
+                /** Format: date */
+                start_date: string;
+            }[];
+            applications: {
+                external_id: components["schemas"]["Id"];
+                vacancy_id: components["schemas"]["Id"];
+                candidate_id: components["schemas"]["Id"];
+                name: string;
+                email: string;
+                stage: string;
+                job_position_id: number;
+                pdf: {
+                    id: components["schemas"]["Id"];
+                    name: string | null;
+                    sha256: string;
+                } | null;
+            }[];
+            issues: {
+                kind: string;
+                external_id: components["schemas"]["Id"];
+                code: string;
+            }[];
+            file_only: components["schemas"]["HorillaFileOnly"];
+        };
+        HorillaFileOnly: {
+            kind: string;
+            count: number;
+        }[];
+        HorillaResult: {
+            kind: string;
+            external_id: components["schemas"]["Id"];
+            /** @enum {string} */
+            state: "exported" | "failed" | "file_only";
+            remote_id?: number;
+            code?: string;
+        };
         SettingsUpdate: {
             display_name?: components["schemas"]["Text"];
             /** @description IANA timezone identifier */
@@ -1701,7 +1815,7 @@ export interface components {
         /** @enum {string} */
         JobState: "queued" | "running" | "completed" | "failed" | "cancelled";
         /** @enum {string} */
-        JobKind: "import_preview" | "import_commit" | "export" | "prediction" | "explanation" | "market_capture" | "candidate_deletion" | "backup" | "restore_validate" | "restore_activate";
+        JobKind: "import_preview" | "import_commit" | "export" | "prediction" | "explanation" | "market_capture" | "horilla_export" | "candidate_deletion" | "backup" | "restore_validate" | "restore_activate";
         Job: {
             id: components["schemas"]["Id"];
             kind: components["schemas"]["JobKind"];
@@ -1716,6 +1830,8 @@ export interface components {
                 download_available?: boolean;
                 succeeded?: number;
                 failed?: number;
+                records?: components["schemas"]["HorillaResult"][];
+                file_only?: components["schemas"]["HorillaFileOnly"];
                 item_count?: number;
                 error_count?: number;
                 preview_id?: components["schemas"]["Id"];
@@ -3552,6 +3668,74 @@ export interface operations {
                     "application/json": components["schemas"]["IntegrationConnection"];
                 };
             };
+            default: components["responses"]["Error"];
+        };
+    };
+    readHorillaDirectories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Identifiers and labels for explicit mapping */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HorillaDirectory"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    previewHorillaExport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HorillaTransfer"];
+            };
+        };
+        responses: {
+            /** @description Exact proposed fields and preview digest */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HorillaPreview"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    confirmHorillaExport: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HorillaTransfer"] & {
+                    preview_digest: string;
+                };
+            };
+        };
+        responses: {
+            202: components["responses"]["Job"];
             default: components["responses"]["Error"];
         };
     };

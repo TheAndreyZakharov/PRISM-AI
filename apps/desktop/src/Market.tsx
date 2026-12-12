@@ -405,7 +405,7 @@ export default function Market({
                           : ""}
                     </p>
                   )}
-                  <p style={{ whiteSpace: "pre-wrap" }}>{item.description}</p>
+                  <p className="preserved-text">{item.description}</p>
                   {!!item.skills.length && (
                     <p>Навыки · {item.skills.join(", ")}</p>
                   )}

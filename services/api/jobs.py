@@ -31,6 +31,7 @@ JobKind = Literal[
     "prediction",
     "explanation",
     "market_capture",
+    "horilla_export",
     "candidate_deletion",
     "backup",
     "restore_validate",
@@ -66,6 +67,8 @@ JOB_ERRORS = {
     "market_invalid_response": "hh.ru вернул неизвестный формат.",
     "market_contact_required": "Укажите контакт для hh.ru в настройках.",
     "market_vacancy_missing": "Вакансия больше недоступна.",
+    "horilla_token_expired": "Подтвердите экспорт заново для доступа к токену Horilla.",
+    "horilla_preview_changed": "Данные или настройки изменились. Откройте предпросмотр заново.",
 }
 
 
@@ -288,6 +291,12 @@ class JobQueue:
                 allowed = ("queued", "running")
                 changes = {"state": "cancelled", "finished_at": now_micros()}
             else:
+                if _get(db, job_id)["kind"] == "horilla_export":
+                    raise ApiError(
+                        409,
+                        "horilla_token_expired",
+                        "Подтвердите экспорт заново для доступа к токену Horilla.",
+                    )
                 allowed = ("failed", "cancelled")
                 changes = {
                     "state": "queued",

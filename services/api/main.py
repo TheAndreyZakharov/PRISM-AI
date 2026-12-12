@@ -23,6 +23,8 @@ from services.api.importing.routes import document_router
 from services.api.importing.routes import router as importing_router
 from services.api.importing.storage import DocumentStorage
 from services.api.integrations.connections import router as connections_router
+from services.api.integrations.horilla import HorillaExport
+from services.api.integrations.horilla import router as horilla_router
 from services.api.integrations.market import capture_market, market_schedule
 from services.api.integrations.market import router as market_router
 from services.api.jobs import JobHandler, JobQueue
@@ -60,6 +62,7 @@ def create_app(
     )
     documents = DocumentStorage(database.parent) if database and engine else None
     maintenance = ProfileMaintenance(database.parent) if database and engine else None
+    horilla = HorillaExport(database.parent) if database and engine else None
     handlers = (
         {
             "import_preview": partial(build_review, storage=documents),
@@ -79,6 +82,8 @@ def create_app(
                 delete_candidate_job, profile=maintenance.profile
             ),
         }
+    if horilla:
+        handlers["horilla_export"] = horilla.run
     queue = JobQueue(engine, handlers | (job_handlers or {})) if engine else None
 
     @asynccontextmanager
@@ -117,6 +122,7 @@ def create_app(
     app.state.jobs = queue
     app.state.documents = documents
     app.state.maintenance = maintenance
+    app.state.horilla = horilla
     app.add_middleware(LocalAccess, session_token=session_token)
     app.include_router(jobs_router)
     app.include_router(vacancies_router)
@@ -136,6 +142,7 @@ def create_app(
     app.include_router(retention_router)
     app.include_router(market_router)
     app.include_router(connections_router)
+    app.include_router(horilla_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

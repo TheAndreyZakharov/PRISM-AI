@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
+import HorillaExport from "./HorillaExport";
 import { useJob } from "./Imports";
 import IntegrationCredentials from "./IntegrationCredentials";
 import { LocalApiError, localApi } from "./api";
@@ -684,6 +685,10 @@ export default function Settings() {
         {message && <p role="status">{message}</p>}
       </section>
       <BackupControls />
+      <HorillaExport
+        key={settings.data?.horilla_base_url ?? "no-horilla"}
+        configured={!!settings.data?.horilla_base_url}
+      />
       <RecordExport />
     </div>
   );

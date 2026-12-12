@@ -34,7 +34,13 @@ def request_json(
     if query:
         url += "?" + urlencode(query, doseq=True)
     encoded = (
-        None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8")
+        body
+        if isinstance(body, bytes)
+        else (
+            None
+            if body is None
+            else json.dumps(body, ensure_ascii=False).encode("utf-8")
+        )
     )
     request = Request(
         url,

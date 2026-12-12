@@ -971,6 +971,46 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/IntegrationConnection' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/horilla/directory:
+    post:
+      operationId: readHorillaDirectories
+      responses:
+        '200':
+          description: Identifiers and labels for explicit mapping
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HorillaDirectory' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/horilla/preview:
+    post:
+      operationId: previewHorillaExport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/HorillaTransfer' }
+      responses:
+        '200':
+          description: Exact proposed fields and preview digest
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HorillaPreview' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/horilla/exports:
+    post:
+      operationId: confirmHorillaExport
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - { $ref: '#/components/schemas/HorillaTransfer' }
+                - { type: object, required: [preview_digest], properties: { preview_digest: { type: string, pattern: '^[a-f0-9]{64}$' } } }
+      responses:
+        '202': { $ref: '#/components/responses/Job' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/settings:
     get:
       operationId: getSettings
@@ -2004,13 +2044,7 @@ components:
       properties:
         destination: { type: string, enum: [local, horilla] }
         format: { type: string, enum: [csv, json, pdf, png] }
-        selection:
-          type: object
-          properties:
-            vacancy_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
-            candidate_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
-            application_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
-            include: { type: array, uniqueItems: true, items: { type: string, enum: [events, contacts, tasks, predictions, notes, documents] } }
+        selection: { $ref: '#/components/schemas/ExportSelection' }
         analytics_query: { $ref: '#/components/schemas/AnalyticsQuery' }
         field_mapping: { type: object, additionalProperties: { type: string } }
     MarketQuery:
@@ -2098,6 +2132,102 @@ components:
       properties:
         provider: { type: string, enum: [cloudflare, horilla] }
         status: { const: connected }
+    ExportSelection:
+      type: object
+      properties:
+        vacancy_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
+        candidate_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
+        application_ids: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Id' } }
+        include: { type: array, uniqueItems: true, items: { type: string, enum: [events, contacts, tasks, predictions, notes, documents] } }
+    HorillaDirectory:
+      type: object
+      required: [companies, positions]
+      properties:
+        companies: &horilla_directory_entries
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id: { type: integer, minimum: 1 }
+              name: { type: string }
+        positions: *horilla_directory_entries
+    HorillaTransfer:
+      type: object
+      required: [selection, company_id, job_position_id, start_date]
+      properties:
+        selection: { $ref: '#/components/schemas/ExportSelection' }
+        company_id: { type: integer, minimum: 1 }
+        job_position_id: { type: integer, minimum: 1 }
+        start_date: { type: string, format: date }
+        send_description: { type: boolean }
+        send_candidate_contacts: { type: boolean }
+        send_pdf: { type: boolean }
+    HorillaPreview:
+      type: object
+      required: [destination, vacancies, applications, issues, file_only, digest]
+      properties:
+        destination: { type: string }
+        digest: { type: string }
+        vacancies:
+          type: array
+          items:
+            type: object
+            required: [external_id, title, description, company_id, job_position_id, start_date]
+            properties:
+              external_id: { $ref: '#/components/schemas/Id' }
+              title: { type: string }
+              description: { type: string }
+              company_id: { type: integer }
+              job_position_id: { type: integer }
+              start_date: { type: string, format: date }
+        applications:
+          type: array
+          items:
+            type: object
+            required: [external_id, vacancy_id, candidate_id, name, email, stage, job_position_id, pdf]
+            properties:
+              external_id: { $ref: '#/components/schemas/Id' }
+              vacancy_id: { $ref: '#/components/schemas/Id' }
+              candidate_id: { $ref: '#/components/schemas/Id' }
+              name: { type: string }
+              email: { type: string }
+              stage: { type: string }
+              job_position_id: { type: integer }
+              pdf:
+                type: [object, 'null']
+                required: [id, name, sha256]
+                properties:
+                  id: { $ref: '#/components/schemas/Id' }
+                  name: { type: [string, 'null'] }
+                  sha256: { type: string }
+        issues:
+          type: array
+          items:
+            type: object
+            required: [kind, external_id, code]
+            properties:
+              kind: { type: string }
+              external_id: { $ref: '#/components/schemas/Id' }
+              code: { type: string }
+        file_only: { $ref: '#/components/schemas/HorillaFileOnly' }
+    HorillaFileOnly:
+      type: array
+      items:
+        type: object
+        required: [kind, count]
+        properties:
+          kind: { type: string }
+          count: { type: integer, minimum: 0 }
+    HorillaResult:
+      type: object
+      required: [kind, external_id, state]
+      properties:
+        kind: { type: string }
+        external_id: { $ref: '#/components/schemas/Id' }
+        state: { type: string, enum: [exported, failed, file_only] }
+        remote_id: { type: integer, minimum: 1 }
+        code: { type: string }
     SettingsUpdate:
       type: object
       additionalProperties: false
@@ -2138,7 +2268,7 @@ components:
         source_handle: { $ref: '#/components/schemas/Id' }
         encryption_handle: { $ref: '#/components/schemas/Id' }
     JobState: { type: string, enum: [queued, running, completed, failed, cancelled] }
-    JobKind: { type: string, enum: [import_preview, import_commit, export, prediction, explanation, market_capture, candidate_deletion, backup, restore_validate, restore_activate] }
+    JobKind: { type: string, enum: [import_preview, import_commit, export, prediction, explanation, market_capture, horilla_export, candidate_deletion, backup, restore_validate, restore_activate] }
     Job:
       type: object
       required: [id, kind, state, progress_count, total_count, created_at, finished_at, result, error]
@@ -2159,6 +2289,8 @@ components:
                 download_available: { type: boolean }
                 succeeded: { type: integer, minimum: 0 }
                 failed: { type: integer, minimum: 0 }
+                records: { type: array, items: { $ref: '#/components/schemas/HorillaResult' } }
+                file_only: { $ref: '#/components/schemas/HorillaFileOnly' }
                 item_count: { type: integer, minimum: 0 }
                 error_count: { type: integer, minimum: 0 }
                 preview_id: { $ref: '#/components/schemas/Id' }

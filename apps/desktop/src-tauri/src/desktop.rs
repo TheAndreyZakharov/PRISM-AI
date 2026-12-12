@@ -472,6 +472,8 @@ pub fn run() {
             credentials::store_integration_secret,
             credentials::remove_integration_secret,
             credentials::check_integration_connection,
+            credentials::horilla_directory,
+            credentials::confirm_horilla_export,
             credentials::open_cloudflare_privacy_settings,
             select_import_files,
             save_document_copy,

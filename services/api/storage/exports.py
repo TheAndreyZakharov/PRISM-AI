@@ -363,7 +363,9 @@ def build_export(execution: JobExecution, inputs: dict, profile: Path):
 def create_export(request: Request, body: ExportInput, idempotency_key: IdempotencyKey):
     if body.destination != "local":
         raise ApiError(
-            409, "destination_unavailable", "Подключение Horilla пока недоступно."
+            409,
+            "destination_unavailable",
+            "Для Horilla используйте экран экспорта с предпросмотром.",
         )
     return _queue(request).enqueue(
         "export", idempotency_key, body.model_dump(by_alias=True, mode="json")

@@ -65,6 +65,8 @@ def test_mutations_and_security_are_declared() -> None:
         "/v1/analytics",
         "/v1/integrations/cloudflare/check",
         "/v1/integrations/horilla/check",
+        "/v1/integrations/horilla/directory",
+        "/v1/integrations/horilla/preview",
     }
     assert CONTRACT["security"] == [{"LocalSession": []}]
     for path, item in CONTRACT["paths"].items():
