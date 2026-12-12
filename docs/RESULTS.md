@@ -889,3 +889,12 @@
 - Outcome — The empty queue now returns without a write reservation while a separate connection holds a SQLite write transaction. Recovery, cancellation, profile migrations and matching continued to pass the eight focused checks.
 - Evidence — [Local job test](../tests/test_local_jobs.py) and `.local/logs/i2-idle-jobs-check.log`.
 - Related entries — [074](./DECISIONS.md#074--avoid-acquiring-a-sqlite-write-reservation-while-the-job-queue-is-empty).
+
+### R081 — Standalone arm64 acceptance package assembled with local resources
+
+- Date and phase — 2026-12-12, phase I
+- Step and plan reference — I1 Package the standalone arm64 app, § 13, local signature and frozen resources
+- Outcome — Produced an arm64 Tauri application bundle with an arm64 frozen API, OCR language packs, SQLite migrations, versioned metric data and the existing pinned E5 encoder. The bundle passes strict local code-signature verification and has an inventory with checksums. Early acceptance builds exposed missing metric YAML and a Transformers dependency-data file, which the package recipe now includes. A frozen resource tracker warning was addressed in the bootstrap.
+- Scope — The acceptance output is labeled separately under `dist/acceptance/`. The full model-enabled release remains open.
+- Evidence — [Packing script](../scripts/build_macos.sh), [resource manifest implementation](../scripts/bundle_manifest.py) and `.local/logs/i1-arm64-build-v4.log`.
+- Related entries — [075](./DECISIONS.md#075--package-the-independent-application-in-a-versioned-local-acceptance-bundle).

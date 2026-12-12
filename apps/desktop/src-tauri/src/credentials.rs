@@ -4,6 +4,7 @@ use security_framework::passwords::{
 use serde_json::{Value, json};
 
 use crate::desktop::{api_port, local_client};
+use crate::runtime;
 
 const NOT_FOUND: i32 = -25300;
 
@@ -15,13 +16,9 @@ fn service(provider: &str) -> Result<&'static str, &'static str> {
     }
 }
 
-fn profile() -> Result<String, &'static str> {
-    std::env::var("PRISM_PROFILE_DIR").map_err(|_| "integration_profile_unavailable")
-}
-
 async fn target(provider: &str) -> Result<String, &'static str> {
     let port = api_port()?;
-    let session = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let session = runtime::token()?;
     let settings: Value = local_client()?
         .get(format!("http://127.0.0.1:{port}/v1/settings"))
         .bearer_auth(session)
@@ -46,7 +43,7 @@ async fn target(provider: &str) -> Result<String, &'static str> {
 
 async fn read(provider: &str) -> Result<Option<(String, String)>, &'static str> {
     let name = service(provider)?;
-    let profile = profile()?;
+    let profile = runtime::profile()?;
     let target = match target(provider).await {
         Ok(target) => target,
         Err("integration_config_required") => return Ok(None),
@@ -103,7 +100,7 @@ pub async fn integration_secret_status(provider: String) -> Result<bool, &'stati
 #[tauri::command]
 pub async fn store_integration_secret(provider: String, token: String) -> Result<(), &'static str> {
     let name = service(&provider)?;
-    let profile = profile()?;
+    let profile = runtime::profile()?;
     let target = target(&provider).await?;
     tauri::async_runtime::spawn_blocking(move || store_bound(name, &profile, &target, &token))
         .await
@@ -113,7 +110,7 @@ pub async fn store_integration_secret(provider: String, token: String) -> Result
 #[tauri::command]
 pub async fn remove_integration_secret(provider: String) -> Result<(), &'static str> {
     let name = service(&provider)?;
-    let profile = profile()?;
+    let profile = runtime::profile()?;
     tauri::async_runtime::spawn_blocking(move || remove_bound(name, &profile))
         .await
         .map_err(|_| "integration_keychain_unavailable")?
@@ -127,7 +124,7 @@ async fn request(
 ) -> Result<Value, &'static str> {
     let (target, secret) = read(provider).await?.ok_or("integration_secret_required")?;
     let port = api_port()?;
-    let session = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let session = runtime::token()?;
     let mut authorization = reqwest::header::HeaderValue::from_str(&format!("Bearer {secret}"))
         .map_err(|_| "integration_invalid_token")?;
     authorization.set_sensitive(true);

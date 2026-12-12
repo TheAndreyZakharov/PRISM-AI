@@ -2,7 +2,7 @@ use std::time::Duration;
 use tauri_plugin_dialog::DialogExt;
 use tokio::io::AsyncWriteExt;
 
-use crate::credentials;
+use crate::{credentials, runtime};
 
 pub(crate) fn local_client() -> Result<reqwest::Client, &'static str> {
     reqwest::Client::builder()
@@ -14,11 +14,7 @@ pub(crate) fn local_client() -> Result<reqwest::Client, &'static str> {
 }
 
 pub(crate) fn api_port() -> Result<u16, &'static str> {
-    std::env::var("PRISM_API_PORT")
-        .ok()
-        .and_then(|value| value.parse::<u16>().ok())
-        .filter(|value| *value != 0)
-        .ok_or("api_port_unavailable")
+    runtime::port()
 }
 
 #[tauri::command]
@@ -98,7 +94,7 @@ async fn select_import_files(
         form = form.part("files", part);
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let response = local_client()?
         .post(format!("http://127.0.0.1:{port}/v1/imports"))
         .timeout(Duration::from_secs(90))
@@ -124,7 +120,7 @@ async fn save_document_copy(
         return Err("api_invalid_path");
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let response = local_client()?
         .get(format!("http://127.0.0.1:{port}{path}"))
         .bearer_auth(token)
@@ -195,7 +191,7 @@ async fn save_analytics_report(
         return Err("invalid_report");
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let mut url = reqwest::Url::parse(&format!("http://127.0.0.1:{port}/v1/analytics/export"))
         .map_err(|_| "invalid_report")?;
     url.query_pairs_mut()
@@ -253,7 +249,7 @@ async fn select_restore_file(
         return Err("restore_file_unavailable");
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let response = local_client()?
         .post(format!("http://127.0.0.1:{port}/v1/storage/restore-files"))
         .timeout(Duration::from_secs(900))
@@ -311,7 +307,7 @@ async fn download_storage_package(
         return Err("api_invalid_path");
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let mut response = local_client()?
         .get(format!("http://127.0.0.1:{port}{path}"))
         .timeout(Duration::from_secs(900))
@@ -368,7 +364,7 @@ async fn restart_with_profile(app: tauri::AppHandle, job_id: String) -> Result<(
         return Err("api_invalid_path");
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let response = local_client()?
         .get(format!("http://127.0.0.1:{port}{path}"))
         .bearer_auth(token)
@@ -382,7 +378,11 @@ async fn restart_with_profile(app: tauri::AppHandle, job_id: String) -> Result<(
     {
         return Err("restore_not_ready");
     }
-    app.exit(0);
+    if runtime::owns_service() {
+        app.request_restart();
+    } else {
+        app.exit(0);
+    }
     Ok(())
 }
 
@@ -405,7 +405,7 @@ async fn local_api_request(
         return Err("api_invalid_path");
     }
     let port = api_port()?;
-    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let token = runtime::token()?;
     let mut url = reqwest::Url::parse(&format!("http://127.0.0.1:{port}{path}"))
         .map_err(|_| "api_invalid_path")?;
     if !query.is_empty() {
@@ -462,7 +462,8 @@ async fn open_hh_vacancy(url: String) -> Result<(), &'static str> {
 }
 
 pub fn run() {
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
+        .setup(|app| runtime::prepare(app).map_err(|message| std::io::Error::other(message).into()))
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             get_readiness,
@@ -483,8 +484,13 @@ pub fn run() {
             restart_with_profile,
             save_selection_export
         ])
-        .run(tauri::generate_context!())
+        .build(tauri::generate_context!())
         .expect("Could not run PRISM-AI");
+    app.run(|_app, event| {
+        if matches!(event, tauri::RunEvent::Exit) {
+            runtime::stop();
+        }
+    });
 }
 
 #[cfg(test)]

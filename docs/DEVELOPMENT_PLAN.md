@@ -880,7 +880,7 @@ ROI=\frac{Saving-C_{system}}{C_{system}}\times100\%.
 
 ### Этап I — сборка и приёмка на Mac владельца
 
-- [ ] **I1.** Собрать компоненты для arm64, упаковать их в `dist/PRISM-AI.app` по разделу 13 и сверить состав с manifest версии. Коммит `build: package the standalone arm64 macOS app`.
+- [ ] **I1.** Собрать компоненты для arm64, упаковать их в `dist/PRISM-AI.app` по разделу 13 и сверить состав с manifest версии. Для приёмки локальных функций до готовности артефакта D6 используется `bash scripts/build_macos.sh --acceptance RUN_ID`. Эта команда сохраняет автономную проверочную сборку и её manifest в `dist/acceptance/RUN_ID/`. Коммит `build: package the standalone arm64 macOS app`.
 - [ ] **I2.** Запустить `.app` на чистом локальном профиле. Проверить первый запуск и прогноз без сети, затем повторить сквозной сценарий, включая проверки настроенных интеграций. Коммит `test: verify the packaged app on a fresh local profile`.
 - [ ] **I3.** Проверить обновление с профилем предыдущей схемы, восстановление после неудачной миграции и удаление приложения. После исправлений собрать заново и повторить затронутые проверки. Коммит `test: verify packaged app upgrades and rollback`.
 - [ ] **I4.** Сохранить версию, manifest файлов, отметки приёмки и фактические шаги сборки и отката. Коммит `build: record the verified local release manifest`.

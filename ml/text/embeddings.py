@@ -7,8 +7,8 @@ from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
+from ml.artifact_io import digest, encode, write_json
 from ml.data_generation.engineering_profiles import ROOT, read_yaml
-from ml.data_generation.generator_evidence import digest, encode, write_json
 from ml.features.professional_text import professional_text
 
 CONFIG = ROOT / "data/config/text_embedding_v1.yml"

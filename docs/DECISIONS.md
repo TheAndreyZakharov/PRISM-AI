@@ -747,3 +747,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Locate queued work with a read before trying to claim it. Preserve the state check in the conditional write that acquires the job.
 - Reason — An idle worker polls periodically. Its claim attempt should leave SQLite writes available when it finds no work, particularly during the first local encoder load. The guarded write handles cancellation and competing claims after the read.
 - Verification — [Queue recovery and idle-write test](../tests/test_local_jobs.py).
+
+### 075 — Package the independent application in a versioned local acceptance bundle
+
+- Date and phase — 2026-12-12, phase I
+- Step and plan reference — I1 Package the standalone arm64 app, § 13, frozen Python process, immutable resources and local signing
+- Decision — Use a locked PyInstaller onedir service with no separately installed Python at runtime. The Tauri shell starts the child, receives the loopback port and session through a private pipe, and closes its input on exit. Keep application resources separate from the profile and use local ad hoc signing. Store acceptance builds without forecast models and file manifests in versioned directories under `dist/acceptance/`. The published release path requires the approved D6 bundle and stage-specific inference.
+- Reason — First-run import, recruiter operations, E5 text matching, storage and integration settings can be verified independently of forecast weights. Include versioned metric definitions, outcome rules, the pinned encoder and its local package data, Alembic migrations and both OCR packs. Divert Python multiprocessing children using the PyInstaller bootstrap before parsing the service arguments.
+- Evidence — [Build command](../scripts/build_macos.sh), [native ownership](../apps/desktop/src-tauri/src/runtime.rs), [PyInstaller usage](https://pyinstaller.org/en/stable/usage.html) and [frozen multiprocessing behavior](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#multi-processing).
