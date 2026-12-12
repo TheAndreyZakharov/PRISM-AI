@@ -1,5 +1,6 @@
 from hashlib import sha256
 from pathlib import Path
+from secrets import token_urlsafe
 from uuid import uuid4
 
 import pytest
@@ -13,10 +14,10 @@ from services.api.storage.bundle import create_bundle, private_directory, restor
 from services.api.storage.encryption import BackupProblem
 
 CONFIG = Path(__file__).resolve().parents[1] / "alembic.ini"
-PASSWORD = "Private synthetic fixture 2026"
 
 
 def test_portable_backup_verifies_originals_password_and_interrupted_write(tmp_path):
+    password = token_urlsafe(24)
     profile = private_directory(tmp_path / "current")
     outputs = private_directory(tmp_path / "backups")
     profile_home = private_directory(tmp_path / "restored")
@@ -51,10 +52,10 @@ def test_portable_backup_verifies_originals_password_and_interrupted_write(tmp_p
         )
 
     file = outputs / "snapshot.prism-backup"
-    assert create_bundle(profile, file, PASSWORD)["file_count"] == 2
+    assert create_bundle(profile, file, password)["file_count"] == 2
     assert body not in file.read_bytes()
     restored = str(uuid4())
-    receipt = restore_bundle(file, profile_home, restored, PASSWORD, config=CONFIG)
+    receipt = restore_bundle(file, profile_home, restored, password, config=CONFIG)
     assert receipt["file_count"] == 2
     recovered = profile_home / restored
     assert (recovered / "documents" / document_id).read_bytes() == body
@@ -63,9 +64,7 @@ def test_portable_backup_verifies_originals_password_and_interrupted_write(tmp_p
 
     other = str(uuid4())
     with pytest.raises(BackupProblem) as error:
-        restore_bundle(
-            file, profile_home, other, "An incorrect fixture password", config=CONFIG
-        )
+        restore_bundle(file, profile_home, other, token_urlsafe(24), config=CONFIG)
     assert error.value.code == "backup_authentication"
     assert not (profile_home / other).exists()
 
@@ -74,19 +73,19 @@ def test_portable_backup_verifies_originals_password_and_interrupted_write(tmp_p
     source[-1] ^= 1
     damaged.write_bytes(source)
     with pytest.raises(BackupProblem) as error:
-        restore_bundle(damaged, profile_home, other, PASSWORD, config=CONFIG)
+        restore_bundle(damaged, profile_home, other, password, config=CONFIG)
     assert error.value.code == "backup_authentication"
     assert not (profile_home / other).exists()
 
     cancel = outputs / "cancelled.prism-backup"
     with pytest.raises(BackupProblem) as error:
-        create_bundle(profile, cancel, PASSWORD, continuing=lambda: False)
+        create_bundle(profile, cancel, password, continuing=lambda: False)
     assert error.value.code == "backup_cancelled"
     assert not cancel.exists() and file.is_file()
 
     original.write_bytes(b"altered")
     with pytest.raises(BackupProblem) as error:
-        create_bundle(profile, outputs / "invalid.prism-backup", PASSWORD)
+        create_bundle(profile, outputs / "invalid.prism-backup", password)
     assert error.value.code == "profile_file_changed"
     with engine.connect() as db:
         assert db.execute(select(candidate.c.id)).scalar_one() == person
