@@ -279,3 +279,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — A random file split could put the same profile and variant wording on both sides. Holding out an entire role family would remove it from development and change the purpose of the first acceptance corpus.
 - Consequences — Later import and matching tuning uses the development portion. Keep the role assignments and held-out expectation files versioned for the final benchmark. Treat the annotated examples as a controlled evaluation of evidence interpretation.
 - Verification plan — Validate both partitions for every family and level, then check phrase and layout disjointness when the resume fixtures are rendered.
+
+### 025 — Render versioned resume fixtures from reviewed evidence phrases
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B5 Build the engineering skills corpus, §§ 3.3 and 5.1, publish the annotated documents and verification artifacts
+- Decision — Author two distinct phrases for every required skill, evidence class and partition. Render the cases as TXT, DOCX, text PDF and image-only PDF with synthetic identifiers. Derive expected fields from the scenario inputs and record the exact supporting excerpt alongside its label. Keep holdout wording and layouts outside tuning.
+- Rationale — Structured expectations make it possible to check omitted fields and detect agreement based on the wrong skill. Genuine image-only files exercise the later OCR path. Deterministic PDF and DOCX generation allows a local repeat to verify every published document hash.
+- Alternatives — A plaintext-only corpus would leave document import unexercised. OCR PDFs with a preexisting text layer could be read without running OCR. Uniform positive descriptions would miss contextual ambiguity and negation.
+- Consequences — The benchmark describes a single required skill per case. Profile or document count cannot establish performance on observed hiring. Production Tesseract handling is verified on E3, with the holdout reserved for evaluation after rules are fixed.
+- Verification plan — Verify each file and its evidence, reproduce the release bytes, run independent local OCR for readability, and execute the aggregate report notebook.

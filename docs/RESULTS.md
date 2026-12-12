@@ -284,3 +284,26 @@
 - Evidence — [Source cards](../data/sources/engineering_cards.yml), [role profiles](../data/config/role_profiles.yml), [engineering terms](../data/config/engineering_skills.yml), `.local/logs/b5-inputs.log`, `.local/logs/b5-inventory-check.log` and `.local/logs/b5-inputs-check.log`.
 - Follow-up — Complete the reviewed resume case variants, render the document formats and validate the holdout artifacts before closing B5.
 - Related entries — [023](./DECISIONS.md#023--use-a-fixed-set-of-public-market-analogues-for-the-engineering-corpus), [024](./DECISIONS.md#024--freeze-engineering-scenario-partitions-before-rendering-resumes)
+
+### R027 — Resume render and scan readability corrections
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B5 Build the engineering skills corpus, § 3.3, inspect resume layouts and scan fidelity
+- Kind — Intermediate
+- Action — Rendered the documents, compared exact extracted fields for text formats and ran native OCR on the raster pages.
+- Outcome — Text checks found one long Cyrillic heading clipped in a PDF. A wrapped header fixed the issue and its test covers the long title. The default sandbox returned an error when running Apple Vision. A local retry with access to the operating system service processed all 90 scans. Two evidence excerpts had recall below 0.89 in the first set. Increased body line spacing and raster resolution and reduced the simulated skew. The earlier runs and outputs remain in the ignored project workspace.
+- Evidence — `.local/logs/b5-fixture-run-01.log`, `.local/logs/b5-fixture-run-02.log`, `.local/logs/b5-scan-validation.log`, `.local/b5/` and [PDF regression test](../tests/test_engineering_corpus.py).
+- Follow-up — Verify and publish the adjusted fixture release with the aggregate report.
+- Related entries — [025](./DECISIONS.md#025--render-versioned-resume-fixtures-from-reviewed-evidence-phrases)
+
+### R028 — Engineering resume corpus v1 verified
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B5 Build the engineering skills corpus, §§ 3.3 and 5.1, accept the annotated corpus and holdout
+- Kind — Final
+- Action — Reviewed the authored skill evidence, rendered the corpus and checked its file hashes, field expectations, membership and report. Rebuilt independently and compared the results. Used local macOS Vision to check scan legibility.
+- Outcome — Verified 360 documents with 90 each in TXT, DOCX, text PDF and image-only PDF. All 270 text-bearing documents preserve their expected fields and evidence excerpts. Local OCR recovered the evidence words and contact identifier on all 90 scans after normalizing spaces, punctuation, letter case, B2B spellings and ё. The corpus contains 240 distinct authored phrases. Each role profile has ten cases covering all five evidence classes. Development and holdout each have 180 documents, with disjoint role profiles, layouts and wording groups, and both split parts contain every family and level. The canonical and repeat releases match byte for byte. The coverage notebook executed in the project kernel.
+- Evidence — [Corpus manifest](../data/corpus/engineering/v1/manifest.json), [report index](../reports/index.md#b5--отраслевой-корпус-v1), [case wording](../data/config/engineering_resume_cases.yml), `.local/logs/b5-fixture-release-final.log`, `.local/logs/b5-scan-validation-final.log` and `.local/logs/b5-report.log`.
+- Repository verification — `scripts/check.sh` passed 51 tests, static checks, the frontend build and the secret scan. The staged whitespace check passed. Full log in `.local/logs/b5-release-check.log`.
+- Follow-up — Use the role parameters on B6 as market-guided scenarios and preserve the holdout for later verification. Exercise the production OCR engine during E3.
+- Related entries — [R026](#r026--engineering-cards-vocabulary-and-role-partitions-checked), [R027](#r027--resume-render-and-scan-readability-corrections), [024](./DECISIONS.md#024--freeze-engineering-scenario-partitions-before-rendering-resumes), [025](./DECISIONS.md#025--render-versioned-resume-fixtures-from-reviewed-evidence-phrases)

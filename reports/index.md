@@ -29,3 +29,8 @@
   - employee-source-applicants · [профиль JSON](datasets/synthetic-employee-records/b4-v4/employee-source-applicants/profile.json) · [словарь полей CSV](datasets/synthetic-employee-records/b4-v4/employee-source-applicants/field_dictionary.csv) · [PNG](datasets/synthetic-employee-records/b4-v4/employee-source-applicants/missingness.png) · [SVG](datasets/synthetic-employee-records/b4-v4/employee-source-applicants/missingness.svg) · [метрики моделей](models/source-diagnostic/b4-v4-employee-source-applicants/evaluation.json)
 
 [Сводная таблица наблюдений для B6](source-evidence/b4-v4/source_evidence.csv)
+
+## B5 — отраслевой корпус v1
+
+- [Интерактивный отчёт](datasets/engineering-market-b5/v1/source_profile.html) · [выполненный ноутбук](../notebooks/datasets/engineering-market-b5/v1.ipynb) · [покрытие CSV](datasets/engineering-market-b5/v1/coverage.csv) · [PNG](datasets/engineering-market-b5/v1/partition_coverage.png) · [SVG](datasets/engineering-market-b5/v1/partition_coverage.svg)
+- [Срез карточек](../data/sources/engineering_cards.yml) · [ролевые профили](../data/config/role_profiles.yml) · [словарь](../data/config/engineering_skills.yml) · [манифест корпуса](../data/corpus/engineering/v1/manifest.json)

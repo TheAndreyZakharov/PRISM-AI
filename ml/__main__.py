@@ -5,14 +5,23 @@ import sys
 
 def main() -> None:
     if len(sys.argv) < 2 or sys.argv[1] in {"-h", "--help"}:
-        print("Usage: python -m ml profile --run-id RUN_ID [--source SOURCE_ID]")
+        print(
+            "Usage: python -m ml profile --run-id RUN_ID [--source SOURCE_ID]\n"
+            "       python -m ml engineering-corpus [--check] [--output PATH]"
+        )
         return
     command = sys.argv.pop(1)
-    if command != "profile":
-        raise SystemExit(f"Unknown command {command!r}.")
-    from ml.data_generation.profile_reports import main as profile
+    match command:
+        case "profile":
+            from ml.data_generation.profile_reports import main as profile
 
-    profile()
+            profile()
+        case "engineering-corpus":
+            from ml.data_generation.engineering_corpus import main as engineering_corpus
+
+            engineering_corpus()
+        case _:
+            raise SystemExit(f"Unknown command {command!r}.")
 
 
 if __name__ == "__main__":
