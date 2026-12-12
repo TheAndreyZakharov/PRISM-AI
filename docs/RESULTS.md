@@ -708,3 +708,15 @@
 - Evidence — [Vacancy API integration test](../tests/test_local_vacancies.py), `.local/logs/e2-vacancies-tests.log` and `.local/logs/e2-vacancy-preview.log`.
 - Follow-up — Implement candidates, application transitions, assessments, contacts and tasks and connect them to the workspace.
 - Related entries — [057](./DECISIONS.md#057--keep-vacancy-criteria-immutable-and-record-vacancy-lifecycle-events)
+
+### R063 — Candidate and application workflow verified through the local API
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E2 Build the recruiter workspace and application flow, §§ 2.1 and 9.3, implement the remaining core domain operations
+- Kind — Intermediate
+- Outcome — The integration test followed a synthetic candidate with two applications. One passed screening and interview, skipped an inapplicable test, recorded offer acceptance and hire, and was archived with its stage intact. The second application kept its original stage and data. The test also recorded a contact and created and closed a recruiter task.
+- Verification — The test confirmed distinct histories, minimized candidate list responses, application deduplication, revision conflicts, assessment requirements, and the separate offer acceptance requirement. Migration `0003` preserves each stage event's application revision.
+- Repository verification — All 104 Python tests, frontend lint and type checks, the desktop web build and Rust Clippy passed.
+- Evidence — [Application workflow test](../tests/test_local_applications.py) and `.local/logs/e2-application-core-check.log`.
+- Follow-up — Connect candidates, applications, stage and assessment forms, contacts and tasks to the desktop workspace.
+- Related entries — [058](./DECISIONS.md#058--enforce-the-application-lifecycle-on-the-server)

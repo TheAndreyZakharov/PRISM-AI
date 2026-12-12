@@ -602,3 +602,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Existing applications need a stable requirement version. A separate archival state keeps administrative visibility independent from dated hiring events. Server-side Unicode search and scope-bound cursors give the same filtered results after reopening the profile.
 - Consequences — The workspace can create and edit vacancy metadata, change status, archive and restore records, and read the requirement history using the native session.
 - Verification plan — Replay the same creation key, reject an altered replay and stale requirement version, exercise the status and archive transitions, and reopen the profile to confirm the persisted state.
+
+### 058 — Enforce the application lifecycle on the server
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E2 Build the recruiter workspace and application flow, §§ 2.1 and 9.3, persist candidates, applications, contacts and tasks
+- Decision — Use one application per candidate and vacancy, bind it to the selected criteria version and update its revision and stage history in one transaction. Require a confirmed assessment before completing an applicable stage and an accepted offer before recording a hire. Preserve the revision associated with each stage event.
+- Rationale — Server-side guards give every interface the same rules and preserve the histories of separate vacancies. Explicit offer acceptance keeps timing and hiring analyses grounded in recorded events. Candidate lists return a summary, and the detail endpoint returns the contact information needed for that candidate.
+- Consequences — The API can register candidates, applications, contacts, expert assessments and recruiter tasks. A conflicting command keeps the existing record and history. Archived applications retain their stage and can be restored.
+- Verification plan — Create two applications for the same synthetic candidate, exercise stale revisions, an applicable assessment, a permitted skip, accepted offer and hire, and verify contact and task associations.

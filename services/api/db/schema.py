@@ -275,6 +275,7 @@ stage_event = Table(
     Column("vacancy_id", String(36), nullable=False),
     Column("requirements_version", Integer, nullable=False),
     Column("sequence", Integer, nullable=False),
+    Column("application_revision", Integer),
     Column("event_type", String(24), nullable=False),
     Column("from_stage", String(20)),
     Column("to_stage", String(20), nullable=False),

@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 API_VERSION = "1.0.0"
-DATABASE_REVISION = "0002"
+DATABASE_REVISION = "0003"
 FEATURE_SCHEMA_VERSION = "features-v1"
 
 ReadinessProblem = Literal[
