@@ -16,34 +16,42 @@ const messages: Record<string, string> = {
 
 export default function IntegrationCredentials({
   provider,
-  configured,
+  target,
 }: {
   provider: Provider;
-  configured: boolean;
+  target?: string;
 }) {
-  const [stored, setStored] = useState<boolean>();
+  const [status, setStatus] = useState<{
+    target: string;
+    stored: boolean;
+  }>();
+  const stored = status?.target === target ? status?.stored : undefined;
+  const checking = !!target && stored === undefined;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [problem, setProblem] = useState("");
   const title = provider === "cloudflare" ? "Cloudflare" : "Horilla";
 
   useEffect(() => {
+    if (!target) return;
     let closed = false;
     void invoke<boolean>("integration_secret_status", { provider }).then(
       (value) => {
-        if (!closed) setStored(value);
+        if (!closed) setStatus({ target, stored: value });
       },
       (error: unknown) => {
-        if (!closed)
+        if (!closed) {
+          setStatus({ target, stored: false });
           setProblem(
             messages[String(error)] ?? "Не удалось проверить запись Keychain.",
           );
+        }
       },
     );
     return () => {
       closed = true;
     };
-  }, [provider]);
+  }, [provider, target]);
 
   async function act(action: () => Promise<void>) {
     setBusy(true);
@@ -66,22 +74,25 @@ export default function IntegrationCredentials({
     <div className="workspace-card editor">
       <h3>{title}</h3>
       <p>
-        {stored
-          ? "Токен для текущего подключения сохранён в Keychain."
-          : configured
-            ? "Для текущего подключения сохранённого токена пока нет."
-            : "Сначала сохраните параметры сервиса."}
+        {checking
+          ? "Проверяем наличие токена в Keychain…"
+          : stored
+            ? "Токен для текущего подключения сохранён в Keychain."
+            : target
+              ? "Для текущего подключения сохранённого токена пока нет."
+              : "Сначала сохраните параметры сервиса."}
       </p>
       <form
         className="field-actions"
         onSubmit={(event) => {
           event.preventDefault();
+          if (!target || checking || busy) return;
           const form = event.currentTarget;
           const token = String(new FormData(form).get("token") ?? "").trim();
-          form.reset();
           void act(async () => {
             await invoke("store_integration_secret", { provider, token });
-            setStored(true);
+            form.reset();
+            setStatus({ target, stored: true });
             setMessage("Токен сохранён.");
           });
         }}
@@ -95,10 +106,14 @@ export default function IntegrationCredentials({
             minLength={8}
             maxLength={8192}
             required
-            disabled={!configured || busy}
+            disabled={busy}
+            spellCheck={false}
+            autoCapitalize="none"
           />
         </label>
-        <button disabled={!configured || busy}>Сохранить в Keychain</button>
+        <button disabled={!target || checking || busy}>
+          Сохранить в Keychain
+        </button>
       </form>
       <div className="field-actions">
         <button
@@ -120,11 +135,11 @@ export default function IntegrationCredentials({
         </button>
         <button
           type="button"
-          disabled={busy}
+          disabled={checking || busy}
           onClick={() =>
             void act(async () => {
               await invoke("remove_integration_secret", { provider });
-              setStored(false);
+              setStatus(target ? { target, stored: false } : undefined);
               setMessage("Запись удалена из Keychain.");
             })
           }

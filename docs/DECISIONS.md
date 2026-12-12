@@ -779,3 +779,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Make the manual diagnostic available once a destination and Keychain entry are set, independent of the cloud explanation switch. Show where to enter the account and gateway IDs and provide explicit links to the Cloudflare gateway dashboard and logging documentation. The native opener accepts only named pages mapped to fixed URLs.
 - Reason — A developer can confirm the proposed connection before enabling forecast explanations. The manual probe still requires a destination-bound credential and sends its fixed synthetic test input. Connecting from the settings screen keeps credentials in the macOS Keychain.
 - Evidence — [Connection test](../tests/test_integration_connections.py) and [Cloudflare REST authentication](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#authentication).
+
+### 079 — Keep integration drafts mounted and import a private Cloudflare settings file
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, integration settings and credential setup
+- Decision — Keep the settings form mounted after saves and allow credential drafts before the destination is configured. Refresh Keychain status when the saved destination changes and clear the token input after a successful save. Add explicit native `.env.local` import through the development launcher. Pass only public destination IDs to the local settings API and store the token in the existing destination-bound Keychain entry.
+- Reason — The operator can enter the settings and token in either order, keep the draft through a failed write, and import existing credentials from a local editor. The explicit import applies to the profile chosen for that launch, and the separate connection check controls when Cloudflare receives a request.
+- Evidence — [Settings form](../apps/desktop/src/Settings.tsx), [credential form](../apps/desktop/src/IntegrationCredentials.tsx), [native file import](../apps/desktop/src-tauri/src/cloudflare_env.rs) and [developer launcher](../scripts/dev.sh).

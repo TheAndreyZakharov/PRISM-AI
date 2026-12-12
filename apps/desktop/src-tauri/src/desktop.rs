@@ -2,7 +2,7 @@ use std::time::Duration;
 use tauri_plugin_dialog::DialogExt;
 use tokio::io::AsyncWriteExt;
 
-use crate::{credentials, runtime};
+use crate::{cloudflare_env, credentials, runtime};
 
 pub(crate) fn local_client() -> Result<reqwest::Client, &'static str> {
     reqwest::Client::builder()
@@ -463,7 +463,16 @@ async fn open_hh_vacancy(url: String) -> Result<(), &'static str> {
 
 pub fn run() {
     let app = tauri::Builder::default()
-        .setup(|app| runtime::prepare(app).map_err(|message| std::io::Error::other(message).into()))
+        .setup(|app| {
+            runtime::prepare(app).map_err(std::io::Error::other)?;
+            if let Some(path) = std::env::var_os("PRISM_CLOUDFLARE_ENV_FILE") {
+                match tauri::async_runtime::block_on(cloudflare_env::import(path.as_ref())) {
+                    Ok(()) => println!("PRISM-AI: Cloudflare settings imported into this profile."),
+                    Err(error) => eprintln!("PRISM-AI: Cloudflare import failed: {error}"),
+                }
+            }
+            Ok(())
+        })
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             get_readiness,

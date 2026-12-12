@@ -70,15 +70,20 @@ fn read_bound(service: &str, profile: &str, target: &str) -> Result<Option<Strin
         .and_then(|_| entry["credential"].as_str().map(str::to_owned)))
 }
 
+pub(crate) fn validate_token(token: &str) -> Result<(), &'static str> {
+    if !(8..=8192).contains(&token.len()) || !token.bytes().all(|byte| byte.is_ascii_graphic()) {
+        return Err("integration_invalid_token");
+    }
+    Ok(())
+}
+
 fn store_bound(
     service: &str,
     profile: &str,
     target: &str,
     token: &str,
 ) -> Result<(), &'static str> {
-    if !(8..=8192).contains(&token.len()) || !token.bytes().all(|byte| byte.is_ascii_graphic()) {
-        return Err("integration_invalid_token");
-    }
+    validate_token(token)?;
     let bytes = serde_json::to_vec(&json!({"target": target, "credential": token}))
         .map_err(|_| "integration_invalid_token")?;
     set_generic_password(service, profile, &bytes).map_err(|_| "integration_keychain_unavailable")

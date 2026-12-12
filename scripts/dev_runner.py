@@ -59,7 +59,13 @@ def wait_for_http(
     raise RuntimeError(f"Timed out waiting for {url}.")
 
 
-def start_desktop(profile: str, profile_root: Path, shell: Path | None = None) -> int:
+def start_desktop(
+    profile: str,
+    profile_root: Path,
+    shell: Path | None = None,
+    *,
+    cloudflare_env: str | None = None,
+) -> int:
     if not PROFILE_NAME.fullmatch(profile):
         raise RuntimeError("PRISM_DEV_PROFILE must be a simple profile name.")
     profile_path = profile_root / profile
@@ -80,12 +86,15 @@ def start_desktop(profile: str, profile_root: Path, shell: Path | None = None) -
         session = {"PRISM_API_SESSION": secrets.token_urlsafe(32)}
 
         def spawn(
-            *args: str, pass_fds: tuple[int, ...] = (), authenticated: bool = False
+            *args: str,
+            pass_fds: tuple[int, ...] = (),
+            authenticated: bool = False,
+            extra_env: dict[str, str] | None = None,
         ) -> subprocess.Popen[bytes]:
             process = subprocess.Popen(
                 args,
                 cwd=ROOT,
-                env=env | session if authenticated else env,
+                env=env | (session if authenticated else {}) | (extra_env or {}),
                 start_new_session=True,
                 pass_fds=pass_fds,
             )
@@ -111,8 +120,11 @@ def start_desktop(profile: str, profile_root: Path, shell: Path | None = None) -
         wait_for_http(f"{api_url}/health", api, b'{"status":"ok"}')
         wait_for_http(f"{api_url}/ready", api, b'"status":"ready"', readiness=True)
         print(f"Local API ready at {api_url}/health", flush=True)
+        desktop_env = (
+            {"PRISM_CLOUDFLARE_ENV_FILE": cloudflare_env} if cloudflare_env else {}
+        )
         if shell:
-            desktop = spawn(str(shell), authenticated=True)
+            desktop = spawn(str(shell), authenticated=True, extra_env=desktop_env)
             vite = None
         else:
             vite = spawn("npm", "run", "dev", "--workspace", "@prism-ai/desktop")
@@ -131,6 +143,7 @@ def start_desktop(profile: str, profile_root: Path, shell: Path | None = None) -
                 "--",
                 "--locked",
                 authenticated=True,
+                extra_env=desktop_env,
             )
         while desktop.poll() is None:
             if api.poll() is not None or vite and vite.poll() is not None:
@@ -143,6 +156,7 @@ def run_desktop() -> int:
     home = ROOT / ".local/profiles"
     shell = None
     acceptance = os.environ.get("PRISM_ACCEPTANCE_RUN")
+    cloudflare_env = os.environ.pop("PRISM_CLOUDFLARE_ENV_FILE", None)
     if acceptance:
         if not PROFILE_NAME.fullmatch(acceptance):
             raise RuntimeError("PRISM_ACCEPTANCE_RUN must be a simple run ID.")
@@ -163,7 +177,8 @@ def run_desktop() -> int:
         or "dev"
     )
     while True:
-        result = start_desktop(profile, home, shell)
+        result = start_desktop(profile, home, shell, cloudflare_env=cloudflare_env)
+        cloudflare_env = None
         next_profile = selected_profile(home)
         if not next_profile or next_profile == selection or next_profile == profile:
             return result

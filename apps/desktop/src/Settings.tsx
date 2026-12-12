@@ -575,6 +575,12 @@ export default function Settings() {
   const storage = useResource<Storage>("/v1/storage/status");
   const write = useLocalWrite();
   const [message, setMessage] = useState("");
+  const [savedSettings, setSavedSettings] = useState<S["Settings"]>();
+  const config = savedSettings ?? settings.data;
+  const cloudflareTarget =
+    config?.cloudflare_account_id && config.cloudflare_gateway_id
+      ? `${config.cloudflare_account_id}/${config.cloudflare_gateway_id}`
+      : undefined;
 
   return (
     <div className="workspace-stack">
@@ -586,7 +592,17 @@ export default function Settings() {
           {settings.error || storage.error || write.error}
         </p>
       )}
-      {settings.data && (
+      {!config && !settings.error && <p role="status">Загружаем настройки…</p>}
+      {!config && settings.error && (
+        <button
+          type="button"
+          className="quiet-button"
+          onClick={settings.refresh}
+        >
+          Повторить загрузку настроек
+        </button>
+      )}
+      {config && (
         <form
           className="workspace-card editor"
           onSubmit={(event) => {
@@ -606,8 +622,8 @@ export default function Settings() {
                   formValue(form, "cloudflareGateway") || null,
                 cloudflare_enabled: form.has("cloudflareEnabled"),
               },
-              () => {
-                settings.refresh();
+              (saved) => {
+                setSavedSettings(saved);
                 setMessage("Настройки сохранены.");
               },
             );
@@ -619,7 +635,7 @@ export default function Settings() {
               Организация
               <input
                 name="organization"
-                defaultValue={settings.data.display_name}
+                defaultValue={config.display_name}
                 required
                 maxLength={200}
               />
@@ -628,25 +644,25 @@ export default function Settings() {
               Часовой пояс
               <input
                 name="timezone"
-                defaultValue={settings.data.timezone}
+                defaultValue={config.timezone}
                 required
                 maxLength={100}
               />
             </label>
             <label>
               Валюта учёта
-              <input value={settings.data.base_currency} readOnly />
+              <output>{config.base_currency}</output>
             </label>
           </div>
-          <details>
-            <summary>Внешние сервисы</summary>
+          <fieldset className="plain-fieldset">
+            <legend>Внешние сервисы</legend>
             <div className="form-grid">
               <label>
                 Контакт для hh.ru
                 <input
                   type="email"
                   name="marketContact"
-                  defaultValue={settings.data.market_contact ?? ""}
+                  defaultValue={config.market_contact ?? ""}
                 />
               </label>
               <label>
@@ -654,21 +670,25 @@ export default function Settings() {
                 <input
                   type="url"
                   name="horillaUrl"
-                  defaultValue={settings.data.horilla_base_url ?? ""}
+                  defaultValue={config.horilla_base_url ?? ""}
                 />
               </label>
               <label>
                 Cloudflare Account ID
                 <input
                   name="cloudflareAccount"
-                  defaultValue={settings.data.cloudflare_account_id ?? ""}
+                  defaultValue={config.cloudflare_account_id ?? ""}
+                  spellCheck={false}
+                  autoCapitalize="none"
                 />
               </label>
               <label>
                 Cloudflare Gateway ID
                 <input
                   name="cloudflareGateway"
-                  defaultValue={settings.data.cloudflare_gateway_id ?? ""}
+                  defaultValue={config.cloudflare_gateway_id ?? ""}
+                  spellCheck={false}
+                  autoCapitalize="none"
                   aria-describedby="cloudflare-gateway-help"
                 />
               </label>
@@ -676,39 +696,33 @@ export default function Settings() {
                 <input
                   type="checkbox"
                   name="cloudflareEnabled"
-                  defaultChecked={settings.data.cloudflare_enabled}
+                  defaultChecked={config.cloudflare_enabled}
                 />
                 Включить Cloudflare
               </label>
             </div>
             <p id="cloudflare-gateway-help">
               Gateway ID можно посмотреть в Cloudflare → AI → AI Gateway.
-              Сохраните параметры, затем введите токен в разделе «Подключения».
+              Сохраните параметры и токен в разделе «Подключения». Для запуска
+              из репозитория также доступен импорт из .env.local.
             </p>
-          </details>
+          </fieldset>
           <button className="primary-button" disabled={write.busy}>
             Сохранить настройки
           </button>
         </form>
       )}
-      {settings.data && (
+      {config && (
         <section className="workspace-card editor">
           <h2>Подключения</h2>
           <div className="form-grid">
             <IntegrationCredentials
-              key={settings.data.horilla_base_url ?? "horilla"}
               provider="horilla"
-              configured={!!settings.data.horilla_base_url}
+              target={config.horilla_base_url ?? undefined}
             />
             <IntegrationCredentials
-              key={`cloudflare/${settings.data.cloudflare_account_id}/${settings.data.cloudflare_gateway_id}`}
               provider="cloudflare"
-              configured={
-                !!(
-                  settings.data.cloudflare_account_id &&
-                  settings.data.cloudflare_gateway_id
-                )
-              }
+              target={cloudflareTarget}
             />
           </div>
         </section>
@@ -782,8 +796,8 @@ export default function Settings() {
       </section>
       <BackupControls />
       <HorillaExport
-        key={settings.data?.horilla_base_url ?? "no-horilla"}
-        configured={!!settings.data?.horilla_base_url}
+        key={config?.horilla_base_url ?? "no-horilla"}
+        configured={!!config?.horilla_base_url}
       />
       <RecordExport />
     </div>

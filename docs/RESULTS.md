@@ -937,3 +937,12 @@
 - Scope — The changes are in the source workspace. The existing macOS acceptance bundle remains the previous build. Live Cloudflare access still requires the owner's account and gateway setup.
 - Evidence — [Settings screen](../apps/desktop/src/Settings.tsx), [connection test](../tests/test_integration_connections.py) and `.local/logs/cloudflare-setup-check.log`.
 - Related entries — [078](./DECISIONS.md#078--allow-manual-cloudflare-diagnostics-with-explanations-disabled).
+
+### R086 — Local Cloudflare file import verified
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, editable settings and explicit credential import
+- Outcome — The settings form stays mounted after a save. Credential fields accept drafts before the destination is set and retain the token when a save fails. Account and gateway values are visible in the settings form.
+- Verification — The native development application imported a synthetic credential into macOS Keychain in a separate profile. The SQLite check found the expected account and default gateway, preserved the explanation setting and found no copy of the synthetic token. Rust checks cover malformed values, duplicate keys and private file permissions. The full project check passed 119 Python tests, frontend checks, contract generation, Rust lint and the secret scan.
+- Evidence — [Native import and regression tests](../apps/desktop/src-tauri/src/cloudflare_env.rs) and `.local/logs/cloudflare-env-project-check.log`.
+- Related entries — [079](./DECISIONS.md#079--keep-integration-drafts-mounted-and-import-a-private-cloudflare-settings-file).
