@@ -3,20 +3,24 @@
 import argparse
 import fcntl
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+from contextlib import nullcontext
+from itertools import product
 from pathlib import Path
-from typing import NamedTuple
 
 import torch
 
+from ml.artifact_io import atomic_json
 from ml.data_generation.engineering_profiles import ROOT, read_yaml
-from ml.data_generation.generator_evidence import digest, write_json
+from ml.data_generation.generator_evidence import digest
 from ml.features.release import DEFAULT_RELEASE
 from ml.modeling.stage_data import PARTITIONS, PROTOCOL_FILE, _release_inputs
 from ml.text.embeddings import CONFIG, RECEIPT, verify_model
+from ml.training.progress import Progress, Step, print_status
 
 LOCAL = ROOT / ".local/d3"
 STAGES = LOCAL / "stage-data-v1"
@@ -24,12 +28,6 @@ VECTORS = LOCAL / "e5-cache-v1"
 PREPROCESSORS = ROOT / ".local/d1/preprocessing-v1-final/preprocessors.json"
 ARCHITECTURE = ROOT / "data/config/neural_architecture_v1.yml"
 SEARCH = ROOT / "data/config/classical_search_v1.yml"
-
-
-class Step(NamedTuple):
-    name: str
-    command: tuple[str | Path, ...]
-    artifact: str | None = None
 
 
 def verify_files(root: Path, files) -> None:
@@ -86,13 +84,83 @@ def preflight() -> dict:
     }
 
 
-def schedule(run: Path) -> tuple[Step, ...]:
+def schedule(run: Path, protocol: dict) -> tuple[Step, ...]:
     python = (sys.executable, "-m")
     data = ("--data", STAGES)
     baselines = run / "baselines"
-    classical = run / "classical"
-    neural = run / "neural"
     vacancy = run / "vacancy"
+    cohort = json.loads((STAGES / "manifest.json").read_text())["files"]["train"]
+    stages = tuple(reversed(protocol["checkpoints"]))
+    seeds = protocol["seeds"]
+    trees = (
+        Step(
+            f"{family} · {stage} · {target}",
+            (
+                *python,
+                "ml",
+                "train",
+                "classical",
+                *data,
+                "--stage",
+                stage,
+                "--target",
+                target,
+                "--family",
+                family,
+            ),
+            f"classical/{stage}-{target}-{family}",
+            "classical",
+            family,
+            stage,
+            cohort[stage]["rows"],
+        )
+        for stage, target, family in product(
+            stages, protocol["application_targets"], protocol["comparison"]["classical"]
+        )
+    )
+    neural_families = (
+        ("potential", "mlp", "MLP", "cpu"),
+        ("potential", "multitask_ft_transformer", "MTL FT · potential", "mps"),
+        ("observed", "multitask_ft_transformer", "MTL FT · observed", "mps"),
+        ("potential", "ft_transformer", "FT-Transformer", "mps"),
+    )
+    neural = (
+        Step(
+            f"{label} · {stage} · seed {seed}",
+            (
+                *(("/usr/bin/nice", "-n", "10") if device == "cpu" else ()),
+                *python,
+                "ml",
+                "train",
+                "neural",
+                *data,
+                "--vectors",
+                VECTORS,
+                "--stage",
+                stage,
+                "--family",
+                family,
+                "--target",
+                "Q",
+                "--seed",
+                str(seed),
+                "--device",
+                device,
+                "--label-origin",
+                origin,
+            ),
+            f"neural/{origin}-{stage}-{family}-Q-{seed}",
+            "neural",
+            label,
+            stage,
+            cohort[stage]["rows"]
+            if origin == "potential"
+            else max(cohort[stage]["observed_target_counts"]),
+        )
+        for (origin, family, label, device), stage, seed in product(
+            neural_families, stages, seeds
+        )
+    )
     return (
         Step(
             "Potential outcome baselines",
@@ -148,18 +216,8 @@ def schedule(run: Path) -> tuple[Step, ...]:
             (*python, "ml.modeling.stage_comparison", *data, "--baselines", baselines),
             "stage-comparison",
         ),
-        Step(
-            "Classical studies and refits",
-            ("/bin/bash", "scripts/train_classical.sh", STAGES, classical),
-        ),
-        Step(
-            "Direct quality MLP comparisons on CPU",
-            ("/bin/bash", "scripts/train_mlp.sh", STAGES, VECTORS, neural),
-        ),
-        Step(
-            "FT-Transformer and multitask comparisons on Metal",
-            ("/bin/bash", "scripts/train_neural.sh", STAGES, VECTORS, neural, "mps"),
-        ),
+        *trees,
+        *neural,
         Step(
             "Complete development report",
             (
@@ -170,9 +228,9 @@ def schedule(run: Path) -> tuple[Step, ...]:
                 run.name,
                 *data,
                 "--classical",
-                classical,
+                run / "classical",
                 "--neural",
-                neural,
+                run / "neural",
                 "--baselines",
                 baselines,
                 "--observed-baselines",
@@ -185,40 +243,69 @@ def schedule(run: Path) -> tuple[Step, ...]:
     )
 
 
-def execute(step: Step, run: Path, log, lock_fd: int) -> None:
-    output = run / step.artifact if step.artifact else None
-    if output and output.exists():
-        return
+def execute(step: Step, progress: Progress, log, lock_fd: int) -> None:
+    run = progress.run
+    output = run / step.artifact
     provisional = None
-    command = step.command
-    if output:
+    destination = output
+    if step.mode == "pipeline":
         provisional = Path(tempfile.mkdtemp(prefix=f".{output.name}-", dir=run))
-        command = (*command, "--output", provisional / output.name)
-    print(f"\n{step.name}", flush=True)
+        destination = provisional / output.name
+    progress.start(step)
     print(f"\n{step.name}", file=log, flush=True)
-    with subprocess.Popen(
-        command,
-        cwd=ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        pass_fds=(lock_fd,),
-    ) as process:
-        for line in process.stdout:
-            print(line, end="", flush=True)
-            log.write(line)
-            log.flush()
-        if code := process.wait():
-            raise subprocess.CalledProcessError(code, process.args)
-    if provisional and output:
-        (provisional / output.name).rename(output)
+    log_offset = log.tell()
+    with (
+        (run / "training.log").open("rb") as reader,
+        subprocess.Popen(
+            (*step.command, "--output", destination),
+            cwd=ROOT,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            env=os.environ | {"PRISM_TRAINING_EVENTS": "1"},
+            pass_fds=(lock_fd,),
+        ) as process,
+    ):
+        reader.seek(log_offset)
+        pending = b""
+        while True:
+            try:
+                code = process.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                code = None
+            parts = (pending + reader.read()).split(b"\n")
+            pending = parts.pop()
+            for line in parts:
+                progress.accept(line.decode("utf-8", errors="replace"))
+            if code is not None:
+                if pending:
+                    progress.accept(pending.decode("utf-8", errors="replace"))
+                if code:
+                    raise subprocess.CalledProcessError(code, process.args)
+                break
+            progress.refresh()
+    if provisional:
+        destination.rename(output)
         provisional.rmdir()
+    if not step.complete(run):
+        raise ValueError(
+            f"The training step did not produce its expected output: {step.name}"
+        )
+    progress.finish()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", required=True)
-    parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--run-id", default="fresh-v1")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--check-only", action="store_true", help="Verify inputs without training."
+    )
+    mode.add_argument(
+        "--status", action="store_true", help="Show individual tasks without training."
+    )
+    parser.add_argument(
+        "--plain", action="store_true", help="Log without the live terminal dashboard."
+    )
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", args.run_id):
         parser.error("Run IDs require lowercase letters, digits and hyphens.")
@@ -226,13 +313,19 @@ def main() -> None:
     run = parent / args.run_id
     if parent.resolve() != parent or run.resolve() != run:
         parser.error("The run directory must remain inside the D3 workspace.")
-    steps = schedule(run)
     try:
+        if args.status:
+            print_status(run)
+            return
+        protocol = read_yaml(PROTOCOL_FILE)
+        steps = schedule(run, protocol)
         inputs = preflight()
         if args.check_only:
             print("Verified development inputs and Apple Metal.")
-            for index, step in enumerate(steps, 1):
-                print(f"{index}. {step.name}")
+            for mode in ("pipeline", "classical", "neural"):
+                print(
+                    f"{mode}: {sum(step.mode == mode for step in steps)} scheduled tasks"
+                )
             return
         run.mkdir(parents=True, exist_ok=True)
         with (run / ".lock").open("a") as lock:
@@ -242,13 +335,41 @@ def main() -> None:
                 if json.loads(receipt.read_text()) != inputs:
                     raise ValueError("Use a new run ID after changing training inputs.")
             else:
-                provisional = receipt.with_suffix(".partial")
-                write_json(provisional, inputs)
-                provisional.replace(receipt)
+                atomic_json(receipt, inputs)
+            progress = Progress(run, steps, plain=args.plain)
+            summary = run / "summary.md"
+            if (
+                len(progress.done) == len(steps)
+                and summary.is_file()
+                and (run / "summary.json").is_file()
+            ):
+                print(f"Development comparison complete: {run / 'report'}")
+                print(f"Training summary: {summary}")
+                return
             with (run / "training.log").open("a", encoding="utf-8") as log:
-                for step in steps:
-                    execute(step, run, log, lock.fileno())
+                with progress.live or nullcontext():
+                    try:
+                        progress.refresh(force=True)
+                        for step in steps:
+                            if step.artifact not in progress.done:
+                                execute(step, progress, log, lock.fileno())
+                        state = progress.snapshot("completed")
+                        summary = progress.write_summary(
+                            state,
+                            inputs,
+                            protocol,
+                            read_yaml(ARCHITECTURE),
+                            read_yaml(SEARCH),
+                        )
+                    except KeyboardInterrupt:
+                        progress.refresh(force=True, status="interrupted")
+                        raise
+                    except Exception:
+                        progress.refresh(force=True, status="failed")
+                        raise
+                    progress.refresh(force=True, status="completed")
         print(f"Development comparison complete: {run / 'report'}")
+        print(f"Training summary: {summary}")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"PRISM-AI training: {error}") from None
     except KeyboardInterrupt:

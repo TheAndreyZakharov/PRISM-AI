@@ -18,6 +18,12 @@ def write_json(path: Path, value: Any) -> None:
     )
 
 
+def atomic_json(path: Path, value: Any) -> None:
+    staging = path.with_suffix(".partial")
+    write_json(staging, value)
+    staging.replace(path)
+
+
 def digest(path: Path) -> str:
     with path.open("rb") as stream:
         return "sha256:" + file_digest(stream, "sha256").hexdigest()

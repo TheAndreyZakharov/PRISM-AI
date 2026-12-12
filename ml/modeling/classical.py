@@ -14,11 +14,12 @@ import joblib
 import numpy as np
 import optuna
 
+from ml.artifact_io import atomic_json, digest
 from ml.data_generation.engineering_profiles import ROOT, read_yaml
-from ml.data_generation.generator_evidence import digest, write_json
 from ml.modeling.matrices import load_stage, tabular_matrix
 from ml.modeling.stage_data import PROTOCOL_FILE
 from ml.training.baselines import measure
+from ml.training.events import emit
 
 SEARCH = ROOT / "data/config/classical_search_v1.yml"
 
@@ -167,7 +168,7 @@ def _run(
                 "The local study cannot resume with altered input data or settings."
             )
     else:
-        write_json(receipt, inputs)
+        atomic_json(receipt, inputs)
     study = optuna.create_study(
         study_name=task,
         direction="minimize",
@@ -191,16 +192,45 @@ def _run(
         return metrics[rule["primary"]]
 
     complete = optuna.trial.TrialState.COMPLETE
-    pending = required - len(study.get_trials(states=(complete,), deepcopy=False))
+    completed = len(study.get_trials(states=(complete,), deepcopy=False))
+    pending = required - completed
+    emit(
+        "Optuna",
+        completed,
+        required,
+        train_rows=len(train),
+        validation_rows=len(validation),
+    )
+
+    def report_trial(study, trial):
+        nonlocal completed
+        if trial.state == complete:
+            completed += 1
+            emit(
+                "Optuna",
+                completed,
+                required,
+                seconds=trial.user_attrs["seconds"],
+                metric=rule["primary"],
+                value=trial.value,
+                best=study.best_value,
+            )
+
     if pending:
-        study.optimize(objective, n_trials=min(pending, stop_after or pending))
+        study.optimize(
+            objective,
+            n_trials=min(pending, stop_after or pending),
+            callbacks=[report_trial],
+        )
     trials = study.get_trials(states=(complete,), deepcopy=False)
     print(f"{task}: {len(trials)}/{required} scheduled trials checked.", flush=True)
     if len(trials) != required:
         return
     selection = study.best_trial
     refit = []
+    emit("Refit", 0, len(protocol["seeds"]))
     for chosen_seed in protocol["seeds"]:
+        refit_start = perf_counter()
         estimator = build_estimator(
             family, binary, chosen_seed, threads, selection.params
         )
@@ -228,7 +258,14 @@ def _run(
                 },
             }
         )
-    write_json(
+        emit(
+            "Refit",
+            len(refit),
+            len(protocol["seeds"]),
+            seed=chosen_seed,
+            seconds=perf_counter() - refit_start,
+        )
+    atomic_json(
         output / "manifest.json",
         {
             **inputs,

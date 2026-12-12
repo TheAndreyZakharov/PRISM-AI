@@ -819,3 +819,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Move the old D2 and D3 run outputs to an ignored local archive. Keep the verified release, fitted train-only feature transforms and fixed E5 embeddings as inputs. Run the model families, vacancy and retention models, text matching, diagnostics and final development report sequentially under a new run ID. Continue interrupted work under that same ID.
 - Reason — The owner wants fresh model weights while preserving the same comparison inputs. The protocol already sets 30 Optuna trials per family and task, five seed refits, a 100-epoch ceiling and patience of 10. Keeping these settings preserves comparability. The direct MLP uses the verified CPU path and the transformer runs use Metal. The queue uses the development folds so the calibration and final test remain available for D4 and D5.
 - Evidence — [Training launcher](../scripts/train.sh), [Full run orchestration](../ml/training/full_run.py), [Model protocol](../data/config/model_protocol_v1.yml) and [Neural architecture](../data/config/neural_architecture_v1.yml).
+
+### 084 — Track the exact training queue in a live terminal dashboard
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3, §§ 7.1–7.2, long-running comparison and reporting
+- Decision — Render a terminal dashboard from the same task schedule the launcher executes. Count completed artifacts for the overall percentage and use explicit trainer events for the current epoch, Optuna trial and seed refit. Estimate duration from observed task times with stage row counts, and report when the available samples support only a partial estimate. Capture the full subprocess output and preserve timing across restarts.
+- Reason — The owner needs a single launch command, a view of which fits still need to run and a result they can inspect when they return. Epoch early stopping and stage-specific data sizes make a constant rate across fits misleading. A terminal dashboard can monitor the actual processes on the same Mac without adding a separate runtime.
+- Evidence — [Training progress](../ml/training/progress.py), [Launcher](../scripts/train.sh) and [Non-fitting checks](../tests/test_training_progress.py).

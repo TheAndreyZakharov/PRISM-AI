@@ -23,6 +23,7 @@ from ml.neural.models import (
     combined_quality,
     masked_multitask_loss,
 )
+from ml.training.events import emit
 
 
 class Partition:
@@ -257,6 +258,16 @@ def _run(args, data: Path, vectors: Path, output: Path) -> None:
             saved["best_epoch"],
         )
     first = len(records)
+    emit(
+        "Epoch",
+        first,
+        settings["max_epochs"],
+        best_epoch=best_epoch,
+        patience=settings["early_stopping_patience"],
+        stalled=attempts,
+        train_rows=len(training),
+        validation_rows=len(validation),
+    )
     for epoch in range(first + 1, settings["max_epochs"] + 1):
         if attempts >= settings["early_stopping_patience"]:
             break
@@ -298,8 +309,21 @@ def _run(args, data: Path, vectors: Path, output: Path) -> None:
             f"{args.stage}/{args.family}/{args.seed}: epoch {epoch}, validation loss {valid_loss:.6f}",
             flush=True,
         )
+        emit(
+            "Epoch",
+            epoch,
+            settings["max_epochs"],
+            seconds=records[-1]["seconds"],
+            train_loss=loss,
+            validation_loss=valid_loss,
+            best=best_loss,
+            best_epoch=best_epoch,
+            patience=settings["early_stopping_patience"],
+            stalled=attempts,
+        )
         if args.stop_after is not None and epoch - first >= args.stop_after:
             return
+    emit("Saving", len(records), settings["max_epochs"], best_epoch=best_epoch)
     network.load_state_dict(best_weights)
     _, prediction, metrics = _evaluate(network, validation, settings, device)
     artifact = output / "weights.pt"

@@ -982,3 +982,11 @@
 - Outcome — Moved 60 prior run paths into `.local/model-archive/before-fresh-v1/` and confirmed the active D3 directory contained only the stage matrices, fixed E5 embeddings and encoder receipt. The release provides 140,000 train and 15,000 validation selection applications before stage eligibility filtering.
 - Verification — The non-fitting check verified the development file hashes, pinned encoder, and Apple Metal and listed the 12 steps. The new run path is `.local/d3/training-runs/fresh-v1/`. The owner starts the training queue.
 - Evidence — [Training launcher](../scripts/train.sh), `.local/model-archive/before-fresh-v1/relocated.json` and [083](./DECISIONS.md#083--start-a-clean-d3-comparison-through-one-local-command).
+
+### R091 — Training dashboard and run summary verified with fixtures
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3, §§ 7.1–7.2, training progress and final run files
+- Outcome — `./scripts/train.sh` opens a live dashboard for the default `fresh-v1` run and prevents idle sleep for the lifetime of the launcher. The dashboard separates elapsed active time from wall time and shows progress by model family and stage. The run writes raw logs, individual task states, and a Markdown and JSON summary with artifact links, model parameters, validation metrics and wall times.
+- Verification — The no-fit preflight verified the prepared matrices, E5 inputs and Metal and found 9 auxiliary tasks, 100 classical studies and 100 neural runs. The subprocess fixtures checked updates during quiet periods, evidence-based ETA, interruption and restart state, and the final summary contents. No real training run was started.
+- Evidence — [Non-fitting checks](../tests/test_training_progress.py), [Progress dashboard](../ml/training/progress.py) and [084](./DECISIONS.md#084--track-the-exact-training-queue-in-a-live-terminal-dashboard).
