@@ -777,3 +777,13 @@
 - Evidence — [Analytics and export test](../tests/test_local_analytics.py), `.local/logs/e5-analytics-check.log` and the [Bank of Russia rate feed documentation](https://www.cbr.ru/development/sxml/).
 - Deferred — Reports that need trained model metrics remain open.
 - Related entries — [063](./DECISIONS.md#063--use-dated-recruitment-facts-and-explicit-expense-coverage-for-operational-reports)
+
+### R069 — Encrypted profile backup format and isolated recovery verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E6 Add data export backup and recovery, § 11, implement backup encryption and structural validation
+- Kind — Intermediate
+- Outcome — Created and restored a synthetic SQLite profile with one linked resume. The restored candidate ID and original bytes matched. Wrong passwords, changed ciphertext authentication data and changed source attachments failed validation. Cancelled work left the previous completed copy available and preserved the active profile.
+- Evidence — [Portable profile backup test](../tests/test_profile_backup.py).
+- Follow-up — Connect password and file selection, background work, restore activation, data export, retention and deletion through the settings workspace.
+- Related entries — [064](./DECISIONS.md#064--authenticate-portable-backups-before-opening-an-isolated-restored-profile)
