@@ -881,3 +881,11 @@
 - Verification — All 118 Python tests, TypeScript production build, generated API contract and Rust checks passed. Native keyboard and resize acceptance remain open.
 - Evidence — [Matching and search test](../tests/test_local_matching.py), [selected task export test](../tests/test_storage_workflows.py) and `.local/logs/h3-filtered-lists-check.log`.
 - Related entries — [073](./DECISIONS.md#073--reuse-record-operations-for-confirmed-list-actions-and-filtered-exports).
+
+### R080 — Idle job polling verified during an independent write transaction
+
+- Date and phase — 2026-12-12, phases H and I
+- Step and plan reference — H3 and I2, § 8.2, package integration follow-up
+- Outcome — The empty queue now returns without a write reservation while a separate connection holds a SQLite write transaction. Recovery, cancellation, profile migrations and matching continued to pass the eight focused checks.
+- Evidence — [Local job test](../tests/test_local_jobs.py) and `.local/logs/i2-idle-jobs-check.log`.
+- Related entries — [074](./DECISIONS.md#074--avoid-acquiring-a-sqlite-write-reservation-while-the-job-queue-is-empty).

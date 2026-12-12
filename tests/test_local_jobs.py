@@ -16,6 +16,14 @@ from services.api.operations import ApiError, now_micros
 CONFIG = Path(__file__).resolve().parents[1] / "alembic.ini"
 
 
+def test_idle_worker_does_not_request_a_sqlite_write_lock(tmp_path):
+    app = create_app(prepare_database(tmp_path, CONFIG), "idle-session")
+    queue = app.state.jobs
+    with queue.engine.begin() as db:
+        db.exec_driver_sql("UPDATE audit_event SET result_code = 'fixture'")
+        assert queue.process_one() is False
+
+
 def test_upgrade_preserves_jobs_and_allows_recovery(tmp_path, monkeypatch):
     database = tmp_path / "recruitment.sqlite3"
     monkeypatch.setenv("PRISM_MIGRATION_DB", str(database))

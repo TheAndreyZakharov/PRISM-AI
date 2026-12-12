@@ -235,21 +235,23 @@ class JobQueue:
     def process_one(self) -> bool:
         if not self.handlers:
             return False
-        first = (
-            select(import_job.c.id)
-            .where(
-                import_job.c.state == "queued",
-                import_job.c.kind.in_(tuple(self.handlers)),
-            )
-            .order_by(import_job.c.created_at, import_job.c.id)
-            .limit(1)
-            .scalar_subquery()
-        )
+        with self.engine.connect() as db:
+            first = db.execute(
+                select(import_job.c.id)
+                .where(
+                    import_job.c.state == "queued",
+                    import_job.c.kind.in_(tuple(self.handlers)),
+                )
+                .order_by(import_job.c.created_at, import_job.c.id)
+                .limit(1)
+            ).scalar_one_or_none()
+        if first is None:
+            return False
         with self.engine.begin() as db:
             row = (
                 db.execute(
                     update(import_job)
-                    .where(import_job.c.id == first)
+                    .where(import_job.c.id == first, import_job.c.state == "queued")
                     .values(
                         state="running",
                         attempt=import_job.c.attempt + 1,

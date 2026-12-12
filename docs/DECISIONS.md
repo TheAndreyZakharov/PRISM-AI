@@ -739,3 +739,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Add confirmed page selection for reversible archive actions or completion of open tasks. Iterate the active query with its own page cursor for a filtered CSV export and pass stable selected IDs to the existing export queue.
 - Reason — Single-item validation and application revision checks remain in force for each selected row. Exact task IDs allow a filtered task export to include only selected tasks even when they have no linked vacancy or candidate.
 - Evidence — [List workflow component](../apps/desktop/src/ListActions.tsx), [recruitment scope test](../tests/test_local_matching.py) and [selection export test](../tests/test_storage_workflows.py).
+
+### 074 — Avoid acquiring a SQLite write reservation while the job queue is empty
+
+- Date and phase — 2026-12-12, phases H and I
+- Step and plan reference — H3 and I2, § 8.2, idle background queue during local matching
+- Decision — Locate queued work with a read before trying to claim it. Preserve the state check in the conditional write that acquires the job.
+- Reason — An idle worker polls periodically. Its claim attempt should leave SQLite writes available when it finds no work, particularly during the first local encoder load. The guarded write handles cancellation and competing claims after the read.
+- Verification — [Queue recovery and idle-write test](../tests/test_local_jobs.py).
