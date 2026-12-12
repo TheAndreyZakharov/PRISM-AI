@@ -846,3 +846,12 @@
 - Removal check — SQLite reported secure deletion enabled. An unconfirmed request preserved the test backup. An explicitly confirmed request removed the selected file, including on a replay, while the restored profile and separately saved copy remained available.
 - Evidence — [Profile lifecycle test](../tests/test_local_profile.py), [storage workflow test](../tests/test_storage_workflows.py) and `.local/logs/g1-storage-check.log`.
 - Related entries — [070](./DECISIONS.md#070--make-profile-backup-removal-explicit-and-limited-to-one-managed-copy).
+
+### R076 — Credential and outbound request boundaries verified
+
+- Date and phase — 2026-12-12, phase G
+- Step and plan reference — G2 Verify secrets and network boundaries, §§ 7.6, 8, 10 and 11, credential handling and outbound policy
+- Outcome — The native macOS Keychain test wrote, read and removed one synthetic item and rejected the same entry for another destination. Local API checks rejected an unauthenticated request, a browser Origin header, an oversized body and a mismatched integration target. HTTP connector tests verified direct transport regardless of proxy environment variables, rejection of redirects and a response-size cap. Integration tests verified that credentials never appeared in saved settings, job responses or the SQLite fixture.
+- Live scope — Horilla was verified on loopback with a synthetic fixture. The direct hh.ru probe remained blocked by HTTP 403. Cloudflare diagnostics used a synthetic provider response with exact gateway headers. No real gateway credentials or forecast data were used.
+- Evidence — [Transport test](../tests/test_integration_http.py), [connection tests](../tests/test_integration_connections.py), `.local/logs/g2-network-check.log` and `.local/logs/g2-keychain-check.log`.
+- Related entries — [068](./DECISIONS.md#068--keep-integration-credentials-in-the-profile-bound-macos-keychain-entry).

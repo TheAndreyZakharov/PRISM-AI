@@ -53,24 +53,46 @@ async fn read(provider: &str) -> Result<Option<(String, String)>, &'static str> 
         Err(error) => return Err(error),
     };
     tauri::async_runtime::spawn_blocking(move || {
-        let bytes = match generic_password(PasswordOptions::new_generic_password(name, &profile)) {
-            Ok(secret) => secret,
-            Err(error) if error.code() == NOT_FOUND => return Ok(None),
-            Err(_) => return Err("integration_keychain_unavailable"),
-        };
-        let entry: Value =
-            serde_json::from_slice(&bytes).map_err(|_| "integration_invalid_keychain_entry")?;
-        Ok(entry["target"]
-            .as_str()
-            .filter(|saved| *saved == target)
-            .and_then(|_| {
-                entry["credential"]
-                    .as_str()
-                    .map(|value| (target, value.to_owned()))
-            }))
+        Ok(read_bound(name, &profile, &target)?.map(|token| (target, token)))
     })
     .await
     .map_err(|_| "integration_keychain_unavailable")?
+}
+
+fn read_bound(service: &str, profile: &str, target: &str) -> Result<Option<String>, &'static str> {
+    let bytes = match generic_password(PasswordOptions::new_generic_password(service, profile)) {
+        Ok(secret) => secret,
+        Err(error) if error.code() == NOT_FOUND => return Ok(None),
+        Err(_) => return Err("integration_keychain_unavailable"),
+    };
+    let entry: Value =
+        serde_json::from_slice(&bytes).map_err(|_| "integration_invalid_keychain_entry")?;
+    Ok(entry["target"]
+        .as_str()
+        .filter(|saved| *saved == target)
+        .and_then(|_| entry["credential"].as_str().map(str::to_owned)))
+}
+
+fn store_bound(
+    service: &str,
+    profile: &str,
+    target: &str,
+    token: &str,
+) -> Result<(), &'static str> {
+    if !(8..=8192).contains(&token.len()) || !token.bytes().all(|byte| byte.is_ascii_graphic()) {
+        return Err("integration_invalid_token");
+    }
+    let bytes = serde_json::to_vec(&json!({"target": target, "credential": token}))
+        .map_err(|_| "integration_invalid_token")?;
+    set_generic_password(service, profile, &bytes).map_err(|_| "integration_keychain_unavailable")
+}
+
+fn remove_bound(service: &str, profile: &str) -> Result<(), &'static str> {
+    match delete_generic_password(service, profile) {
+        Ok(()) => Ok(()),
+        Err(error) if error.code() == NOT_FOUND => Ok(()),
+        Err(_) => Err("integration_keychain_unavailable"),
+    }
 }
 
 #[tauri::command]
@@ -83,29 +105,18 @@ pub async fn store_integration_secret(provider: String, token: String) -> Result
     let name = service(&provider)?;
     let profile = profile()?;
     let target = target(&provider).await?;
-    if !(8..=8192).contains(&token.len()) || !token.bytes().all(|byte| byte.is_ascii_graphic()) {
-        return Err("integration_invalid_token");
-    }
-    let bytes = serde_json::to_vec(&json!({"target": target, "credential": token}))
-        .map_err(|_| "integration_invalid_token")?;
-    tauri::async_runtime::spawn_blocking(move || {
-        set_generic_password(name, &profile, &bytes).map_err(|_| "integration_keychain_unavailable")
-    })
-    .await
-    .map_err(|_| "integration_keychain_unavailable")?
+    tauri::async_runtime::spawn_blocking(move || store_bound(name, &profile, &target, &token))
+        .await
+        .map_err(|_| "integration_keychain_unavailable")?
 }
 
 #[tauri::command]
 pub async fn remove_integration_secret(provider: String) -> Result<(), &'static str> {
     let name = service(&provider)?;
     let profile = profile()?;
-    tauri::async_runtime::spawn_blocking(move || match delete_generic_password(name, &profile) {
-        Ok(()) => Ok(()),
-        Err(error) if error.code() == NOT_FOUND => Ok(()),
-        Err(_) => Err("integration_keychain_unavailable"),
-    })
-    .await
-    .map_err(|_| "integration_keychain_unavailable")?
+    tauri::async_runtime::spawn_blocking(move || remove_bound(name, &profile))
+        .await
+        .map_err(|_| "integration_keychain_unavailable")?
 }
 
 async fn request(
@@ -180,4 +191,30 @@ pub async fn open_cloudflare_privacy_settings() -> Result<(), &'static str> {
         .success()
         .then_some(())
         .ok_or("integration_open_failed")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{read_bound, remove_bound, store_bound};
+
+    #[test]
+    #[ignore = "Requires access to the current macOS Keychain"]
+    fn synthetic_keychain_entry_round_trip_and_destination_binding() {
+        let directory = tempfile::tempdir().unwrap();
+        let account = directory.path().to_str().unwrap();
+        let service = "com.theandreyzakharov.prismai.synthetic-tests";
+        let value = format!(
+            "fixture-{}",
+            directory.path().file_name().unwrap().to_string_lossy()
+        );
+        let original = "http://127.0.0.1:18580";
+        assert!(read_bound(service, account, original).unwrap().is_none());
+        store_bound(service, account, original, &value).unwrap();
+        let actual = read_bound(service, account, original);
+        let other = read_bound(service, account, "http://127.0.0.1:18581");
+        remove_bound(service, account).unwrap();
+        assert!(actual.unwrap().is_some_and(|secret| secret == value));
+        assert!(other.unwrap().is_none());
+        assert!(read_bound(service, account, original).unwrap().is_none());
+    }
 }
