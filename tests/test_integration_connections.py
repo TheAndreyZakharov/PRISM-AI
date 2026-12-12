@@ -56,7 +56,7 @@ def test_service_diagnostics_are_explicit_bound_and_do_not_persist_credentials(
                     "horilla_base_url": "http://127.0.0.1:18580/",
                     "cloudflare_account_id": "fixture_account",
                     "cloudflare_gateway_id": "fixture_gateway",
-                    "cloudflare_enabled": True,
+                    "cloudflare_enabled": False,
                 },
                 headers={"Idempotency-Key": str(uuid4())},
             )
@@ -81,6 +81,7 @@ def test_service_diagnostics_are_explicit_bound_and_do_not_persist_credentials(
             }
             result = await api.post(cloud, headers=cloud_headers)
             assert result.json() == {"provider": "cloudflare", "status": "connected"}
+            assert (await api.get("/v1/settings")).json()["cloudflare_enabled"] is False
             url, sent = calls.pop()
             assert (
                 url

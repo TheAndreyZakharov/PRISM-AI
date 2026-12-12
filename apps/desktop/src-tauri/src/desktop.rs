@@ -475,7 +475,7 @@ pub fn run() {
             credentials::check_integration_connection,
             credentials::horilla_directory,
             credentials::confirm_horilla_export,
-            credentials::open_cloudflare_privacy_settings,
+            credentials::open_cloudflare_page,
             select_import_files,
             save_document_copy,
             save_analytics_report,

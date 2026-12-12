@@ -175,10 +175,15 @@ pub async fn confirm_horilla_export(
 }
 
 #[tauri::command]
-pub async fn open_cloudflare_privacy_settings() -> Result<(), &'static str> {
-    let status = tauri::async_runtime::spawn_blocking(|| {
+pub async fn open_cloudflare_page(page: String) -> Result<(), &'static str> {
+    let url = match page.as_str() {
+        "gateway" => "https://dash.cloudflare.com/?to=/:account/ai/ai-gateway",
+        "logging" => "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+        _ => return Err("integration_open_failed"),
+    };
+    let status = tauri::async_runtime::spawn_blocking(move || {
         std::process::Command::new("/usr/bin/open")
-            .arg("https://developers.cloudflare.com/ai-gateway/observability/logging/")
+            .arg(url)
             .status()
     })
     .await

@@ -62,11 +62,11 @@ def check_cloudflare(request: Request):
     config = preferences(request)
     account = config.get("cloudflare_account_id")
     gateway = config.get("cloudflare_gateway_id")
-    if not account or not gateway or not config.get("cloudflare_enabled"):
+    if not account or not gateway:
         raise ApiError(
             422,
             "integration_config_required",
-            "Включите Cloudflare и сохраните Account ID и Gateway ID.",
+            "Сохраните Account ID и Gateway ID в настройках.",
         )
     token = credential(request, f"{account}/{gateway}")
     reply = request_json(

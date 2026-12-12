@@ -17,11 +17,9 @@ const messages: Record<string, string> = {
 export default function IntegrationCredentials({
   provider,
   configured,
-  enabled = true,
 }: {
   provider: Provider;
   configured: boolean;
-  enabled?: boolean;
 }) {
   const [stored, setStored] = useState<boolean>();
   const [busy, setBusy] = useState(false);
@@ -105,7 +103,7 @@ export default function IntegrationCredentials({
       <div className="field-actions">
         <button
           type="button"
-          disabled={!stored || !enabled || busy}
+          disabled={!stored || busy}
           onClick={() =>
             void act(async () => {
               const result = await invoke<{
@@ -134,21 +132,38 @@ export default function IntegrationCredentials({
           Удалить токен
         </button>
         {provider === "cloudflare" && (
-          <button
-            type="button"
-            className="quiet-button"
-            disabled={busy}
-            onClick={() =>
-              void act(() => invoke("open_cloudflare_privacy_settings"))
-            }
-          >
-            Логи AI Gateway
-          </button>
+          <>
+            <button
+              type="button"
+              className="quiet-button"
+              disabled={busy}
+              onClick={() =>
+                void act(() =>
+                  invoke("open_cloudflare_page", { page: "gateway" }),
+                )
+              }
+            >
+              Открыть AI Gateway
+            </button>
+            <button
+              type="button"
+              className="quiet-button"
+              disabled={busy}
+              onClick={() =>
+                void act(() =>
+                  invoke("open_cloudflare_page", { page: "logging" }),
+                )
+              }
+            >
+              Настройки логов AI Gateway
+            </button>
+          </>
         )}
       </div>
       {provider === "cloudflare" && (
         <p>
-          Проверка отправляет короткий синтетический запрос без кадровых данных.
+          Проверка доступна при выключенных облачных пояснениях. Она отправляет
+          короткий синтетический запрос без кадровых данных.
         </p>
       )}
       {problem && (

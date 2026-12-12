@@ -669,6 +669,7 @@ export default function Settings() {
                 <input
                   name="cloudflareGateway"
                   defaultValue={settings.data.cloudflare_gateway_id ?? ""}
+                  aria-describedby="cloudflare-gateway-help"
                 />
               </label>
               <label className="inline-check">
@@ -680,6 +681,10 @@ export default function Settings() {
                 Включить Cloudflare
               </label>
             </div>
+            <p id="cloudflare-gateway-help">
+              Gateway ID можно посмотреть в Cloudflare → AI → AI Gateway.
+              Сохраните параметры, затем введите токен в разделе «Подключения».
+            </p>
           </details>
           <button className="primary-button" disabled={write.busy}>
             Сохранить настройки
@@ -704,7 +709,6 @@ export default function Settings() {
                   settings.data.cloudflare_gateway_id
                 )
               }
-              enabled={settings.data.cloudflare_enabled}
             />
           </div>
         </section>

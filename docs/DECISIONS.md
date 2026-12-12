@@ -771,3 +771,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — The explicit Cloudflare diagnostic requests non-streaming JSON Mode with a constant synthetic prompt and expects exactly one status field. It reports a returned cache hit, invalid JSON result and rate limit separately. Existing per-request logging and cache controls remain in effect.
 - Reason — A successful HTTP response confirms connectivity. The expected structured payload also checks that the configured route supports the response format intended for future explanations. Gateway-wide configuration and live credentials can be verified separately.
 - Evidence — [Workers AI JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/), [AI Gateway logging](https://developers.cloudflare.com/ai-gateway/observability/logging/), [AI Gateway caching](https://developers.cloudflare.com/ai-gateway/features/caching/) and [integration contract test](../tests/test_integration_connections.py).
+
+### 078 — Allow manual Cloudflare diagnostics with explanations disabled
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, credentials and the explicit synthetic probe
+- Decision — Make the manual diagnostic available once a destination and Keychain entry are set, independent of the cloud explanation switch. Show where to enter the account and gateway IDs and provide explicit links to the Cloudflare gateway dashboard and logging documentation. The native opener accepts only named pages mapped to fixed URLs.
+- Reason — A developer can confirm the proposed connection before enabling forecast explanations. The manual probe still requires a destination-bound credential and sends its fixed synthetic test input. Connecting from the settings screen keeps credentials in the macOS Keychain.
+- Evidence — [Connection test](../tests/test_integration_connections.py) and [Cloudflare REST authentication](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#authentication).

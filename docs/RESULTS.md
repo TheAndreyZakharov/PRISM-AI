@@ -928,3 +928,12 @@
 - Training readiness — The stage-data and E5 vector cache manifests were present. The retained study directories contained 79 classical and 39 neural run manifests. The native arm64 Python environment had MPS available outside the sandbox. Training and final test evaluation were left for the owner.
 - Evidence — [Connection diagnostics test](../tests/test_integration_connections.py), `.local/logs/horilla-integration-recheck.log` and `downloads/integrations/hh/public-search-2026-12-12-followup.json`.
 - Related entries — [077](./DECISIONS.md#077--require-structured-synthetic-output-from-the-cloudflare-connection-check).
+
+### R085 — Cloudflare connection setup verified with explanations disabled
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, settings, Keychain entry and a standalone diagnostic
+- Outcome — Added settings guidance for Account ID, Gateway ID and the Keychain token. The synthetic endpoint test confirmed that an explicit diagnostic succeeds with explanations disabled and leaves that setting unchanged. Verified that the tested `.env` and `.env.local` paths are ignored and untracked.
+- Scope — The changes are in the source workspace. The existing macOS acceptance bundle remains the previous build. Live Cloudflare access still requires the owner's account and gateway setup.
+- Evidence — [Settings screen](../apps/desktop/src/Settings.tsx), [connection test](../tests/test_integration_connections.py) and `.local/logs/cloudflare-setup-check.log`.
+- Related entries — [078](./DECISIONS.md#078--allow-manual-cloudflare-diagnostics-with-explanations-disabled).
