@@ -591,3 +591,15 @@
 - Repository verification — All 94 tests, frontend and Rust checks and the desktop build passed. The ranking test matched the reference implementation for tied scores at three cutoffs. Re-rendering the saved metrics reproduced the SVG elements with clean line endings and numeric cutoff order.
 - Evidence — [Metrics](../reports/models/training/v1/matching-documents.json), [ranking curves](../reports/models/training/v1/matching-documents-ranking.svg), `.local/d3/matching-documents-v1/tfidf-svm.joblib`, `.local/logs/d3-matching-documents-v1.log` and `.local/logs/d3-document-matching-replay.log`.
 - Related entries — [048](./DECISIONS.md#048--benchmark-matching-on-full-resume-and-vacancy-documents)
+
+### R053 — Chronological development diagnostics and assessment-to-interview metrics verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.4, 7.1 and 7.2, verify chronological cohorts and compare neighboring checkpoints
+- Kind — Intermediate
+- Chronological verification — Matched the seven dated source membership hashes and row counts to the B3 manifest. Verified that the early and late groups had no overlap, that the original source test rows were outside their temporal folds, and that the B4 temporal model counts agreed with the assigned cohorts. Verified the synthetic release hash and checked that the temporal report covers all five checkpoints. The synthetic train fold yielded 80,301 earlier applications, 21,000 later applications and 38,699 applications excluded for shared candidates or vacancies.
+- Stage comparison — Matched 1,274 applications with both checkpoints and reported separate coverage for 3,540 assessment and 2,695 interview snapshots. Mean Q MAE decreased by 0.00452 across five seeds, and four of the five paired 95% intervals were above zero. Mean P MAE decreased by 0.00996. For R12 and A, the mean Brier score decreased by 0.00053 and 0.00055, with all five intervals for each including zero.
+- Verification — Recomputed 60 paired point estimates from checksummed prediction arrays and independently aligned application IDs. Verified 60 interval bounds, ten fit manifest hashes, ten prediction file hashes and twelve SVGs. Both boundary-tie and group-isolation tests passed.
+- Evidence — [Chronological cohort counts and source report links](../reports/models/training/v1/development_checks.md#временная-проверка), [paired head metrics](../reports/models/training/v1/assessment-interview-head-metrics.json), `.local/d3/assessment-interview-outcomes-v1/figures`, `.local/logs/d3-temporal-evidence-replay.log` and `.local/logs/d3-assessment-interview-replay.log`.
+- Follow-up — Compare matching to screening and screening to assessment once the corresponding five MTL fits are complete.
+- Related entries — [R025](#r025--source-profile-release-b4-v4-verified), [046](./DECISIONS.md#046--pair-individual-model-outcomes-across-neighboring-checkpoints)
