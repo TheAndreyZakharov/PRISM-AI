@@ -217,3 +217,15 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Compare published test row counts and membership, assert no active group overlap, and preserve the rejected first-run evidence locally.
 - Related results — [R021](./RESULTS.md#r021--published-skillspan-overlap), [R022](./RESULTS.md#r022--source-split-release-accepted)
 - Related decisions — [017](#017--freeze-row-grouping-before-profiling)
+
+### 019 — Read each profiling fold through its frozen membership
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, §§ 5.1 and 7.1, prepare source loading and analysis dependencies
+- Decision — Read source records through a verified, explicitly selected fold and default to train for profiling. Install the report and diagnostic model libraries in the locked analysis group.
+- Rationale — The source checksum, membership checksum and expected row order connect analysis to the accepted split. Selecting a separate fold explicitly prevents the profiling interface from accidentally returning holdout data. The Apple Silicon package run confirmed native model fitting and report export.
+- Alternatives — Reading a full dataset and relying on each notebook to apply a filter would create inconsistent boundaries. A shared system Python would leave tool versions outside the project lock.
+- Consequences — Profiles, diagnostics and notebooks can share the validated reader. Model selection, calibration and temporal validation are requested separately.
+- Verification plan — Compare selected training counts against the source manifest, detect membership tampering, and prove that the installed package set can fit a synthetic diagnostic and write report formats.
+- Related results — [R023](./RESULTS.md#r023--profiling-inputs-and-local-analysis-tools-verified)
+- Related decisions — [014](#014--keep-notebook-tools-in-the-project-virtual-environment), [017](#017--freeze-row-grouping-before-profiling)

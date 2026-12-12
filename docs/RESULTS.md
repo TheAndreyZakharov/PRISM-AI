@@ -239,3 +239,14 @@
 - Evidence — [Split release manifest](../data/processed/source_splits/v1/manifest.json), `.local/logs/b3-split.log`, `.local/logs/b3-split-repeat.log` and `.local/logs/b3-check.log`.
 - Follow-up — B4 must read the locked memberships before fitting profile statistics, transformations or source diagnostic models.
 - Related entries — [R020](#r020--source-identity-and-date-probes), [R021](#r021--published-skillspan-overlap), [017](./DECISIONS.md#017--freeze-row-grouping-before-profiling), [018](./DECISIONS.md#018--preserve-the-skillspan-test-and-rebuild-eligible-validation)
+
+### R023 — Profiling inputs and local analysis tools verified
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B4 Record dataset profiles and analysis reports, §§ 5.1 and 7.1, verify real train inputs and package compatibility
+- Kind — Intermediate
+- Action — Locked pandas, NumPy, SciPy, scikit-learn, CatBoost, Matplotlib, Seaborn and Plotly. Added the verified fold reader and checked all 12 training memberships. Ran a small synthetic model and plot export.
+- Outcome — The first interactive smoke command omitted the inventory argument. The corrected command returned exactly the expected training count for all 12 tables. The contract test distinguishes train, calibration, temporal validation and final test, and rejects a changed membership. Matplotlib built its font cache locally, CatBoost 1.2.10 and LogisticRegression fitted successfully, and synthetic PNG and standalone Plotly HTML outputs were produced. Full source profiles are still pending.
+- Evidence — [Verified fold reader](../ml/data_generation/profile_inputs.py), [targeted test](../tests/test_profile_inputs.py), `.local/logs/b4-analysis-dependencies.log`, `.local/logs/b4-input-smoke.log`, `.local/logs/b4-plot-smoke.png`, `.local/logs/b4-report-smoke.html` and `.local/logs/b4-input-check.log`.
+- Follow-up — Implement the field mappings, aggregate diagnostics, model evaluation, charts and executed notebook reports before closing B4.
+- Related entries — [R022](#r022--source-split-release-accepted), [019](./DECISIONS.md#019--read-each-profiling-fold-through-its-frozen-membership)
