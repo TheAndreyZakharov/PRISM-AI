@@ -45,3 +45,27 @@
 - Verification plan — Run the health endpoint checks and open the desktop through the launcher. Close the only window and confirm both HTTP listeners stop.
 - Related results — [R005](./RESULTS.md#r005--first-native-build-and-recovery), [R006](./RESULTS.md#r006--desktop-and-api-bootstrap-accepted)
 - Related decisions — [003](#003--desktop-and-api-workspace-layout)
+
+### 005 — Recruitment stage transitions and concurrency
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A3 Define the recruitment workflow and feature availability, § 2.1, specify responsibilities, transitions and corrections
+- Decision — Enter a stage when work starts, record its completion separately, and require a revision check and an audit event for each stage change. Keep candidate and application archive states separate.
+- Rationale — Entry and completion answer different questions for the funnel and model. A revision check prevents an outdated write from replacing a confirmed transition. Separate archive states preserve the status and history of competing applications.
+- Alternatives — A single timestamp for entry and completion would make time in stage and feature availability ambiguous. Rewriting an old event would break the evidence behind past predictions.
+- Consequences — SQLite and the API need revision checks, immutable stage history and explicit correction commands. Skip eligibility follows the version attached to the application.
+- Verification plan — Review the transition cases now. Exercise the persistence constraints on A4 and represent conflicts and explicit commands on A5.
+- Related results — [R007](./RESULTS.md#r007--recruitment-workflow-reviewed)
+- Related decisions — None.
+
+### 006 — Availability cutoffs and versioned facts
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A3 Define the recruitment workflow and feature availability, §§ 2.1, 7.1 and 7.2, define temporal boundaries
+- Decision — Record event time and confirmation time separately. Resolve snapshots with the stage cutoff, the ordering of confirmed operations and the exact versions of the facts and vacancy requirements.
+- Rationale — Late entry and corrections are normal in the recruitment workflow. A date on an assessment cannot establish that a historical prediction had access to it. Version links preserve the evidence used by the prediction.
+- Alternatives — Resolving from the latest confirmed values or sorting only by event dates would make a past snapshot change when new information is entered.
+- Consequences — Data storage and API contracts need provenance and time metadata. The feature builder excludes later confirmations and skips prediction checkpoints for inapplicable stages.
+- Verification plan — Review the late-entry and requirements revision examples now. Verify unchanged historical inputs on D1.
+- Related results — [R007](./RESULTS.md#r007--recruitment-workflow-reviewed)
+- Related decisions — [005](#005--recruitment-stage-transitions-and-concurrency)

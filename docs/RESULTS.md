@@ -63,3 +63,14 @@
 - Evidence — `.local/logs/a2-desktop-retry.log`, `.local/logs/a2-check.log`, `curl` for ports 52570 and 1420, macOS `AXCloseButton`, `lsof`, `file target/debug/prism-ai`, `git check-attr filter` on representative Parquet, model and embedding paths.
 - Follow-up — A3 defines the recruitment stages and permitted data at each stage.
 - Related entries — [R004](#r004--bootstrap-and-locked-installation), [R005](#r005--first-native-build-and-recovery), [003](./DECISIONS.md#003--desktop-and-api-workspace-layout), [004](./DECISIONS.md#004--development-service-lifecycle)
+
+### R007 — Recruitment workflow reviewed
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A3 Define the recruitment workflow and feature availability, §§ 2.1, 7.1 and 7.2, verify the specification for implementation
+- Kind — Final
+- Action — Defined participant responsibilities, confirmed inputs and outputs, the application lifecycle, criteria revisions, audit semantics and all five prediction cutoffs.
+- Outcome — A3 passed its specification review. Both documentation links resolve. A structural check found the full stage vocabulary, five snapshot rows and six control scenarios. The reviewed cases cover duplicate pairs, valid and invalid skips, late facts, competing commands, criteria revisions and the difference between accepting an offer and starting work.
+- Evidence — [Recruitment workflow](./RECRUITMENT_WORKFLOW.md), A3 and § 2.1 in the [plan](./DEVELOPMENT_PLAN.md), `.local/logs/a3-workflow-check.log`, `git diff --check`.
+- Follow-up — A4 implements the first schema and tests its migration on fresh SQLite storage. Runtime enforcement remains for the steps that implement persistence, API operations and feature snapshots.
+- Related entries — [005](./DECISIONS.md#005--recruitment-stage-transitions-and-concurrency), [006](./DECISIONS.md#006--availability-cutoffs-and-versioned-facts)
