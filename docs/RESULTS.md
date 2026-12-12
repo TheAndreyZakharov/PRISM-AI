@@ -863,3 +863,12 @@
 - Outcome — A test upgraded a private copy of schema 0007, removed the synthetic row from that copy and injected an interruption. The original database was byte-for-byte identical, and its recovery snapshot was retained. A successful retry published schema 0008 and preserved the row. Valid, corrupted, wrong-password and interrupted backup paths were checked alongside durable job recovery.
 - Evidence — [Migration failure test](../tests/test_local_profile.py), [profile backup test](../tests/test_profile_backup.py), [durable jobs test](../tests/test_local_jobs.py) and `.local/logs/g3-recovery-check.log`.
 - Related entries — [071](./DECISIONS.md#071--verify-profile-migrations-on-a-copy-before-replacing-the-database).
+
+### R078 — Production shell and synthetic acceptance inputs verified
+
+- Date and phase — 2026-12-12, phase H
+- Step and plan reference — H1 Add full-system acceptance fixtures, §§ 12.1–12.3, release shell, profile bootstrap and fixture verification
+- Outcome — All 118 Python tests and project checks for the frontend, contracts and Rust passed before starting the release shell. The synthetic Russian scan returned OCR confidence 94, equivalent-skill DOCX and term-only TXT opened as text, and the malformed PDF was rejected. Tauri built the optimized arm64 shell and the local window bundle. Launching with a clean acceptance profile started the local API and reached ready.
+- Scope — Native window inspection timed out at the UI tool. Interactive click-through and full model-based acceptance remain open. The shell used the project API launcher during this phase.
+- Evidence — [Acceptance matrix](../reports/acceptance/independent-v1.json), `.local/logs/h1-suite.log`, `.local/logs/h1-production-build-fixed.log`, `.local/logs/h1-input-check.log` and `.local/logs/h1-bundle-window.log`.
+- Related entries — [072](./DECISIONS.md#072--isolate-production-acceptance-inputs-and-preserve-loadable-release-build-tools).

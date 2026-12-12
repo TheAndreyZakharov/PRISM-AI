@@ -1,0 +1,73 @@
+{
+  "fixture_version": "independent-v1",
+  "profile_schema": "0008",
+  "data_origin": "synthetic",
+  "training_results": "deferred by owner",
+  "fixture_command": ".venv/bin/python -m scripts.acceptance_inputs h1-independent-v1",
+  "checks": [
+    {
+      "id": "profile",
+      "plan": "12.3.1, 12.3.7",
+      "input": "Fresh acceptance profile and isolated selection pointer",
+      "action": "Start the production frontend, open the profile and repeat after restart",
+      "expected": "Ready state and persistent local records",
+      "automated": ["tests/test_local_profile.py", "tests/test_local_jobs.py"]
+    },
+    {
+      "id": "import",
+      "plan": "12.3.2",
+      "input": "Synthetic vacancy, Cyrillic/English PDF scan, DOCX, TXT and malformed PDF",
+      "action": "Import as drafts, inspect original, correct suggestions and confirm selected rows",
+      "expected": "OCR and parsing statuses, scoped writes after review and rejected malformed PDF",
+      "automated": ["tests/test_import_parsers.py", "tests/test_local_imports.py"]
+    },
+    {
+      "id": "selection",
+      "plan": "12.3.3–12.3.4",
+      "input": "Two vacancies and three engineering evidence cases",
+      "action": "Confirm criterion evidence, compare applications, add an assessment and advance one application",
+      "expected": "Independent histories and evidence-driven matching decisions",
+      "automated": ["tests/test_local_matching.py", "tests/test_local_applications.py"]
+    },
+    {
+      "id": "analytics",
+      "plan": "12.3.6–12.3.7",
+      "input": "Dated synthetic outcomes, expenses and mature retention windows",
+      "action": "Filter reports and export local CSV, PNG and PDF",
+      "expected": "Expected counts, durations, salary units, sample limits and chart exports",
+      "automated": ["tests/test_local_analytics.py", "tests/test_recruiting_metrics.py"]
+    },
+    {
+      "id": "market",
+      "plan": "12.3.8",
+      "input": "HeadHunter public response fixture and a live restrictive endpoint",
+      "action": "Capture, compare, request refresh and handle a forbidden response",
+      "expected": "Dated cache survives rejection, source link retained and small-sample pay aggregate withheld",
+      "automated": ["tests/test_market_integration.py"]
+    },
+    {
+      "id": "horilla",
+      "plan": "12.3.10",
+      "input": "Loopback Horilla 2.5.0 sandbox and optionally disabled connection",
+      "action": "Preview, export the same synthetic application twice and export a local package",
+      "expected": "Stable remote identity and independent file export",
+      "automated": ["tests/test_horilla_export.py"]
+    },
+    {
+      "id": "recovery",
+      "plan": "12.3.11–12.3.12",
+      "input": "Encrypted correct, damaged and interrupted synthetic profile copies",
+      "action": "Validate, restore into a separate profile and confirm targeted erasure",
+      "expected": "Unchanged active profile on errors, matching document hash and unaffected neighboring records",
+      "automated": ["tests/test_profile_backup.py", "tests/test_storage_workflows.py"]
+    },
+    {
+      "id": "predictions",
+      "plan": "12.3.5, 12.3.9",
+      "input": "Approved hiring model bundle and configured gateway",
+      "action": "Verify calibrated offline prediction, historical snapshots and optional explanation",
+      "expected": "Stable local forecast and version-matched explanations",
+      "state": "deferred"
+    }
+  ]
+}

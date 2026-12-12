@@ -723,3 +723,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Preserve a dated SQLite Backup API snapshot, run Alembic against a private temporary sibling using an explicit configuration path, verify the resulting revision and integrity, and publish with atomic replacement. Open a fresh SQLite connection for each checkout so a pool cannot reuse the pre-replacement database.
 - Reason — An interrupted migration can write to the temporary database without affecting the active one. The recovery snapshot remains available after failures and successful retries. The same Alembic entry point can run inside the packaged service.
 - Verification — [Migration and recovery tests](../tests/test_local_profile.py), [job recovery tests](../tests/test_local_jobs.py) and [backup verification tests](../tests/test_profile_backup.py).
+
+### 072 — Isolate production acceptance inputs and preserve loadable release build tools
+
+- Date and phase — 2026-12-12, phase H
+- Step and plan reference — H1 Add full-system acceptance fixtures, §§ 12.1–12.3, production compilation and independent test profile
+- Decision — Generate engineering acceptance inputs inside a new named run directory and start the production shell with an isolated profile root and selection pointer. Keep release stripping disabled for the pinned Rust 1.97 build, including its procedural macros.
+- Reason — Repeatable synthetic inputs and separate profile roots protect the original application data. On this Mac, the initial release build failed when the loader rejected misaligned LINKEDIT data in stripped macro libraries. The release binary built after changing the strip settings with the compiler and macOS deployment target held constant.
+- Evidence — [Acceptance matrix](../reports/acceptance/independent-v1.json), [synthetic input generator](../scripts/acceptance_inputs.py) and [Rust compiler issue 157750](https://github.com/rust-lang/rust/issues/157750).

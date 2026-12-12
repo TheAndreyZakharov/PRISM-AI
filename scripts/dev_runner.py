@@ -59,21 +59,21 @@ def wait_for_http(
     raise RuntimeError(f"Timed out waiting for {url}.")
 
 
-def start_desktop(profile: str) -> int:
+def start_desktop(profile: str, profile_root: Path, shell: Path | None = None) -> int:
     if not PROFILE_NAME.fullmatch(profile):
         raise RuntimeError("PRISM_DEV_PROFILE must be a simple profile name.")
-    profile_root = ROOT / ".local/profiles"
     profile_path = profile_root / profile
     if profile_path.resolve().parent != profile_root:
         raise RuntimeError("The development profile must stay inside .local/profiles.")
     env = os.environ | {"PRISM_PROFILE_DIR": str(profile_path)}
     env.pop("PRISM_API_SESSION", None)
 
-    with socket.socket() as port_check:
-        try:
-            port_check.bind(("127.0.0.1", VITE_PORT))
-        except OSError as error:
-            raise RuntimeError(f"Vite port {VITE_PORT} is unavailable.") from error
+    if shell is None:
+        with socket.socket() as port_check:
+            try:
+                port_check.bind(("127.0.0.1", VITE_PORT))
+            except OSError as error:
+                raise RuntimeError(f"Vite port {VITE_PORT} is unavailable.") from error
 
     with profile_lock(profile_path), ExitStack() as stack:
         prepare_database(profile_path, ROOT / "alembic.ini")
@@ -111,36 +111,59 @@ def start_desktop(profile: str) -> int:
         wait_for_http(f"{api_url}/health", api, b'{"status":"ok"}')
         wait_for_http(f"{api_url}/ready", api, b'"status":"ready"', readiness=True)
         print(f"Local API ready at {api_url}/health", flush=True)
-        vite = spawn("npm", "run", "dev", "--workspace", "@prism-ai/desktop")
-        wait_for_http(
-            f"http://127.0.0.1:{VITE_PORT}/", vite, b"<title>PRISM-AI</title>"
-        )
-        desktop = spawn(
-            "npm",
-            "run",
-            "tauri",
-            "--workspace",
-            "@prism-ai/desktop",
-            "--",
-            "dev",
-            "--no-watch",
-            "--",
-            "--locked",
-            authenticated=True,
-        )
+        if shell:
+            desktop = spawn(str(shell), authenticated=True)
+            vite = None
+        else:
+            vite = spawn("npm", "run", "dev", "--workspace", "@prism-ai/desktop")
+            wait_for_http(
+                f"http://127.0.0.1:{VITE_PORT}/", vite, b"<title>PRISM-AI</title>"
+            )
+            desktop = spawn(
+                "npm",
+                "run",
+                "tauri",
+                "--workspace",
+                "@prism-ai/desktop",
+                "--",
+                "dev",
+                "--no-watch",
+                "--",
+                "--locked",
+                authenticated=True,
+            )
         while desktop.poll() is None:
-            if api.poll() is not None or vite.poll() is not None:
-                raise RuntimeError("The local API or Vite exited unexpectedly.")
+            if api.poll() is not None or vite and vite.poll() is not None:
+                raise RuntimeError("A local desktop service exited unexpectedly.")
             time.sleep(0.2)
         return desktop.returncode
 
 
 def run_desktop() -> int:
     home = ROOT / ".local/profiles"
+    shell = None
+    acceptance = os.environ.get("PRISM_ACCEPTANCE_RUN")
+    if acceptance:
+        if not PROFILE_NAME.fullmatch(acceptance):
+            raise RuntimeError("PRISM_ACCEPTANCE_RUN must be a simple run ID.")
+        home /= f"acceptance-{acceptance}"
+        if home.is_symlink():
+            raise RuntimeError("The acceptance directory must remain local.")
+        release = ROOT / "target/release"
+        bundle = release / "bundle/macos/PRISM-AI.app/Contents/MacOS/prism-ai"
+        shell = bundle if bundle.is_file() else release / "prism-ai"
+        if not shell.is_file():
+            raise RuntimeError(
+                "Build the production desktop with Tauri --no-bundle first."
+            )
     selection = selected_profile(home)
-    profile = os.environ.get("PRISM_DEV_PROFILE") or selection or "dev"
+    profile = (
+        (None if acceptance else os.environ.get("PRISM_DEV_PROFILE"))
+        or selection
+        or "dev"
+    )
     while True:
-        result = start_desktop(profile)
+        result = start_desktop(profile, home, shell)
         next_profile = selected_profile(home)
         if not next_profile or next_profile == selection or next_profile == profile:
             return result

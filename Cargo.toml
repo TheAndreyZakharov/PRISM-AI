@@ -1,3 +1,10 @@
 [workspace]
 members = ["apps/desktop/src-tauri"]
 resolver = "3"
+
+[profile.release]
+strip = "none"
+
+[profile.release.build-override]
+# macOS 27 rejects stripped proc-macro libraries produced by Rust 1.97.
+strip = "none"
