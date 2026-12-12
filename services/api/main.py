@@ -22,6 +22,7 @@ from services.api.importing.review import build_review
 from services.api.importing.routes import document_router
 from services.api.importing.routes import router as importing_router
 from services.api.importing.storage import DocumentStorage
+from services.api.integrations.connections import router as connections_router
 from services.api.integrations.market import capture_market, market_schedule
 from services.api.integrations.market import router as market_router
 from services.api.jobs import JobHandler, JobQueue
@@ -134,6 +135,7 @@ def create_app(
     app.include_router(settings_router)
     app.include_router(retention_router)
     app.include_router(market_router)
+    app.include_router(connections_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

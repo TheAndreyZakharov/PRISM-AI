@@ -817,3 +817,12 @@
 - Live checkpoint — The direct public request returned HTTP 403 on this Mac. F2 remains open for a successful live search and detail request through the desktop flow.
 - Evidence — [Market workflow test](../tests/test_market_integration.py) and `.local/logs/f2-market-check.log`.
 - Related entries — [067](./DECISIONS.md#067--save-dated-public-market-samples-and-review-selected-listings-before-import).
+
+### R073 — Keychain settings and explicit integration diagnostics implemented
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3 and F4, §§ 7.6 and 10.3, credential settings and connectivity diagnostics
+- Outcome — Added macOS Keychain controls for both services. The isolated local API test verified no outbound request from settings changes, rejection on a missing credential or mismatched destination, the exact Cloudflare headers and synthetic diagnostic, the Horilla directory probe, and absence of the generated token in database files and responses.
+- Remaining checks — The native login Keychain round trip is part of local acceptance. Cloudflare gateway settings, live credentials and all forecast-related work remain open. No live Cloudflare request was sent.
+- Evidence — [Synthetic connection checks](../tests/test_integration_connections.py) and `.local/logs/f3-credentials-check.log`.
+- Related entries — [068](./DECISIONS.md#068--keep-integration-credentials-in-the-profile-bound-macos-keychain-entry).

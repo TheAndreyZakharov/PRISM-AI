@@ -747,6 +747,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/integrations/cloudflare/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkCloudflareConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations/horilla/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkHorillaConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/settings": {
         parameters: {
             query?: never;
@@ -1627,6 +1659,12 @@ export interface components {
                 number
             ][];
         };
+        IntegrationConnection: {
+            /** @enum {string} */
+            provider: "cloudflare" | "horilla";
+            /** @constant */
+            status: "connected";
+        };
         SettingsUpdate: {
             display_name?: components["schemas"]["Text"];
             /** @description IANA timezone identifier */
@@ -1651,8 +1689,6 @@ export interface components {
             cloudflare_gateway_id?: string | null;
             /** Format: uri */
             horilla_base_url?: string | null;
-            cloudflare_secret_configured: boolean;
-            horilla_secret_configured: boolean;
         };
         BackupInput: {
             destination_handle: components["schemas"]["Id"];
@@ -3474,6 +3510,48 @@ export interface operations {
         };
         responses: {
             202: components["responses"]["Job"];
+            default: components["responses"]["Error"];
+        };
+    };
+    checkCloudflareConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cloudflare accepted a diagnostic containing only synthetic text */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationConnection"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    checkHorillaConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Horilla accepted the credential and returned the expected company directory shape */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationConnection"];
+                };
+            };
             default: components["responses"]["Error"];
         };
     };

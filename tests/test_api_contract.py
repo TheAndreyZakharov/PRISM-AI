@@ -61,6 +61,11 @@ def test_contract_example(example) -> None:
 
 def test_mutations_and_security_are_declared() -> None:
     ids = set()
+    read_only_posts = {
+        "/v1/analytics",
+        "/v1/integrations/cloudflare/check",
+        "/v1/integrations/horilla/check",
+    }
     assert CONTRACT["security"] == [{"LocalSession": []}]
     for path, item in CONTRACT["paths"].items():
         for verb in item.keys() & METHODS:
@@ -72,7 +77,7 @@ def test_mutations_and_security_are_declared() -> None:
             else:
                 assert "security" not in operation
                 assert "default" in operation["responses"]
-            if verb in {"post", "patch", "delete"} and path != "/v1/analytics":
+            if verb in {"post", "patch", "delete"} and path not in read_only_posts:
                 assert {"$ref": "#/components/parameters/IdempotencyKey"} in operation[
                     "parameters"
                 ]

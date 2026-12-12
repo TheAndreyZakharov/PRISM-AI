@@ -2,7 +2,9 @@ use std::time::Duration;
 use tauri_plugin_dialog::DialogExt;
 use tokio::io::AsyncWriteExt;
 
-fn local_client() -> Result<reqwest::Client, &'static str> {
+use crate::credentials;
+
+pub(crate) fn local_client() -> Result<reqwest::Client, &'static str> {
     reqwest::Client::builder()
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
@@ -11,7 +13,7 @@ fn local_client() -> Result<reqwest::Client, &'static str> {
         .map_err(|_| "api_client_unavailable")
 }
 
-fn api_port() -> Result<u16, &'static str> {
+pub(crate) fn api_port() -> Result<u16, &'static str> {
     std::env::var("PRISM_API_PORT")
         .ok()
         .and_then(|value| value.parse::<u16>().ok())
@@ -466,6 +468,11 @@ pub fn run() {
             get_readiness,
             local_api_request,
             open_hh_vacancy,
+            credentials::integration_secret_status,
+            credentials::store_integration_secret,
+            credentials::remove_integration_secret,
+            credentials::check_integration_connection,
+            credentials::open_cloudflare_privacy_settings,
             select_import_files,
             save_document_copy,
             save_analytics_report,

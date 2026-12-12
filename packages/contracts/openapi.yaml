@@ -951,6 +951,26 @@ paths:
       responses:
         '202': { $ref: '#/components/responses/Job' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/cloudflare/check:
+    post:
+      operationId: checkCloudflareConnection
+      responses:
+        '200':
+          description: Cloudflare accepted a diagnostic containing only synthetic text
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/IntegrationConnection' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/horilla/check:
+    post:
+      operationId: checkHorillaConnection
+      responses:
+        '200':
+          description: Horilla accepted the credential and returned the expected company directory shape
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/IntegrationConnection' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/settings:
     get:
       operationId: getSettings
@@ -2072,6 +2092,12 @@ components:
             maxItems: 2
             prefixItems: [{ type: string }, { type: integer }]
         local_skills: *skill_counts
+    IntegrationConnection:
+      type: object
+      required: [provider, status]
+      properties:
+        provider: { type: string, enum: [cloudflare, horilla] }
+        status: { const: connected }
     SettingsUpdate:
       type: object
       additionalProperties: false
@@ -2087,7 +2113,7 @@ components:
         horilla_base_url: { type: [string, 'null'], format: uri }
     Settings:
       type: object
-      required: [display_name, timezone, base_currency, cloudflare_enabled, cloudflare_secret_configured, horilla_secret_configured]
+      required: [display_name, timezone, base_currency, cloudflare_enabled]
       properties:
         display_name: { $ref: '#/components/schemas/Text' }
         timezone: { type: string }
@@ -2097,8 +2123,6 @@ components:
         cloudflare_account_id: { type: [string, 'null'] }
         cloudflare_gateway_id: { type: [string, 'null'] }
         horilla_base_url: { type: [string, 'null'], format: uri }
-        cloudflare_secret_configured: { type: boolean }
-        horilla_secret_configured: { type: boolean }
     BackupInput:
       type: object
       additionalProperties: false

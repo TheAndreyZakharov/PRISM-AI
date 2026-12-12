@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
 import { useJob } from "./Imports";
+import IntegrationCredentials from "./IntegrationCredentials";
 import { LocalApiError, localApi } from "./api";
 import {
   dateTime,
@@ -591,6 +592,29 @@ export default function Settings() {
             Сохранить настройки
           </button>
         </form>
+      )}
+      {settings.data && (
+        <section className="workspace-card editor">
+          <h2>Подключения</h2>
+          <div className="form-grid">
+            <IntegrationCredentials
+              key={settings.data.horilla_base_url ?? "horilla"}
+              provider="horilla"
+              configured={!!settings.data.horilla_base_url}
+            />
+            <IntegrationCredentials
+              key={`cloudflare/${settings.data.cloudflare_account_id}/${settings.data.cloudflare_gateway_id}`}
+              provider="cloudflare"
+              configured={
+                !!(
+                  settings.data.cloudflare_account_id &&
+                  settings.data.cloudflare_gateway_id
+                )
+              }
+              enabled={settings.data.cloudflare_enabled}
+            />
+          </div>
+        </section>
       )}
       <section className="workspace-card editor">
         <div className="panel-heading">

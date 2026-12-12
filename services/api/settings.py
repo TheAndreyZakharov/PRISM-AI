@@ -27,6 +27,29 @@ CONFIG_KEYS = {
 }
 
 
+def horilla_address(value: str) -> str:
+    parsed = urlsplit(value)
+    if (
+        not value.isascii()
+        or any(char.isspace() for char in value)
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.path not in {"", "/"}
+        or parsed.query
+        or parsed.fragment
+        or not (
+            parsed.scheme == "https"
+            or parsed.scheme == "http"
+            and parsed.hostname in {"127.0.0.1", "localhost", "::1"}
+        )
+    ):
+        raise ValueError("Horilla requires an HTTPS origin or loopback HTTP.")
+    if parsed.port == 0:
+        raise ValueError("The Horilla port must be nonzero.")
+    return parsed._replace(path="").geturl()
+
+
 class SettingsUpdate(LocalModel):
     display_name: Text | None = None
     timezone: Annotated[str, Field(min_length=1, max_length=100)] | None = None
@@ -53,18 +76,8 @@ class SettingsUpdate(LocalModel):
                 ZoneInfo(self.timezone)
             except (ZoneInfoNotFoundError, ValueError) as error:
                 raise ValueError("Invalid IANA timezone.") from error
-        if self.horilla_base_url:
-            url = urlsplit(self.horilla_base_url)
-            local = url.hostname in {"127.0.0.1", "localhost", "::1"}
-            if (
-                not url.hostname
-                or url.username
-                or url.password
-                or url.query
-                or url.fragment
-                or (url.scheme != "https" and (url.scheme != "http" or not local))
-            ):
-                raise ValueError("Horilla requires an HTTPS URL or local HTTP.")
+        if self.horilla_base_url is not None:
+            self.horilla_base_url = horilla_address(self.horilla_base_url)
         return self
 
 
@@ -88,8 +101,6 @@ def _view(row):
         }
         | {
             "cloudflare_enabled": bool(preferences.get("cloudflare_enabled")),
-            "cloudflare_secret_configured": False,
-            "horilla_secret_configured": False,
         }
     )
 

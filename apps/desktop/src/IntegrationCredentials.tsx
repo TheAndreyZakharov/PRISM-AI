@@ -1,0 +1,162 @@
+import { invoke } from "@tauri-apps/api/core";
+import { useEffect, useState } from "react";
+import type { components } from "../../../packages/contracts/api.generated";
+
+type S = components["schemas"];
+type Provider = "cloudflare" | "horilla";
+const messages: Record<string, string> = {
+  integration_keychain_unavailable: "macOS не предоставила доступ к Keychain.",
+  integration_invalid_keychain_entry:
+    "Запись Keychain недоступна. Сохраните токен заново.",
+  integration_config_required: "Сначала сохраните параметры сервиса.",
+  integration_secret_required: "Сначала сохраните токен в Keychain.", // pragma: allowlist secret
+  integration_invalid_token: "Введите токен без пробелов.",
+  integration_open_failed: "Не удалось открыть страницу Cloudflare.",
+};
+
+export default function IntegrationCredentials({
+  provider,
+  configured,
+  enabled = true,
+}: {
+  provider: Provider;
+  configured: boolean;
+  enabled?: boolean;
+}) {
+  const [stored, setStored] = useState<boolean>();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [problem, setProblem] = useState("");
+  const title = provider === "cloudflare" ? "Cloudflare" : "Horilla";
+
+  useEffect(() => {
+    let closed = false;
+    void invoke<boolean>("integration_secret_status", { provider }).then(
+      (value) => {
+        if (!closed) setStored(value);
+      },
+      (error: unknown) => {
+        if (!closed)
+          setProblem(
+            messages[String(error)] ?? "Не удалось проверить запись Keychain.",
+          );
+      },
+    );
+    return () => {
+      closed = true;
+    };
+  }, [provider]);
+
+  async function act(action: () => Promise<void>) {
+    setBusy(true);
+    setProblem("");
+    setMessage("");
+    try {
+      await action();
+    } catch (error) {
+      setProblem(
+        error instanceof Error
+          ? error.message
+          : (messages[String(error)] ?? "Не удалось выполнить действие."),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="workspace-card editor">
+      <h3>{title}</h3>
+      <p>
+        {stored
+          ? "Токен для текущего подключения сохранён в Keychain."
+          : configured
+            ? "Для текущего подключения сохранённого токена пока нет."
+            : "Сначала сохраните параметры сервиса."}
+      </p>
+      <form
+        className="field-actions"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const token = String(new FormData(form).get("token") ?? "").trim();
+          form.reset();
+          void act(async () => {
+            await invoke("store_integration_secret", { provider, token });
+            setStored(true);
+            setMessage("Токен сохранён.");
+          });
+        }}
+      >
+        <label>
+          Токен {title}
+          <input
+            name="token"
+            type="password"
+            autoComplete="new-password"
+            minLength={8}
+            maxLength={8192}
+            required
+            disabled={!configured || busy}
+          />
+        </label>
+        <button disabled={!configured || busy}>Сохранить в Keychain</button>
+      </form>
+      <div className="field-actions">
+        <button
+          type="button"
+          disabled={!stored || !enabled || busy}
+          onClick={() =>
+            void act(async () => {
+              const result = await invoke<{
+                status: number;
+                body: S["IntegrationConnection"] | S["Error"];
+              }>("check_integration_connection", { provider });
+              if ("message" in result.body)
+                throw new Error(result.body.message);
+              setMessage("Соединение проверено.");
+            })
+          }
+        >
+          Проверить соединение
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            void act(async () => {
+              await invoke("remove_integration_secret", { provider });
+              setStored(false);
+              setMessage("Запись удалена из Keychain.");
+            })
+          }
+        >
+          Удалить токен
+        </button>
+        {provider === "cloudflare" && (
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={busy}
+            onClick={() =>
+              void act(() => invoke("open_cloudflare_privacy_settings"))
+            }
+          >
+            Логи AI Gateway
+          </button>
+        )}
+      </div>
+      {provider === "cloudflare" && (
+        <p>
+          Проверка отправляет короткий синтетический запрос без кадровых данных.
+        </p>
+      )}
+      {problem && (
+        <p role="alert" className="problem">
+          {problem}
+        </p>
+      )}
+      {message && <p role="status">{message}</p>}
+    </div>
+  );
+}

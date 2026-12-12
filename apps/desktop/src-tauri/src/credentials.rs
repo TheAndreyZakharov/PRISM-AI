@@ -1,0 +1,164 @@
+use security_framework::passwords::{
+    PasswordOptions, delete_generic_password, generic_password, set_generic_password,
+};
+use serde_json::{Value, json};
+
+use crate::desktop::{api_port, local_client};
+
+const NOT_FOUND: i32 = -25300;
+
+fn service(provider: &str) -> Result<&'static str, &'static str> {
+    match provider {
+        "cloudflare" => Ok("com.theandreyzakharov.prismai.cloudflare"),
+        "horilla" => Ok("com.theandreyzakharov.prismai.horilla"),
+        _ => Err("integration_unknown"),
+    }
+}
+
+fn profile() -> Result<String, &'static str> {
+    std::env::var("PRISM_PROFILE_DIR").map_err(|_| "integration_profile_unavailable")
+}
+
+async fn target(provider: &str) -> Result<String, &'static str> {
+    let port = api_port()?;
+    let session = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let settings: Value = local_client()?
+        .get(format!("http://127.0.0.1:{port}/v1/settings"))
+        .bearer_auth(session)
+        .send()
+        .await
+        .map_err(|_| "api_unreachable")?
+        .error_for_status()
+        .map_err(|_| "integration_settings_unavailable")?
+        .json()
+        .await
+        .map_err(|_| "integration_settings_unavailable")?;
+    match provider {
+        "horilla" => settings["horilla_base_url"].as_str().map(str::to_owned),
+        "cloudflare" => settings["cloudflare_account_id"]
+            .as_str()
+            .zip(settings["cloudflare_gateway_id"].as_str())
+            .map(|(account, gateway)| format!("{account}/{gateway}")),
+        _ => None,
+    }
+    .ok_or("integration_config_required")
+}
+
+async fn read(provider: &str) -> Result<Option<(String, String)>, &'static str> {
+    let name = service(provider)?;
+    let profile = profile()?;
+    let target = match target(provider).await {
+        Ok(target) => target,
+        Err("integration_config_required") => return Ok(None),
+        Err(error) => return Err(error),
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        let bytes = match generic_password(PasswordOptions::new_generic_password(name, &profile)) {
+            Ok(secret) => secret,
+            Err(error) if error.code() == NOT_FOUND => return Ok(None),
+            Err(_) => return Err("integration_keychain_unavailable"),
+        };
+        let entry: Value =
+            serde_json::from_slice(&bytes).map_err(|_| "integration_invalid_keychain_entry")?;
+        Ok(entry["target"]
+            .as_str()
+            .filter(|saved| *saved == target)
+            .and_then(|_| {
+                entry["credential"]
+                    .as_str()
+                    .map(|value| (target, value.to_owned()))
+            }))
+    })
+    .await
+    .map_err(|_| "integration_keychain_unavailable")?
+}
+
+#[tauri::command]
+pub async fn integration_secret_status(provider: String) -> Result<bool, &'static str> {
+    Ok(read(&provider).await?.is_some())
+}
+
+#[tauri::command]
+pub async fn store_integration_secret(provider: String, token: String) -> Result<(), &'static str> {
+    let name = service(&provider)?;
+    let profile = profile()?;
+    let target = target(&provider).await?;
+    if !(8..=8192).contains(&token.len()) || !token.bytes().all(|byte| byte.is_ascii_graphic()) {
+        return Err("integration_invalid_token");
+    }
+    let bytes = serde_json::to_vec(&json!({"target": target, "credential": token}))
+        .map_err(|_| "integration_invalid_token")?;
+    tauri::async_runtime::spawn_blocking(move || {
+        set_generic_password(name, &profile, &bytes).map_err(|_| "integration_keychain_unavailable")
+    })
+    .await
+    .map_err(|_| "integration_keychain_unavailable")?
+}
+
+#[tauri::command]
+pub async fn remove_integration_secret(provider: String) -> Result<(), &'static str> {
+    let name = service(&provider)?;
+    let profile = profile()?;
+    tauri::async_runtime::spawn_blocking(move || match delete_generic_password(name, &profile) {
+        Ok(()) => Ok(()),
+        Err(error) if error.code() == NOT_FOUND => Ok(()),
+        Err(_) => Err("integration_keychain_unavailable"),
+    })
+    .await
+    .map_err(|_| "integration_keychain_unavailable")?
+}
+
+async fn request(
+    provider: &str,
+    path: &str,
+    body: Option<Value>,
+    key: Option<&str>,
+) -> Result<Value, &'static str> {
+    let (target, secret) = read(provider).await?.ok_or("integration_secret_required")?;
+    let port = api_port()?;
+    let session = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let mut authorization = reqwest::header::HeaderValue::from_str(&format!("Bearer {secret}"))
+        .map_err(|_| "integration_invalid_token")?;
+    authorization.set_sensitive(true);
+    let mut query = local_client()?
+        .post(format!("http://127.0.0.1:{port}{path}"))
+        .bearer_auth(session)
+        .header("X-PRISM-Integration-Authorization", authorization)
+        .header("X-PRISM-Integration-Target", target);
+    if let Some(body) = body {
+        query = query.json(&body);
+    }
+    if let Some(key) = key {
+        query = query.header("Idempotency-Key", key);
+    }
+    let response = query.send().await.map_err(|_| "api_unreachable")?;
+    let status = response.status().as_u16();
+    let body: Value = response.json().await.map_err(|_| "api_invalid_response")?;
+    Ok(json!({"status": status, "body": body}))
+}
+
+#[tauri::command]
+pub async fn check_integration_connection(provider: String) -> Result<Value, &'static str> {
+    let path = match provider.as_str() {
+        "cloudflare" => "/v1/integrations/cloudflare/check",
+        "horilla" => "/v1/integrations/horilla/check",
+        _ => return Err("integration_unknown"),
+    };
+    request(&provider, path, None, None).await
+}
+
+#[tauri::command]
+pub async fn open_cloudflare_privacy_settings() -> Result<(), &'static str> {
+    let status = tauri::async_runtime::spawn_blocking(|| {
+        std::process::Command::new("/usr/bin/open")
+            .arg("https://developers.cloudflare.com/ai-gateway/observability/logging/")
+            .status()
+    })
+    .await
+    .map_err(|_| "integration_open_failed")?
+    .map_err(|_| "integration_open_failed")?;
+    status
+        .success()
+        .then_some(())
+        .ok_or("integration_open_failed")
+}

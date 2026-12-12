@@ -691,3 +691,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Use fixed public vacancy endpoints and a configured contact header. Map query and synonyms to `text`, region to `area`, role to `professional_role`, minimum salary and currency to `salary` and `currency`, and the three work filters to `employment`, `schedule` and `work_format`. Page within the published 2,000-result depth and save up to 60 deduplicated details per capture.
 - Reason — A dated sample can be retained across refusals and compared with the current criteria on an internal vacancy. Restricting salary aggregates to at least 30 complete gross RUB ranges avoids combining incompatible values. An opt-in timer refreshes a previously saved query while the local service runs and starts a new interval on restart. The import uses the existing editable review and leaves the internal vacancy list untouched until confirmation.
 - Verification — [Public API contract](https://api.hh.ru/openapi/redoc) and [market workflow test](../tests/test_market_integration.py).
+
+### 068 — Keep integration credentials in the profile-bound macOS Keychain entry
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3 Configure Cloudflare settings and F4 Prepare Horilla credentials, §§ 7.6 and 10.3, native credential boundary
+- Decision — Store one Keychain item per integration and local profile. Bind its value to the saved Horilla origin or Cloudflare account and gateway pair. The desktop command can report availability, replace or delete the item, and supply the credential to a fixed loopback route. The service verifies the configured target again before attaching the credential to the external Authorization header.
+- Reason — An address change must require a new credential choice. Background work, persisted settings, application reports and normal desktop responses can run with no access to the secret. Diagnostics are explicit and the Cloudflare probe consists of a fixed synthetic message with request logging and caching disabled.
+- Verification — [Apple Keychain Services](https://developer.apple.com/documentation/security/keychain-services), [Cloudflare Workers AI endpoint](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/) and [connection boundary test](../tests/test_integration_connections.py).
