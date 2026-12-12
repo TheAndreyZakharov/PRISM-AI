@@ -7,7 +7,8 @@ def main() -> None:
     if len(sys.argv) < 2 or sys.argv[1] in {"-h", "--help"}:
         print(
             "Usage: python -m ml profile --run-id RUN_ID [--source SOURCE_ID]\n"
-            "       python -m ml engineering-corpus [--check] [--output PATH]"
+            "       python -m ml engineering-corpus [--check] [--output PATH]\n"
+            "       python -m ml generator-evidence [--check] [--output PATH]"
         )
         return
     command = sys.argv.pop(1)
@@ -20,6 +21,10 @@ def main() -> None:
             from ml.data_generation.engineering_corpus import main as engineering_corpus
 
             engineering_corpus()
+        case "generator-evidence":
+            from ml.data_generation.generator_evidence import main as generator_evidence
+
+            generator_evidence()
         case _:
             raise SystemExit(f"Unknown command {command!r}.")
 

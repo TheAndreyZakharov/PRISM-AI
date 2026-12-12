@@ -1,0 +1,826 @@
+{
+  "ashby_first_fill": {
+    "by_role_type_days": {
+      "business": 60,
+      "technical": 75
+    },
+    "by_seniority_days": {
+      "junior": 52,
+      "mid": 63,
+      "senior": 71
+    },
+    "generator_use": "external_comparison",
+    "median_interval_95": null,
+    "n": null,
+    "published_metric": "days from vacancy opening to first recorded hire",
+    "source_id": "ashby-recops-2026",
+    "source_sha256": "sha256:a070d55c85280a52ed261d334de2680530b6281f43b1197ebb4060204d6d1b1a",
+    "source_version": "2026",
+    "url": "https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends"
+  },
+  "binary_probes": {
+    "fair-selection": {
+      "assessment_fold": "validation_select",
+      "assessment_n": 9090,
+      "baseline": {
+        "balanced_accuracy": 0.5,
+        "brier": 0.19126442495818924,
+        "log_loss": 0.570580030174429,
+        "roc_auc": 0.5
+      },
+      "calibrated": {
+        "balanced_accuracy": 0.9919499189309722,
+        "brier": 0.00700543834460626,
+        "log_loss": 0.021348384605927986,
+        "roc_auc": 0.9994065673758794
+      },
+      "calibration_fold": "validation_calibration",
+      "calibration_method": "isotonic",
+      "calibration_negative": 6748,
+      "calibration_positive": 2342,
+      "feature_transform": "median_and_standard_scale",
+      "features": [
+        "Experience_Years",
+        "Skill_Score",
+        "Aptitude_Test_Score",
+        "Technical_Test_Score",
+        "Communication_Score",
+        "Interview_Score"
+      ],
+      "fit_fold": "train",
+      "generator_use": "diagnostic_only",
+      "label": "Hiring_Decision",
+      "raw": {
+        "balanced_accuracy": 0.9823088929914142,
+        "brier": 0.008482239209332013,
+        "log_loss": 0.02708352646545463,
+        "roc_auc": 0.9994862633176695
+      },
+      "restriction": "The source outcome has no verified equivalent application-stage denominator in the generator.",
+      "train_n": 84840
+    },
+    "pipeline": {
+      "assessment_fold": "validation_select",
+      "assessment_n": 763,
+      "baseline": {
+        "balanced_accuracy": 0.5,
+        "brier": 0.24998982552654225,
+        "log_loss": 0.6931268314941218,
+        "roc_auc": 0.5
+      },
+      "calibrated": {
+        "balanced_accuracy": 0.5412956244503079,
+        "brier": 0.2483958678240948,
+        "log_loss": 0.6899343419381222,
+        "roc_auc": 0.5775959212840809
+      },
+      "calibration_fold": "validation_calibration",
+      "calibration_method": "platt",
+      "calibration_negative": 384,
+      "calibration_positive": 379,
+      "feature_transform": "word_counts",
+      "features": [
+        "Resume",
+        "Job_Description"
+      ],
+      "fit_fold": "train",
+      "generator_use": "diagnostic_only",
+      "label": "decision",
+      "raw": {
+        "balanced_accuracy": 0.5475861642480211,
+        "brier": 0.24718944102427926,
+        "log_loss": 0.6875026418019071,
+        "roc_auc": 0.5775959212840809
+      },
+      "restriction": "The source outcome has no verified equivalent application-stage denominator in the generator.",
+      "train_n": 7122
+    },
+    "screening-200k": {
+      "assessment_fold": "validation_select",
+      "assessment_n": 15000,
+      "baseline": {
+        "balanced_accuracy": 0.5,
+        "brier": 0.20753652897959182,
+        "log_loss": 0.6056360568615041,
+        "roc_auc": 0.5
+      },
+      "calibrated": {
+        "balanced_accuracy": 0.49990558020961195,
+        "brier": 0.20578114082466958,
+        "log_loss": 0.6022607433728733,
+        "roc_auc": 0.5547857181511651
+      },
+      "calibration_fold": "validation_calibration",
+      "calibration_method": "isotonic",
+      "calibration_negative": 4409,
+      "calibration_positive": 10591,
+      "feature_transform": "median_and_standard_scale",
+      "features": [
+        "experience_years",
+        "skills_score",
+        "soft_skills_score"
+      ],
+      "fit_fold": "train",
+      "generator_use": "diagnostic_only",
+      "label": "hired",
+      "raw": {
+        "balanced_accuracy": 0.5,
+        "brier": 0.20578105798484522,
+        "log_loss": 0.601227047358882,
+        "roc_auc": 0.5548021436397628
+      },
+      "restriction": "The source outcome has no verified equivalent application-stage denominator in the generator.",
+      "train_n": 140000
+    }
+  },
+  "experience_months": {
+    "above_configured_bands": 45,
+    "bands": {
+      "associate": {
+        "histogram": [
+          [
+            0,
+            4173
+          ],
+          [
+            1,
+            6956
+          ],
+          [
+            2,
+            6721
+          ],
+          [
+            3,
+            7025
+          ],
+          [
+            4,
+            5936
+          ],
+          [
+            5,
+            5709
+          ],
+          [
+            6,
+            6017
+          ],
+          [
+            7,
+            5074
+          ],
+          [
+            8,
+            4661
+          ],
+          [
+            9,
+            5107
+          ],
+          [
+            10,
+            4358
+          ],
+          [
+            11,
+            4031
+          ],
+          [
+            12,
+            4335
+          ],
+          [
+            13,
+            3710
+          ],
+          [
+            14,
+            3557
+          ],
+          [
+            15,
+            3530
+          ],
+          [
+            16,
+            3111
+          ],
+          [
+            17,
+            2974
+          ],
+          [
+            18,
+            2978
+          ],
+          [
+            19,
+            2619
+          ],
+          [
+            20,
+            2425
+          ],
+          [
+            21,
+            2639
+          ],
+          [
+            22,
+            2218
+          ],
+          [
+            23,
+            2140
+          ]
+        ],
+        "n": 102004,
+        "range_months": [
+          0,
+          23
+        ]
+      },
+      "senior": {
+        "histogram": [
+          [
+            60,
+            288
+          ],
+          [
+            61,
+            245
+          ],
+          [
+            62,
+            201
+          ],
+          [
+            63,
+            248
+          ],
+          [
+            64,
+            230
+          ],
+          [
+            65,
+            179
+          ],
+          [
+            66,
+            204
+          ],
+          [
+            67,
+            178
+          ],
+          [
+            68,
+            176
+          ],
+          [
+            69,
+            177
+          ],
+          [
+            70,
+            145
+          ],
+          [
+            71,
+            141
+          ],
+          [
+            72,
+            141
+          ],
+          [
+            73,
+            124
+          ],
+          [
+            74,
+            132
+          ],
+          [
+            75,
+            133
+          ],
+          [
+            76,
+            105
+          ],
+          [
+            77,
+            81
+          ],
+          [
+            78,
+            107
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            80,
+            83
+          ],
+          [
+            81,
+            88
+          ],
+          [
+            82,
+            77
+          ],
+          [
+            83,
+            85
+          ],
+          [
+            84,
+            77
+          ],
+          [
+            85,
+            67
+          ],
+          [
+            86,
+            67
+          ],
+          [
+            87,
+            65
+          ],
+          [
+            88,
+            63
+          ],
+          [
+            89,
+            53
+          ],
+          [
+            90,
+            58
+          ],
+          [
+            91,
+            33
+          ],
+          [
+            92,
+            47
+          ],
+          [
+            93,
+            53
+          ],
+          [
+            94,
+            34
+          ],
+          [
+            95,
+            36
+          ],
+          [
+            96,
+            39
+          ],
+          [
+            97,
+            28
+          ],
+          [
+            98,
+            37
+          ],
+          [
+            99,
+            32
+          ],
+          [
+            100,
+            22
+          ],
+          [
+            101,
+            21
+          ],
+          [
+            102,
+            29
+          ],
+          [
+            103,
+            25
+          ],
+          [
+            104,
+            23
+          ],
+          [
+            105,
+            26
+          ],
+          [
+            106,
+            18
+          ],
+          [
+            107,
+            30
+          ],
+          [
+            108,
+            17
+          ],
+          [
+            109,
+            21
+          ],
+          [
+            110,
+            8
+          ],
+          [
+            111,
+            18
+          ],
+          [
+            112,
+            14
+          ],
+          [
+            113,
+            19
+          ],
+          [
+            114,
+            20
+          ],
+          [
+            115,
+            12
+          ],
+          [
+            116,
+            14
+          ],
+          [
+            117,
+            14
+          ],
+          [
+            118,
+            10
+          ],
+          [
+            119,
+            11
+          ],
+          [
+            120,
+            5
+          ],
+          [
+            121,
+            6
+          ],
+          [
+            122,
+            12
+          ],
+          [
+            123,
+            10
+          ],
+          [
+            124,
+            8
+          ],
+          [
+            125,
+            11
+          ],
+          [
+            126,
+            9
+          ],
+          [
+            127,
+            7
+          ],
+          [
+            128,
+            3
+          ],
+          [
+            129,
+            8
+          ],
+          [
+            130,
+            8
+          ],
+          [
+            131,
+            3
+          ],
+          [
+            132,
+            6
+          ],
+          [
+            133,
+            5
+          ],
+          [
+            134,
+            7
+          ],
+          [
+            135,
+            3
+          ],
+          [
+            136,
+            2
+          ],
+          [
+            137,
+            4
+          ],
+          [
+            138,
+            4
+          ],
+          [
+            139,
+            3
+          ],
+          [
+            140,
+            6
+          ],
+          [
+            141,
+            3
+          ],
+          [
+            142,
+            2
+          ],
+          [
+            143,
+            4
+          ],
+          [
+            144,
+            4
+          ]
+        ],
+        "n": 4951,
+        "range_months": [
+          60,
+          144
+        ]
+      },
+      "specialist": {
+        "histogram": [
+          [
+            24,
+            2267
+          ],
+          [
+            25,
+            1804
+          ],
+          [
+            26,
+            1703
+          ],
+          [
+            27,
+            1879
+          ],
+          [
+            28,
+            1636
+          ],
+          [
+            29,
+            1553
+          ],
+          [
+            30,
+            1590
+          ],
+          [
+            31,
+            1318
+          ],
+          [
+            32,
+            1268
+          ],
+          [
+            33,
+            1332
+          ],
+          [
+            34,
+            1172
+          ],
+          [
+            35,
+            1061
+          ],
+          [
+            36,
+            1153
+          ],
+          [
+            37,
+            1061
+          ],
+          [
+            38,
+            901
+          ],
+          [
+            39,
+            1007
+          ],
+          [
+            40,
+            791
+          ],
+          [
+            41,
+            782
+          ],
+          [
+            42,
+            746
+          ],
+          [
+            43,
+            696
+          ],
+          [
+            44,
+            631
+          ],
+          [
+            45,
+            670
+          ],
+          [
+            46,
+            554
+          ],
+          [
+            47,
+            574
+          ],
+          [
+            48,
+            562
+          ],
+          [
+            49,
+            505
+          ],
+          [
+            50,
+            455
+          ],
+          [
+            51,
+            485
+          ],
+          [
+            52,
+            403
+          ],
+          [
+            53,
+            396
+          ],
+          [
+            54,
+            439
+          ],
+          [
+            55,
+            353
+          ],
+          [
+            56,
+            322
+          ],
+          [
+            57,
+            343
+          ],
+          [
+            58,
+            291
+          ],
+          [
+            59,
+            297
+          ]
+        ],
+        "n": 33000,
+        "range_months": [
+          24,
+          59
+        ]
+      }
+    },
+    "field": "experience_years",
+    "fold": "train",
+    "invalid": 0,
+    "n": 140000,
+    "source_id": "resume-screening-200k",
+    "table": "screening-200k",
+    "unit": "months"
+  },
+  "hrmd_hire_to_join": {
+    "counts": {
+      "accepted": 1143,
+      "accepted_missing_or_zero": 0,
+      "hire_date_present": 350,
+      "interviews": 3738,
+      "join_date_present": 350,
+      "nested_count_violations": 0,
+      "offers": 1819,
+      "rows": 350
+    },
+    "fold": "train",
+    "restriction": "Selected successful records with dates. Cost currency and the primary unit are unresolved.",
+    "source_id": "hrmd-recruitment",
+    "stats": {
+      "Recruitment Cost": {
+        "median": 2980.0,
+        "median_interval_95": [
+          2766.0,
+          3217.0
+        ],
+        "n": 350,
+        "quantiles": {
+          "1": 1547.49,
+          "100": 4999.0,
+          "25": 1959.75,
+          "5": 1581.0,
+          "50": 2980.0,
+          "75": 4105.0,
+          "95": 4766.95,
+          "99": 4964.08
+        }
+      },
+      "source_hire_to_join_days": {
+        "median": 8.0,
+        "median_interval_95": [
+          7.0,
+          9.0
+        ],
+        "n": 350,
+        "quantiles": {
+          "1": 1.0,
+          "100": 15.0,
+          "25": 3.0,
+          "5": 1.4499999999999993,
+          "50": 8.0,
+          "75": 12.0,
+          "95": 15.0,
+          "99": 15.0
+        }
+      },
+      "source_posting_to_hire_days": {
+        "median": 57.0,
+        "median_interval_95": [
+          54.0,
+          62.0
+        ],
+        "n": 350,
+        "quantiles": {
+          "1": 16.0,
+          "100": 90.0,
+          "25": 35.0,
+          "5": 19.0,
+          "50": 57.0,
+          "75": 74.0,
+          "95": 84.0,
+          "99": 89.50999999999999
+        }
+      }
+    }
+  }
+}

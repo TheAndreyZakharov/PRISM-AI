@@ -1,0 +1,330 @@
+release: generator-evidence-v1
+reviewed_on: '2026-12-12'
+source_observations: reports/source-evidence/b4-v4/source_evidence.csv
+source_release: data/processed/source_splits/v1/manifest.json
+parameter_groups:
+  population: [population.release, population.partition, population.arrival]
+  role: [role.family, role.level, role.requirements, role.pay]
+  candidate: [candidate.experience, candidate.qualification, candidate.ability, candidate.mobility]
+  text: [text.variants, text.evidence, text.missingness]
+  match: [match.components, match.noise]
+  funnel: [funnel.channel, funnel.screen, funnel.assessment, funnel.interview, funnel.offer, funnel.accept, funnel.start, funnel.capacity, funnel.stage_delays, funnel.start_delay]
+  employment: [employment.performance, employment.retention, employment.adaptation, employment.ramp, employment.observation]
+  economics: [economics.costs, economics.duration, economics.references]
+  experiment: [experiment.smoothing, experiment.distribution, experiment.calibration, experiment.scenarios, experiment.fairness, experiment.quality]
+
+parameters:
+  population.release:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: entities
+    population: Entire synthetic release
+    setting: {applications: 200000, vacancies: 30000, candidates: 75000, seed: 20261030}
+    rationale: Freeze the agreed release size before fitting or model selection.
+  population.partition:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: applications
+    population: Four disjoint candidate and vacancy groups
+    setting: {train: 140000, validation_select: 15000, validation_calibration: 15000, test: 30000}
+    rationale: Allocate candidates and vacancies first. Each generated relationship stays inside its group.
+  population.arrival:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: calendar days
+    population: Open vacancies and eligible candidates in each partition
+    setting: {opening_span_days: 730, min_time_open_days: 21, max_time_open_days: 120, applicant_volume_gamma_shape: 2.5, repeat_application_cap: 8}
+    rationale: A two-year operating window and variable workloads create short and prolonged searches with repeat candidates. The fixed split and entity quotas take precedence.
+    limitation: Acquired sources provide no complete longitudinal application roster for the target market.
+  role.family:
+    kind: scenario
+    basis: [data/config/role_profiles.yml, data/sources/engineering_cards.yml]
+    unit: share of applications and base vacancy allocation
+    population: Six engineering role families
+    setting:
+      weights: {equipment_selection: 0.24, technical_sales: 0.22, technical_procurement: 0.16, system_design: 0.14, installation: 0.14, service_commissioning: 0.10}
+      minimum_share_per_family_per_partition: 0.08
+    rationale: Give the three core wholesale scenarios 62 percent of the applications and leave enough cases in each adjacent family for subgroup checks.
+    limitation: The card sample establishes role scope. It has no representative hiring-frequency denominator.
+  role.level:
+    kind: scenario
+    basis: [data/config/role_profiles.yml]
+    unit: share within family
+    population: Vacancies within each engineering family
+    setting: {associate: 0.25, specialist: 0.55, senior: 0.20}
+    rationale: Give the largest weight to independent specialists while retaining entry and senior cases in all families.
+  role.requirements:
+    kind: market_scope
+    basis: [data/config/role_profiles.yml, data/config/engineering_skills.yml, data/sources/engineering_cards.yml]
+    unit: requirement and evidence language
+    population: Engineering role, track and level
+    setting: {profile_release: engineering-role-profiles-v1, admission_default: unconfirmed, mandatory_weight_share: 0.65}
+    rationale: Adopt the verified requirement mappings and distinguish essential criteria from preferences. An unconfirmed regulatory admission stays unknown until evidenced.
+    limitation: The weight share and the profiles are simulator design choices. Target company hiring rules remain unverified.
+  role.pay:
+    kind: scenario
+    basis: [data/config/role_profiles.yml, data/sources/engineering_cards.yml]
+    unit: gross RUB per month
+    population: Synthetic role family and level
+    setting: {ranges: role_profiles.families.monthly_pay_rub, within_band: triangular_midpoint}
+    rationale: Sample within the reviewed scenario bands. Observed gross, net and unspecified market amounts retain their own units.
+    limitation: The modeled amounts are not estimated company pay or recruiting costs.
+  candidate.experience:
+    kind: profile_shape
+    basis: [reports/datasets/resume-screening-200k/b4-v4/screening-200k/profile.json, data/config/role_profiles.yml]
+    measurement: experience_months
+    unit: months
+    population: Screening source train by experience band
+    setting: {source_column: experience_years, transform: nearest_whole_month, within_band: empirical_cdf, fallback: uniform_within_role_band}
+    rationale: Learn the shape of whole-month career experience within each band. Assign roles and seniority using the scenario mix before drawing within a band.
+    limitation: The source has generic total experience and synthetic composition. Relevant experience and role frequencies require separate assumptions.
+  candidate.qualification:
+    kind: scenario
+    basis: [data/config/role_profiles.yml, data/config/engineering_skills.yml]
+    unit: probability and share of total career months
+    population: Candidate and role-specific verification
+    setting: {relevant_experience_share_bounds: [0.30, 1.0], role_skill_evidence_base: 0.66, qualification_evidence_base: 0.82, verified_equivalent_share: 0.16}
+    rationale: Separate total career history, relevant experience, qualification and evidence of practical skill. Samples may lack proof or carry a valid contextual equivalent.
+  candidate.ability:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма]
+    unit: latent standard deviation
+    population: Candidate plus role-specific variation
+    setting: {candidate_fit_mean: 0, candidate_fit_sd: 1, role_residual_sd: 0.55, skill_signal_noise_sd: 0.65}
+    rationale: Related applications share candidate-level variation while role-specific signal and noise prevent an observed score from determining the response by itself.
+    limitation: Latent terms are generated teaching variables and excluded from prediction inputs.
+  candidate.mobility:
+    kind: scenario
+    basis: [data/config/role_profiles.yml, docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: ratio and probability
+    population: Eligible candidate and offered position
+    setting: {expected_pay_to_role_midpoint: [0.80, 1.25], availability_delay_days: [0, 45], cross_family_application_share: 0.17}
+    rationale: Vary salary expectations and availability, with a limited number of applications to other families.
+  text.variants:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации, data/config/engineering_skills.yml]
+    unit: distinct variants per role and level
+    population: Generated resume and vacancy templates
+    setting: {min_variants: 20, max_variants: 40, language: ru, evidence_partitions_allowed: [development]}
+    rationale: Generate varied Russian descriptions with omission, negation, abbreviations and contextual skill equivalents. Keep authored holdout examples reserved.
+  text.evidence:
+    kind: market_scope
+    basis: [data/config/engineering_resume_cases.yml, data/config/engineering_skills.yml, reports/datasets/engineering-market-b5/v1/coverage.csv]
+    unit: evidence class
+    population: Required skill interpretation in the generated application
+    setting: {negative_types: [negated, unconfirmed, different_task], source: engineering-skills-v1}
+    rationale: Use independently authored evidence classes to represent text ambiguity. Evaluation wording stays partitioned.
+    limitation: The authored case prevalence is balanced by design and supplies no market frequency.
+  text.missingness:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#52-структура-аналитического-датасета, data/config/engineering_skills.yml]
+    unit: probability
+    population: Submitted resume fields and evidence
+    setting: {missing_resume_text: 0.03, missing_employment_dates: 0.11, missing_qualification_proof: 0.14, typo_variant_share: 0.07, wrong_context_share: 0.08}
+    rationale: Exercise missing, ambiguous and noisy inputs separately from observed mismatches.
+  match.components:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#61-сопоставление-кандидата-с-вакансией]
+    unit: normalized component weights
+    population: Candidate-vacancy match at request cutoff
+    setting: {skill: 0.50, experience: 0.20, qualification: 0.15, text: 0.15}
+    rationale: Apply the approved baseline weighting and the rules for unknown and inapplicable components.
+  match.noise:
+    kind: scenario
+    basis: [reports/datasets/resume-ranking/b4-v4/ranking/profile.json, data/config/engineering_skills.yml]
+    unit: score standard deviation
+    population: Text similarity and evidence-based scores
+    setting: {text_residual_sd: 0.20, false_keyword_score_delta: 0.20}
+    rationale: Lexical overlap can arise without the matching action. Keep text similarity as a separate noisy comparison.
+    limitation: The ranking source's matched_score has different semantics and is retained for its own benchmark.
+  funnel.channel:
+    kind: scenario
+    basis: [reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json, reports/datasets/ashby-recops-2026/b4-v4/manifest.json]
+    unit: share of all simulated applications
+    population: Applications before screening
+    setting: {inbound: 0.66, sourcing: 0.22, referral: 0.09, internal: 0.03}
+    rationale: Model four channels with enough observations for comparisons. Source channel data describe distinct selected populations.
+  funnel.screen:
+    kind: scenario
+    basis: [reports/models/source-diagnostic/b4-v4-screening-200k/evaluation.json, reports/models/source-diagnostic/b4-v4-fair-selection/evaluation.json]
+    unit: reference probability and logit slopes
+    population: Submitted application after minimum review
+    setting: {base_probability: 0.44, skill_logit_coefficient: 0.85, experience_logit_coefficient: 0.30, missing_evidence_logit_coefficient: -0.45}
+    rationale: Use an interpretable synthetic prior conditional on available competence evidence. The source binary labels lack a matching stage and denominator.
+  funnel.assessment:
+    kind: scenario
+    basis: [reports/datasets/ai-fair-recruitment/b4-v4/fair-selection/profile.json, docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: probability and normalized score
+    population: Screened candidates routed to assessment
+    setting: {assigned_share: 0.62, completion_probability: 0.88, score_residual_sd: 0.17, score_center: 0.57}
+    rationale: Technical tests are optional by role. A score exists only after completion. The cross-sectional source provides a score-scale comparison.
+  funnel.interview:
+    kind: scenario
+    basis: [reports/datasets/ai-recruitment-pipeline/b4-v4/pipeline/profile.json, reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json]
+    unit: reference probability and normalized score
+    population: Screened candidates eligible for interview after assessment routing
+    setting: {base_probability: 0.64, assessment_logit_coefficient: 0.80, show_probability: 0.92, score_residual_sd: 0.19, score_center: 0.57}
+    rationale: Preserve assessment-skipped and assessment-passed paths with separate states and a noisy interview outcome.
+  funnel.offer:
+    kind: scenario
+    basis: [reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json, reports/models/source-diagnostic/b4-v4-pipeline/evaluation.json]
+    unit: reference probability and logit slopes
+    population: Interviewed candidates before the vacancy capacity check
+    setting: {base_probability: 0.40, interview_logit_coefficient: 1.15, assessment_logit_coefficient: 0.40}
+    rationale: Represent relative evidence at the offer decision. The HRMD counts are restricted to successful source records and cannot identify this prospective probability.
+  funnel.accept:
+    kind: scenario
+    basis: [reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json, reports/datasets/ashby-recops-2026/b4-v4/manifest.json]
+    unit: reference probability and logit slopes
+    population: Sent offers
+    setting: {base_probability: 0.66, pay_gap_logit_coefficient: 1.1, competing_offer_logit_coefficient: -0.55}
+    rationale: Let compensation mismatch and availability influence acceptance. Use published and workbook figures for context around the simulated baseline.
+  funnel.start:
+    kind: scenario
+    basis: [reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json, docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма]
+    unit: probability
+    population: Accepted offers
+    setting: {base_start_probability: 0.89, withdrawal_before_start_share: 0.06}
+    rationale: Keep accepted offers distinct from starts and include withdrawals. Workbook dates describe an already successful selection.
+  funnel.capacity:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#65-метрики-стоимости-сроков-и-расчетного-эффекта]
+    unit: vacancy headcount and allocation probabilities
+    population: Vacancies and active sent or accepted offers
+    setting: {headcount_choices: [1, 2, 3], shares: [0.91, 0.08, 0.01], max_active_offers_per_open_seat: 1}
+    rationale: Most roles represent one opening while some support multiple hires. A rejected or revoked offer can free capacity before closure.
+  funnel.stage_delays:
+    kind: scenario
+    basis: [reports/datasets/ashby-recops-2026/b4-v4/manifest.json, reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json]
+    unit: nonnegative calendar days
+    population: Reached events on the same candidate-vacancy timeline
+    setting: {applied_to_contact: [0, 14], contact_to_screen: [0, 10], assessment: [2, 14], interview: [2, 21], offer: [1, 14], acceptance: [0, 14]}
+    rationale: Generate several bounded delays from each preceding event. Track the vacancy's actual dates to compute fill and hire timing.
+  funnel.start_delay:
+    kind: profile_shape
+    basis: [reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json]
+    measurement: hrmd_hire_to_join
+    unit: calendar days
+    population: HRMD train rows with valid recorded hire and join dates
+    setting: {source_field: source_hire_to_join_days, transform: median_rescale, simulation_median_days: 14, simulation_max_days: 60}
+    rationale: Borrow only the shape of a delayed start and use a scenario median for the local accepted-to-start interval.
+    limitation: HRMD does not establish that Hire Date is the effective offer acceptance date.
+  employment.performance:
+    kind: scenario
+    basis: [reports/datasets/synthetic-employee-records/b4-v4/employees/profile.json, reports/datasets/attrition-leadership/b4-v4/attrition/profile.json, docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма]
+    unit: role KPI and normalized score
+    population: Potential outcome for every application with observation governed by employment exposure
+    setting: {normalized_score_center: 0.61, ability_loading: 0.20, residual_sd: 0.14, window_days: [90, 180], role_kpi_bounds: versioned_quality_config}
+    rationale: Generate role-oriented productivity through latent fit and independent variation. Existing ratings compare broad performance ordering only.
+  employment.retention:
+    kind: scenario
+    basis: [reports/datasets/huebner-v13/b4-v4/huebner/profile.json, reports/datasets/attrition-leadership/b4-v4/attrition/profile.json, docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма]
+    unit: probability and elapsed days
+    population: Potential hire and observable exits after confirmed start
+    setting: {reference_retention_day365: 0.76, ability_log_hazard_coefficient: -0.25, exit_time_shape: 1.20, horizon_days: 365}
+    rationale: Generate an exit time and derive the retained indicator from that event at day 365. Truncated source follow-up cannot identify the target annual rate.
+  employment.adaptation:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма]
+    unit: binary outcome and days
+    population: Potential hire, with result observed at decision time
+    setting: {base_pass_probability: 0.83, ability_logit_coefficient: 0.65, resolution_days: [55, 100]}
+    rationale: Create a separate probation result with role-dependent variation. None of the acquired tables measures the planned probation label.
+  employment.ramp:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма, data/config/role_profiles.yml]
+    unit: days and normalized score
+    population: Potential hire with a role-specific productivity threshold
+    setting: {typical_days: 85, residual_days_sd: 26, no_attainment_share: 0.12, bounds: versioned_quality_config}
+    rationale: Generate a distinct time to productivity with explicit nonattainment and role-specific bounds.
+  employment.observation:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма, reports/datasets/huebner-v13/b4-v4/huebner/profile.json]
+    unit: days and observation probability
+    population: Confirmed starts under a synthetic snapshot date
+    setting: {observation_cutoff: '2026-11-30', incomplete_performance_record_share: 0.07, incomplete_probation_record_share: 0.05}
+    rationale: Exposure and occasional incomplete recording produce distinct censoring states. Generate no observed outcomes without a start.
+  economics.costs:
+    kind: scenario
+    basis: [reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json, docs/DEVELOPMENT_PLAN.md#65-метрики-стоимости-сроков-и-расчетного-эффекта]
+    unit: RUB per event or covered vacancy
+    population: Expenses incurred by the synthetic business process
+    setting: {posting_cost_rub: [2000, 11000], screening_cost_rub: [250, 950], assessment_cost_rub: [900, 3200], interview_cost_rub: [1500, 5500], offer_admin_cost_rub: [250, 900], coverage_gap_share: 0.06}
+    rationale: Build itemized ruble costs with repetition and role-level variation. Aggregate them once per covered vacancy.
+    limitation: Source cost currency and inclusion rules are unknown. The specified RUB values are scenario ranges.
+  economics.duration:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#63-эффективность-найма, reports/datasets/ashby-recops-2026/b4-v4/manifest.json]
+    unit: calendar days
+    population: Vacancies with effective offers and applications with effective offers after contact
+    setting: {fill_origin: vacancy_opened, hire_origin: application_first_contact, endpoint: first_effective_offer_accepted}
+    rationale: Derive the measures from simulated events with the approved calculation endpoints. Compare source timing at its own endpoint.
+  economics.references:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#63-эффективность-найма]
+    unit: observations and months
+    population: Fully recorded filled vacancies in available historical data
+    setting: {minimum_n: 30, lookback_months: 12, backoff: [family_level, family, overall]}
+    rationale: Use release-local historical bases with the denominator recorded, and return unknown for insufficient history.
+  experiment.smoothing:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: pseudocounts and support
+    population: Compatible source train cells
+    setting: {laplace_alpha: 1, minimum_support: 30, backoff: [role_level, role_family, overall]}
+    rationale: Keep small-cell support and the backoff level observable. The support threshold is a conservative engineering choice.
+  experiment.distribution:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: empirical quantile
+    population: Continuous source measures within a declared applicable population
+    setting: {winsorize_quantiles_when_supported: [0.01, 0.99], compare_original_and_trimmed: true}
+    rationale: Preserve outliers unless a field-level audit shows clear anomalies. Scenario-defined output bounds do not change observed source values.
+  experiment.calibration:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации, reports/models/source-diagnostic/b4-v4-fair-selection/evaluation.json]
+    unit: per-class calibration observations
+    population: Independent source calibration groups for compatible binary targets
+    setting: {isotonic_min_per_class: 1000, two_class_fallback: platt, one_class_fallback: train_profile_backoff}
+    rationale: Preserve train fitting and independent calibration. The reviewed source binary probes stay within their source domains.
+  experiment.scenarios:
+    kind: scenario
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации, data/config/engineering_skills.yml]
+    unit: scenario mixture
+    population: Synthetic applications within every split
+    setting: {typical: 0.58, scarce_skills: 0.12, misleading_keywords: 0.08, incomplete_documents: 0.08, source_shift: 0.05, role_complexity: 0.06, bias_audit_scenario: 0.03}
+    rationale: Preserve ordinary cases and make robustness failures observable in controlled scenarios. Keep scenario assignment and ground truth out of ordinary features.
+  experiment.fairness:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#53-объём-и-метод-генерации]
+    unit: paired counterfactual documents
+    population: Isolated fairness audit fixture
+    setting: {pair_count: 1200, change: protected_attribute_only, include_in_standard_fit: false}
+    rationale: Test sensitivity to irrelevant attributes separately while keeping professional evidence unchanged. The pair count is a scenario design choice.
+  experiment.quality:
+    kind: plan
+    basis: [docs/DEVELOPMENT_PLAN.md#62-качество-состоявшегося-найма]
+    unit: normalized component weights
+    population: Potential and observed quality with their respective eligibility rules
+    setting: {performance: 0.40, retention_12m: 0.30, adaptation: 0.20, ramp_up_speed: 0.10}
+    rationale: Preserve the approved quality weighting and label version. Observed quality requires four known components.
+
+source_decisions:
+  ai-recruitment-pipeline: {use: diagnostic, scope: Recorded select/reject and local text-length evidence. Rationale and raw resumes are excluded from generation.}
+  resume-ranking: {use: diagnostic, scope: Source-specific matching score with unknown target construction.}
+  ai-fair-recruitment: {use: diagnostic, scope: Predictability of the recorded selection rule. Sensitive attributes and the decision rule stay outside the generator.}
+  synthetic-employee-records: {use: external_comparison, scope: Rating scale and observed exit durations. Cross-table outcomes do not identify the synthetic hiring cohort.}
+  attrition-leadership: {use: external_comparison, scope: Performance and exit distributions with unverified construction and observation cutoff.}
+  resume-screening-200k: {use: profile_shape, scope: Whole-month experience shape from train. Hired is source-specific and cannot determine a funnel probability.}
+  hrmd-recruitment: {use: profile_shape, scope: Relative shape of recorded hire-to-join delay. Counts and posting-to-hire timing serve as context. Currency and complete funnel denominators are unknown.}
+  xing-recsys-2016: {use: excluded, scope: Unavailable organizer training source. The project uses a separate ranking benchmark.}
+  ashby-recops-2026: {use: external_comparison, scope: Publisher opening-to-first-hire medians with distinct endpoint and populations.}
+  hh-market: {use: excluded, scope: The API probe returned 403. The dated manual engineering source is the B5 input.}
+  engineering-market-b5: {use: market_scope, scope: Role requirements and vocabulary from dated market analogues. Holdout annotations remain isolated.}
+  esco-en: {use: vocabulary, scope: Versioned word and skill normalization where meaning transfers.}
+  onet: {use: deferred, scope: Optional crosswalk. The pinned ESCO and B5 terms cover the first generator vocabulary.}
+  ok-016-2025: {use: deferred, scope: Optional occupation crosswalk with no comparative numeric input needed in v1.}
+  skillspan: {use: diagnostic, scope: English skill spans and shape observations for a separate language benchmark.}
+  djinni-study: {use: deferred, scope: IT salary and process scope differ from engineering plumbing roles.}
+  huebner-v13: {use: external_comparison, scope: Limited employment date and status example with no independently verified common observation cutoff.}
+  faircvtest: {use: deferred, scope: Optional external audit. The separate synthetic paired scenario supplies the primary fairness fixture.}

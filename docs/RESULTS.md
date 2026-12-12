@@ -307,3 +307,24 @@
 - Repository verification — `scripts/check.sh` passed 51 tests, static checks, the frontend build and the secret scan. The staged whitespace check passed. Full log in `.local/logs/b5-release-check.log`.
 - Follow-up — Use the role parameters on B6 as market-guided scenarios and preserve the holdout for later verification. Exercise the production OCR engine during E3.
 - Related entries — [R026](#r026--engineering-cards-vocabulary-and-role-partitions-checked), [R027](#r027--resume-render-and-scan-readability-corrections), [024](./DECISIONS.md#024--freeze-engineering-scenario-partitions-before-rendering-resumes), [025](./DECISIONS.md#025--render-versioned-resume-fixtures-from-reviewed-evidence-phrases)
+
+### R029 — Source measurement compatibility reviewed
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B6 Document evidence for generator parameters, §§ 5.1 and 5.3, run compatibility and calibration checks
+- Kind — Intermediate
+- Outcome — HRMD train has 350 records and includes 3,738 interviews, 1,819 offers and 1,143 acceptances. Every row has at least one accepted offer and dates of hiring and joining. The recorded posting-to-hire median is 57 days with a 54–62 interval. The recorded hire-to-join median is 8 days with a 7–9 interval. The screening source supplies 102,004, 33,000 and 4,951 month counts within the associate, specialist and senior bands. There are 45 above the configured bands. The pinned Ashby report supplies first-hire medians of 52, 63 and 71 days by seniority and 75 and 60 by technical and business roles. The 200k and fair selection labels met the per-class threshold for isotonic. The recruitment pipeline label used Platt. Calibrated validation-selection AUC was 0.555, 0.999 and 0.578 respectively. These probes left the source test folds untouched and supplied no generator transition probability.
+- Evidence — [Recorded measurements](../reports/source-evidence/b6-v1/measurements.json), `.local/logs/b6-hrmd-eligibility.log`, `.local/logs/b6-evidence-smoke.log` and [Ashby publisher report](https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends).
+- Related entries — [026](./DECISIONS.md#026--register-generator-settings-with-bounded-source-transfers), [027](./DECISIONS.md#027--check-source-binary-scores-under-separate-calibration-and-assessment)
+
+### R030 — Generator evidence release v1 verified
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B6 Document evidence for generator parameters, §§ 5.1 and 5.3, release reviewed inputs for Phase C
+- Kind — Final
+- Action — Built the register from the reviewed settings, frozen input folds, role profiles and publisher evidence. Ran an independent repeat. Checked source and parameter coverage and calibration fallback behavior.
+- Outcome — The release records 40 parameter entries, seven external metric entries and treatments for all 18 catalog sources. Two controlled shape transfers are enabled. Every parameter has a basis and a defined population. The CSV and JSON release matched its independent repeat byte for byte. The verifier rejects unregistered settings and changes to released inputs.
+- Evidence — [Evidence summary](../reports/source-evidence/b6-v1/summary.md), [parameter CSV](../reports/source-evidence/b6-v1/source_evidence.csv), [manifest](../reports/source-evidence/b6-v1/manifest.json), [policy](../data/config/generator_evidence.yml), `.local/logs/b6-evidence-build.log` and `.local/logs/b6-evidence-repeat.log`.
+- Repository verification — `scripts/check.sh` passed all 53 tests, the frontend and Rust checks, and the secret scan. Full log in `.local/logs/b6-check.log`.
+- Follow-up — Define the storage schema and target rules on C1 and consume the approved settings when implementing C3.
+- Related entries — [R029](#r029--source-measurement-compatibility-reviewed), [026](./DECISIONS.md#026--register-generator-settings-with-bounded-source-transfers), [027](./DECISIONS.md#027--check-source-binary-scores-under-separate-calibration-and-assessment)

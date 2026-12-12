@@ -34,3 +34,7 @@
 
 - [Интерактивный отчёт](datasets/engineering-market-b5/v1/source_profile.html) · [выполненный ноутбук](../notebooks/datasets/engineering-market-b5/v1.ipynb) · [покрытие CSV](datasets/engineering-market-b5/v1/coverage.csv) · [PNG](datasets/engineering-market-b5/v1/partition_coverage.png) · [SVG](datasets/engineering-market-b5/v1/partition_coverage.svg)
 - [Срез карточек](../data/sources/engineering_cards.yml) · [ролевые профили](../data/config/role_profiles.yml) · [словарь](../data/config/engineering_skills.yml) · [манифест корпуса](../data/corpus/engineering/v1/manifest.json)
+
+## B6 — основания для параметров генератора
+
+- [Результаты проверки](source-evidence/b6-v1/summary.md) · [параметры CSV](source-evidence/b6-v1/source_evidence.csv) · [решения по источникам CSV](source-evidence/b6-v1/source_uses.csv) · [измерения JSON](source-evidence/b6-v1/measurements.json) · [манифест](source-evidence/b6-v1/manifest.json)

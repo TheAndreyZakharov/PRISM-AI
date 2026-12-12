@@ -289,3 +289,23 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — A plaintext-only corpus would leave document import unexercised. OCR PDFs with a preexisting text layer could be read without running OCR. Uniform positive descriptions would miss contextual ambiguity and negation.
 - Consequences — The benchmark describes a single required skill per case. Profile or document count cannot establish performance on observed hiring. Production Tesseract handling is verified on E3, with the holdout reserved for evaluation after rules are fixed.
 - Verification plan — Verify each file and its evidence, reproduce the release bytes, run independent local OCR for readability, and execute the aggregate report notebook.
+
+### 026 — Register generator settings with bounded source transfers
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B6 Document evidence for generator parameters, §§ 5.1, 5.3 and 7.1, approve source use and record assumptions
+- Decision — Keep the B4 observation release immutable and publish a separate parameter register. Use the screening source for whole-month experience shape within scenario seniority bands. Use HRMD for relative hire-to-join delay shape and give the synthetic accepted-offer-to-start distribution its own median. Keep individual hiring targets, workbook cost and the publisher's first-hire timing in their source scopes.
+- Rationale — Experience duration has a usable unit even though the source population differs. The source timing values preserve useful delay variation. Every HRMD train record contains at least one accepted offer and dates of hiring and joining. The currency, offer timeline and unit of observation remain unresolved. Ashby reports a different endpoint. Unsupported payroll, funnel and employment outcome quantities require explicit design assumptions.
+- Alternatives — Pooling sources by similar headings would lose the original denominators and endpoints. Copying observed category shares would replace the engineering role scenario with the makeup of the source cohort.
+- Consequences — Phase C configurations can select only declared parameter keys. Any new assumption or transfer needs an evidence entry and a new compatible register release. The associated source catalog retains diagnostics and optional sources with their restricted uses.
+- Verification plan — Regenerate the source measurements from frozen inputs, compare the release to a second run and verify every parameter's basis and source disposition.
+
+### 027 — Check source binary scores under separate calibration and assessment
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B6 Document evidence for generator parameters, §§ 5.3 and 7.1, review source binary transition candidates
+- Decision — Fit a diagnostic logistic baseline using source train rows, calibrate on the calibration fold and examine the outcome on the model-selection fold. Use isotonic with at least 1,000 calibration observations in each class and Platt for an eligible smaller two-class fold. Use the smoothed train rate if the calibration sample has one class.
+- Rationale — The wide variation in source accuracy helps identify differences in source label construction. Calibration on disjoint groups preserves the meaning of the check and leaves the frozen test group independent of this decision. The recorded outcomes lack a demonstrated equivalence to the project funnel.
+- Alternatives — An in-sample calibrator would overstate predictive agreement. Carrying source selection probabilities directly into the simulation would import an unknown label rule and prevalence.
+- Consequences — These metrics remain diagnostic. The published receipts record eligible future calibration paths without adopting the fitted coefficients as production or generator settings.
+- Verification plan — Record the actual calibration counts and metrics for each probe. Unit-check the isotonic, Platt and one-class fallback branches.

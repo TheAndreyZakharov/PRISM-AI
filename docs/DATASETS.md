@@ -72,3 +72,13 @@ source scripts/project_env.sh
 ./.venv/bin/python -m ml engineering-corpus --check
 ./.venv/bin/python -m ml engineering-corpus --output .local/engineering-repeat
 ```
+
+## Основания для параметров генератора
+
+[Выпуск B6](../reports/source-evidence/b6-v1/summary.md) связывает 40 групп входов с профилями, внешними ориентирами или допущениями. [Политика](../data/config/generator_evidence.yml) хранит единицы, область применимости, настройки и границы переноса. Для опыта используется форма распределения внутри диапазонов, для задержки до выхода используется форма интервала между двумя исходными датами с отдельным сценарным масштабом. Двоичные модели из внешних наборов остаются диагностическими. Сводка B4 сохраняется как исходный выпуск наблюдений.
+
+```bash
+source scripts/project_env.sh
+./.venv/bin/python -m ml generator-evidence --check
+./.venv/bin/python -m ml generator-evidence --output .local/generator-evidence-repeat
+```
