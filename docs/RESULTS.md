@@ -516,3 +516,17 @@
 - Evidence — [Verified cache manifest](../reports/models/training/v1/e5-development-cache.json), [report procedure](../reports/models/training/v1/development_checks.md), `.local/d3/reports/selection-verification-02/manifest.json` and `.local/logs/d3-incomplete-report-guard.log`.
 - Follow-up — Complete the running classical and neural schedules, then publish the full development comparison before selecting and calibrating the release weights.
 - Related entries — [043](./DECISIONS.md#043--publish-model-diagnostics-from-verified-selection-predictions)
+
+### R047 — Fit histories, cohort metrics and portable checkpoint replay audited
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.1, 7.2 and 7.5, audit development fit evidence
+- Kind — Intermediate
+- Action — Audited the 60 completed classical studies and nine completed neural fits available at the snapshot. Verified their task and split receipts, classical parameter schedules, selected neural epochs, outcome support and primary metrics overall and by role. Completed the observed-outcome smoke fit from its checkpoint and checked the result using the same auditor.
+- Outcome — All checked fits matched. The observed-outcome fixture had 41 eligible training rows and 40 selection rows. The audited selection supports were 27 for P, 21 for R12, 35 for A, 37 for V and 15 for Q. The selected weights were from epoch nine. The focused tests caught modified role scores and a reported improvement after stopping patience had expired.
+- Checkpoint replay — Reloaded a Metal-trained offer model on CPU with the verified E5 cache. Across 1,031 selection rows and five outputs, the largest absolute difference was 1.78814e-7 against a 5e-6 tolerance. [Replay receipt](../reports/models/training/v1/offer-checkpoint-replay.json)
+- Paired result — On the 1,031 selection applications with both stages, offer Q MAE was 0.003012 above interview MAE for the predeclared seed. The 95% paired bootstrap interval for the increase was 0.001732–0.004270. [Paired receipt](../reports/models/training/v1/interview-offer-release-seed.json)
+- Rejection checks — Using copies of real completed runs, rejected a duplicate classical seed and a changed neural Brier score with the original prediction and weight hashes. All 84 tests, frontend and Rust checks, the desktop build and the staged secret scan passed.
+- Evidence — `.local/d3/experiment-inventory-06.json`, `.local/d3/audit-observed-v1/audit.json`, `.local/logs/d3-inventory-inconsistent-artifacts.log` and `.local/logs/d3-strict-inventory-check.log`.
+- Follow-up — Complete all remaining fit schedules and verify the full paired reports before selecting the model release.
+- Related entries — [044](./DECISIONS.md#044--replay-outcome-metrics-and-fit-selection-before-publishing-the-d3-comparison)
