@@ -118,3 +118,14 @@
 - Evidence — [API contract guide](./LOCAL_API_CONTRACT.md), `.local/profiles/a5-acceptance/recruitment.sqlite3`, `.local/logs/a5-desktop.log`, `.local/logs/a5-window.png`, `.local/logs/a5-check.log`, `curl` status and `lsof` for the loopback listeners.
 - Follow-up — B1 creates the source registry and verifies the project Jupyter kernel. The business routes described in OpenAPI are scheduled for E–G.
 - Related entries — [R010](#r010--openapi-and-example-validation), [009](./DECISIONS.md#009--contract-first-api-and-reproducible-client-types), [010](./DECISIONS.md#010--local-readiness-separate-from-model-verification)
+
+### R012 — Desktop branding verified
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Desktop shell follow-up requested by the owner, §§ 1.1, 9.5 and 13, verify the new desktop and macOS icon assets
+- Kind — Final
+- Action — Generated the prism mark with the built-in ImageGen tool, prepared PNG and ICNS variants, and launched the native app on a disposable development profile.
+- Outcome — The graphite and bronze mark displayed above the app title. The ICNS decoded with alpha at tested sizes 16 and 1024 pixels. The first conversion inside the sandbox failed with an invalid iconset message, and the macOS retry succeeded with the same inputs. The readiness message rendered and all 34 tests and build checks passed.
+- Evidence — [Original mark](../apps/desktop/assets/prism-ai-icon.png), [ICNS](../apps/desktop/src-tauri/icons/icon.icns), `.local/logs/brand-window.png`, `.local/logs/brand-desktop.log`, `.local/logs/brand-check.log`, `iconutil` and `sips`.
+- Follow-up — Verify the installed bundle icon during stage I. Continue B1 source registry and notebook setup.
+- Related entries — [R006](#r006--desktop-and-api-bootstrap-accepted), [011](./DECISIONS.md#011--graphite-and-bronze-desktop-identity)

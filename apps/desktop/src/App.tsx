@@ -40,6 +40,13 @@ export default function App() {
 
   return (
     <main>
+      <img
+        className="brand-mark"
+        src="/prism-ai-mark.png"
+        alt=""
+        width="88"
+        height="88"
+      />
       <h1>PRISM-AI</h1>
       <p role="status">{message}</p>
     </main>

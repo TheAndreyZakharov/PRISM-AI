@@ -117,3 +117,19 @@
 - Verification plan — Check missing, invalid, incompatible and migrated SQLite files, compare model schema metadata, and launch the real native window on a new profile.
 - Related results — [R011](./RESULTS.md#r011--local-api-contract-and-readiness-accepted)
 - Related decisions — [007](#007--versioned-sqlite-schema-and-referential-integrity), [009](#009--contract-first-api-and-reproducible-client-types)
+
+### 011 — Graphite and bronze desktop identity
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Desktop shell follow-up requested by the owner, §§ 1.1, 9.5 and 13, replace the starter icon
+- Decision — Use a three-facet bronze prism on graphite as the PRISM-AI mark for the bootstrap window and macOS application icon.
+- Rationale — The warm restrained palette suits the requested visual direction. The geometric silhouette stays legible in small icon variants, and the same source keeps the desktop and bundle assets consistent.
+- Alternatives — A recolored template icon would still carry the starter design. A text wordmark would occupy too much space in small Dock and Finder icons.
+- Consequences — Preserve the [RGBA master](../apps/desktop/assets/prism-ai-icon.png) and generate icon sizes for macOS separately from the lightweight display PNG. The general application UI remains scheduled for E.
+- Verification plan — Decode the ICNS sizes, build the application and inspect the logo in the native window.
+- Related results — [R012](./RESULTS.md#r012--desktop-branding-verified)
+- Related decisions — [003](#003--desktop-and-api-workspace-layout)
+
+Image source generated with the built-in ImageGen tool. Prompt below.
+
+> Use case: logo-brand. Generate one finished 1024×1024 macOS application icon for the original PRISM-AI recruiting application. Straight-on orthographic view, perfectly centered, with a near-black graphite rounded-square tile occupying about 84% of the canvas, symmetrical margins, and true alpha outside the tile. On the tile, create one unmistakable large three-facet triangular optical prism mark, made from three bold planar shapes separated by two wide graphite seams. Use muted warm bronze, pale copper and a tiny warm champagne edge highlight. Clear silhouette and large visual mass, legible in the Dock at 32 pixels. Understated premium macOS visual language, satin materials, subtle tonal depth, precise clean edges, calm contrast. Within the tile behind the emblem, use a smooth charcoal gradient, with no pattern. No blue, no yellow, no lettering, no words, no AI sparkle, no icons around it, no watermark, no mockup, no perspective on the tile, no cast shadows outside it. Deliver only the app icon, with cropped square composition and genuinely transparent corners.
