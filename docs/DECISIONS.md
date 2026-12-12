@@ -811,3 +811,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Store an approved Workers AI model ID in the profile settings. Default new and existing profiles without a saved preference to `@cf/google/gemma-4-26b-a4b-it` and retain the existing Llama model as an explicit choice. Run the diagnostic with the saved model, report the model tested, and disable Gemma thinking for the short JSON probe.
 - Reason — The operator requested Gemma as the default. A saved preference lets the diagnostic verify the model the operator selected. The model changes within the same account and gateway, so the existing destination-bound credential can be reused.
 - Evidence — [Workers AI Gemma model](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), [Cloudflare Gemma thinking example](https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/) and [diagnostic regression test](../tests/test_integration_connections.py).
+
+### 083 — Start a clean D3 comparison through one local command
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3, §§ 7.1–7.2, full retraining and validation selection
+- Decision — Move the old D2 and D3 run outputs to an ignored local archive. Keep the verified release, fitted train-only feature transforms and fixed E5 embeddings as inputs. Run the model families, vacancy and retention models, text matching, diagnostics and final development report sequentially under a new run ID. Continue interrupted work under that same ID.
+- Reason — The owner wants fresh model weights while preserving the same comparison inputs. The protocol already sets 30 Optuna trials per family and task, five seed refits, a 100-epoch ceiling and patience of 10. Keeping these settings preserves comparability. The direct MLP uses the verified CPU path and the transformer runs use Metal. The queue uses the development folds so the calibration and final test remain available for D4 and D5.
+- Evidence — [Training launcher](../scripts/train.sh), [Full run orchestration](../ml/training/full_run.py), [Model protocol](../data/config/model_protocol_v1.yml) and [Neural architecture](../data/config/neural_architecture_v1.yml).

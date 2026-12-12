@@ -974,3 +974,11 @@
 - Verification — All 120 Python tests and the frontend, contract, Rust lint and secret checks passed. The mocked gateway verified the default for a fresh profile and for saved settings without a model, a subsequent Llama choice, the reset to Gemma and the model-specific request parameters. The native development window showed Gemma preselected and Llama in the dropdown. The accessibility tool timed out on the selection action, and persistence was verified directly through the packaged API.
 - Build — `dist/acceptance/arm64-independent-v8/PRISM-AI.app` contains source from `5f470d6`. Its packaged API returned Gemma by default, retained a saved Llama choice after restart and supported resetting to Gemma. The local signature and frozen acceptance workflow passed, including OCR, E5 matching, recovery and native service startup.
 - Evidence — [Connection regression test](../tests/test_integration_connections.py), [profile settings](../services/api/settings.py), `.local/logs/cloudflare-model-project-check.log`, `.local/logs/cloudflare-arm64-v8-model-check.log`, `.local/logs/cloudflare-arm64-v8-acceptance.log` and [082](./DECISIONS.md#082--default-the-selectable-cloudflare-model-to-gemma-4).
+
+### R090 — Clean D3 retraining prepared without starting a fit
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3, §§ 7.1–7.2, training run preparation
+- Outcome — Moved 60 prior run paths into `.local/model-archive/before-fresh-v1/` and confirmed the active D3 directory contained only the stage matrices, fixed E5 embeddings and encoder receipt. The release provides 140,000 train and 15,000 validation selection applications before stage eligibility filtering.
+- Verification — The non-fitting check verified the development file hashes, pinned encoder, and Apple Metal and listed the 12 steps. The new run path is `.local/d3/training-runs/fresh-v1/`. The owner starts the training queue.
+- Evidence — [Training launcher](../scripts/train.sh), `.local/model-archive/before-fresh-v1/relocated.json` and [083](./DECISIONS.md#083--start-a-clean-d3-comparison-through-one-local-command).

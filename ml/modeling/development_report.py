@@ -419,6 +419,7 @@ def run(
     *,
     partial,
     observed_baselines=None,
+    publish=True,
 ):
     if output.exists():
         raise FileExistsError(f"A report already exists at {output}.")
@@ -466,7 +467,7 @@ def run(
     _release_inputs(release, FOLD)
     outcomes = vacancy_targets(FOLD, datetime.fromisoformat(release["operation_as_of"]))
     destination = output
-    if not partial:
+    if not partial and publish:
         staging_root = LOCAL / "reports"
         staging_root.mkdir(parents=True, exist_ok=True)
         staging = Path(
@@ -555,7 +556,7 @@ def run(
             },
         },
     )
-    if not partial:
+    if not partial and publish:
         _publish_report(output, destination, REPORTS / "index.md")
 
 
@@ -573,6 +574,7 @@ def main() -> None:
     parser.add_argument(
         "--partial", action="store_true", help="Write an interim local report."
     )
+    parser.add_argument("--output", type=Path, help="Write directly to a new D3 path.")
     parser.add_argument(
         "--observed-baselines", type=Path, default=LOCAL / "observed-baselines-v1"
     )
@@ -587,13 +589,14 @@ def main() -> None:
     if any(not path.is_relative_to(LOCAL) for path in (*inputs, observed_baselines)):
         raise SystemExit("Use project-local D3 training inputs.")
     parent = LOCAL / "reports" if args.partial else REPORTS / "models" / "training"
-    output = parent.resolve() / args.run_id
-    if not output.is_relative_to(ROOT):
+    output = args.output.resolve() if args.output else parent.resolve() / args.run_id
+    if not output.is_relative_to(LOCAL if args.output else ROOT):
         raise SystemExit("Report output must stay inside the project.")
     run(
         *inputs,
         output,
         partial=args.partial,
+        publish=args.output is None,
         observed_baselines=(
             None
             if args.partial and not observed_baselines.exists()
