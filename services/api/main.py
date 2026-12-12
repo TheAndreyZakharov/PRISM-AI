@@ -12,8 +12,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from services.api.access import LocalAccess, error_response
+from services.api.analytics import router as analytics_router
 from services.api.applications import router as applications_router
 from services.api.candidates import router as candidates_router
+from services.api.costs import router as costs_router
 from services.api.db.engine import sqlite_engine
 from services.api.importing.confirmation import publish_review
 from services.api.importing.review import build_review
@@ -24,6 +26,7 @@ from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
 from services.api.matching import router as matching_router
 from services.api.operations import ApiError
+from services.api.outcomes import router as outcomes_router
 from services.api.overview import router as overview_router
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
 from services.api.tasks import router as tasks_router
@@ -96,6 +99,9 @@ def create_app(
     app.include_router(importing_router)
     app.include_router(document_router)
     app.include_router(matching_router)
+    app.include_router(costs_router)
+    app.include_router(outcomes_router)
+    app.include_router(analytics_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

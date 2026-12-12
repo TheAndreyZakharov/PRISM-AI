@@ -1,0 +1,293 @@
+import asyncio
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+import httpx
+import pymupdf
+import pytest
+
+from services.api import costs
+from services.api.db.profile import prepare_database
+from services.api.main import create_app
+
+CONFIG = Path(__file__).resolve().parents[1] / "alembic.ini"
+
+
+def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
+    tmp_path, monkeypatch
+):
+    app = create_app(prepare_database(tmp_path, CONFIG), "analytics-session")
+    now = datetime.now(UTC)
+    origin = now.replace(hour=12, minute=0, second=0, microsecond=0) - timedelta(
+        days=400
+    )
+
+    def day(days):
+        return (origin + timedelta(days=days)).date().isoformat()
+
+    def when(days):
+        return (origin + timedelta(days=days)).isoformat()
+
+    def fixture_rates(date):
+        sample = (
+            f'<ValCurs Date="{date:%d.%m.%Y}"><Valute ID="JPY">'
+            "<CharCode>JPY</CharCode><Nominal>100</Nominal><Value>50,0000</Value>"
+            "</Valute></ValCurs>"
+        )
+        return costs._cbr_rates(sample.encode(), date)
+
+    monkeypatch.setattr(costs, "fetch_cbr_rates", fixture_rates)
+
+    async def run():
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://127.0.0.1",
+            headers={"Authorization": "Bearer analytics-session"},
+        ) as api:
+
+            async def send(method, path, data=None, status=200):
+                result = await api.request(
+                    method,
+                    "/v1/" + path,
+                    json=data,
+                    headers={"Idempotency-Key": str(uuid4())},
+                )
+                assert result.status_code == status, result.text
+                return result.json()
+
+            people = []
+            for number in range(3):
+                person = await send(
+                    "POST",
+                    "candidates",
+                    {"display_name": f"Кандидат {number}", "source": "fixture"},
+                    201,
+                )
+                people.append(person["id"])
+
+            teams = []
+            hired = []
+            for index, (expense, count) in enumerate(
+                ((12000, 2), (6000, 0), (4000, 1))
+            ):
+                role = await send(
+                    "POST",
+                    "vacancies",
+                    {
+                        "title": f"Вакансия {index}",
+                        "role_family": "equipment_selection",
+                        "requirements": {
+                            "criteria": [],
+                            "applicable_stages": [],
+                            "reason": "fixture",
+                        },
+                    },
+                    201,
+                )
+                role_path = f"vacancies/{role['id']}"
+                teams.append(role_path)
+                await send(
+                    "PATCH",
+                    role_path,
+                    {"status": "open", "status_occurred_at": when(1)},
+                )
+                for person_id in people[len(hired) : len(hired) + count]:
+                    registration = await send(
+                        "POST",
+                        "applications",
+                        {
+                            "candidate_id": person_id,
+                            "vacancy_id": role["id"],
+                            "source": "fixture",
+                            "applied_at": when(2),
+                        },
+                        201,
+                    )
+                    identity = registration["id"]
+                    hired.append(identity)
+                    await send(
+                        "POST",
+                        f"candidates/{person_id}/contacts",
+                        {
+                            "application_id": identity,
+                            "channel": "fixture",
+                            "kind": "contact",
+                            "summary": "",
+                            "occurred_at": when(2),
+                        },
+                        201,
+                    )
+                    for revision, kind, stage, offset in (
+                        (1, "transition", "offer", 3),
+                        (2, "offer_accepted", None, 4),
+                        (3, "transition", "hired", 5),
+                    ):
+                        await send(
+                            "POST",
+                            f"applications/{identity}/events",
+                            {
+                                "expected_revision": revision,
+                                "action": kind,
+                                "occurred_at": when(offset),
+                                "reason": "fixture",
+                                **({"to_stage": stage} if stage else {}),
+                            },
+                            201,
+                        )
+                await send(
+                    "PATCH",
+                    role_path,
+                    {"status": "closed", "status_occurred_at": when(6)},
+                )
+                await send(
+                    "POST",
+                    f"{role_path}/costs",
+                    {
+                        "category": "Размещение",
+                        "currency": "RUB",
+                        "amount_minor": expense * 100,
+                        "incurred_on": day(3),
+                        "source": "accounting",
+                        "source_ref": f"fixture-{index}",
+                    },
+                )
+                await send(
+                    "POST",
+                    f"{role_path}/cost-coverage",
+                    {
+                        "expected_revision": 0,
+                        "covered_through": day(6),
+                        "author": "Рекрутер",
+                    },
+                )
+            statement = {
+                "expected_version": 0,
+                "probation_passed": True,
+                "performance_basis_points": 7500,
+                "window_start": day(95),
+                "window_end": day(185),
+                "productive_on": day(70),
+                "observed_through": day(370),
+                "source": "Ведомость KPI",
+                "author": "Руководитель",
+                "occurred_at": when(380),
+            }
+            observation_path = f"applications/{hired[0]}/outcomes"
+            await send(
+                "POST", observation_path, statement | {"window_end": day(184)}, 422
+            )
+            measured = await send("POST", observation_path, statement, 201)
+            assert measured["observed"]["retention_12m"] == 1
+            assert measured["observed"]["quality"] > 0.75
+            await send("POST", observation_path, statement, 409)
+
+            query = {
+                "metric": "cost_per_hire",
+                "from": day(0),
+                "until": day(8),
+                "cutoff_at": datetime.now(UTC).isoformat(),
+            }
+            report = await send("POST", "analytics", query)
+            assert report["records"] == 3 and report["denominator"] == 3
+            assert report["series"][0]["value"] == pytest.approx(22_000 / 3)
+            assert report["series"][1]["value"] == 22_000
+            filling = await send(
+                "POST", "analytics", query | {"metric": "time_to_fill"}
+            )
+            assert filling["denominator"] == 2
+            assert (
+                next(row for row in filling["series"] if row["key"] == "median")[
+                    "value"
+                ]
+                == 3
+            )
+            hiring = await send("POST", "analytics", query | {"metric": "time_to_hire"})
+            assert (
+                next(row for row in hiring["series"] if row["key"] == "median")["value"]
+                == 2
+            )
+            outcomes = await send("POST", "analytics", query | {"metric": "outcomes"})
+            assert outcomes["denominator"] == 3
+            assert outcomes["series"][0]["records"] == 1
+            assert outcomes["series"][-1]["value"] == pytest.approx(2 / 3)
+            efficiency = await send(
+                "POST",
+                "analytics",
+                query
+                | {
+                    "metric": "efficiency",
+                    "vacancy_id": teams[0].split("/")[-1],
+                },
+            )
+            assert efficiency["series"][0]["reason"] == "insufficient_reference"
+
+            for extension in ("csv", "pdf", "png"):
+                output = await api.get(
+                    "/v1/analytics/export",
+                    params={
+                        "format": extension,
+                        "query": json.dumps(query),
+                        "title": "Стоимость найма",
+                    },
+                )
+                assert output.status_code == 200, output.text
+                if extension == "csv":
+                    assert "22000" in output.content.decode("utf-8-sig")
+                elif extension == "pdf":
+                    with pymupdf.open(
+                        stream=output.content, filetype="pdf"
+                    ) as report_pdf:
+                        assert "Стоимость найма" in report_pdf[0].get_text()
+                else:
+                    assert output.content.startswith(b"\x89PNG\r\n\x1a\n")
+
+            await send(
+                "POST",
+                f"{teams[0]}/costs",
+                {
+                    "category": "Размещение",
+                    "currency": "RUB",
+                    "amount_minor": 1_300_000,
+                    "incurred_on": day(3),
+                    "source": "accounting",
+                    "source_ref": "fixture-0",
+                },
+            )
+            revised = await send(
+                "POST",
+                "analytics",
+                query | {"cutoff_at": datetime.now(UTC).isoformat()},
+            )
+            assert revised["series"][1]["value"] == 23_000
+            assert (await send("POST", "analytics", query))["series"][1][
+                "value"
+            ] == 22_000
+
+            rate = await send(
+                "POST",
+                "fx/snapshots",
+                {
+                    "snapshot_on": datetime.now(ZoneInfo("Europe/Moscow"))
+                    .date()
+                    .isoformat()
+                },
+            )
+            assert rate["currencies"] == 1
+            fx_expense = await send(
+                "POST",
+                f"{teams[0]}/costs",
+                {
+                    "category": "Инструмент",
+                    "currency": "JPY",
+                    "amount_minor": 1000,
+                    "incurred_on": day(3),
+                    "source": "accounting",
+                    "source_ref": "fixture-fx",
+                },
+            )
+            assert fx_expense["amount_rub_kopecks"] == 50_000
+
+    asyncio.run(run())

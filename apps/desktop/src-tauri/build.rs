@@ -8,6 +8,7 @@ fn main() {
         "local_api_request",
         "select_import_files",
         "save_document_copy",
+        "save_analytics_report",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("Could not build PRISM-AI");

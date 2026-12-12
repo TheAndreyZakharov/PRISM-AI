@@ -122,6 +122,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vacancies/{vacancy_id}/cost-coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        get: operations["getCostCoverage"];
+        put?: never;
+        post: operations["recordCostCoverage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/fx/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["captureDatedExchangeRates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/candidates": {
         parameters: {
             query?: never;
@@ -514,6 +548,22 @@ export interface paths {
         put?: never;
         /** @description Returns an aggregate for UI, chart and export; this query has no mutation. */
         post: operations["queryAnalytics"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analytics/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportAnalyticsReport"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1060,6 +1110,16 @@ export interface components {
             started_on: components["schemas"]["Day"];
             available_at: components["schemas"]["Instant"];
             observed: components["schemas"]["ObservedQuality"];
+            occurred_at?: components["schemas"]["Instant"];
+            probation_passed?: boolean | null;
+            performance_basis_points?: number | null;
+            window_start?: components["schemas"]["Day"] | null;
+            window_end?: components["schemas"]["Day"] | null;
+            productive_on?: components["schemas"]["Day"] | null;
+            left_on?: components["schemas"]["Day"] | null;
+            observed_through?: components["schemas"]["Day"] | null;
+            source?: components["schemas"]["Text"];
+            author?: components["schemas"]["Text"];
         };
         ObservedQuality: {
             quality: components["schemas"]["Probability"] | null;
@@ -1069,6 +1129,7 @@ export interface components {
             /** @enum {integer|null} */
             adaptation: 0 | 1 | null;
             ramp_up_speed: components["schemas"]["Probability"] | null;
+            definition_version?: string;
         };
         HiringCostInput: {
             category: components["schemas"]["Text"];
@@ -1084,6 +1145,13 @@ export interface components {
             fx_rate: string | null;
             fx_date: components["schemas"]["Day"] | null;
             fx_source: string | null;
+            available_at?: components["schemas"]["Instant"];
+        };
+        CostCoverage: {
+            revision: number;
+            covered_through: components["schemas"]["Day"] | null;
+            author: string | null;
+            available_at: components["schemas"]["ArchiveTime"];
         };
         Match: {
             application_id: components["schemas"]["Id"];
@@ -1204,7 +1272,7 @@ export interface components {
         };
         AnalyticsQuery: {
             /** @enum {string} */
-            metric: "overview" | "funnel" | "volume" | "stage_duration" | "time_to_fill" | "time_to_hire" | "cost_per_hire" | "match_distribution" | "skill_coverage" | "outcomes" | "model_quality" | "scenario_effect";
+            metric: "overview" | "funnel" | "volume" | "stage_duration" | "time_to_fill" | "time_to_hire" | "cost_per_hire" | "match_distribution" | "skill_coverage" | "outcomes" | "efficiency" | "model_quality" | "scenario_effect";
             from: components["schemas"]["Day"];
             until: components["schemas"]["Day"];
             cutoff_at: components["schemas"]["Instant"];
@@ -1214,6 +1282,18 @@ export interface components {
             stage?: components["schemas"]["Stage"];
             source?: string;
             model_version?: string;
+            scenario?: {
+                segment: string;
+                hires: number;
+                system_cost_rub: number;
+                baseline: components["schemas"]["ScenarioValues"];
+                comparison: components["schemas"]["ScenarioValues"];
+            };
+        };
+        ScenarioValues: {
+            cost_per_hire?: number | null;
+            duration_days?: number | null;
+            quality?: number | null;
         };
         AnalyticsResult: {
             definition_version: string;
@@ -1224,10 +1304,20 @@ export interface components {
             /** @enum {string} */
             data_origin: "local" | "synthetic" | "benchmark" | "scenario";
             dataset_version: string | null;
+            timezone?: string;
+            reason?: string | null;
             series: {
                 key: string;
                 value: number | null;
                 records: number;
+                group?: string;
+                unit?: string;
+                denominator?: number | null;
+                vacancy_id?: components["schemas"]["Id"];
+                application_id?: components["schemas"]["Id"];
+                vacancy_title?: string;
+                stage?: components["schemas"]["Stage"];
+                reason?: string | null;
             }[];
         };
         ImportUpload: {
@@ -1784,6 +1874,98 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HiringCost"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getCostCoverage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Latest explicit coverage confirmation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CostCoverage"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    recordCostCoverage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                vacancy_id: components["parameters"]["VacancyId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    expected_revision: number;
+                    covered_through: components["schemas"]["Day"] | null;
+                    author: components["schemas"]["Text"];
+                };
+            };
+        };
+        responses: {
+            /** @description New expense coverage revision */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CostCoverage"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    captureDatedExchangeRates: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    snapshot_on: components["schemas"]["Day"];
+                };
+            };
+        };
+        responses: {
+            /** @description Completed cached snapshot from the Bank of Russia */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        snapshot_on: components["schemas"]["Day"];
+                        currencies: number;
+                        /** Format: uri */
+                        source: string;
+                    };
                 };
             };
             default: components["responses"]["Error"];
@@ -2739,6 +2921,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalyticsResult"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    exportAnalyticsReport: {
+        parameters: {
+            query: {
+                format: "csv" | "png" | "pdf";
+                /** @description Serialized AnalyticsQuery from the applied report */
+                query: string;
+                title?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Report attachment computed from the same query and cutoff */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                    "image/png": string;
+                    "application/pdf": string;
                 };
             };
             default: components["responses"]["Error"];

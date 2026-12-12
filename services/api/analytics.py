@@ -1,0 +1,980 @@
+"""One local aggregation path for reports, charts and export."""
+
+from collections import Counter, defaultdict
+from dataclasses import asdict
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from typing import Annotated, Literal
+from uuid import UUID
+from zoneinfo import ZoneInfo
+
+from fastapi import APIRouter, Query, Request, Response
+from pydantic import AwareDatetime, Field, ValidationError
+from sqlalchemy import select
+
+from ml.evaluation.definitions import Fact, metric_definitions
+from ml.evaluation.recruiting import (
+    ApplicationActivity,
+    ExchangeRate,
+    Expense,
+    Offer,
+    QualityObservation,
+    Scenario,
+    Vacancy,
+    _converted_rub_minor,
+    closed_cohort,
+    compare_scenarios,
+    efficiency,
+    efficiency_reference,
+    summarize,
+    vacancy_measures,
+)
+from services.api.applications import Stage
+from services.api.chart_export import csv_report, image_report
+from services.api.costs import historical_expenses, minor_digits
+from services.api.db.schema import (
+    application,
+    application_criterion_evidence,
+    application_match_snapshot,
+    candidate_interaction,
+    company_profile,
+    exchange_rate_snapshot,
+    outcome,
+    stage_event,
+    vacancy,
+    vacancy_cost_coverage,
+    vacancy_requirements,
+    vacancy_timing,
+)
+from services.api.local_store import LocalModel, engine_for, micros
+from services.api.operations import ApiError, now_micros
+from services.api.outcomes import _datetime, measured_quality
+
+router = APIRouter(prefix="/v1/analytics")
+Metric = Literal[
+    "overview",
+    "funnel",
+    "volume",
+    "stage_duration",
+    "time_to_fill",
+    "time_to_hire",
+    "cost_per_hire",
+    "match_distribution",
+    "skill_coverage",
+    "outcomes",
+    "efficiency",
+    "model_quality",
+    "scenario_effect",
+]
+STAGES = (
+    "new",
+    "screening",
+    "assessment",
+    "interview",
+    "offer",
+    "hired",
+    "rejected",
+    "withdrawn",
+)
+TERMINAL = {"hired", "rejected", "withdrawn"}
+TRANSITIONS = {"created", "transition", "correction"}
+
+
+class ScenarioValues(LocalModel):
+    cost_per_hire: Decimal | None = Field(default=None, ge=0, le=1_000_000_000_000)
+    duration_days: Decimal | None = Field(default=None, ge=0, le=3660)
+    quality: Decimal | None = Field(default=None, ge=0, le=1)
+
+
+class ScenarioInput(LocalModel):
+    segment: str = Field(min_length=1, max_length=200)
+    hires: int = Field(ge=1, le=100_000)
+    system_cost_rub: Decimal = Field(ge=0, le=1_000_000_000_000)
+    baseline: ScenarioValues
+    comparison: ScenarioValues
+
+
+class AnalyticsQuery(LocalModel):
+    metric: Metric
+    from_day: date = Field(alias="from")
+    until: date
+    cutoff_at: AwareDatetime
+    vacancy_id: UUID | None = None
+    role_family: str | None = None
+    seniority: str | None = None
+    stage: Stage | None = None
+    source: str | None = None
+    model_version: str | None = None
+    scenario: ScenarioInput | None = None
+
+
+def _fact(row):
+    return Fact(_datetime(row["occurred_at"]), _datetime(row["available_at"]))
+
+
+def _group(rows, key):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row[key]].append(row)
+    return groups
+
+
+def _latest(rows, key):
+    items = {}
+    for row in rows:
+        items.setdefault(row[key], row)
+    return items
+
+
+def _active_events(rows):
+    corrected = {
+        row["corrects_sequence"] for row in rows if row["event_type"] == "correction"
+    }
+    return [row for row in rows if row["sequence"] not in corrected]
+
+
+def _period(day, query):
+    return query.from_day <= day < query.until
+
+
+def _domestic_day(day, zone, at=time.min):
+    return datetime.combine(day, at, zone)
+
+
+class AnalyticsData:
+    def __init__(self, db, query, *, all_roles=False):
+        self.query = query
+        self.cutoff = micros(query.cutoff_at)
+        self.zone = ZoneInfo(
+            db.execute(select(company_profile.c.timezone).limit(1)).scalar_one_or_none()
+            or "Europe/Moscow"
+        )
+        self.as_of = query.cutoff_at.astimezone(self.zone).date()
+        query_roles = select(vacancy).where(vacancy.c.created_at <= self.cutoff)
+        if not all_roles:
+            if query.vacancy_id:
+                query_roles = query_roles.where(vacancy.c.id == str(query.vacancy_id))
+            if query.role_family:
+                query_roles = query_roles.where(
+                    vacancy.c.role_family == query.role_family
+                )
+            if query.seniority:
+                query_roles = query_roles.where(vacancy.c.seniority == query.seniority)
+        self.roles = {row["id"]: row for row in db.execute(query_roles).mappings()}
+        self.apps = {
+            row["id"]: row
+            for row in db.execute(
+                select(application).where(
+                    application.c.vacancy_id.in_(self.roles),
+                    application.c.applied_at <= self.cutoff,
+                )
+            ).mappings()
+        }
+        events = _group(
+            db.execute(
+                select(stage_event)
+                .where(
+                    stage_event.c.application_id.in_(self.apps),
+                    stage_event.c.available_at <= self.cutoff,
+                )
+                .order_by(stage_event.c.sequence)
+            ).mappings(),
+            "application_id",
+        )
+        self.events = {key: _active_events(rows) for key, rows in events.items()}
+        self.apps = {key: row for key, row in self.apps.items() if key in self.events}
+        self.active = {
+            key
+            for key, row in self.apps.items()
+            if row["archived_at"] is None or row["archived_at"] > self.cutoff
+        }
+        self.stages = {key: rows[-1]["to_stage"] for key, rows in self.events.items()}
+        self.filtered = {
+            key
+            for key, row in self.apps.items()
+            if (not query.stage or self.stages[key] == query.stage)
+            and (not query.source or row["source"] == query.source)
+        }
+        self.cohort = {
+            key
+            for key in self.filtered
+            if _period(self.day(self.apps[key]["applied_at"]), query)
+        }
+
+    def day(self, microseconds):
+        return _datetime(microseconds).astimezone(self.zone).date()
+
+
+def _series(key, value, records, **metadata):
+    return {"key": key, "value": value, "records": records} | metadata
+
+
+def _summary(name, values):
+    return [
+        _series(key, value, values.n, group=name)
+        for key, value in asdict(values).items()
+        if key != "n"
+    ]
+
+
+def _load_timing(db, data):
+    return _group(
+        db.execute(
+            select(vacancy_timing)
+            .where(
+                vacancy_timing.c.vacancy_id.in_(data.roles),
+                vacancy_timing.c.available_at <= data.cutoff,
+            )
+            .order_by(vacancy_timing.c.occurred_at, vacancy_timing.c.id)
+        ).mappings(),
+        "vacancy_id",
+    )
+
+
+def _administrative(rows):
+    lifecycle = [row for row in rows if row["kind"] in {"opened", "closed"}]
+    opening = next((row for row in lifecycle if row["kind"] == "opened"), None)
+    closing = lifecycle[-1] if lifecycle and lifecycle[-1]["kind"] == "closed" else None
+    return _fact(opening) if opening else None, _fact(closing) if closing else None
+
+
+def _cost_inputs(db, data):
+    rates = {
+        row["currency"]: row
+        for row in db.execute(
+            select(exchange_rate_snapshot).where(
+                exchange_rate_snapshot.c.snapshot_on == data.as_of,
+            )
+        ).mappings()
+    }
+    expenses = defaultdict(list)
+    for row in historical_expenses(db, data.roles, data.cutoff):
+        values = row["values"]
+        day = date.fromisoformat(values["incurred_on"])
+        happened = _domestic_day(day, data.zone)
+        saved_at = _datetime(row["available_at"])
+        currency = values["currency"]
+        source = rates.get(currency)
+        fx = (
+            ExchangeRate(
+                currency,
+                Decimal(source["rub_per_unit"]),
+                data.as_of,
+                source["source"],
+                _domestic_day(source["effective_on"], data.zone),
+            )
+            if source
+            else None
+        )
+        expenses[row["vacancy_id"]].append(
+            Expense(
+                row["id"],
+                values["amount_minor"],
+                currency,
+                Fact(happened, saved_at),
+                fraction_digits=minor_digits(currency),
+                exchange_rate=fx,
+            )
+        )
+    coverage = _latest(
+        db.execute(
+            select(vacancy_cost_coverage)
+            .where(
+                vacancy_cost_coverage.c.vacancy_id.in_(data.roles),
+                vacancy_cost_coverage.c.available_at <= data.cutoff,
+            )
+            .order_by(vacancy_cost_coverage.c.revision.desc())
+        ).mappings(),
+        "vacancy_id",
+    )
+    return expenses, coverage
+
+
+def _role_activities(db, data, timing):
+    facts = [item for records in timing.values() for item in records]
+    by_event = {
+        item["source_event_id"]: item for item in facts if item["source_event_id"]
+    }
+    outcomes = _latest(
+        db.execute(
+            select(outcome)
+            .where(
+                outcome.c.application_id.in_(data.apps),
+                outcome.c.available_at <= data.cutoff,
+            )
+            .order_by(outcome.c.revision.desc())
+        ).mappings(),
+        "application_id",
+    )
+    contacts = _group(
+        db.execute(
+            select(candidate_interaction).where(
+                candidate_interaction.c.application_id.in_(data.apps),
+                candidate_interaction.c.available_at <= data.cutoff,
+            )
+        ).mappings(),
+        "application_id",
+    )
+    by_role = defaultdict(list)
+    starts, reports = {}, {}
+    for key, app in data.apps.items():
+        rows = [
+            by_event[item["id"]] for item in data.events[key] if item["id"] in by_event
+        ]
+        offers = []
+        started = None
+        for row in rows:
+            revocation = (
+                Fact(_datetime(row["revoked_at"]), _datetime(row["revoked_at"]))
+                if row["revoked_at"]
+                else None
+            )
+            if row["kind"] == "offer_accepted":
+                offers.append(Offer(row["id"], _fact(row), revocation))
+            if row["kind"] == "started" and (
+                not row["revoked_at"] or row["revoked_at"] > data.cutoff
+            ):
+                started = _fact(row)
+                starts[key] = row
+        role = data.roles[app["vacancy_id"]]
+        observed = outcomes.get(key)
+        quality = None
+        if (
+            observed
+            and started
+            and observed["started_on"]
+            == started.occurred_at.astimezone(data.zone).date()
+        ):
+            measured = measured_quality(observed, role["role_family"])
+            reports[key] = measured
+            if measured["quality"] is not None:
+                quality = QualityObservation(
+                    measured["quality"], _datetime(observed["available_at"])
+                )
+        valid_offers = [
+            offer.offer_id
+            for offer in offers
+            if not offer.revocation
+            or offer.revocation.available_at > data.query.cutoff_at
+        ]
+        by_role[app["vacancy_id"]].append(
+            ApplicationActivity(
+                key,
+                tuple(_fact(item) for item in contacts[key]),
+                tuple(offers),
+                started,
+                valid_offers[-1] if started and valid_offers else None,
+                quality,
+            )
+        )
+    return by_role, starts, reports
+
+
+def _vacancies(db, data, timing, activities):
+    expenses, coverage = _cost_inputs(db, data)
+    records = []
+    for key, role in data.roles.items():
+        opened, closed = _administrative(timing[key])
+        bound = coverage.get(key)
+        cover_fact = None
+        if bound and bound["covered_through"]:
+            when = _datetime(bound["available_at"])
+            through = _domestic_day(bound["covered_through"], data.zone, time.max)
+            cover_fact = Fact(min(through, when), when)
+        records.append(
+            Vacancy(
+                key,
+                role["role_family"],
+                role["seniority"] or "",
+                opened,
+                closed,
+                tuple(activities[key]),
+                tuple(expenses[key]),
+                cover_fact,
+            )
+        )
+    return records
+
+
+def _funnel(db, data):
+    entries = Counter()
+    reached = Counter()
+    eligible = Counter()
+    advanced = Counter()
+    optional = {"screening", "assessment", "interview"}
+    versions = {
+        (row["vacancy_id"], row["version"]): set(row["applicable_stages"])
+        for row in db.execute(
+            select(vacancy_requirements).where(
+                vacancy_requirements.c.vacancy_id.in_(data.roles)
+            )
+        ).mappings()
+    }
+    stages = Counter(data.stages[key] for key in data.cohort & data.active)
+    for key in data.cohort:
+        landed = [
+            row["to_stage"]
+            for row in data.events[key]
+            if row["event_type"] in TRANSITIONS
+        ]
+        reached.update(set(landed))
+        entries.update(landed)
+        row = data.events[key][-1]
+        applicable = versions[(row["vacancy_id"], row["requirements_version"])]
+        landed_set = set(landed)
+        path = [
+            stage
+            for stage in STAGES[:6]
+            if stage not in optional or stage in applicable or stage in landed_set
+        ]
+        for previous, next_stage in zip(path, path[1:], strict=False):
+            if previous in landed_set:
+                eligible[next_stage] += 1
+                advanced[next_stage] += next_stage in landed_set
+    count = len(data.cohort)
+    return (
+        [
+            _series(stage, value, count, group=group, stage=stage)
+            for group, values in (
+                ("Достигли этапа", reached),
+                ("Переходы", entries),
+                ("На этапе на дату среза", stages),
+            )
+            for stage in STAGES
+            for value in (values[stage],)
+        ]
+        + [
+            _series(
+                stage,
+                reached[stage] / count if count else None,
+                count,
+                group="Доля от всех заявок",
+                unit="share",
+                stage=stage,
+            )
+            for stage in STAGES
+        ]
+        + [
+            _series(
+                stage,
+                advanced[stage] / eligible[stage] if eligible[stage] else None,
+                advanced[stage],
+                denominator=eligible[stage],
+                group="Конверсия с предыдущего применимого этапа",
+                unit="share",
+                stage=stage,
+            )
+            for stage in STAGES[1:6]
+        ]
+    )
+
+
+def _volumes(data, timing):
+    period_end = min(data.query.until, data.as_of + timedelta(days=1))
+    days = max(0, (period_end - data.query.from_day).days)
+    by_month = days > 93
+
+    def bucket(day):
+        return day.isoformat()[:7] if by_month else day.isoformat()
+
+    applications = Counter(
+        bucket(data.day(data.apps[key]["applied_at"])) for key in data.cohort
+    )
+    closings = Counter(
+        bucket(data.day(row["occurred_at"]))
+        for records in timing.values()
+        for row in records
+        if row["kind"] == "closed" and _period(data.day(row["occurred_at"]), data.query)
+    )
+    if not applications and not closings:
+        return []
+    buckets = sorted(
+        {bucket(data.query.from_day + timedelta(days=offset)) for offset in range(days)}
+    )
+    return [
+        _series(key, values[key], values[key], group=group)
+        for key in buckets
+        for group, values in (
+            ("Отклики", applications),
+            ("Закрытия вакансий", closings),
+        )
+    ]
+
+
+def _durations(data):
+    grouped = defaultdict(list)
+    rows = []
+    for key in sorted(data.cohort):
+        events = [row for row in data.events[key] if row["event_type"] in TRANSITIONS]
+        for start, end in zip(events, events[1:], strict=False):
+            days = (data.day(end["occurred_at"]) - data.day(start["occurred_at"])).days
+            stage = start["to_stage"]
+            if days >= 0 and stage not in TERMINAL:
+                grouped[stage].append(days)
+                rows.append(
+                    _series(
+                        key,
+                        days,
+                        1,
+                        stage=stage,
+                        group="Отдельные заявки",
+                        application_id=key,
+                    )
+                )
+    return [
+        value
+        for stage in STAGES
+        for value in _summary(stage, summarize(grouped[stage]))
+    ] + rows
+
+
+def _matching(db, data):
+    snapshots = _latest(
+        db.execute(
+            select(application_match_snapshot)
+            .where(
+                application_match_snapshot.c.application_id.in_(
+                    data.cohort & data.active
+                ),
+                application_match_snapshot.c.created_at <= data.cutoff,
+            )
+            .order_by(application_match_snapshot.c.created_at.desc())
+        ).mappings(),
+        "application_id",
+    )
+    bins = Counter()
+    reviewed = set()
+    for key, row in snapshots.items():
+        active_version = data.events[key][-1]["requirements_version"]
+        score = row["result"]["score"]
+        if active_version == row["requirements_version"] and score is not None:
+            bins[min(int(score * 5), 4)] += 1
+            reviewed.add(key)
+    return [
+        _series(
+            f"{index * 20}–{(index + 1) * 20}%",
+            bins[index],
+            len(reviewed),
+            group="Сохранённые сопоставления",
+        )
+        for index in range(5)
+    ] + [
+        _series(
+            "Оценка отсутствует",
+            len(data.cohort & data.active) - len(reviewed),
+            len(data.cohort & data.active),
+        )
+    ]
+
+
+def _skills(db, data):
+    by_version = {
+        (row["vacancy_id"], row["version"]): row["criteria"]
+        for row in db.execute(
+            select(vacancy_requirements).where(
+                vacancy_requirements.c.vacancy_id.in_(data.roles)
+            )
+        ).mappings()
+    }
+    proof = application_criterion_evidence
+    rows = db.execute(
+        select(proof)
+        .where(
+            proof.c.application_id.in_(data.cohort & data.active),
+            proof.c.created_at <= data.cutoff,
+        )
+        .order_by(proof.c.created_at.desc(), proof.c.id.desc())
+    ).mappings()
+    evidence = {}
+    for row in rows:
+        evidence.setdefault(
+            (row["application_id"], row["requirements_version"], row["criterion_key"]),
+            row["status"],
+        )
+    counts = defaultdict(Counter)
+    for key in data.cohort & data.active:
+        role = data.apps[key]["vacancy_id"]
+        version = data.events[key][-1]["requirements_version"]
+        for criterion in by_version.get((role, version), ()):
+            if criterion["kind"] == "skill":
+                counts[(role, criterion["label"])][
+                    evidence.get((key, version, criterion["key"]), "unknown")
+                ] += 1
+    return [
+        _series(
+            label,
+            values[status],
+            sum(values.values()),
+            group=status,
+            vacancy_id=role,
+            vacancy_title=data.roles[role]["title"],
+        )
+        for (role, label), values in sorted(counts.items())
+        for status in ("confirmed", "partial", "unmet", "unknown")
+    ]
+
+
+def _observed(data, starts, reports):
+    cohort = {
+        key
+        for key, row in starts.items()
+        if key in data.filtered and _period(data.day(row["occurred_at"]), data.query)
+    }
+    result = []
+    for key in (
+        "quality",
+        "performance",
+        "retention_12m",
+        "adaptation",
+        "ramp_up_speed",
+    ):
+        values = [
+            reports[app][key]
+            for app in cohort
+            if app in reports and reports[app][key] is not None
+        ]
+        result.append(
+            _series(key, summarize(values).mean, len(values), denominator=len(cohort))
+        )
+    retained_observations = next(
+        row["records"] for row in result if row["key"] == "retention_12m"
+    )
+    unobserved = len(cohort) - retained_observations
+    result.append(
+        _series(
+            "retention_incomplete",
+            unobserved / len(cohort) if cohort else None,
+            unobserved,
+            denominator=len(cohort),
+        )
+    )
+    return result, len(cohort)
+
+
+def _operations(db, data, timing, activities):
+    q = data.query
+    roles = _vacancies(db, data, timing, activities)
+    cohort = [
+        role
+        for role in roles
+        if role.closed
+        and _period(role.closed.occurred_at.astimezone(data.zone).date(), q)
+    ]
+    quality = closed_cohort(
+        roles, q.from_day, q.until, q.cutoff_at, timezone=data.zone.key
+    )
+    measures = [
+        (role, vacancy_measures(role, q.cutoff_at, timezone=data.zone.key))
+        for role in cohort
+    ]
+    if q.metric == "cost_per_hire":
+        rows = [
+            _series(
+                "Стоимость найма",
+                float(quality.cost_per_hire_rub)
+                if quality.cost_per_hire_rub is not None
+                else None,
+                quality.covered_confirmed_start_count,
+                denominator=quality.covered_confirmed_start_count,
+            ),
+            _series(
+                "Учтённые расходы",
+                quality.covered_cost_rub_minor / 100
+                if quality.covered_vacancy_count
+                else None,
+                quality.covered_vacancy_count,
+            ),
+        ] + _summary("Расходы по вакансии", quality.vacancy_cost_rub)
+        rows.extend(
+            _series(
+                data.roles[role.vacancy_id]["title"],
+                measure.cost_rub_minor / 100
+                if measure.cost_rub_minor is not None
+                else None,
+                measure.confirmed_starts,
+                group="Закрытые вакансии",
+                vacancy_id=role.vacancy_id,
+            )
+            for role, measure in measures
+        )
+        covered = {
+            role.vacancy_id: role
+            for role, measure in measures
+            if measure.cost_rub_minor is not None
+        }
+        sources = {
+            row["id"]: row["values"]["source"]
+            for row in historical_expenses(db, covered, data.cutoff)
+        }
+        channel_totals = Counter()
+        channel_lines = Counter()
+        for role in covered.values():
+            for expense in role.expenses:
+                converted = _converted_rub_minor(expense, q.cutoff_at, data.zone)
+                if converted is not None:
+                    channel = sources[expense.expense_id]
+                    channel_totals[channel] += converted
+                    channel_lines[channel] += 1
+        rows.extend(
+            _series(
+                channel,
+                amount / 100,
+                channel_lines[channel],
+                group="Расходы по источникам",
+            )
+            for channel, amount in sorted(channel_totals.items())
+        )
+        return rows, "RUB", quality.covered_confirmed_start_count, len(cohort)
+    if q.metric == "time_to_fill":
+        rows = _summary("Срок заполнения", quality.time_to_fill)
+        rows.extend(
+            _series(
+                data.roles[role.vacancy_id]["title"],
+                measure.time_to_fill_days,
+                int(measure.time_to_fill_days is not None),
+                group="Закрытые вакансии",
+                vacancy_id=role.vacancy_id,
+            )
+            for role, measure in measures
+        )
+        return rows, "days", quality.time_to_fill.n, len(cohort)
+    selected = [
+        (key, days)
+        for _, measure in measures
+        for key, days in measure.times_to_hire.items()
+        if key in data.filtered
+    ]
+    stats = summarize(days for _, days in selected if days is not None)
+    return (
+        _summary("Срок найма", stats)
+        + [
+            _series(key, days, 1, group="Заявки", application_id=key)
+            for key, days in selected
+        ],
+        "days",
+        stats.n,
+        len(selected),
+    )
+
+
+def _efficiency(db, query, data, activities, timing):
+    if not query.vacancy_id or str(query.vacancy_id) not in data.roles:
+        return [_series("Выберите вакансию", None, 0)]
+    history = AnalyticsData(db, query, all_roles=True)
+    facts = _load_timing(db, history)
+    staff, _, _ = _role_activities(db, history, facts)
+    pool = _vacancies(db, history, facts, staff)
+    (target,) = _vacancies(db, data, timing, activities)
+    estimate = vacancy_measures(target, query.cutoff_at, timezone=data.zone.key)
+    reference = efficiency_reference(
+        pool,
+        target.role_family,
+        target.seniority,
+        query.cutoff_at,
+        timezone=data.zone.key,
+        exclude_vacancy_id=target.vacancy_id,
+    )
+    computed = efficiency(
+        estimate.quality,
+        Decimal(estimate.cost_rub_minor).scaleb(-2)
+        if estimate.cost_rub_minor is not None
+        else None,
+        estimate.time_to_fill_days,
+        reference,
+    )
+    return [
+        _series(
+            "Индекс эффективности",
+            computed.score,
+            estimate.quality_n,
+            group="E",
+            unit="share",
+            reason=computed.reason,
+        ),
+        _series(
+            "Качество состоявшихся наймов",
+            estimate.quality,
+            estimate.quality_n,
+            unit="share",
+        ),
+        _series(
+            "Расходы",
+            estimate.cost_rub_minor / 100
+            if estimate.cost_rub_minor is not None
+            else None,
+            1,
+            unit="RUB",
+        ),
+        _series(
+            "Дни до первого принятого оффера",
+            estimate.time_to_fill_days,
+            1,
+            unit="days",
+        ),
+        _series(
+            "Медиана расходов базы",
+            float(reference.cost_rub) if reference else None,
+            reference.n if reference else 0,
+            unit="RUB",
+        ),
+        _series(
+            "Медиана срока базы",
+            reference.days if reference else None,
+            reference.n if reference else 0,
+            unit="days",
+        ),
+    ]
+
+
+def _scenarios(query: AnalyticsQuery):
+    scenario = query.scenario
+    scope = (scenario.segment, query.from_day, query.until, "RUB", scenario.hires)
+    result = compare_scenarios(
+        Scenario(*scope, **scenario.baseline.model_dump()),
+        Scenario(*scope, **scenario.comparison.model_dump()),
+        system_cost=scenario.system_cost_rub,
+    )
+    units = {
+        "cost_delta": "RUB",
+        "duration_delta": "days",
+        "quality_delta": "share",
+        "cost_relative_pct": "percent",
+        "duration_relative_pct": "percent",
+        "quality_relative_pct": "percent",
+        "savings": "RUB",
+        "roi_pct": "percent",
+    }
+    return [
+        _series(
+            key,
+            float(value) if value is not None else None,
+            scenario.hires,
+            unit=units[key],
+        )
+        for key, value in asdict(result).items()
+    ]
+
+
+def aggregate(db, query):
+    if query.until <= query.from_day or (query.until - query.from_day).days > 3660:
+        raise ApiError(
+            422,
+            "invalid_reporting_period",
+            "Выберите период от одного дня до десяти лет.",
+        )
+    if micros(query.cutoff_at) > now_micros():
+        raise ApiError(422, "invalid_cutoff", "Дата среза не может быть в будущем.")
+    data = AnalyticsData(db, query)
+    timing = _load_timing(db, data)
+    unit, denominator, records = "count", None, len(data.cohort)
+    reason = None
+    origin = "local"
+    if query.metric == "funnel":
+        series, denominator = _funnel(db, data), records
+    elif query.metric == "volume":
+        series = _volumes(data, timing)
+    elif query.metric == "stage_duration":
+        series, unit = _durations(data), "days"
+    elif query.metric == "match_distribution":
+        series = _matching(db, data)
+    elif query.metric == "skill_coverage":
+        series = _skills(db, data)
+    elif query.metric == "model_quality":
+        series, reason = (
+            [],
+            "Метрики будут доступны после утверждённой оценки обученных моделей.",
+        )
+    elif query.metric == "scenario_effect":
+        origin, unit = "scenario", "mixed"
+        if query.scenario:
+            series, records = _scenarios(query), query.scenario.hires
+            reason = "Сценарное сравнение на заданных исходных значениях."
+        else:
+            series, reason = [], "Для расчёта нужны два сопоставимых сценария."
+    else:
+        activities, starts, outcomes = _role_activities(db, data, timing)
+        if query.metric == "overview":
+            series = [
+                _series("Заявки", records, records),
+                _series(
+                    "Уникальные кандидаты",
+                    len({data.apps[key]["candidate_id"] for key in data.cohort}),
+                    records,
+                ),
+                _series(
+                    "Подтверждённые выходы",
+                    sum(
+                        key in data.filtered
+                        and _period(data.day(row["occurred_at"]), query)
+                        for key, row in starts.items()
+                    ),
+                    len(starts),
+                ),
+                _series(
+                    "Закрытия вакансий",
+                    sum(
+                        row["value"]
+                        for row in _volumes(data, timing)
+                        if row["group"] == "Закрытия вакансий"
+                    ),
+                    len(data.roles),
+                ),
+            ]
+        elif query.metric == "outcomes":
+            series, denominator = _observed(data, starts, outcomes)
+            records, unit = denominator, "share"
+        elif query.metric == "efficiency":
+            series, unit = _efficiency(db, query, data, activities, timing), "mixed"
+        else:
+            series, unit, denominator, records = _operations(
+                db, data, timing, activities
+            )
+    return {
+        "definition_version": metric_definitions()["version"],
+        "query": query.model_dump(by_alias=True, mode="json", exclude_none=True),
+        "unit": unit,
+        "denominator": denominator,
+        "records": records,
+        "data_origin": origin,
+        "dataset_version": None,
+        "series": series,
+        "timezone": data.zone.key,
+        "reason": reason,
+    }
+
+
+@router.post("")
+def query_analytics(request: Request, body: AnalyticsQuery):
+    with engine_for(request).connect() as db:
+        return aggregate(db, body)
+
+
+@router.get("/export")
+def export_report(
+    request: Request,
+    format: Literal["csv", "png", "pdf"],
+    query: Annotated[str, Query(max_length=8192)],
+    title: Annotated[str, Query(min_length=1, max_length=120)] = "Подбор персонала",
+    page: Annotated[int, Query(ge=0, le=1000)] = 0,
+):
+    try:
+        body = AnalyticsQuery.model_validate_json(query)
+    except ValidationError:
+        raise ApiError(422, "invalid_report", "Проверьте параметры отчёта.") from None
+    with engine_for(request).connect() as db:
+        result = aggregate(db, body)
+    data = (
+        csv_report(result)
+        if format == "csv"
+        else image_report(result, title, format, page)
+    )
+    return Response(
+        data,
+        media_type={"csv": "text/csv", "pdf": "application/pdf", "png": "image/png"}[
+            format
+        ],
+        headers={
+            "Cache-Control": "no-store",
+            "Content-Disposition": f"attachment; filename=prism-report.{format}",
+        },
+    )

@@ -647,3 +647,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The same candidate can satisfy one vacancy's criteria and need further verification for another. Evidence provenance makes the matrix auditable. The local comparison can use established matching definitions while training for the future outcomes remains deferred.
 - Consequences — Changing a criterion, weight or input yields a distinguishable matching result. A zero-weight mandatory criterion remains visible. Missing proof or a missing text encoder produces an unknown component where applicable. Weight changes apply to the vacancy's organization, and prior snapshots retain their original weights.
 - Verification plan — Check overlapping experience, mandatory zero-weight criteria, distinct applications, stale evidence, matching filters, comparison scope, weight changes, immutable history and one offline text comparison.
+
+### 063 — Use dated recruitment facts and explicit expense coverage for operational reports
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E5 Add recruitment analytics and chart exports, §§ 6.2–6.5 and 9.4, record observations and aggregate local reports
+- Decision — Record post-hire observations against a confirmed start and preserve revisions. Keep expense corrections and explicit coverage by vacancy, and compute the cost per hire over starts from the same covered vacancies. Fetch official Bank of Russia XML only on request and retain the requested date, effective date, nominal-adjusted rate and source. Use one query and cutoff for the table, charts and downloads.
+- Rationale — Dated evidence supports reconstructing the original reporting cutoff after a later correction. Coverage distinguishes a complete zero-expense ledger from missing entries. The official dated rate and its provenance keep the conversion reproducible. [Bank of Russia XML feed](https://www.cbr.ru/development/sxml/)
+- Consequences — Reports can show observed outcomes, recorded time and costs, matching coverage and explicit scenario values while training remains deferred. Unfinished observation windows and missing cost or reference data remain unknown. CSV, PNG and PDF can be saved through the main window's native file chooser.
+- Verification plan — Test the three-vacancy cost cohort, distinct calendar timing metrics, post-hire maturity and corrections, dated currency conversion, checked export bytes and the frontend and native builds.

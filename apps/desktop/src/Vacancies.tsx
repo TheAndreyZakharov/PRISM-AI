@@ -5,6 +5,7 @@ import type {
 } from "../../../packages/contracts/api.generated";
 import { LocalApiError, localApi } from "./api";
 import Applications from "./Applications";
+import { VacancyFinance } from "./RecruitmentObservations";
 import Tasks from "./Tasks";
 
 type Schemas = components["schemas"];
@@ -649,7 +650,13 @@ function VacancyDetails({
   );
 }
 
-export default function Vacancies({ initialId }: { initialId?: string }) {
+export default function Vacancies({
+  initialId,
+  openAnalytics,
+}: {
+  initialId?: string;
+  openAnalytics?: (id: string) => void;
+}) {
   const [page, setPage] = useState<Page>();
   const [cursor, setCursor] = useState<string>();
   const [problem, setProblem] = useState("");
@@ -843,6 +850,15 @@ export default function Vacancies({ initialId }: { initialId?: string }) {
                 edit={() => setEditor("edit")}
                 saved={saved}
               />
+              {openAnalytics && (
+                <button
+                  className="quiet-button"
+                  onClick={() => openAnalytics(selected.id)}
+                >
+                  Графики вакансии
+                </button>
+              )}
+              <VacancyFinance vacancy={selected} />
               <Applications scope={{ vacancy: selected }} inline />
               <Tasks scope={{ vacancy: selected }} inline />
             </div>

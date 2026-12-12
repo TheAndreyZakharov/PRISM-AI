@@ -139,6 +139,15 @@ async fn save_document_copy(
         .bytes()
         .await
         .map_err(|_| "import_file_unavailable")?;
+    save_bytes(app, "Сохранить копию оригинала", suggested_name, data).await
+}
+
+async fn save_bytes(
+    app: tauri::AppHandle,
+    title: &str,
+    suggested_name: String,
+    data: impl AsRef<[u8]> + Send + 'static,
+) -> Result<bool, &'static str> {
     let name: String = suggested_name
         .chars()
         .filter(|character| !character.is_control() && !matches!(character, '/' | '\\' | ':'))
@@ -147,7 +156,7 @@ async fn save_document_copy(
     let destination = app
         .dialog()
         .file()
-        .set_title("Сохранить копию оригинала")
+        .set_title(title)
         .set_file_name(if name.is_empty() {
             "Документ"
         } else {
@@ -165,6 +174,54 @@ async fn save_document_copy(
         .map_err(|_| "import_file_unavailable")?
         .map_err(|_| "import_file_unavailable")?;
     Ok(true)
+}
+
+#[tauri::command]
+async fn save_analytics_report(
+    app: tauri::AppHandle,
+    format: String,
+    query: serde_json::Value,
+    title: String,
+    page: u16,
+) -> Result<bool, &'static str> {
+    if !matches!(format.as_str(), "csv" | "pdf" | "png") || title.len() > 480 || page > 1000 {
+        return Err("invalid_report");
+    }
+    let query = query.to_string();
+    if query.len() > 8192 {
+        return Err("invalid_report");
+    }
+    let port = api_port()?;
+    let token = std::env::var("PRISM_API_SESSION").map_err(|_| "api_session_unavailable")?;
+    let mut url = reqwest::Url::parse(&format!("http://127.0.0.1:{port}/v1/analytics/export"))
+        .map_err(|_| "invalid_report")?;
+    url.query_pairs_mut()
+        .append_pair("format", &format)
+        .append_pair("query", &query)
+        .append_pair("title", &title)
+        .append_pair("page", &page.to_string());
+    let response = local_client()?
+        .get(url)
+        .timeout(Duration::from_secs(90))
+        .bearer_auth(token)
+        .send()
+        .await
+        .map_err(|_| "api_unreachable")?;
+    if !response.status().is_success()
+        || !response
+            .content_length()
+            .is_some_and(|size| (1..=20_000_000).contains(&size))
+    {
+        return Err("report_unavailable");
+    }
+    let data = response.bytes().await.map_err(|_| "report_unavailable")?;
+    save_bytes(
+        app,
+        "Сохранить отчёт",
+        format!("PRISM-AI-отчёт.{format}"),
+        data,
+    )
+    .await
 }
 
 #[tauri::command]
@@ -219,7 +276,8 @@ pub fn run() {
             get_readiness,
             local_api_request,
             select_import_files,
-            save_document_copy
+            save_document_copy,
+            save_analytics_report
         ])
         .run(tauri::generate_context!())
         .expect("Could not run PRISM-AI");

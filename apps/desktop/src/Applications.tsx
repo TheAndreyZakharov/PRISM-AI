@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
 import { ApplicationMatching, MatchComparison } from "./Matching";
+import { PostHire } from "./RecruitmentObservations";
 import {
   applicationDates,
   dateTime,
@@ -563,6 +564,9 @@ export function ApplicationDetail({
             Требования версии {application.requirements_version}
           </p>
           <ApplicationMatching application={application} />
+          {application.stage === "hired" && (
+            <PostHire application={application} />
+          )}
           <div className="editor-actions">
             {active &&
               stageActions &&
@@ -711,11 +715,13 @@ export function ApplicationDetail({
 export default function Applications({
   scope = {},
   inline = false,
+  initialId,
 }: {
   scope?: Scope;
   inline?: boolean;
+  initialId?: string;
 }) {
-  const [selected, setSelected] = useState<string>();
+  const [selected, setSelected] = useState(initialId);
   const [creating, setCreating] = useState(false);
   const [archived, setArchived] = useState(false);
   const [stage, setStage] = useState("");

@@ -216,6 +216,42 @@ ul.record-list {
 .comparison-actions {
   padding: 0.75rem;
 }
+.volume-canvas {
+  width: 100%;
+  height: auto;
+  max-width: 920px;
+}
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.trend-legend span {
+  border-inline-start: 0.65rem solid #247352;
+  padding-inline-start: 0.45rem;
+}
+.trend-legend span + span {
+  border-color: #98694d;
+}
+.report-bar {
+  display: block;
+  width: min(12rem, 100%);
+  min-height: 0.7rem;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: #e0e9e3;
+}
+.report-bar span {
+  display: block;
+  min-height: 0.7rem;
+  border-radius: inherit;
+  background: #297351;
+}
+.highlighted-row {
+  background: #eaf3ed;
+}
 .record-tabs button[aria-current] {
   background: #e4f0e8;
   color: var(--accent);

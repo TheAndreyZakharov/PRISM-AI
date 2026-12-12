@@ -1,0 +1,175 @@
+"""Render the same aggregate as CSV, a paginated PDF, or one chart page."""
+
+import csv
+from io import StringIO
+
+import pymupdf
+
+ROW_LIMIT = 24
+STAGE_LABELS = {
+    "new": "Новая",
+    "screening": "Первичный отбор",
+    "assessment": "Тест",
+    "interview": "Интервью",
+    "offer": "Оффер",
+    "hired": "Выход",
+    "rejected": "Отказ",
+    "withdrawn": "Отозвана",
+}
+
+
+def _csv_cell(value):
+    if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@"):
+        return "'" + value
+    return value
+
+
+def csv_report(result) -> bytes:
+    output = StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\r\n")
+    writer.writerow(
+        (
+            "metric",
+            "definition_version",
+            "period_from",
+            "period_until",
+            "cutoff_at",
+            "timezone",
+        )
+    )
+    query = result["query"]
+    writer.writerow(
+        (
+            query["metric"],
+            result["definition_version"],
+            query["from"],
+            query["until"],
+            query["cutoff_at"],
+            result["timezone"],
+        )
+    )
+    writer.writerow(
+        (
+            "group",
+            "key",
+            "value",
+            "unit",
+            "records",
+            "denominator",
+            "vacancy_id",
+            "application_id",
+        )
+    )
+    for row in result["series"]:
+        writer.writerow(
+            [
+                _csv_cell(value)
+                for value in (
+                    row.get("group"),
+                    row["key"],
+                    row["value"],
+                    row.get("unit", result["unit"]),
+                    row["records"],
+                    row.get("denominator", result["denominator"]),
+                    row.get("vacancy_id"),
+                    row.get("application_id"),
+                )
+            ]
+        )
+    return output.getvalue().encode("utf-8-sig")
+
+
+def _display(value, unit):
+    if value is None:
+        return "—"
+    if unit == "share":
+        return f"{value * 100:.1f}%"
+    suffix = {"RUB": " руб.", "days": " дн.", "percent": "%"}.get(unit, "")
+    return f"{value:,.2f}".rstrip("0").rstrip(".").replace(",", " ") + suffix
+
+
+def _chart_page(pdf, title, result, rows, page_number, page_count):
+    page = pdf.new_page(width=842, height=595)
+    page.insert_font(fontname="PrismFont", fontbuffer=pymupdf.Font("cjk").buffer)
+    ink, muted, accent = (0.10, 0.19, 0.16), (0.33, 0.42, 0.37), (0.20, 0.42, 0.33)
+    scales = {}
+    for row in rows:
+        unit = row.get("unit", result["unit"])
+        scales[unit] = max(scales.get(unit, 0), abs(row["value"] or 0))
+    query = result["query"]
+    page.insert_text(
+        (40, 48), title[:106], fontsize=20, fontname="PrismFont", color=ink
+    )
+    page.insert_text(
+        (40, 73),
+        f"{query['from']} — {query['until']} · Число записей: {result['records']} · {result['definition_version']}",
+        fontsize=10,
+        fontname="PrismFont",
+        color=muted,
+    )
+    page.insert_text(
+        (40, 90),
+        f"Срез: {query['cutoff_at']} · {result['timezone']} · стр. {page_number} / {page_count}",
+        fontsize=10,
+        fontname="PrismFont",
+        color=muted,
+    )
+    if not rows:
+        page.insert_text(
+            (40, 130),
+            (result.get("reason") or "Данных для отчёта пока нет.")[:115],
+            fontsize=12,
+            fontname="PrismFont",
+            color=ink,
+        )
+    for index, row in enumerate(rows):
+        y = 118 + index * 18.4
+        key = STAGE_LABELS.get(row["key"], row["key"])
+        if row.get("application_id") == key:
+            key = f"Заявка {index + 1}"
+        text = " · ".join(
+            filter(None, (row.get("vacancy_title"), row.get("group"), key))
+        )
+        page.insert_text(
+            (40, y), text[:60], fontsize=9, fontname="PrismFont", color=ink
+        )
+        value = row["value"]
+        unit = row.get("unit", result["unit"])
+        if value:
+            length = abs(value) / (scales[unit] or 1) * 172
+            start, end = (560, 560 + length) if value > 0 else (560 - length, 560)
+            page.draw_rect(
+                pymupdf.Rect(start, y - 7, end, y - 1), color=None, fill=accent
+            )
+        label = f"{_display(value, unit)} · n={row['records']}"
+        page.insert_text((737, y), label, fontsize=9, fontname="PrismFont", color=ink)
+    return page
+
+
+def image_report(result, name: str, kind: str, page_index: int) -> bytes:
+    rows = result["series"]
+    count = max(1, (len(rows) + ROW_LIMIT - 1) // ROW_LIMIT)
+    with pymupdf.open() as pdf:
+        if kind == "png":
+            index = min(page_index, count - 1)
+            page = _chart_page(
+                pdf,
+                name,
+                result,
+                rows[index * ROW_LIMIT : (index + 1) * ROW_LIMIT],
+                index + 1,
+                count,
+            )
+            return page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False).tobytes(
+                "png"
+            )
+        for index in range(count):
+            _chart_page(
+                pdf,
+                name,
+                result,
+                rows[index * ROW_LIMIT : (index + 1) * ROW_LIMIT],
+                index + 1,
+                count,
+            )
+        return pdf.tobytes(garbage=4, deflate=True)

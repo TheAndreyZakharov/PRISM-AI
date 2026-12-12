@@ -149,6 +149,64 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/HiringCost' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/vacancies/{vacancy_id}/cost-coverage:
+    parameters: [{ $ref: '#/components/parameters/VacancyId' }]
+    get:
+      operationId: getCostCoverage
+      responses:
+        '200':
+          description: Latest explicit coverage confirmation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CostCoverage' }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: recordCostCoverage
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expected_revision, covered_through, author]
+              properties:
+                expected_revision: { type: integer, minimum: 0 }
+                covered_through: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+                author: { $ref: '#/components/schemas/Text' }
+      responses:
+        '200':
+          description: New expense coverage revision
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CostCoverage' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/fx/snapshots:
+    post:
+      operationId: captureDatedExchangeRates
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [snapshot_on]
+              properties:
+                snapshot_on: { $ref: '#/components/schemas/Day' }
+      responses:
+        '200':
+          description: Completed cached snapshot from the Bank of Russia
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snapshot_on, currencies, source]
+                properties:
+                  snapshot_on: { $ref: '#/components/schemas/Day' }
+                  currencies: { type: integer, minimum: 0 }
+                  source: { type: string, format: uri }
+        default: { $ref: '#/components/responses/Error' }
   /v1/candidates:
     get:
       operationId: listCandidates
@@ -675,6 +733,25 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AnalyticsResult' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/analytics/export:
+    get:
+      operationId: exportAnalyticsReport
+      parameters:
+        - { name: format, in: query, required: true, schema: { type: string, enum: [csv, png, pdf] } }
+        - { name: query, in: query, required: true, schema: { type: string }, description: Serialized AnalyticsQuery from the applied report }
+        - { name: title, in: query, schema: { type: string, maxLength: 120 } }
+        - { name: page, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        '200':
+          description: Report attachment computed from the same query and cutoff
+          content:
+            text/csv:
+              schema: { type: string, format: binary }
+            image/png:
+              schema: { type: string, format: binary }
+            application/pdf:
+              schema: { type: string, format: binary }
         default: { $ref: '#/components/responses/Error' }
   /v1/imports:
     post:
@@ -1370,6 +1447,16 @@ components:
         started_on: { $ref: '#/components/schemas/Day' }
         available_at: { $ref: '#/components/schemas/Instant' }
         observed: { $ref: '#/components/schemas/ObservedQuality' }
+        occurred_at: { $ref: '#/components/schemas/Instant' }
+        probation_passed: { type: [boolean, 'null'] }
+        performance_basis_points: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+        window_start: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+        window_end: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+        productive_on: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+        left_on: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+        observed_through: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+        source: { $ref: '#/components/schemas/Text' }
+        author: { $ref: '#/components/schemas/Text' }
     ObservedQuality:
       type: object
       required: [quality, performance, retention_12m, adaptation, ramp_up_speed]
@@ -1379,6 +1466,7 @@ components:
         retention_12m: { type: [integer, 'null'], enum: [0, 1, null] }
         adaptation: { type: [integer, 'null'], enum: [0, 1, null] }
         ramp_up_speed: { oneOf: [{ $ref: '#/components/schemas/Probability' }, { type: 'null' }] }
+        definition_version: { type: string }
     HiringCostInput:
       type: object
       required: [category, currency, amount_minor, incurred_on, source, source_ref]
@@ -1400,6 +1488,15 @@ components:
             fx_rate: { type: [string, 'null'], pattern: '^[0-9]+(\.[0-9]+)?$' }
             fx_date: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
             fx_source: { type: [string, 'null'] }
+            available_at: { $ref: '#/components/schemas/Instant' }
+    CostCoverage:
+      type: object
+      required: [revision, covered_through, author, available_at]
+      properties:
+        revision: { type: integer, minimum: 0 }
+        covered_through: { oneOf: [{ $ref: '#/components/schemas/Day' }, { type: 'null' }] }
+        author: { type: [string, 'null'] }
+        available_at: { $ref: '#/components/schemas/ArchiveTime' }
     Match:
       type: object
       required: [application_id, requirements_version, score, components, criteria, missing_reason]
@@ -1564,7 +1661,7 @@ components:
       additionalProperties: false
       required: [metric, from, until, cutoff_at]
       properties:
-        metric: { type: string, enum: [overview, funnel, volume, stage_duration, time_to_fill, time_to_hire, cost_per_hire, match_distribution, skill_coverage, outcomes, model_quality, scenario_effect] }
+        metric: { type: string, enum: [overview, funnel, volume, stage_duration, time_to_fill, time_to_hire, cost_per_hire, match_distribution, skill_coverage, outcomes, efficiency, model_quality, scenario_effect] }
         from: { $ref: '#/components/schemas/Day' }
         until: { $ref: '#/components/schemas/Day' }
         cutoff_at: { $ref: '#/components/schemas/Instant' }
@@ -1574,6 +1671,21 @@ components:
         stage: { $ref: '#/components/schemas/Stage' }
         source: { type: string }
         model_version: { type: string }
+        scenario:
+          type: object
+          required: [segment, hires, system_cost_rub, baseline, comparison]
+          properties:
+            segment: { type: string }
+            hires: { type: integer, minimum: 1 }
+            system_cost_rub: { type: number, minimum: 0 }
+            baseline: { $ref: '#/components/schemas/ScenarioValues' }
+            comparison: { $ref: '#/components/schemas/ScenarioValues' }
+    ScenarioValues:
+      type: object
+      properties:
+        cost_per_hire: { type: [number, 'null'], minimum: 0 }
+        duration_days: { type: [number, 'null'], minimum: 0 }
+        quality: { type: [number, 'null'], minimum: 0, maximum: 1 }
     AnalyticsResult:
       type: object
       required: [definition_version, query, unit, denominator, records, data_origin, dataset_version, series]
@@ -1585,6 +1697,8 @@ components:
         records: { type: integer, minimum: 0 }
         data_origin: { type: string, enum: [local, synthetic, benchmark, scenario] }
         dataset_version: { type: [string, 'null'] }
+        timezone: { type: string }
+        reason: { type: [string, 'null'] }
         series:
           type: array
           items:
@@ -1594,6 +1708,14 @@ components:
               key: { type: string }
               value: { type: [number, 'null'] }
               records: { type: integer, minimum: 0 }
+              group: { type: string }
+              unit: { type: string }
+              denominator: { type: [integer, 'null'], minimum: 0 }
+              vacancy_id: { $ref: '#/components/schemas/Id' }
+              application_id: { $ref: '#/components/schemas/Id' }
+              vacancy_title: { type: string }
+              stage: { $ref: '#/components/schemas/Stage' }
+              reason: { type: [string, 'null'] }
     ImportUpload:
       type: object
       additionalProperties: false

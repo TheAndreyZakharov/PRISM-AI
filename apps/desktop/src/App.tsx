@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import Applications from "./Applications";
+import Analytics from "./Analytics";
 import BackgroundJobs from "./BackgroundJobs";
 import Candidates from "./Candidates";
 import Imports from "./Imports";
@@ -19,6 +20,7 @@ const sections = {
   candidates: { label: "Кандидаты", Component: Candidates },
   applications: { label: "Заявки", Component: Applications },
   tasks: { label: "Задачи", Component: Tasks },
+  analytics: { label: "Графики", Component: Analytics },
   imports: { label: "Импорт", Component: Imports },
   jobs: { label: "Фоновые задания", Component: BackgroundJobs },
 };
@@ -102,11 +104,21 @@ export default function App() {
         ) : section === "imports" ? (
           <Imports openRecord={open} />
         ) : section === "vacancies" ? (
-          <Vacancies key={recordId ?? "list"} initialId={recordId} />
+          <Vacancies
+            key={recordId ?? "list"}
+            initialId={recordId}
+            openAnalytics={(id) => open("analytics", id)}
+          />
         ) : section === "candidates" ? (
           <Candidates key={recordId ?? "list"} initialId={recordId} />
         ) : section === "applications" ? (
-          <Applications />
+          <Applications key={recordId ?? "list"} initialId={recordId} />
+        ) : section === "analytics" ? (
+          <Analytics
+            key={recordId ?? "reports"}
+            initialVacancyId={recordId}
+            openRecord={open}
+          />
         ) : section === "tasks" ? (
           <Tasks />
         ) : (

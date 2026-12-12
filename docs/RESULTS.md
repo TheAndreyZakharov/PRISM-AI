@@ -765,3 +765,15 @@
 - Evidence — [Local matching test](../tests/test_local_matching.py) and `.local/logs/e4-local-matching-check.log`.
 - Deferred — The approved stage-specific model bundle, forecasts, calibration and forecast explanations require the owner's training results and remain open.
 - Related entries — [062](./DECISIONS.md#062--version-professional-criterion-evidence-independently-of-hiring-predictions)
+
+### R068 — Operational analytics and chart exports verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E5 Add recruitment analytics and chart exports, §§ 6.2–6.5 and 9.4, local observations, costs, reporting and file output
+- Kind — Intermediate
+- Outcome — The three-vacancy fixture produced 22,000 RUB across three confirmed starts, with the zero-hire vacancy included in expenses and excluded from time to fill. The test distinguished the first-contact hire duration from the fill duration, rejected a short performance window, evaluated mature retention evidence and verified that a later expense edit preserved the earlier cutoff.
+- Export and rates — Verified CSV data, a PDF with Russian chart text and a PNG export. The synthetic rate case checked a 100-unit JPY nominal. The live Bank of Russia endpoint returned 43 official rates for 2025-01-15 after switching the project HTTPS client to its locked certificate bundle. Source responses are in `downloads/fx/bank-of-russia/`.
+- Repository verification — All 110 Python tests, frontend type checks, formatting and build, generated API contract and Rust Clippy passed. Native click-through and desktop accessibility remain part of § 9.5 acceptance.
+- Evidence — [Analytics and export test](../tests/test_local_analytics.py), `.local/logs/e5-analytics-check.log` and the [Bank of Russia rate feed documentation](https://www.cbr.ru/development/sxml/).
+- Deferred — Reports that need trained model metrics remain open.
+- Related entries — [063](./DECISIONS.md#063--use-dated-recruitment-facts-and-explicit-expense-coverage-for-operational-reports)

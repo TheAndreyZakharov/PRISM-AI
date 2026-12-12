@@ -489,6 +489,47 @@ hiring_cost = Table(
     Index(None, "vacancy_id", "incurred_on"),
 )
 
+hiring_cost_revision = Table(
+    "hiring_cost_revision",
+    metadata,
+    Column(
+        "cost_id",
+        String(36),
+        ForeignKey("hiring_cost.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("available_at", BigInteger, primary_key=True),
+    Column("values", JSON(none_as_null=True), nullable=False),
+)
+
+vacancy_cost_coverage = Table(
+    "vacancy_cost_coverage",
+    metadata,
+    Column(
+        "vacancy_id",
+        String(36),
+        ForeignKey("vacancy.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("revision", Integer, primary_key=True),
+    Column("covered_through", Date),
+    Column("author", Text, nullable=False),
+    timestamp("available_at"),
+    CheckConstraint("revision >= 1", name="positive_revision"),
+)
+
+exchange_rate_snapshot = Table(
+    "exchange_rate_snapshot",
+    metadata,
+    Column("snapshot_on", Date, primary_key=True),
+    Column("currency", String(3), primary_key=True),
+    Column("effective_on", Date, nullable=False),
+    Column("rub_per_unit", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    timestamp("fetched_at"),
+    CheckConstraint("effective_on <= snapshot_on", name="effective_date"),
+)
+
 vacancy_timing = Table(
     "vacancy_timing",
     metadata,
