@@ -797,3 +797,14 @@
 - Verification — The workflow ran against the local API without external services. All 112 Python tests, frontend type checks and build, generated contract and Rust Clippy passed. Native file chooser and profile restart click-through remain in desktop acceptance.
 - Evidence — [Storage workflow test](../tests/test_storage_workflows.py) · [Portable backup tests](../tests/test_profile_backup.py), `.local/logs/e6-storage-check.log`.
 - Related entries — [065](./DECISIONS.md#065--separate-backup-validation-profile-activation-and-personal-data-erasure)
+
+### R071 — Public provider contracts and local Horilla API checked
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F1 Pin external service contracts and fixtures, §§ 7.6 and 10.1–10.3, source review and dated probes
+- Kind — Final for F1
+- HeadHunter — A public search for engineering plumbing in Saint Petersburg returned HTTP 403 with a forbidden result on this Mac. Work on validation, filtering and cached snapshots can proceed using the documented public schema and synthetic fixtures. The probe response is in the ignored `downloads/integrations/hh/` folder.
+- Horilla — Downloaded and verified release 2.5.0, revision `df40aa19035f2ced2b136be5d32ce0526496f0d7`. The local SQLite migrations completed. Loopback readiness, JWT login, companies, positions, recruitment and candidate lists returned 200. A dated recruitment returned 201. A candidate without a PDF returned 400, with a synthetic PDF returned 201, and its stage update via PUT returned 200. An undated recruitment returned 500 after creating the record, which the subsequent read confirmed.
+- Cloudflare — Verified the official Workers AI request and Gateway logging contracts. No request with recruitment data was sent. Live explanations remain dependent on a model and configured credentials.
+- Evidence — [HeadHunter synthetic response](../tests/fixtures/integrations/hh_public.json) · [Horilla contract fixture](../tests/fixtures/integrations/horilla_2_5_0.json) · [Local Horilla launcher](../scripts/horilla_local.sh).
+- Related entries — [066](./DECISIONS.md#066--pin-horilla-250-and-constrain-external-requests-to-verified-contracts)

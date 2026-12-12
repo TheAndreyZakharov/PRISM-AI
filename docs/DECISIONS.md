@@ -674,3 +674,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Persistent job inputs can be inspected or restored without a reusable password. Keeping activation separate preserves a usable profile during validation. Explicit selection and field mapping make the export suitable for review before external use.
 - Consequences — Storage controls expose disk usage, encrypted copies, verified restoration and cache cleanup. Exports use stable external identifiers and a manifest. The deletion audit records its type and outcome without candidate details. Copies previously saved by the owner retain their original content.
 - Verification plan — Exercise export and linked original bytes, password handles, encrypted download and reupload, explicit selection of a restored profile, old profile availability and erasure of only the selected candidate and its artifacts.
+
+### 066 — Pin Horilla 2.5.0 and constrain external requests to verified contracts
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F1 Pin external service contracts and fixtures, §§ 7.6 and 10.1–10.3, record provider contracts and perform the initial probes
+- Decision — Use only the documented hh.ru public vacancy operations. Pin the current Horilla release by tag, Git revision and archive SHA-256 and run it on loopback with a separate project-local Python environment and SQLite database. Use Horilla's versioned REST routes. Keep provider responses to a whitelist and defer sending Cloudflare explanation payloads until a trained bundle exists.
+- Rationale — The public hh.ru boundary keeps employer and resume access out of the connector. A pinned, isolated Horilla database supports real API tests on artificial records. The live Horilla probe showed that a failed create response can follow a committed write, so later retries need to reconcile remote records.
+- Consequences — Horilla recruitment writes supply a calendar date explicitly. Creating a candidate application requires an email and PDF resume. Stage updates use PUT. Unsupported entity transfers retain the local export path. [Horilla release](https://github.com/horilla/horilla-hr/releases/tag/2.5.0) · [HeadHunter OpenAPI](https://api.hh.ru/openapi/en/redoc) · [Cloudflare Gateway logging](https://developers.cloudflare.com/ai-gateway/observability/logging/)
+- Verification plan — Record public search status and local Horilla health, login, list, create and stage-update statuses. Keep only synthetic fixtures in Git.

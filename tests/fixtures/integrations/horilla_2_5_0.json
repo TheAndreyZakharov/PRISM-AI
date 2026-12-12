@@ -1,0 +1,29 @@
+{
+  "release": "2.5.0",
+  "api_prefix": "/api/v1",
+  "login": "/auth/login/",
+  "companies": "/base/companies/",
+  "positions": "/base/job-positions/",
+  "recruitments": "/recruitment/recruitment/",
+  "stages": "/recruitment/stage/",
+  "applications": "/recruitment/candidate/",
+  "recruitment_create_status": 201,
+  "candidate_without_pdf_status": 400,
+  "candidate_create_status": 201,
+  "candidate_update_method": "PUT",
+  "candidate_update_status": 200,
+  "sample_recruitment": {
+    "id": 12,
+    "title": "Synthetic water systems fixture",
+    "description": "PRISM-AI: d0000000-0000-4000-8000-000000000001",
+    "start_date": "2026-12-10",
+    "company_id": {"id": 1, "company": "Synthetic company"}
+  },
+  "sample_application": {
+    "id": 20,
+    "name": "Synthetic candidate",
+    "email": "synthetic@example.test",
+    "recruitment_id": {"id": 12, "title": "Synthetic water systems fixture"},
+    "stage_id": {"id": 15, "stage": "Applied"}
+  }
+}
