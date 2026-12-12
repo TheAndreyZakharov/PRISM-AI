@@ -11,6 +11,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+analysis = [
+    "ipykernel>=6,<8",
+    "jupyterlab>=4,<5",
+    "nbconvert>=7.16,<7.17",
+]
 dev = [
     "detect-secrets>=1.5,<2",
     "httpx>=0.28,<1",

@@ -6,7 +6,8 @@ cd "$PRISM_ROOT"
 scripts/check_env.sh --prerequisites
 python_version="$(cat .python-version)"
 uv python install "$python_version" --no-bin
-uv sync --locked --managed-python --python "$python_version"
+# Preserve separately installed, locked analysis tools in the shared project venv.
+uv sync --locked --inexact --managed-python --python "$python_version"
 npm ci --no-audit --no-fund
 # The toolchain file selects the version, components and Apple Silicon target.
 rustup show active-toolchain

@@ -140,3 +140,36 @@
 - Evidence — [Rust build script](../apps/desktop/src-tauri/build.rs), byte comparison of `target/debug/prism-ai` against the current and previous ICNS, `.local/logs/dock-icon.png`, `.local/logs/dock-desktop.log` and `.local/logs/dock-check.log`.
 - Follow-up — Cover the final packaged app again during stage I. Resume B1.
 - Related entries — [R012](#r012--desktop-branding-verified), [012](./DECISIONS.md#012--rebuild-the-executable-when-its-icons-change)
+
+### R014 — Official dataset metadata reviewed
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B1 Register sources, § 3.1, check access and origin metadata
+- Kind — Intermediate
+- Action — Queried the public Kaggle metadata endpoints for all six Kaggle sources and reviewed the publisher references for the workbook, benchmark, market sample, vocabularies and diagnostic corpora.
+- Outcome — Six endpoints returned HTTP 200 and JSON. The Employee/HR dataset was version 2 and the other five were version 1. Kaggle records the terms for the fair recruitment dataset as Unknown. Publisher metadata did not list downloadable files in its files arrays. Exact archive contents, dimensions and label semantics remain for the appropriate source checks.
+- Evidence — [Source registry](../data/sources/registry.yml), `downloads/kaggle-metadata/2026-12-12/`, linked publisher pages and API URLs.
+- Follow-up — Acquire and validate data artifacts in B2 and record any discrepancy by source.
+- Related entries — [013](./DECISIONS.md#013--distinguish-publisher-metadata-from-acquired-source-evidence)
+
+### R015 — Local Jupyter installation and kernel probes
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B1 Verify Jupyter, §§ 1.1 and 1.3, install and start the project kernel
+- Kind — Intermediate
+- Action — Resolved the analysis environment with uv, installed compatible packages, registered the kernel and tried executing a synthetic notebook.
+- Outcome — The initial resolution selected turbohtml 1.17.0 without a compatible macOS arm64 artifact. One retry command passed the group flag twice and exited at argument parsing. The corrected 7.16.x nbconvert constraint installed successfully. Kernel registration first fell back to a temporary IPython directory because the local parent was missing. Creating the parent resolved it. The sandboxed execution failed at loopback bind. A permitted local execution succeeded. IPython reported that its local TCP transport was unencrypted.
+- Evidence — `.local/logs/b1-analysis-install.log`, `.local/logs/b1-kernel-smoke.log`, `.local/logs/b1-kernel-retry.log`.
+- Follow-up — Confirm the saved notebook output and HTML, then run the full check.
+- Related entries — [014](./DECISIONS.md#014--keep-notebook-tools-in-the-project-virtual-environment)
+
+### R016 — Source registry and notebook environment accepted
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B1 Register sources and verify Jupyter, §§ 1.1 and 3.1, validate the catalog and real notebook execution
+- Kind — Final
+- Action — Validated the catalog fields, numbered sources, optional references and uniqueness. Synced the locked analysis group, verified kernelspec resolution and ran a fresh notebook through interactive-kernel execution and a separate export.
+- Outcome — B1 passed. The catalog has 17 entries, including all eight numbered sources. JupyterLab 4.6.7, ipykernel 7.4.0 and nbconvert 7.16.6 are locked for the project. The cell ran once under CPython 3.12.13 from .venv and the notebook and HTML contain the expected output. The security scan initially flagged the public SkillSpan revision hash. An inline allowlist on that public identifier resolved the false positive.
+- Evidence — [Data and notebook guide](./DATASETS.md), [registry](../data/sources/registry.yml), `.local/notebooks/b1-kernel-smoke/executed.ipynb`, `.local/notebooks/b1-kernel-smoke/report.html`, `.local/logs/b1-check.log`, and the successful retry in `.local/logs/b1-check-retry.log` with 36 tests passing.
+- Follow-up — B2 downloads eligible files, pins source artifacts and checks actual data structure. One source has an historical access restriction and several labels have unverified provenance.
+- Related entries — [R014](#r014--official-dataset-metadata-reviewed), [R015](#r015--local-jupyter-installation-and-kernel-probes), [013](./DECISIONS.md#013--distinguish-publisher-metadata-from-acquired-source-evidence), [014](./DECISIONS.md#014--keep-notebook-tools-in-the-project-virtual-environment)

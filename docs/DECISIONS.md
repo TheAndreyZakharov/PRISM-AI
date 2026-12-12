@@ -145,3 +145,27 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Inspect the rebuilt executable for both icon byte sequences, inspect Cargo's recorded inputs, and check the actual PRISM-AI Dock tile.
 - Related results — [R013](./RESULTS.md#r013--new-icon-confirmed-in-the-macos-dock)
 - Related decisions — [011](#011--graphite-and-bronze-desktop-identity)
+
+### 013 — Distinguish publisher metadata from acquired source evidence
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B1 Register sources, § 3.1, record the eight planned sources and supporting references
+- Decision — Use stable source IDs, preserve version and metadata evidence, and distinguish access to a description from acquisition and validation of the data itself.
+- Rationale — The author page, file version and label provenance answer different questions. Matching the observed source fields and units on B2 is necessary before a profile can supply generator parameters. The registry separates educational labels, published aggregates, official vocabularies and observed source data.
+- Alternatives — A flat list of URLs would not establish version or access. Assuming a dataset card proves the sample is representative would overstate what the source supports.
+- Consequences — Acquisition and profiling use the same IDs. Unknown label generation remains explicit. Raw responses and archives stay outside Git, with evidence and provenance in tracked metadata.
+- Verification plan — Check coverage of the eight numbered sources and references, duplicate source IDs, and official Kaggle metadata and versions.
+- Related results — [R014](./RESULTS.md#r014--official-dataset-metadata-reviewed), [R016](./RESULTS.md#r016--source-registry-and-notebook-environment-accepted)
+- Related decisions — None.
+
+### 014 — Keep notebook tools in the project virtual environment
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B1 Verify Jupyter, §§ 1.1 and 1.3, select compatible tools and local paths
+- Decision — Install JupyterLab, ipykernel and nbconvert in a locked analysis dependency group and register the prism-ai kernel under the virtual environment prefix. Keep config, data, notebook runtime and caches under the repository. Bound nbconvert to 7.16.x for the verified Apple Silicon environment.
+- Rationale — The broad resolution failed when a transitive package did not provide a suitable macOS arm64 distribution. The compatible resolution installs using the project's exact Python. Dedicated project paths keep notebook state separate from other work.
+- Alternatives — Installing into a user-wide Jupyter environment would allow the kernel and packages to drift. Retaining the incompatible resolver result would leave the export workflow unusable.
+- Consequences — Use setup_analysis.sh to install the analysis tools and notebooks.sh to launch JupyterLab. The ordinary development sync retains separately installed analysis tools. Later upgrades must repeat kernel execution and export checks.
+- Verification plan — Confirm the kernelspec and the executable from a real notebook cell. Retain the executed notebook and export to HTML.
+- Related results — [R015](./RESULTS.md#r015--local-jupyter-installation-and-kernel-probes), [R016](./RESULTS.md#r016--source-registry-and-notebook-environment-accepted)
+- Related decisions — [001](#001--project-python-installation), [002](#002--shared-paths-for-project-commands)
