@@ -25,11 +25,16 @@ from ml.evaluation.model_charts import (
 )
 from ml.features.release import DEFAULT_RELEASE
 from ml.modeling.compare_multitask import compare as paired_multitask
+from ml.modeling.efficiency_report import render as render_efficiency
 from ml.modeling.experiment_inventory import inventory
 from ml.modeling.matrices import load_stage, tabular_matrix
 from ml.modeling.stage_comparison import COMPONENTS, WEIGHT_FIELDS
 from ml.modeling.stage_data import PROTOCOL_FILE, _release_inputs
-from ml.modeling.vacancy_forecasts import _snapshot_rows, vacancy_targets
+from ml.modeling.vacancy_forecasts import (
+    _snapshot_rows,
+    predict_vacancy_component,
+    vacancy_targets,
+)
 from ml.training.baselines import measure, portable_predict
 
 LOCAL = ROOT / ".local" / "d3"
@@ -325,13 +330,7 @@ def _vacancy(stage, manifest, cohort, outcomes, source, output):
         diagnostics = []
         for family in ("dummy", "ridge", "huber"):
             key = f"{target}/{family}"
-            parameters = model["models"][key]
-            log_prediction = (
-                np.full(len(features), parameters["constant_log"])
-                if family == "dummy"
-                else features @ parameters["coefficients"] + parameters["intercept"]
-            )
-            scores = np.maximum(np.expm1(log_prediction), 0.0)
+            scores = predict_vacancy_component(model["models"][key], features)
             diagnostics.append((family, "regression", expected[:, index], scores))
             yield _row(
                 stage,
@@ -479,6 +478,23 @@ def run(data, classical, neural, baselines, vacancy, output, *, partial):
         comparison_links.append(
             "- Matched applications · [paired changes with 95% bootstrap intervals](paired-stages.svg) · [metrics and coverage](paired-stages.json)"
         )
+    if not partial:
+        render_efficiency(
+            data,
+            neural,
+            baselines,
+            vacancy,
+            output / "efficiency",
+            stages,
+            require_all=True,
+        )
+        comparison_links.append(
+            "- Vacancy efficiency · [component forecasts, historical coverage and metrics](efficiency/metrics.json)"
+        )
+        for stage in stages:
+            comparison_links.append(
+                f"  - {stage} · [potential quality](efficiency/{stage}-potential.svg) · [observed quality](efficiency/{stage}-observed.svg)"
+            )
     _index(output, rows, pending, comparison_links)
     write_json(
         output / "manifest.json",

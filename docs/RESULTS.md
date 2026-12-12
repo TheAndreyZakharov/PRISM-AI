@@ -540,3 +540,16 @@
 - Outcome — The mean interview MAE minus offer MAE was −0.000786 with a sample standard deviation of 0.003837. Offer error was lower on two seeds and higher on three. One seed interval included zero.
 - Evidence — [Five-seed paired metrics and bootstrap intervals](../reports/models/training/v1/interview-offer-five-seeds.json) and `.local/logs/d3-interview-offer-paired-seeds.log`.
 - Follow-up — Compare the remaining neighboring stages when their five seeds finish.
+
+### R049 — Aligned efficiency costs, duration and quality on development fills
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.3–6.4 and 7.2, evaluate the combined efficiency forecast
+- Kind — Intermediate
+- Action — Evaluated composite efficiency on the same vacancy snapshots as fitted cost and duration. Verified historical references against the direct implementation and reported potential and observed quality scenarios separately.
+- Outcome — The index stored 4,304 usable historical intervals across the 17,350 cost-covered training vacancies scanned. All 11 sampled real reference queries matched the direct function. Preview charts and metrics reproduced the five confirmed-fill cohorts. Selection-time reference coverage ranged from 382 of 433 match snapshots to 412 of 433 offer snapshots. The independently computed offer metrics matched both outcome types for all five seeds within 1e-12 MAE.
+- Model comparison — On the offer cohort with a historical reference, seed 20261030 with Huber components reached 0.063356 potential efficiency MAE. Ridge quality with Ridge vacancy components reached 0.064021 on the same cohort. The preview includes five MTL seeds for interview and offer, two for assessment and baseline scenarios for every stage.
+- Repository verification — All 86 tests, frontend checks, the desktop build and Rust checks passed. The complete-report guard rejected the incomplete match stage. All ten preview charts parsed as SVG and the five vacancy cohort sizes matched the cost and duration experiment.
+- Evidence — [Efficiency metrics](../reports/models/training/v1/efficiency-development.json), `.local/d3/efficiency-selection-v2/`, `.local/logs/d3-efficiency-history-replay.log` and `.local/logs/d3-efficiency-formula-replay.log`.
+- Follow-up — Run the complete efficiency comparison as part of the full D3 report after the remaining neural fits complete.
+- Related entries — [045](./DECISIONS.md#045--evaluate-combined-efficiency-on-the-same-confirmed-vacancy-snapshot)

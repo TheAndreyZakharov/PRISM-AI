@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import defaultdict
+from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 
@@ -37,7 +38,7 @@ def _fact(row, occurred, confirmed):
     return Fact(row[occurred], row[confirmed]) if row[occurred] is not None else None
 
 
-def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
+def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vacancy]:
     vacancies = {
         row["vacancy_id"]: row
         for row in _rows(
@@ -46,7 +47,8 @@ def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
             "vacancy_id role_family seniority opened_at available_at closed_at close_available_at "
             "close_status costs_complete_through costs_coverage_available_at",
         )
-        if row["close_status"] == "filled"
+        if row["costs_complete_through"] is not None
+        and (not filled_only or row["close_status"] == "filled")
     }
     applications = {
         row["application_id"]: row["vacancy_id"]
@@ -98,9 +100,8 @@ def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
                     Fact(row["incurred_at"], row["available_at"]),
                 )
             )
-    targets = {}
     for identity, row in vacancies.items():
-        record = Vacancy(
+        yield Vacancy(
             identity,
             row["role_family"],
             row["seniority"],
@@ -111,9 +112,14 @@ def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
             _fact(row, "costs_complete_through", "costs_coverage_available_at"),
             split,
         )
+
+
+def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
+    targets = {}
+    for record in covered_vacancies(split, filled_only=True):
         summary = vacancy_measures(record, operation_as_of)
         if summary.time_to_fill_days is not None and summary.cost_rub_minor is not None:
-            targets[identity.encode("ascii")] = (
+            targets[record.vacancy_id.encode("ascii")] = (
                 summary.cost_rub_minor / 100,
                 summary.time_to_fill_days,
                 np.datetime64(
@@ -121,6 +127,18 @@ def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
                 ),
             )
     return targets
+
+
+def predict_vacancy_component(parameters: dict, features: np.ndarray) -> np.ndarray:
+    log_prediction = (
+        np.full(len(features), parameters["constant_log"])
+        if "constant_log" in parameters
+        else features @ parameters["coefficients"] + parameters["intercept"]
+    )
+    values = np.maximum(0.0, np.expm1(log_prediction))
+    if not np.isfinite(values).all():
+        raise ValueError("Vacancy forecasts must be finite in their original units.")
+    return values
 
 
 def _snapshot_rows(data: dict, targets: dict) -> np.ndarray:

@@ -395,7 +395,13 @@ def efficiency_reference(
         filled = measure.first_effective_acceptance
         if filled < utc(cutoff) and local_date(filled, zone) >= earliest:
             eligible.append((vacancy, measure))
+    return _reference_from_measures(eligible, role_family, seniority)
 
+
+def _reference_from_measures(
+    eligible: list[tuple[Vacancy, VacancyMeasures]], role_family: str, seniority: str
+) -> Reference | None:
+    spec = metric_definitions()["efficiency"]
     subsets = {
         "family_level": [
             m

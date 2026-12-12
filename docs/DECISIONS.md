@@ -485,3 +485,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Artifact hashes establish byte integrity. Recomputing target support and metrics confirms that the bytes belong to the specified model, stage and outcome cohort. Separate observed-outcome masks preserve the head-specific denominators, including roles with no measured outcome.
 - Consequences — Reports require consistent input receipts, class and role support, exact seed refits and valid fitted histories. Seed summaries cover each multihead model outcome. Only the frozen development matrices are required to replay the metrics.
 - Verification plan — Audit the live completed roster, check the observed-outcome fixture and cover inconsistent role scores and invalid early stopping with regression tests.
+
+### 045 — Evaluate combined efficiency on the same confirmed vacancy snapshot
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.3–6.4 and 7.2, join model efficiency components and historical references
+- Decision — Evaluate quality, cost and duration predictions on the same application snapshot selected by the vacancy forecast protocol. Use the canonical efficiency formula and use the training ledger for cost and duration references. Index availability intervals for the synthetic RUB ledger and evaluate each reference at the original snapshot instant.
+- Rationale — The same snapshot ties the quality projection to the same vacancy evidence as both forecasts. Interval lookup reproduces the canonical reference while avoiding repeated scans of the complete training ledger. Later expense confirmation, offer revocation and employment start can change the reference after they are available. Distinct synthetic potential and observed outcomes expose their actual evaluation support.
+- Consequences — D3 reports show both targets, component medians, historical coverage, backoff level and five-seed prediction spread where available. The complete report requires all scheduled MTL seeds. The selection experiments use pre-calibration quality forecasts.
+- Verification plan — Match indexed references to the direct evaluator, cover delayed evidence and lookback boundaries, and independently recompute offer efficiency from the stored model components.
