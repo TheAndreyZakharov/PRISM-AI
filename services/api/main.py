@@ -1,13 +1,20 @@
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Event, Thread
 from typing import Literal
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from services.api.access import LocalAccess, error_response
+from services.api.db.engine import sqlite_engine
+from services.api.jobs import JobHandler, JobQueue
+from services.api.jobs import router as jobs_router
+from services.api.operations import ApiError
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
 
 
@@ -15,15 +22,60 @@ class Health(BaseModel):
     status: Literal["ok"] = "ok"
 
 
-def create_app(database: Path | None, session_token: str | None = None) -> FastAPI:
+def create_app(
+    database: Path | None,
+    session_token: str | None = None,
+    *,
+    job_handlers: dict[str, JobHandler] | None = None,
+) -> FastAPI:
+    engine = (
+        sqlite_engine(database)
+        if database and inspect_profile(database).status == "ready"
+        else None
+    )
+    queue = JobQueue(engine, job_handlers) if engine else None
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        if queue is None:
+            yield
+            return
+        queue.recover()
+        stopped = Event()
+        worker = Thread(
+            target=queue.serve, args=(stopped,), daemon=True, name="prism-local-jobs"
+        )
+        worker.start()
+        try:
+            yield
+        finally:
+            stopped.set()
+            queue.wake.set()
+            worker.join(timeout=3)
+            if not worker.is_alive():
+                queue.engine.dispose()
+
     app = FastAPI(
         title="PRISM-AI",
         version=API_VERSION,
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
+        lifespan=lifespan,
     )
+    app.state.jobs = queue
     app.add_middleware(LocalAccess, session_token=session_token)
+    app.include_router(jobs_router)
+
+    @app.exception_handler(ApiError)
+    async def local_error(_request: Request, error: ApiError):
+        return error_response(error.status, error.code, error.message, **error.details)
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(_request: Request, _error: SQLAlchemyError):
+        return error_response(
+            503, "database_unavailable", "Хранилище недоступно. Повторите действие."
+        )
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_request: Request, _error: RequestValidationError):

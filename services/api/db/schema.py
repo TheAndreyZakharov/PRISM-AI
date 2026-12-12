@@ -511,6 +511,9 @@ import_job = Table(
     Column("progress_count", Integer, nullable=False, server_default="0"),
     Column("total_count", Integer),
     Column("result_code", Text),
+    Column("input_data", JSON(none_as_null=True)),
+    Column("result_data", JSON(none_as_null=True)),
+    Column("attempt", Integer, nullable=False, server_default="0"),
     timestamp("created_at"),
     timestamp("finished_at", nullable=True),
     UniqueConstraint("kind", "idempotency_key"),
@@ -523,6 +526,15 @@ import_job = Table(
         name="progress_bounds",
     ),
     Index(None, "state", "created_at"),
+)
+
+operation_receipt = Table(
+    "operation_receipt",
+    metadata,
+    Column("idempotency_key", String(128), primary_key=True),
+    Column("fingerprint", String(64), nullable=False),
+    Column("response", JSON(none_as_null=True)),
+    timestamp("created_at"),
 )
 
 market_snapshot = Table(

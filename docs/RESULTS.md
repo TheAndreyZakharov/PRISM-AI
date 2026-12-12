@@ -675,3 +675,16 @@
 - Evidence — [Local profile and API tests](../tests/test_local_profile.py), `.local/logs/e1-foundation-desktop.log` and `.local/profiles/e1-foundation`.
 - Follow-up — Add durable job state and the first authenticated domain operations.
 - Related entries — [055](./DECISIONS.md#055--bind-the-local-api-to-a-native-session-and-lock-each-profile)
+
+### R060 — Durable queue and profile upgrade verified
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E1 Implement local persistence API and job queue, § 8.2, persist, recover and display local jobs
+- Kind — Intermediate
+- Outcome — The authorized job API lists, retrieves, cancels and retries saved jobs. The tests verified idempotent replay, changed-input conflicts, scoped pagination, interrupted jobs and a cancelled attempt that could not commit a database write. A second attempt committed its result and the intended write together.
+- Upgrade evidence — The existing native development profile reported readiness at schema revision `0002` and preserved a pre-migration SQLite snapshot. A `0001` fixture with an in-progress job retained the record and exposed it for retry after migration.
+- UI verification — The desktop queue built successfully and the native application process started. The accessibility tool did not expose the development binary by app name, so visual acceptance remains pending.
+- Repository verification — 102 Python tests, frontend lint, contract and type checks, the desktop web build and Rust Clippy passed.
+- Evidence — [Queue lifecycle tests](../tests/test_local_jobs.py), `.local/logs/e1-queue-upgrade-desktop.log` and `.local/logs/e1-queue-repository-check.log`.
+- Follow-up — Implement vacancy, candidate and application operations on the local transport.
+- Related entries — [056](./DECISIONS.md#056--persist-job-attempts-and-commit-job-results-with-local-writes)

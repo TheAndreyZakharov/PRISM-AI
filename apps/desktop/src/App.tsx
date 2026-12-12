@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
+import BackgroundJobs from "./BackgroundJobs";
 import "./App.css";
 
 type Readiness = components["schemas"]["Readiness"];
@@ -9,6 +10,7 @@ const featureSchema: Readiness["feature_schema_version"] = "features-v1";
 
 export default function App() {
   const [message, setMessage] = useState("Проверяем локальное хранилище…");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -28,6 +30,7 @@ export default function App() {
           return;
         }
         setMessage("Локальное хранилище готово.");
+        setReady(true);
       })
       .catch(() => {
         if (!cancelled) setMessage("Локальный сервис недоступен.");
@@ -49,6 +52,7 @@ export default function App() {
       />
       <h1>PRISM-AI</h1>
       <p role="status">{message}</p>
+      {ready && <BackgroundJobs />}
     </main>
   );
 }

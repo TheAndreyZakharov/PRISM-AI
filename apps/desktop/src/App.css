@@ -30,3 +30,43 @@ h1 {
 p {
   margin: 0.5rem 0 0;
 }
+
+.job-panel {
+  width: min(100%, 38rem);
+  box-sizing: border-box;
+  margin: 2rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+  border-radius: 1rem;
+  text-align: left;
+}
+
+.job-panel h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.job-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.job-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, CanvasText 12%, Canvas);
+  padding-block: 0.8rem;
+}
+
+.job-row p {
+  font-size: 0.875rem;
+}
+
+.job-pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

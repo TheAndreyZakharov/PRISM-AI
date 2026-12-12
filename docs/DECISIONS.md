@@ -584,3 +584,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The native bridge can isolate the credential from browser storage and apply a fixed destination. The lock prevents two processes from migrating the same profile. The snapshot keeps a recovery copy if an existing schema cannot be upgraded. [Tauri IPC](https://v2.tauri.app/develop/calling-rust/) · [OWASP REST access and request limits](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 - Consequences — The health and readiness probes report technical state over loopback. The business API requires the native session and bounds request size and rate. SQLite continues enforcing foreign keys and the desktop can report a startup failure to the operator.
 - Verification plan — Check a clean launch and restart, failed migration recovery, duplicate profile access, authorization, origin and oversized request handling, and the native path filter.
+
+### 056 — Persist job attempts and commit job results with local writes
+
+- Date and phase — 2026-12-12, phase E
+- Step and plan reference — E1 Implement local persistence API and job queue, § 8.2, persist queue state and expose operator controls
+- Decision — Extend the existing job table with referenced inputs, a result and an attempt counter. Reserve each local action's idempotency key in the same transaction as its update. Claim work in a single statement and bind its progress and completion to the attempt that claimed it.
+- Rationale — The work and its recorded result can commit together, even after a lost UI response. An obsolete worker attempt cannot commit after cancellation or restart. A persistent queue also lets the operator see interrupted work and retry it.
+- Consequences — Migration `0002` preserves the original job rows and records a recovery snapshot on upgrade. Jobs left running are marked as interrupted when the service starts. The desktop lists saved jobs, progress and safe error messages and offers cancel and retry actions.
+- Verification plan — Upgrade a real `0001` profile, retry an interrupted action, check idempotent replay and cursor scope, and verify that cancelled work cannot commit a local write.
