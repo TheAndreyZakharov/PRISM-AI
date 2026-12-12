@@ -50,3 +50,7 @@
 ## C4 — воспроизводимость малого прогона
 
 - [Результат проверки и команды](synthetic/v1/acceptance/validation.md) · [Манифест прогона и контрольные суммы](synthetic/v1/acceptance/replay.json)
+
+## C5 — сравнение пяти генераторов
+
+- [Протокол и результаты](synthetic/v1/generator_comparison/results.md) · [Графики в HTML](synthetic/v1/generator_comparison/comparison.html) · [Выполненный ноутбук](../notebooks/synthetic/generator-comparison-v1.ipynb)

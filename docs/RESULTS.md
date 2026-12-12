@@ -409,3 +409,15 @@
 - Evidence — [Protocol](../reports/synthetic/v1/generator_comparison/protocol.md), [input receipt](../reports/synthetic/v1/generator_comparison/inputs.json), [development freeze](../reports/synthetic/v1/generator_comparison/development_freeze.json), `.local/logs/c5-five-model-smoke.log`, `.local/logs/c5-five-generator-fit.log`, `.local/logs/c5-development-evaluation.log` and `.local/logs/c5-protocol-check.log`.
 - Follow-up — Evaluate the frozen fits on the independent 30,000-row C5 source holdout and document the final release decision.
 - Related entries — [035](./DECISIONS.md#035--freeze-a-common-source-table-and-fit-protocol-for-generator-comparison)
+
+### R038 — Frozen source holdout comparison completed
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C5 Compare generators, § 5.4, assess 30,000 reserved rows and select the release generator
+- Kind — Final
+- Action — Evaluated the already saved development artifacts on the 30,000-row source test fold after committing and publishing the development freeze. Rendered source and synthetic comparisons from the saved aggregates, and executed the analysis notebook.
+- Outcome — Average numeric KS is 0.00947 for the conditional DAG and 0.00935 for the Bayesian network. Their source-holdout CatBoost ROC AUC is 0.5300 and 0.5302, respectively. The source baseline is 0.5443. Gaussian Copula reached the lowest categorical divergence. TVAE omitted the negative hiring class and PhD in every seed, so its transfer-classifier metrics are unavailable. The operational DAG and B6 parameters are frozen for C6 under the recorded input hashes.
+- Evidence — [Results and charts](../reports/synthetic/v1/generator_comparison/results.md), [holdout aggregates](../reports/synthetic/v1/generator_comparison/holdout.json), [executed notebook](../notebooks/synthetic/generator-comparison-v1.ipynb) and `.local/logs/c5-holdout.log`.
+- Repository verification — All 75 tests, static checks, build and secret scan passed. The charts, document links and executed notebook were verified. The holdout evaluator accepted the published freeze and rejected an uncommitted copy. Full log is in `.local/logs/c5-verified-check.log`.
+- Follow-up — Generate and independently validate the release of 200,000 applications in C6.
+- Related entries — [036](./DECISIONS.md#036--use-the-operational-dag-for-the-200000-application-release)

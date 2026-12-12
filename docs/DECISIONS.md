@@ -392,3 +392,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Development fits preserve Parquet samples and CatBoost model files and record their checksums in the project workspace. The protocol records the generator subset and allowed columns. Holdout scoring will use previously fitted artifacts after the development comparison and hash freeze.
 - Verification plan — Reproduce the sampled subset receipt, verify that every method fits and produces the correct schema, then score both folds under the shared frozen evaluation.
 - Evidence — [Comparison protocol](../reports/synthetic/v1/generator_comparison/protocol.md).
+
+### 036 — Use the operational DAG for the 200,000-application release
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C5 Compare generators, § 5.4, evaluate the frozen source holdout and approve the release generator
+- Decision — Retain the conditional operational DAG and the B6 versioned settings for C6. Use the full C5 results to support the choice of empirical conditional modeling. Carry the source experience shape through the reviewed B6 mapping. Keep the source-specific screening labels and validation probabilities within the C5 experiment.
+- Rationale — The fixed DAG and the learned Bayesian network show similar distribution fidelity on the independent C5 holdout. The source has no ordering of recruitment events and no comparable censored employment targets. The operational DAG provides explicit event order, evidence gates, seat capacity and observed-outcome rules. TVAE generated a single hiring class across all five fixed seeds in this experiment.
+- Alternatives — Replacing the process generator with a flat table model would discard linked operational constraints. Importing source screening probabilities would assume that the source definition of `hired` equals a confirmed employment start.
+- Consequences — The frozen release input hashes remain those in the development freeze. C6 will verify the 200,000-application output, source-compatible distributions and role and stage coverage. The final plotted comparison, aggregate results and notebook remain reproducible in the project.
+- Verification plan — Check holdout artifact digests, preserve both evaluation folds, validate the executed notebook and compare the release input hashes before generation.
+- Evidence — [Holdout comparison and generator selection](../reports/synthetic/v1/generator_comparison/results.md).
