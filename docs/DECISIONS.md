@@ -539,3 +539,21 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Each formula defines a different regression target. A common relevance scale shows how rankings compare with the application's selected formula. Comparing the full leader sets captures changes to a vacancy's first position and treats ties independently of application order.
 - Consequences — The report shows the number of comparable vacancies, changes to the leader set, disjoint leader sets and alternative relevance curves. The fitted research artifacts stay in the project-local experiment directory.
 - Verification plan — Reopen each alternative Ridge artifact, replay its regression and ranking, cross-check leader sets directly and test tied scores and singleton vacancies.
+
+### 051 — Stage the complete comparison before registering it
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.2 and 14, generate and register the complete comparison
+- Decision — Render the full comparison into a unique directory under `.local/d3/reports/`. Publish the directory after writing its checksum manifest and prepare the index update under a publication lock. Restore the staged directory if replacing the index fails.
+- Rationale — The comparison can take several minutes to render. Staging keeps an interrupted render available for inspection and lets a fresh attempt reuse the intended report ID. Preparing the index before moving the directory keeps the publication recoverable when the index cannot be written.
+- Consequences — The tracked report tree gains the complete report directory in one move. Existing report IDs are rejected, and the index serializes publication from local report processes.
+- Verification plan — Exercise a failed index update, verify that the staged files survive and check that retrying publishes exactly one link in the D3 index section.
+
+### 052 — Measure the observed-outcome transformer on the CPU after MLP
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, assess local training throughput for the observed labels
+- Decision — Run a two-epoch CPU pilot on the full observed offer cohort. Queue the continuation behind the current MLP worker and require its 25 expected receipts before starting.
+- Rationale — A completed pilot will measure the CPU runtime and produce a comparable outcome artifact. Waiting for the existing CPU neural worker to finish lets the pilot use its slot while the main Metal schedule proceeds.
+- Consequences — The CPU checkpoint is kept in a separate local pilot directory. Device assignment for the full observed schedule can be decided from a completed run.
+- Verification plan — Verify the pilot receipt, observed cohort sizes, saved epochs and optimizer state. Resume with the same hashes and settings.

@@ -629,3 +629,16 @@
 - Evidence — [Ridge results and artifact hashes](../reports/models/training/v1/stage-diagnostics.json), [MTL metrics by seed](../reports/models/training/v1/quality-weights-mtl.json), `.local/d3/stage-comparison-v2/sensitivity`, `.local/logs/d3-stage-comparison-v2-replay.log` and `.local/logs/d3-mtl-weight-sensitivity-v1.log`.
 - Follow-up — Complete the MTL weight comparison at screening and matching from the remaining model runs.
 - Related entries — [050](./DECISIONS.md#050--measure-how-alternative-quality-weights-change-vacancy-rankings)
+
+### R056 — Complete report publication tested and observed CPU pilot checkpoint verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 7.2 and 14, prepare report publication and measure the observed schedule
+- Kind — Intermediate
+- Report publication — Added local staging and serialized registration. An injected failure to replace the index kept its original content and restored the staged report directory. A retry published the report and registered its relative link in the D3 section. The full command rejected an incomplete comparison before creating a staging or publication directory.
+- CPU pilot — Verified two epochs on the 4,157 training and 451 selection applications with at least one observed offer target. The local CPU run took 60.73 seconds including startup. The epoch durations were 23.18 and 20.32 seconds. The checkpoint saved both epoch records and 72 optimizer entries. A continuation is queued after all 25 planned CPU MLP receipts are present.
+- Metal run — The first full screening MTL fit used 134,158 train and 14,193 selection records. It finished in 2,449.36 seconds after 24 epochs, with epoch 14 selected by validation loss. The inventory verified the receipt, prediction metrics and role counts. Q MAE was 0.16296 for seed `20261030`.
+- Repository verification — All 97 Python tests, frontend and Rust checks and the desktop web build passed.
+- Evidence — [Complete report command](../reports/models/training/v1/development_checks.md), `.local/d3/observed-cpu-pilot-v1`, `.local/d3/first-screening-mtl-v1.json`, `.local/logs/d3-screening-first-mtl-audit.log`, `.local/logs/d3-observed-cpu-pilot-v1.log`, `.local/logs/d3-observed-cpu-completion-queued.log`, `.local/logs/d3-publication-gate-check-v1.log` and `.local/logs/d3-publication-repository-check.log`.
+- Follow-up — Confirm the CPU pilot's completed runtime and metrics, and publish the full report after the scheduled comparisons pass verification.
+- Related entries — [051](./DECISIONS.md#051--stage-the-complete-comparison-before-registering-it), [052](./DECISIONS.md#052--measure-the-observed-outcome-transformer-on-the-cpu-after-mlp)

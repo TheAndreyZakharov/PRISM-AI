@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -8,7 +9,7 @@ pytest.importorskip("pyarrow")
 pytest.importorskip("sklearn")
 
 from ml.evaluation.prediction import binary_metrics  # noqa: E402
-from ml.modeling import full_baselines  # noqa: E402
+from ml.modeling import development_report, full_baselines  # noqa: E402
 from ml.modeling.experiment_inventory import _verify_epochs, _verify_metrics  # noqa: E402
 
 
@@ -45,6 +46,39 @@ def test_audit_rejects_a_checkpoint_improvement_after_patience_runs_out():
     manifest.update(best_epoch=5, best_validation_loss=0.3)
     with pytest.raises(ValueError, match="continued past early stopping"):
         _verify_epochs(manifest, settings, "offer")
+
+
+def test_report_publication_rolls_back_when_the_index_cannot_be_replaced(
+    tmp_path, monkeypatch
+):
+    staged = tmp_path / ".local" / "reports" / "run.partial-test" / "run"
+    destination = tmp_path / "reports" / "models" / "training" / "run"
+    staged.mkdir(parents=True)
+    destination.parent.mkdir(parents=True)
+    index = tmp_path / "reports" / "index.md"
+    original = "# Reports\n\n## D3 — Training\n\n## D4 — Calibration\n"
+    index.write_text(original, encoding="utf-8")
+    (staged / "index.md").write_text("# Complete report\n", encoding="utf-8")
+
+    def cannot_replace_index(self, target):
+        assert target == index
+        assert destination.is_dir()
+        raise OSError("index unavailable")
+
+    with monkeypatch.context() as guard:
+        guard.setattr(Path, "replace", cannot_replace_index)
+        with pytest.raises(OSError, match="index unavailable"):
+            development_report._publish_report(staged, destination, index)
+    assert index.read_text(encoding="utf-8") == original
+    assert staged.is_dir() and not destination.exists()
+
+    development_report._publish_report(staged, destination, index)
+    assert not staged.exists()
+    assert (destination / "index.md").read_text(
+        encoding="utf-8"
+    ) == "# Complete report\n"
+    text = index.read_text(encoding="utf-8")
+    assert text.index("(models/training/run/index.md)") < text.index("## D4")
 
 
 def test_observed_baselines_fit_only_available_labels_for_each_head(

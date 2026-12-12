@@ -2,8 +2,10 @@
 
 import argparse
 import csv
+import fcntl
 import json
 import re
+import tempfile
 from collections import defaultdict
 from datetime import datetime
 from itertools import product
@@ -376,17 +378,35 @@ def _index(
     (output / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def _register_report(index: Path, output: Path) -> None:
+def _report_index(index: Path, output: Path) -> str:
     sections = re.split(r"(?m)(?=^## )", index.read_text(encoding="utf-8"))
     entry = (output / "index.md").relative_to(index.parent).as_posix()
     section = next(
-        number for number, text in enumerate(sections) if text.startswith("## D3 ")
+        (number for number, text in enumerate(sections) if text.startswith("## D3 ")),
+        None,
     )
+    if section is None:
+        raise ValueError("The report index is missing its D3 section.")
     heading = sections[section]
     sections[section] = (
         f"{heading.rstrip()}\n- [Сравнение моделей {output.name}]({entry})\n\n"
     )
-    index.write_text("".join(sections).rstrip() + "\n", encoding="utf-8")
+    return "".join(sections).rstrip() + "\n"
+
+
+def _publish_report(staged: Path, destination: Path, index: Path) -> None:
+    with (staged.parent.parent / ".publish.lock").open("a") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        if destination.exists():
+            raise FileExistsError(f"A report already exists at {destination}.")
+        updated_index = staged.parent / "report-index.md"
+        updated_index.write_text(_report_index(index, destination), encoding="utf-8")
+        staged.rename(destination)
+        try:
+            updated_index.replace(index)
+        except OSError:
+            destination.rename(staged)
+            raise
 
 
 def run(
@@ -400,6 +420,8 @@ def run(
     partial,
     observed_baselines=None,
 ):
+    if output.exists():
+        raise FileExistsError(f"A report already exists at {output}.")
     protocol = read_yaml(PROTOCOL_FILE)
     full = inventory(data, classical, neural)
     pending = {kind: len(full[kind]["pending"]) for kind in ("classical", "neural")}
@@ -443,6 +465,15 @@ def run(
     release = _read(release_path)
     _release_inputs(release, FOLD)
     outcomes = vacancy_targets(FOLD, datetime.fromisoformat(release["operation_as_of"]))
+    destination = output
+    if not partial:
+        staging_root = LOCAL / "reports"
+        staging_root.mkdir(parents=True, exist_ok=True)
+        staging = Path(
+            tempfile.mkdtemp(prefix=f"{output.name}.partial-", dir=staging_root)
+        )
+        output = staging / destination.name
+        print(f"Rendering the complete comparison at {output}.", flush=True)
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "inventory.json", full)
     rows = []
@@ -525,7 +556,7 @@ def run(
         },
     )
     if not partial:
-        _register_report(REPORTS / "index.md", output)
+        _publish_report(output, destination, REPORTS / "index.md")
 
 
 def main() -> None:
