@@ -127,7 +127,11 @@ export default function IntegrationCredentials({
               }>("check_integration_connection", { provider });
               if ("message" in result.body)
                 throw new Error(result.body.message);
-              setMessage("Соединение проверено.");
+              setMessage(
+                result.body.model
+                  ? `Соединение с моделью ${result.body.model} проверено.`
+                  : "Соединение проверено.",
+              );
             })
           }
         >

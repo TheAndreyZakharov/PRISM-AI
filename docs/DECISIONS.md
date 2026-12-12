@@ -803,3 +803,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Rebuild the Tauri application from the permission fix and reuse the frozen service from the immediately preceding local build after checking the source diff. Sign and inventory the new arm64 bundle in a separate acceptance directory.
 - Reason — The intervening changes touched desktop permissions, tests and project records. The frozen service and resources still match that source. The new bundle can be verified against its own profile and manifest while earlier paths remain available.
 - Evidence — `.local/logs/cloudflare-arm64-v7-build.log` and `dist/acceptance/arm64-independent-v7/manifest.json`.
+
+### 082 — Default the selectable Cloudflare model to Gemma 4
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, model selection and synthetic connection check
+- Decision — Store an approved Workers AI model ID in the profile settings. Default new and existing profiles without a saved preference to `@cf/google/gemma-4-26b-a4b-it` and retain the existing Llama model as an explicit choice. Run the diagnostic with the saved model, report the model tested, and disable Gemma thinking for the short JSON probe.
+- Reason — The operator requested Gemma as the default. A saved preference lets the diagnostic verify the model the operator selected. The model changes within the same account and gateway, so the existing destination-bound credential can be reused.
+- Evidence — [Workers AI Gemma model](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), [Cloudflare Gemma thinking example](https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/) and [diagnostic regression test](../tests/test_integration_connections.py).

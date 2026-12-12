@@ -33,6 +33,10 @@ const includeOptions = {
   notes: "Заметки",
   documents: "Документы и оригиналы",
 } as const;
+const cloudflareModels: Record<S["CloudflareModel"], string> = {
+  "@cf/google/gemma-4-26b-a4b-it": "Google Gemma 4 26B A4B",
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Meta Llama 3.3 70B FP8 Fast",
+};
 
 export function RecordExport({
   candidateId,
@@ -620,6 +624,7 @@ export default function Settings() {
                   formValue(form, "cloudflareAccount") || null,
                 cloudflare_gateway_id:
                   formValue(form, "cloudflareGateway") || null,
+                cloudflare_model: formValue(form, "cloudflareModel"),
                 cloudflare_enabled: form.has("cloudflareEnabled"),
               },
               (saved) => {
@@ -691,6 +696,19 @@ export default function Settings() {
                   autoCapitalize="none"
                   aria-describedby="cloudflare-gateway-help"
                 />
+              </label>
+              <label>
+                Модель Cloudflare
+                <select
+                  name="cloudflareModel"
+                  defaultValue={config.cloudflare_model}
+                >
+                  {Object.entries(cloudflareModels).map(([id, label]) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
               </label>
               <label className="inline-check">
                 <input

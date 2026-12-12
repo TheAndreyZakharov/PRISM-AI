@@ -8,10 +8,14 @@ from fastapi import APIRouter, Request
 from services.api.integrations.http import request_json
 from services.api.local_store import engine_for
 from services.api.operations import ApiError
-from services.api.settings import _profile, horilla_address
+from services.api.settings import (
+    CloudflareModel,
+    _profile,
+    cloudflare_model,
+    horilla_address,
+)
 
 router = APIRouter(prefix="/v1/integrations")
-CLOUDFLARE_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 
 def credential(request: Request, target: str) -> str:
@@ -69,6 +73,15 @@ def check_cloudflare(request: Request):
             "Сохраните Account ID и Gateway ID в настройках.",
         )
     token = credential(request, f"{account}/{gateway}")
+    model = cloudflare_model(config)
+    completion = (
+        {
+            "max_completion_tokens": 64,
+            "chat_template_kwargs": {"enable_thinking": False},
+        }
+        if model == CloudflareModel.GEMMA_4
+        else {"max_tokens": 32}
+    )
     reply = request_json(
         f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions",
         method="POST",
@@ -80,9 +93,9 @@ def check_cloudflare(request: Request):
             "cf-aig-skip-cache": "true",
         },
         body={
-            "model": CLOUDFLARE_MODEL,
+            "model": model,
             "stream": False,
-            "max_tokens": 32,
+            **completion,
             "temperature": 0.1,
             "response_format": {"type": "json_object"},
             "messages": [
@@ -111,7 +124,7 @@ def check_cloudflare(request: Request):
             "integration_invalid_response",
             "Cloudflare не вернул ожидаемый JSON для проверочного запроса.",
         )
-    return {"provider": "cloudflare", "status": "connected"}
+    return {"provider": "cloudflare", "status": "connected", "model": model}
 
 
 @router.post("/horilla/check")

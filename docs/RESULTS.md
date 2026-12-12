@@ -965,3 +965,11 @@
 - Verification — The signed application imported a synthetic `.env.local` credential into Keychain using an isolated packaged profile. SQLite contained the account and default gateway, and the credential was absent from the database and local launch log. The frozen workflow verified private loopback startup, OCR, E5 matching, backup, restore, schema upgrade, native child lifetime and unchanged bundle resources.
 - Follow-up — A live Cloudflare response requires the owner's token and chosen gateway. The standalone acceptance bundle covers workflows independent of the D6 forecast models.
 - Evidence — `.local/logs/cloudflare-arm64-v7-build.log`, `.local/logs/cloudflare-arm64-v7-import.log`, [frozen workflow verifier](../scripts/verify_macos_bundle.py) and [081](./DECISIONS.md#081--refresh-the-local-acceptance-app-after-the-desktop-permission-fix).
+
+### R089 — Cloudflare model preference and probe routing verified
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F3, § 7.6, model preference and synthetic connection check
+- Outcome — The model dropdown defaults to Google Gemma 4 26B A4B. The profile API persists a supported model and rejects unsupported IDs. The connection check uses the saved model and reports which model was tested.
+- Verification — The integration and contract tests passed. The mocked gateway verified the default for a fresh profile and for saved settings without a model, a subsequent Llama choice, the reset to Gemma and the model-specific request parameters. The frontend type check and production build passed.
+- Evidence — [Connection regression test](../tests/test_integration_connections.py), [profile settings](../services/api/settings.py) and [082](./DECISIONS.md#082--default-the-selectable-cloudflare-model-to-gemma-4).

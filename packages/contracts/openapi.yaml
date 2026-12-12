@@ -2153,6 +2153,11 @@ components:
       properties:
         provider: { type: string, enum: [cloudflare, horilla] }
         status: { const: connected }
+        model: { $ref: '#/components/schemas/CloudflareModel' }
+    CloudflareModel:
+      type: string
+      enum: ['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-3.3-70b-instruct-fp8-fast']
+      default: '@cf/google/gemma-4-26b-a4b-it'
     ExportSelection:
       type: object
       properties:
@@ -2262,10 +2267,14 @@ components:
         cloudflare_enabled: { type: boolean }
         cloudflare_account_id: { type: [string, 'null'] }
         cloudflare_gateway_id: { type: [string, 'null'] }
+        cloudflare_model:
+          oneOf:
+            - { $ref: '#/components/schemas/CloudflareModel' }
+            - { type: 'null' }
         horilla_base_url: { type: [string, 'null'], format: uri }
     Settings:
       type: object
-      required: [display_name, timezone, base_currency, cloudflare_enabled]
+      required: [display_name, timezone, base_currency, cloudflare_enabled, cloudflare_model]
       properties:
         display_name: { $ref: '#/components/schemas/Text' }
         timezone: { type: string }
@@ -2274,6 +2283,7 @@ components:
         cloudflare_enabled: { type: boolean }
         cloudflare_account_id: { type: [string, 'null'] }
         cloudflare_gateway_id: { type: [string, 'null'] }
+        cloudflare_model: { $ref: '#/components/schemas/CloudflareModel' }
         horilla_base_url: { type: [string, 'null'], format: uri }
     BackupInput:
       type: object

@@ -1723,7 +1723,13 @@ export interface components {
             provider: "cloudflare" | "horilla";
             /** @constant */
             status: "connected";
+            model?: components["schemas"]["CloudflareModel"];
         };
+        /**
+         * @default @cf/google/gemma-4-26b-a4b-it
+         * @enum {string}
+         */
+        CloudflareModel: "@cf/google/gemma-4-26b-a4b-it" | "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
         ExportSelection: {
             vacancy_ids?: components["schemas"]["Id"][];
             candidate_ids?: components["schemas"]["Id"][];
@@ -1806,6 +1812,7 @@ export interface components {
             cloudflare_enabled?: boolean;
             cloudflare_account_id?: string | null;
             cloudflare_gateway_id?: string | null;
+            cloudflare_model?: components["schemas"]["CloudflareModel"] | null;
             /** Format: uri */
             horilla_base_url?: string | null;
         };
@@ -1818,6 +1825,7 @@ export interface components {
             cloudflare_enabled: boolean;
             cloudflare_account_id?: string | null;
             cloudflare_gateway_id?: string | null;
+            cloudflare_model: components["schemas"]["CloudflareModel"];
             /** Format: uri */
             horilla_base_url?: string | null;
         };

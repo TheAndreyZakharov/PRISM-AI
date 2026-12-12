@@ -1,5 +1,6 @@
 """Local operator and profile settings with a separate native secret boundary."""
 
+from enum import StrEnum
 from typing import Annotated
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -23,8 +24,21 @@ CONFIG_KEYS = {
     "cloudflare_enabled",
     "cloudflare_account_id",
     "cloudflare_gateway_id",
+    "cloudflare_model",
     "horilla_base_url",
 }
+
+
+class CloudflareModel(StrEnum):
+    GEMMA_4 = "@cf/google/gemma-4-26b-a4b-it"
+    LLAMA_3_3 = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+
+def cloudflare_model(preferences: dict) -> CloudflareModel:
+    try:
+        return CloudflareModel(preferences.get("cloudflare_model"))
+    except ValueError:
+        return CloudflareModel.GEMMA_4
 
 
 def horilla_address(value: str) -> str:
@@ -65,6 +79,7 @@ class SettingsUpdate(LocalModel):
     cloudflare_gateway_id: (
         Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")] | None
     ) = None
+    cloudflare_model: CloudflareModel | None = None
     horilla_base_url: Annotated[str, Field(max_length=400)] | None = None
 
     @model_validator(mode="after")
@@ -97,10 +112,11 @@ def _view(row):
         | {
             key: preferences.get(key)
             for key in CONFIG_KEYS
-            if key != "cloudflare_enabled"
+            if key not in {"cloudflare_enabled", "cloudflare_model"}
         }
         | {
             "cloudflare_enabled": bool(preferences.get("cloudflare_enabled")),
+            "cloudflare_model": cloudflare_model(preferences),
         }
     )
 
