@@ -38,3 +38,7 @@
 ## B6 — основания для параметров генератора
 
 - [Результаты проверки](source-evidence/b6-v1/summary.md) · [параметры CSV](source-evidence/b6-v1/source_evidence.csv) · [решения по источникам CSV](source-evidence/b6-v1/source_uses.csv) · [измерения JSON](source-evidence/b6-v1/measurements.json) · [манифест](source-evidence/b6-v1/manifest.json)
+
+## C2 — контрольные расчёты
+
+- [Проверенные примеры меток и метрик](evaluation/c2/calculation_cases.md)

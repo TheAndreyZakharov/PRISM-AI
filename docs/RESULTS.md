@@ -350,3 +350,15 @@
 - Repository verification — `scripts/check.sh` passed all 56 tests, static and frontend checks, and the secret scan. The B6 evidence verifier also passed against the updated project state.
 - Follow-up — Implement the configured calculations and validate known-output cases on C2.
 - Related entries — [R031](#r031--parquet-list-field-round-trip-corrected), [028](./DECISIONS.md#028--use-a-typed-relational-parquet-release), [029](./DECISIONS.md#029--fix-model-target-windows-and-business-measure-endpoints)
+
+### R033 — Recruitment calculation fixtures verified
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C2 Implement recruitment labels and metrics, §§ 6.1–6.5, verify formulas on known-output cases
+- Kind — Final
+- Action — Ran the targeted formula cases, checked the hand-computed survival Brier example, and compared concordance against explicit small pairs and a 30,000-row synthetic fixture.
+- Outcome — All 13 targeted tests passed. The vacancy cohort totals RUB 22,000 and three confirmed starts. The unfilled vacancy contributes its cost and has no fill duration. The as-of comparison ignores revocations and KPI facts until confirmed. A confirmed exit on day 365 gives negative retention, while a confirmed exit on day 366 gives positive retention. Complete quality is 0.75 in the main fixture. The supported survival Brier example gives 0.05. The first scale command made its comparison threshold too strict for tied risks. Recreated exact within-day ties and checked the analytical expected result across 225,000,000 comparable pairs, obtaining concordance 0.9998333333. This check ran in about 0.08 seconds on the local machine.
+- Evidence — [Verified calculation examples](../reports/evaluation/c2/calculation_cases.md), `.local/logs/c2-calculations-first.log`, `.local/logs/c2-survival-scale.log` and `.local/logs/c2-survival-scale-final.log`.
+- Repository verification — `scripts/check.sh` passed all 69 tests, the frontend and Rust checks, and the secret scan. The B6 evidence verifier and the C1 analytical contract also passed. Full log in `.local/logs/c2-check.log`.
+- Follow-up — Consume the approved settings and label functions when generating the linked synthetic recruitment timeline on C3. Compare fitted models on phase D.
+- Related entries — [030](./DECISIONS.md#030--implement-shared-evidence-and-quality-calculations), [031](./DECISIONS.md#031--compute-report-cohorts-and-model-comparisons-from-explicit-inputs)

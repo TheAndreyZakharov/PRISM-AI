@@ -329,3 +329,23 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — Learning bounds after viewing predictions would weaken the fixed target definition. Treating an offer or a status flag as an employment start would inflate hires and hide revocations.
 - Consequences — C2 implements the configured calculations, including an unknown result when observation or coverage is insufficient. The alternative quality weight sets remain available for the phase D sensitivity experiment.
 - Verification plan — Check that all role families have valid bounds and windows, that weights agree with reviewed settings and that the contract agrees with the schema's target fields.
+
+### 030 — Implement shared evidence and quality calculations
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C2 Implement recruitment labels and metrics, §§ 6.1 and 6.2, implement versioned score and target rules
+- Decision — Implement the match components and potential and observed quality functions in `ml/evaluation`. Keep mandatory evidence and its references alongside the scores. Interpret verified employment periods as half-open calendar intervals and count full calendar months after merging overlap. Require confirmed events and an approved KPI window for observed outcomes.
+- Rationale — Inapplicability and insufficient evidence have different effects on weighted matching. A mandatory requirement's verification state remains visible regardless of its numerical weight. Delayed confirmation and incomplete observation change which components are available at a report cutoff.
+- Alternatives — Filling unknown scores with zero would turn missing evidence into a mismatch. Using unadjusted days or counting job intervals independently could overcount relevant experience. Reweighting three observed quality components would change the meaning of Q.
+- Consequences — The generator and future API can share the same scoring rules. PyYAML is a runtime dependency for the versioned business configuration. Formula inputs still require confirmed evidence and role limits.
+- Verification plan — Check missing, partially confirmed and zero-weight evidence, overlap, KPI windows, cutoff visibility and day-365 exit cases.
+
+### 031 — Compute report cohorts and model comparisons from explicit inputs
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C2 Implement recruitment labels and metrics, §§ 6.3–6.5, implement durations, costs, references and predictive metrics
+- Decision — Resolve effective accepted offers and starts as of the report instant. Count expenses once per covered vacancy and use the confirmed starts for those same vacancies as the cost denominator. Keep comparative effectiveness inputs and the tier and size of the historical baseline. Use paired application IDs for stage deltas, configurable bootstrap clusters and training-only censoring probabilities for survival Brier.
+- Rationale — An accepted offer can lose its fill status after a confirmed revocation before the start. Cohort filtering and a common covered denominator preserve the meaning of cost per hire. Explicit model coverage preserves the distinction between a quality metric and the availability of a prediction. Reusing the same rows or clusters respects pairing in a stage change.
+- Alternatives — Summing applicant-level costs would repeat vacancy expenses. Using a different cohort per stage would mix model improvement with changes in coverage. Refitting censoring probabilities on the test cohort would change the evaluation protocol.
+- Consequences — Currency conversion consumes a supplied dated rate together with its source. Survival metrics report their support and suppress unsupported horizons. Plans for actual model comparison and weight-sensitivity runs remain on phase D.
+- Verification plan — Check closed vacancy costs with zero hires, offer revocation, historical backoff, scenario ROI, tied risks, NDCG grouping, analytical Brier and paired uncertainty. [IPCW definition](https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.brier_score.html)
