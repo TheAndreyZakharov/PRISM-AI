@@ -173,3 +173,36 @@
 - Evidence — [Data and notebook guide](./DATASETS.md), [registry](../data/sources/registry.yml), `.local/notebooks/b1-kernel-smoke/executed.ipynb`, `.local/notebooks/b1-kernel-smoke/report.html`, `.local/logs/b1-check.log`, and the successful retry in `.local/logs/b1-check-retry.log` with 36 tests passing.
 - Follow-up — B2 downloads eligible files, pins source artifacts and checks actual data structure. One source has an historical access restriction and several labels have unverified provenance.
 - Related entries — [R014](#r014--official-dataset-metadata-reviewed), [R015](#r015--local-jupyter-installation-and-kernel-probes), [013](./DECISIONS.md#013--distinguish-publisher-metadata-from-acquired-source-evidence), [014](./DECISIONS.md#014--keep-notebook-tools-in-the-project-virtual-environment)
+
+### R017 — Registered files acquired
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B2 Register source versions and checksums, §§ 1.3 and 3.2, download originals into project paths
+- Kind — Intermediate
+- Action — Downloaded the six versioned ZIP archives from the Kaggle endpoints and the pinned HRMD workbook. Added the Huebner v13 dataset and dictionary, SkillSpan files and Ashby report. Used the official ESCO terminology API for the bounded domain sample.
+- Outcome — Six archives passed ZIP checks. All six uncompressed sizes matched publisher metadata. HRMD returned 56,805 bytes at its file revision. Eight public ESCO searches returned HTTP 200 with version v1.2.1. The optional GitHub directory probe for FairCV returned HTTP 403.
+- Evidence — [Acquisition inputs](../data/sources/acquisitions.yml), `.local/logs/b2-kaggle-download.log` and recorded files under `downloads/`.
+- Follow-up — Compare schemas and record acquisition limitations.
+- Related entries — [015](./DECISIONS.md#015--preserve-source-files-and-derive-a-row-free-inventory), [016](./DECISIONS.md#016--apply-documented-fallbacks-for-restricted-and-incomplete-references)
+
+### R018 — Availability and schema discrepancies
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B2 Register source versions and checksums, §§ 3.1 and 3.2, distinguish observed structure from published summaries
+- Kind — Intermediate
+- Action — Inspected actual CSV headers and record counts, the two workbook sheets, SkillSpan serialization and dated public access probes.
+- Outcome — Kaggle expected headers matched and its four published row counts matched the sampled versions. HRMD has 500 rows in the recruitment sheet and no explicit shortlist or 90-day retention field. Huebner v13 contains 310 data rows. SkillSpan files are JSON Lines, and its pinned files contain 11,543 total records. The planned XING URL returned HTTP 404. A bounded hh.ru public search returned HTTP 403. The in-app browser host was unavailable for the ESCO form, and the provider page describes confirmation and email delivery. The official English API subset was retrieved instead.
+- Evidence — [Inventory and dimensions](../data/sources/inventory.json), [fallbacks](../data/sources/acquisitions.yml), `downloads/xing-recsys-2016/2016/access-response.html`, `downloads/hh-market/discovery/sample.json` and `downloads/esco-en/api-probes/`.
+- Follow-up — Carry forward original publisher metadata and use the observed file semantics on B3 and B4.
+- Related entries — [R017](#r017--registered-files-acquired), [016](./DECISIONS.md#016--apply-documented-fallbacks-for-restricted-and-incomplete-references)
+
+### R019 — Source inventory accepted
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B2 Register source versions and checksums, § 3.2, verify the acquired versions and tracked evidence
+- Kind — Final
+- Action — Inventoried source paths, pinned versions, hashes, sizes and table structures. Verified the saved inventory from the local originals and exercised the inventory logic with synthetic fixtures.
+- Outcome — B2 passed with 21 verified artifacts across 11 sources. The download and raw directories remain ignored. The initial full check flagged public commit IDs in the generated JSON as hex strings. Recording those version values with a commit prefix resolved the false positive without suppressing the scan.
+- Evidence — [Source inventory guide](./DATASETS.md), [acquisitions](../data/sources/acquisitions.yml), [manifest](../data/sources/inventory.json), [inventory checks](../tests/test_source_inventory.py), `.local/logs/b2-check.log` and the successful retry in `.local/logs/b2-check-retry.log`.
+- Follow-up — B3 freezes reproducible development and holdout memberships before deriving any distributions or fitting diagnostic models.
+- Related entries — [R017](#r017--registered-files-acquired), [R018](#r018--availability-and-schema-discrepancies), [015](./DECISIONS.md#015--preserve-source-files-and-derive-a-row-free-inventory), [016](./DECISIONS.md#016--apply-documented-fallbacks-for-restricted-and-incomplete-references)

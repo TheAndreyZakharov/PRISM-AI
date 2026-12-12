@@ -169,3 +169,27 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Confirm the kernelspec and the executable from a real notebook cell. Retain the executed notebook and export to HTML.
 - Related results — [R015](./RESULTS.md#r015--local-jupyter-installation-and-kernel-probes), [R016](./RESULTS.md#r016--source-registry-and-notebook-environment-accepted)
 - Related decisions — [001](#001--project-python-installation), [002](#002--shared-paths-for-project-commands)
+
+### 015 — Preserve source files and derive a row-free inventory
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B2 Register source versions and checksums, §§ 1.3 and 3.2, capture immutable downloads and verify table structure
+- Decision — Record exact download inputs, verify SHA-256, and extract CSV members into versioned raw directories without replacing an existing file with different content. Publish a structural inventory with counts and field names.
+- Rationale — Raw archives remain available for reproducibility while the public development history contains provenance and metadata. CSV parsing counts logical records including quoted multiline text. XLSX inspection reads cell values and avoids workbook links or formulas as executable input.
+- Alternatives — Extracting directly over existing files would erase evidence of revisions. Committing the inputs would expose source records and conflict with local data handling.
+- Consequences — The inventory explicitly records acquired versions and preserves each published split. B3 reads the validated artifacts rather than drawing parameters from publisher descriptions.
+- Verification plan — Regenerate and compare the inventory, compare publisher sizes and announced fields where available, and test unsafe archive names and preservation of modified raw files.
+- Related results — [R017](./RESULTS.md#r017--registered-files-acquired), [R019](./RESULTS.md#r019--source-inventory-accepted)
+- Related decisions — [013](#013--distinguish-publisher-metadata-from-acquired-source-evidence)
+
+### 016 — Apply documented fallbacks for restricted and incomplete references
+
+- Date and phase — 2026-12-12, phase B
+- Step and plan reference — B2 Register source versions and checksums, §§ 3.1–3.3, scope substitutes for unavailable sources and fields
+- Decision — Keep XING outside the primary generator, use the planned manual public-card fallback for hh.ru on B5, and pin an official English ESCO v1.2.1 API subset. Use the actual HRMD columns when designing later profiles.
+- Rationale — The XING and hh.ru probes failed. The ESCO portal requires an email and privacy acceptance for its full CSV, while official versioned API queries returned usable records. The acquired HRMD sheet has no ready-made shortlist or 90-day retention field.
+- Alternatives — Charging an absent field to the workbook would invalidate provenance. Historical API responses or a broader unverified mirror would weaken the evidence for the chosen sample.
+- Consequences — ESCO provides candidate terminology, not a market distribution. For HRMD, use the actual dates and only construct retention if the observation rules can be established. Do not execute a serialized third-party FairCV object array. Use the controlled synthetic audit set and eligible diagnostics.
+- Verification plan — Keep the delay and substitution reasons in the acquisition metadata and revisit any uncovered role or parameter when compiling B5 and B6 evidence.
+- Related results — [R018](./RESULTS.md#r018--availability-and-schema-discrepancies), [R019](./RESULTS.md#r019--source-inventory-accepted)
+- Related decisions — [013](#013--distinguish-publisher-metadata-from-acquired-source-evidence)

@@ -31,7 +31,7 @@ def test_source_catalog_covers_the_plan() -> None:
     ]
     assert len(kaggle) == 6
     assert all(
-        source.access_status == "metadata_verified"
+        source.access_status in {"metadata_verified", "acquired"}
         and source.version.startswith("v")
         and source.version_published_at
         and source.expected_size["publisher_bytes"] > 0

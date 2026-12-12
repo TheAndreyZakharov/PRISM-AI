@@ -9,7 +9,7 @@ sources:
   checked_on: '2026-12-12'
   version: v1
   version_published_at: '2025-02-25T11:56:25.5Z'
-  access_status: metadata_verified
+  access_status: acquired
   terms: MIT
   languages:
   - en
@@ -43,7 +43,7 @@ sources:
   checked_on: '2026-12-12'
   version: v1
   version_published_at: '2025-07-26T08:01:07.737Z'
-  access_status: metadata_verified
+  access_status: acquired
   terms: Apache 2.0
   languages:
   - en
@@ -72,7 +72,7 @@ sources:
   checked_on: '2026-12-12'
   version: v1
   version_published_at: '2025-12-02T10:11:25.003Z'
-  access_status: metadata_verified
+  access_status: acquired
   terms: Unknown
   languages:
   - en
@@ -102,7 +102,7 @@ sources:
   checked_on: '2026-12-12'
   version: v2
   version_published_at: '2023-08-13T08:06:29.177Z'
-  access_status: metadata_verified
+  access_status: acquired
   terms: 'CC0: Public Domain'
   languages:
   - en
@@ -138,7 +138,7 @@ sources:
   checked_on: '2026-12-12'
   version: v1
   version_published_at: '2025-01-31T14:08:19.577Z'
-  access_status: metadata_verified
+  access_status: acquired
   terms: Community Data License Agreement - Sharing - Version 1.0
   languages:
   - en
@@ -171,7 +171,7 @@ sources:
   checked_on: '2026-12-12'
   version: v1
   version_published_at: '2026-03-15T08:54:08.51Z'
-  access_status: metadata_verified
+  access_status: acquired
   terms: Apache 2.0
   languages:
   - en
@@ -199,8 +199,8 @@ sources:
   owner: Vijayakumar P and Rani C (HR Metrics and Analytics)
   url: https://hr-metrics-and-analytics.yuvijen.com/3-diversity-selection-performance-and-training-analytics/22-recruitment-and-selection-analytics.html
   checked_on: '2026-12-12'
-  version: unversioned-workbook
-  access_status: planned
+  version: cdf938000a8f356cc723c5bc0ecc92ce593fd7d3  # pragma: allowlist secret (public workbook revision)
+  access_status: acquired
   terms: Companion site is CC BY-NC-ND 4.0. Verify whether the pinned workbook states separate terms.
   languages: [en]
   expected_size: { workbooks: 1 }
@@ -209,7 +209,7 @@ sources:
   data_origin: educational
   label_origin: The companion teaching material defines the workbook fields. Check grain, date meanings and observation window.
   purpose: Primary educational reference for funnel transitions, channels, costs and recruitment timing.
-  restrictions: Keep 90-day retention separate from the 365-day outcome. Preserve currency and denominator assumptions.
+  restrictions: The acquired workbook has no explicit shortlist or 90-day retention field. Derive dated measures only after verifying definitions, cutoff and denominators.
   acquisition:
     method: pinned_github_file
     repository: yuvijen/Datasets
@@ -223,7 +223,7 @@ sources:
   url: https://recsys.acm.org/recsys16/challenge/
   checked_on: '2026-12-12'
   version: '2016'
-  access_status: restricted_historical
+  access_status: unavailable
   terms: Organizer access originally required login. Recheck actual dataset access before acquisition.
   languages: [unknown]
   expected_size: { archive: null }
@@ -243,7 +243,7 @@ sources:
   url: https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends
   checked_on: '2026-12-12'
   version: '2026'
-  access_status: page_verified
+  access_status: acquired
   terms: Public published report. Record metric definitions and cite the publisher for any derived reference.
   languages: [en]
   expected_size: { reports: 1 }
@@ -261,7 +261,7 @@ sources:
   url: https://api.hh.ru/openapi/redoc
   checked_on: '2026-12-12'
   version: target-snapshot-b5
-  access_status: documentation_verified
+  access_status: deferred_to_b5
   terms: HeadHunter public API terms. Respect limits, status responses and published-card access.
   languages: [ru]
   expected_size: { target_profile_range: [30, 50] }
@@ -279,7 +279,7 @@ sources:
   url: https://esco.ec.europa.eu/en/use-esco/download
   checked_on: '2026-12-12'
   version: '1.2.1'
-  access_status: page_verified
+  access_status: partial_official_export
   terms: Public classification. Capture the terms stated with the selected download.
   languages: [en]
   expected_size: { bundles: 1 }
@@ -333,7 +333,7 @@ sources:
   url: https://aclanthology.org/2022.naacl-main.366/
   checked_on: '2026-12-12'
   version: 4fa40df6be238454263cb625a724631aa918b5c5  # pragma: allowlist secret (public SkillSpan revision)
-  access_status: page_verified
+  access_status: acquired
   terms: Dataset card CC BY 4.0. Preserve the acknowledged upstream source terms in the paper.
   languages: [en]
   expected_size: { published_sentences_approx: 14500 }
@@ -372,7 +372,7 @@ sources:
   url: https://github.com/RHuebner1972/HRDatasets
   checked_on: '2026-12-12'
   version: '13'
-  access_status: repository_verified
+  access_status: acquired
   terms: Public instructional repository. Verify data-specific terms for the chosen revision.
   languages: [en]
   expected_size: { files: 2, persons_approx: 311 }
@@ -390,7 +390,7 @@ sources:
   url: https://github.com/BiDAlab/FairCVtest
   checked_on: '2026-12-12'
   version: research-release
-  access_status: repository_verified
+  access_status: deferred_optional
   terms: Dataset conditions and reference request in the repository README. No raw mirroring into Git.
   languages: [en]
   expected_size: { published_profiles: 24000 }
