@@ -14,25 +14,44 @@ class EmbeddingIndex:
         manifest_path = directory / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         base = directory.resolve()
-        blocks, keys = [], []
+        total_rows = sum(manifest["vectors"].values())
+        matrix = None
+        index = {}
+        start = 1
         for name, item in manifest["files"].items():
             file = (base / name).resolve()
             if not file.is_relative_to(base) or digest(file) != item["sha256"]:
                 raise ValueError(f"Changed text embedding shard {name}.")
             with np.load(file, allow_pickle=False) as data:
-                keys.extend(data["keys"].tolist())
-                vectors = data["vectors"].copy()
-            if len(vectors) != item["rows"] or vectors.ndim != 2:
+                keys = data["keys"]
+                vectors = data["vectors"]
+            rows = item["rows"]
+            stop = start + rows
+            if (
+                keys.shape != (rows,)
+                or vectors.ndim != 2
+                or len(vectors) != rows
+                or stop > total_rows + 1
+            ):
                 raise ValueError(f"Invalid embedding rows in {name}.")
-            blocks.append(vectors)
-        if len(set(keys)) != sum(manifest["vectors"].values()):
+            if matrix is None:
+                matrix = np.empty((total_rows + 1, vectors.shape[1]), dtype=np.float32)
+                matrix[0] = 0
+            if vectors.shape[1] != matrix.shape[1]:
+                raise ValueError(f"Incompatible embedding dimensions in {name}.")
+            matrix[start:stop] = vectors
+            for number, key in enumerate(keys.tolist(), start):
+                encoded = key.encode("ascii")
+                if not encoded or encoded in index:
+                    raise ValueError("The embedding corpus repeats a text key.")
+                index[encoded] = number
+            start = stop
+        if matrix is None or start != total_rows + 1:
             raise ValueError("The embedding corpus repeats or omits a text key.")
-        matrix = np.concatenate(blocks).astype(np.float32, copy=False)
         self.dimension = matrix.shape[1]
-        empty = np.zeros((1, self.dimension), dtype=np.float32)
-        self.vectors = torch.from_numpy(np.concatenate([empty, matrix])).to(device)
-        self.index = {key.encode("ascii"): number for number, key in enumerate(keys, 1)}
-        self.index[b""] = 0
+        self.vectors = torch.from_numpy(matrix).to(device)
+        index[b""] = 0
+        self.index = index
         self.manifest_sha256 = digest(manifest_path)
 
     def locations(self, keys: np.ndarray) -> np.ndarray:

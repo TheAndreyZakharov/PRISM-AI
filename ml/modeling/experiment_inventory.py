@@ -264,6 +264,7 @@ def _neural(
 ) -> tuple[dict, list, dict]:
     results, pending = {}, []
     groups = defaultdict(dict)
+    devices = {}
     embedding_binding = None
     provenance = {
         **binding,
@@ -306,6 +307,8 @@ def _neural(
         }
         receipt = _json(directory / "inputs.json")
         cache = (model["embedding_cache_sha256"], model["torch"])
+        device = model["device"]
+        group = (origin, stage, family)
         if embedding_binding is None:
             embedding_binding = cache
         if (
@@ -316,6 +319,8 @@ def _neural(
             or any(model.get(key) != value for key, value in receipt.items())
             or cache != embedding_binding
             or set(model["validation_metrics"]) != targets
+            or device not in {"cpu", "mps"}
+            or devices.setdefault(group, device) != device
         ):
             raise ValueError(f"Incompatible completed neural result in {name}.")
         _verify_epochs(model, config["training"], name)
@@ -348,6 +353,7 @@ def _neural(
             "validation_metrics": model["validation_metrics"],
             "seed_group": f"{origin}/{stage}/{family}/{target}",
             "seed": seed,
+            "device": device,
         }
     summaries = {}
     for name, group in groups.items():

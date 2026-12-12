@@ -566,3 +566,16 @@
 - Evidence — [Paired outcome metrics](../reports/models/training/v1/interview-offer-head-metrics.json), `.local/d3/interview-offer-outcomes-v2/figures`, `.local/logs/d3-paired-component-artifacts-v2.log` and `.local/logs/d3-paired-component-label-guard.log`.
 - Follow-up — Generate all four checkpoint comparisons when the stage-specific MTL fits are complete.
 - Related entries — [046](./DECISIONS.md#046--pair-individual-model-outcomes-across-neighboring-checkpoints)
+
+### R051 — Parallel CPU MLP schedule started and the offer fits verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, run the direct MLP comparison on local resources
+- Kind — Intermediate
+- Action — Measured the largest MLP stage on CPU, paired the full CPU schedule with the working Metal and classical processes, and reduced the loader's peak memory footprint by filling one final embedding matrix from the checked shards.
+- Outcome — The two-epoch, 140,000-row pilot took 38.44 seconds. The independent loader check matched all 53,110 rows and key positions byte for byte. The measured loader peak dropped from 747,144,416 to 420,283,328 bytes. Verified the retained pilot checkpoint against its copy for the full matching run.
+- Model results — Verified five completed CPU offer fits. The mean Q MAE on 1,031 selection rows was 0.140428 with sample standard deviation 0.000684. The corresponding five Metal MTL fits averaged 0.141493. The full MLP schedule continued with interview fits.
+- Repository verification — All 91 tests passed. The scheduling check skipped 25 completed CPU entries and rejected a Metal receipt in the CPU schedule. The inventory rejected inconsistent device metadata within one comparison group.
+- Evidence — [Runtime measurements and audited MLP results](../reports/models/training/v1/local-mlp-execution.json), `.local/logs/d3-mlp-cpu-full.log`, `.local/logs/d3-mlp-parallel-check.log` and `.local/logs/d3-device-consistency-guard.log`.
+- Follow-up — Finish the remaining CPU fits and verify the complete MLP schedule with the other D3 results.
+- Related entries — [047](./DECISIONS.md#047--run-the-full-mlp-comparison-on-the-cpu-alongside-metal-training)

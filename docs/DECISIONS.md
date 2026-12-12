@@ -503,3 +503,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Comparing metrics on shared applications controls differences in stage coverage. A common bootstrap draw retains paired uncertainty. Scoring each head exposes changes that can be hidden by the weighted Q average.
 - Consequences — The report includes paired intervals, all-available stage metrics and the original Q evidence. Positive deltas indicate improvement. Binary calibration uses ten fixed bins on pre-calibration probabilities. Single-class bootstrap draws are excluded from the PR-AUC interval and its valid draw count is reported.
 - Verification plan — Match the original Q intervals, check all target support counts and prediction provenance, and reject conflicting stage labels and non-neighboring comparisons.
+
+### 047 — Run the full MLP comparison on the CPU alongside Metal training
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, § 7.2, run the direct MLP comparison on local resources
+- Decision — Assign all 25 direct MLP fits to one low-priority CPU worker. Keep the transformer runner on Metal. Load the validated E5 shards into one reserved vector matrix in manifest order and record the device with each fit.
+- Rationale — A two-epoch pilot on all 140,000 matching training applications took 38.44 seconds and both existing model runners continued. A single CPU worker can progress the MLP schedule in parallel. The new vector loader reduced its measured peak memory footprint and retained the exact original key and vector hashes.
+- Consequences — The MLP uses the same feature inputs, architecture, optimizer, batch size, seeds and selection fold prescribed by the protocol. Checkpoints retain their device and input receipts. The inventory checks that the seeds for each stage and model family use the same device.
+- Verification plan — Confirm exact E5 vector and key equality, compare loader memory, check the new runner and validate completed CPU fits through the canonical D3 inventory.
