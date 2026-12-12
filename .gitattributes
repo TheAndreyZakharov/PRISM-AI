@@ -1,0 +1,4 @@
+data/synthetic/**/*.parquet filter=lfs diff=lfs merge=lfs -text
+ml/artifacts/**/*.pt filter=lfs diff=lfs merge=lfs -text
+ml/artifacts/**/embeddings/* filter=lfs diff=lfs merge=lfs -text
+ml/artifacts/**/*.safetensors filter=lfs diff=lfs merge=lfs -text

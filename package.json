@@ -1,0 +1,23 @@
+{
+  "name": "prism-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": "26.3.1",
+    "npm": "11.16.0"
+  },
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "lint": "eslint apps/desktop",
+    "format:check": "prettier --check 'apps/desktop/**/*.{ts,tsx,css,html}' eslint.config.mjs package.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "eslint": "^10",
+    "prettier": "^3",
+    "typescript-eslint": "^8"
+  }
+}

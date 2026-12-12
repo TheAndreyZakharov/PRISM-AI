@@ -30,3 +30,36 @@
 - Evidence — [Project paths](../scripts/project_env.sh), [Python pin](../.python-version), [Node.js pin](../.node-version), `bash -n scripts/project_env.sh`, `uv python find --managed-python --no-python-downloads 3.12.13`, `uv cache dir`, `uv python dir`, `npm config get cache`, `rustc`, `file .local/tmp/a1.HyazCCf7/prism_probe`, `git check-ignore`, `git ls-files -ci --exclude-standard`, `df -h .`.
 - Follow-up — A2 creates the workspaces, lock files, setup and launch scripts. The window, API health and shutdown checks belong to A2 and have not run. The volume reported 19 GiB available. Recheck capacity before large downloads and training runs.
 - Related entries — [R001](#r001--development-tools-and-repository-baseline), [R002](#r002--project-python-installation), [001](./DECISIONS.md#001--project-python-installation), [002](./DECISIONS.md#002--shared-paths-for-project-commands)
+
+### R004 — Bootstrap and locked installation
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Bootstrap Tauri and FastAPI, §§ 1.1–1.3, scaffold the workspaces and install from locks
+- Kind — Intermediate
+- Action — Queried npm for the scaffolder, generated the React and TypeScript workspace, provisioned Rust 1.97.1, resolved the three lock files and ran the setup script.
+- Outcome — The sandboxed npm metadata query returned a DNS error and succeeded with network access. The first Rust command added the pinned toolchain under the user's default rustup home and then returned an error during its self-update step. The project retry set a local rustup home, disabled self-update, and completed successfully. Setup created `.venv/`, installed npm dependencies and fetched Rust crates. npm reported a pending optional fsevents install script. The project environment check passed.
+- Evidence — `npm create --yes tauri-app@4.7.5`, `scripts/setup_dev.sh`, `rustup which cargo`, [npm lock](../package-lock.json), [Cargo lock](../Cargo.lock), [Python lock](../uv.lock).
+- Follow-up — Verify the application lifecycle and check suite. The initial Python health test emitted a Starlette deprecation warning. The test was updated to use HTTPX's ASGI transport directly.
+- Related entries — [003](./DECISIONS.md#003--desktop-and-api-workspace-layout), [004](./DECISIONS.md#004--development-service-lifecycle)
+
+### R005 — First native build and recovery
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Bootstrap Tauri and FastAPI, § 1.1, diagnose the native launch
+- Kind — Intermediate
+- Action — Started the launcher on the isolated acceptance profile and inspected the first native build.
+- Outcome — FastAPI and Vite reached readiness. The native build failed because the template's indexed PNG was incompatible with the Tauri macro, which expected RGBA. The test launcher was stopped and both listeners closed. The compatible template PNG was used as the runtime icon. The original scaffold is preserved locally.
+- Evidence — `.local/logs/a2-desktop.log`, `file apps/desktop/src-tauri/icons/icon.png`, `lsof` for ports 52323 and 1420.
+- Follow-up — Run the native launch again with Cargo's locked resolution and Tauri's Rust file watcher disabled so build failures reach the supervisor. Vite still reloads frontend changes.
+- Related entries — [R004](#r004--bootstrap-and-locked-installation), [004](./DECISIONS.md#004--development-service-lifecycle)
+
+### R006 — Desktop and API bootstrap accepted
+
+- Date and phase — 2026-12-12, phase A
+- Step and plan reference — A2 Bootstrap Tauri and FastAPI, §§ 1.1–1.3, verify setup, launch and shutdown
+- Kind — Final
+- Action — Ran the full check script and launched the corrected build through `scripts/dev.sh` with `PRISM_DEV_PROFILE=a2-acceptance`. Queried the API over HTTP and closed the native window with its macOS close button.
+- Outcome — A2 passed. PRISM-AI opened in a native window. The Vite document declared Russian and the API returned HTTP 200 with `{"status":"ok"}`. An accessibility query for a scroll area did not match the native hierarchy. The window title and close button were available. The launcher exited with status 0, Uvicorn completed shutdown and neither loopback port was listening. The acceptance profile remained on disk. Shell syntax, Python lint/format/test, TypeScript lint/format/type checks, Vite build, Cargo fmt/Clippy and the secrets scan passed.
+- Evidence — `.local/logs/a2-desktop-retry.log`, `.local/logs/a2-check.log`, `curl` for ports 52570 and 1420, macOS `AXCloseButton`, `lsof`, `file target/debug/prism-ai`, `git check-attr filter` on representative Parquet, model and embedding paths.
+- Follow-up — A3 defines the recruitment stages and permitted data at each stage.
+- Related entries — [R004](#r004--bootstrap-and-locked-installation), [R005](#r005--first-native-build-and-recovery), [003](./DECISIONS.md#003--desktop-and-api-workspace-layout), [004](./DECISIONS.md#004--development-service-lifecycle)
