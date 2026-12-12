@@ -946,3 +946,12 @@
 - Verification — The native development application imported a synthetic credential into macOS Keychain in a separate profile. The SQLite check found the expected account and default gateway, preserved the explanation setting and found no copy of the synthetic token. Rust checks cover malformed values, duplicate keys and private file permissions. The full project check passed 119 Python tests, frontend checks, contract generation, Rust lint and the secret scan.
 - Evidence — [Native import and regression tests](../apps/desktop/src-tauri/src/cloudflare_env.rs) and `.local/logs/cloudflare-env-project-check.log`.
 - Related entries — [079](./DECISIONS.md#079--keep-integration-drafts-mounted-and-import-a-private-cloudflare-settings-file).
+
+### R087 — Desktop integration permissions aligned with the command dispatcher
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F2–F4, §§ 7.6 and 10.1–10.3, native integration controls
+- Finding — In the native window, the draft token survived saving the destination and a failed credential write. The command manifest and main-window capability lacked the permissions for the provider actions registered by the dispatcher.
+- Outcome — Added the eight missing app commands and their corresponding main-window permissions. The new contract check reproduced the mismatch after commit `c0ee82b` and passed with both lists corrected.
+- Native verification — In a fresh development profile, entered a synthetic token before saving Account ID and Gateway ID. The draft survived the settings save, Keychain accepted the token, and the input cleared after success. A subsequent invalid token left the existing Keychain entry and the new draft available while the window showed the validation error.
+- Evidence — [Dispatcher permission contract](../tests/test_api_contract.py), [main window capability](../apps/desktop/src-tauri/capabilities/default.json) and [080](./DECISIONS.md#080--declare-the-native-integration-commands-for-the-main-window).

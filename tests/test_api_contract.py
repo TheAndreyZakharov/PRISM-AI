@@ -1,4 +1,6 @@
 import asyncio
+import json
+import re
 from pathlib import Path
 
 import httpx
@@ -83,6 +85,29 @@ def test_mutations_and_security_are_declared() -> None:
                 assert {"$ref": "#/components/parameters/IdempotencyKey"} in operation[
                     "parameters"
                 ]
+
+
+def test_native_commands_have_main_window_permissions() -> None:
+    desktop = ROOT / "apps/desktop/src-tauri"
+    invoke_handler = re.search(
+        r"generate_handler!\[([^]]+)\]", (desktop / "src/desktop.rs").read_text()
+    )
+    manifest = re.search(
+        r"\.commands\(&\[([^]]+)\]", (desktop / "build.rs").read_text()
+    )
+    assert invoke_handler and manifest
+    commands = {
+        command.strip().rsplit("::", 1)[-1]
+        for command in invoke_handler[1].split(",")
+        if command.strip()
+    }
+    assert commands == set(re.findall(r'"(\w+)"', manifest[1]))
+    capability = json.loads((desktop / "capabilities/default.json").read_text())
+    assert capability["windows"] == ["main"]
+    assert "remote" not in capability
+    assert {f"allow-{command.replace('_', '-')}" for command in commands} <= set(
+        capability["permissions"]
+    )
 
 
 def fetch(database: Path | None, path: str) -> httpx.Response:

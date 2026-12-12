@@ -787,3 +787,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Keep the settings form mounted after saves and allow credential drafts before the destination is configured. Refresh Keychain status when the saved destination changes and clear the token input after a successful save. Add explicit native `.env.local` import through the development launcher. Pass only public destination IDs to the local settings API and store the token in the existing destination-bound Keychain entry.
 - Reason — The operator can enter the settings and token in either order, keep the draft through a failed write, and import existing credentials from a local editor. The explicit import applies to the profile chosen for that launch, and the separate connection check controls when Cloudflare receives a request.
 - Evidence — [Settings form](../apps/desktop/src/Settings.tsx), [credential form](../apps/desktop/src/IntegrationCredentials.tsx), [native file import](../apps/desktop/src-tauri/src/cloudflare_env.rs) and [developer launcher](../scripts/dev.sh).
+
+### 080 — Declare the native integration commands for the main window
+
+- Date and phase — 2026-12-12, phase F
+- Step and plan reference — F2–F4, §§ 7.6 and 10.1–10.3, provider controls in the desktop shell
+- Decision — Declare the actual native invoke commands in the Tauri app manifest and grant each permission in the local main-window capability. Check that these declarations match the dispatcher in the contract suite.
+- Reason — A credential field could be edited while the window was denied permission to save it. The same mismatch affected integration diagnostics, the Horilla directory and export, and the public vacancy link opener. Explicit per-command permissions retain the main-window boundary.
+- Evidence — [App manifest](../apps/desktop/src-tauri/build.rs), [main window capability](../apps/desktop/src-tauri/capabilities/default.json), [contract test](../tests/test_api_contract.py) and [Tauri capability documentation](https://v2.tauri.app/security/capabilities/).
