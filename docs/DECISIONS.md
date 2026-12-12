@@ -359,3 +359,25 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — Splitting rows after generation would allow related applications across groups. Unconstrained pairing could leave unused entities and duplicate pairs. Moving holdout phrases into generation would weaken the separate matching benchmark.
 - Consequences — The release has a reproducible membership fingerprint and independent coverage checks before timeline facts or labels are generated. The acceptance profile has its own scale and identities. The next generator steps consume the approved assignments.
 - Verification plan — Reproduce the full release and acceptance manifests, check role and split quotas, reject a cross-partition link and verify supported experience sampling and fallback.
+
+### 033 — Generate recruitment evidence in operational order
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C3 Link profiles and generate the synthetic timeline, §§ 5.2–5.3 and 6.1–6.3, generate texts, process events and outcomes
+- Decision — Generate profile and document evidence first, follow confirmed recruiting transitions, and reserve vacancy capacity from offer confirmation until confirmed decline, revocation or start. Keep the seat filled after a start. Generate potential outcomes for each application and observed outcomes from confirmed employment evidence as of the common cutoff. Store controlled age pairs in a dedicated audit table.
+- Rationale — Stage ordering gives each score a traceable source and evidence date. Unresolved offers need capacity to prevent concurrent overbooking. The role corpus supplies engineering terminology and requirements. The training experience histogram supplies a shared seniority-band shape, and the manifest records sample support and backoff for each target role and level. The HRMD hire-to-join profile supplies the shape of the synthetic start delay. B6 found that reviewed source outcomes use different definitions, so recruitment and employment probabilities use the reviewed scenario settings.
+- Alternatives — Sampling independent stage columns would create impossible sequences. Sampling experience directly from real candidate records would reuse individuals. Reusing source hiring classifiers would import different target definitions into the release.
+- Consequences — The synthetic candidate can apply to more than one vacancy. The process models vacancy capacity and candidate-vacancy outcomes. Exclusive employment across separate vacancies remains outside this scenario. Manifests preserve the schema, input hashes, date, approved parameters and evidence support. Training data and audit variants have separate namespaces.
+- Verification plan — Check that events follow their predecessors and availability dates, offer activity stays within vacancy capacity, denied or unresolved applications expose no observed post-hire targets, and each controlled pair changes only its audit attribute.
+- Evidence — [Generator](../ml/data_generation/build_dataset.py) and [B6 review](../reports/source-evidence/b6-v1/summary.md).
+
+### 034 — Validate exact replay and physical Parquet membership
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C4 Reproduce the acceptance dataset, §§ 5.2–5.4, verify files, membership, timing and labels
+- Decision — Run the canonical generator twice on the dedicated acceptance population. Read both outputs back and validate their file digests, key constraints, slot occupancy, time cutoffs and exact frozen IDs. Compare every file including the manifests and retain both local runs and a versioned evidence receipt.
+- Rationale — Reopening Parquet checks whether storage preserves the data-level contract. Frozen membership catches altered application relationships or reassigned roles even if all total counts are preserved. Exact file comparisons provide a stronger check than comparing summaries.
+- Alternatives — Relying on one generation pass could miss nondeterministic serialization. Checking only schema and totals would fail to detect swapped role or application relationships.
+- Consequences — Repeatable acceptance checks precede the full release. A release path rejects existing output, and partial directories remain available for diagnosis.
+- Verification plan — Compare independent generated outputs and mutate generated fixtures to test frozen membership, future-confirmed transitions and audit pair controls.
+- Evidence — [Acceptance protocol and replay](../reports/synthetic/v1/acceptance/validation.md).

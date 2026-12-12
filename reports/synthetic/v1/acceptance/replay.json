@@ -1,0 +1,1495 @@
+{
+  "dataset_manifest": {
+    "checks": {
+      "fairness": {
+        "changed_attribute": "age",
+        "pairs": 60,
+        "variants": 120
+      },
+      "test": {
+        "empirical_support": {
+          "experience": [
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 8,
+              "family": "equipment_selection",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 6,
+              "family": "equipment_selection",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 18,
+              "family": "equipment_selection",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 5,
+              "family": "installation",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "installation",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 10,
+              "family": "installation",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "service_commissioning",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "service_commissioning",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 7,
+              "family": "service_commissioning",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 5,
+              "family": "system_design",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "system_design",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 10,
+              "family": "system_design",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 6,
+              "family": "technical_procurement",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "technical_procurement",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 12,
+              "family": "technical_procurement",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 8,
+              "family": "technical_sales",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 6,
+              "family": "technical_sales",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 16,
+              "family": "technical_sales",
+              "level": "specialist",
+              "sample_n": 33000
+            }
+          ]
+        },
+        "matched_scores": 130,
+        "observed_labels": {
+          "A": 10,
+          "P": 7,
+          "Q": 3,
+          "R12": 4,
+          "V": 8
+        },
+        "scenario_counts": {
+          "bias_audit_scenario": 5,
+          "incomplete_documents": 36,
+          "misleading_keywords": 18,
+          "role_complexity": 24,
+          "scarce_skills": 47,
+          "source_shift": 32,
+          "typical": 198
+        },
+        "score_availability": {
+          "not_applicable": 1500,
+          "not_reached": 178,
+          "observed": 149
+        },
+        "stage_events": {
+          "application_received": 360,
+          "application_rejected": 301,
+          "application_withdrawn": 16,
+          "assessment_assigned": 101,
+          "assessment_result": 99,
+          "assessment_skipped": 56,
+          "employment_started": 15,
+          "first_contact": 348,
+          "interview_result": 63,
+          "interview_scheduled": 64,
+          "offer_accepted": 18,
+          "offer_declined": 14,
+          "offer_revoked": 2,
+          "offer_sent": 32,
+          "screening_result": 338
+        },
+        "terminal_states": {
+          "application_rejected": 301,
+          "application_withdrawn": 16,
+          "employment_started": 15,
+          "in_progress": 28
+        },
+        "unique_applications": 360,
+        "vacancy_states": {
+          "filled": 13,
+          "open": 8,
+          "unfilled": 33
+        }
+      },
+      "train": {
+        "empirical_support": {
+          "experience": [
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 38,
+              "family": "equipment_selection",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 30,
+              "family": "equipment_selection",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 83,
+              "family": "equipment_selection",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 22,
+              "family": "installation",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 18,
+              "family": "installation",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 48,
+              "family": "installation",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 16,
+              "family": "service_commissioning",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 12,
+              "family": "service_commissioning",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 35,
+              "family": "service_commissioning",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 22,
+              "family": "system_design",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 18,
+              "family": "system_design",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 48,
+              "family": "system_design",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 25,
+              "family": "technical_procurement",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 20,
+              "family": "technical_procurement",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 56,
+              "family": "technical_procurement",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 35,
+              "family": "technical_sales",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 28,
+              "family": "technical_sales",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 76,
+              "family": "technical_sales",
+              "level": "specialist",
+              "sample_n": 33000
+            }
+          ]
+        },
+        "matched_scores": 576,
+        "observed_labels": {
+          "A": 57,
+          "P": 37,
+          "Q": 20,
+          "R12": 29,
+          "V": 55
+        },
+        "scenario_counts": {
+          "bias_audit_scenario": 50,
+          "incomplete_documents": 149,
+          "misleading_keywords": 122,
+          "role_complexity": 115,
+          "scarce_skills": 165,
+          "source_shift": 102,
+          "typical": 977
+        },
+        "score_availability": {
+          "not_applicable": 7045,
+          "not_reached": 901,
+          "observed": 707
+        },
+        "stage_events": {
+          "application_received": 1680,
+          "application_rejected": 1478,
+          "application_withdrawn": 37,
+          "assessment_assigned": 461,
+          "assessment_result": 450,
+          "assessment_skipped": 300,
+          "employment_started": 68,
+          "first_contact": 1642,
+          "interview_result": 342,
+          "interview_scheduled": 355,
+          "offer_accepted": 76,
+          "offer_declined": 32,
+          "offer_revoked": 5,
+          "offer_sent": 111,
+          "screening_result": 1616
+        },
+        "terminal_states": {
+          "application_rejected": 1478,
+          "application_withdrawn": 37,
+          "employment_started": 68,
+          "in_progress": 97
+        },
+        "unique_applications": 1680,
+        "vacancy_states": {
+          "filled": 57,
+          "open": 36,
+          "unfilled": 159
+        }
+      },
+      "validation_calibration": {
+        "empirical_support": {
+          "experience": [
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "equipment_selection",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "equipment_selection",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 9,
+              "family": "equipment_selection",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "installation",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "installation",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 5,
+              "family": "installation",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "service_commissioning",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 1,
+              "family": "service_commissioning",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "service_commissioning",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "system_design",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "system_design",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 5,
+              "family": "system_design",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "technical_procurement",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "technical_procurement",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 6,
+              "family": "technical_procurement",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "technical_sales",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "technical_sales",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 8,
+              "family": "technical_sales",
+              "level": "specialist",
+              "sample_n": 33000
+            }
+          ]
+        },
+        "matched_scores": 62,
+        "observed_labels": {
+          "A": 5,
+          "P": 5,
+          "Q": 2,
+          "R12": 2,
+          "V": 5
+        },
+        "scenario_counts": {
+          "bias_audit_scenario": 5,
+          "incomplete_documents": 5,
+          "misleading_keywords": 13,
+          "role_complexity": 15,
+          "scarce_skills": 10,
+          "source_shift": 11,
+          "typical": 121
+        },
+        "score_availability": {
+          "not_applicable": 767,
+          "not_reached": 85,
+          "observed": 69
+        },
+        "stage_events": {
+          "application_received": 180,
+          "application_rejected": 158,
+          "application_withdrawn": 8,
+          "assessment_assigned": 42,
+          "assessment_result": 41,
+          "assessment_skipped": 33,
+          "employment_started": 5,
+          "first_contact": 177,
+          "interview_result": 34,
+          "interview_scheduled": 37,
+          "offer_accepted": 8,
+          "offer_declined": 5,
+          "offer_revoked": 3,
+          "offer_sent": 14,
+          "screening_result": 176
+        },
+        "terminal_states": {
+          "application_rejected": 158,
+          "application_withdrawn": 8,
+          "employment_started": 5,
+          "in_progress": 9
+        },
+        "unique_applications": 180,
+        "vacancy_states": {
+          "filled": 5,
+          "open": 4,
+          "unfilled": 18
+        }
+      },
+      "validation_select": {
+        "empirical_support": {
+          "experience": [
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "equipment_selection",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "equipment_selection",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 9,
+              "family": "equipment_selection",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "installation",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "installation",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 5,
+              "family": "installation",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "service_commissioning",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 1,
+              "family": "service_commissioning",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "service_commissioning",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "system_design",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "system_design",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 5,
+              "family": "system_design",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "technical_procurement",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 2,
+              "family": "technical_procurement",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 6,
+              "family": "technical_procurement",
+              "level": "specialist",
+              "sample_n": 33000
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 4,
+              "family": "technical_sales",
+              "level": "associate",
+              "sample_n": 102004
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 3,
+              "family": "technical_sales",
+              "level": "senior",
+              "sample_n": 4951
+            },
+            {
+              "backoff": "screening_train_seniority_band",
+              "candidates": 8,
+              "family": "technical_sales",
+              "level": "specialist",
+              "sample_n": 33000
+            }
+          ]
+        },
+        "matched_scores": 65,
+        "observed_labels": {
+          "A": 4,
+          "P": 4,
+          "Q": 2,
+          "R12": 3,
+          "V": 5
+        },
+        "scenario_counts": {
+          "bias_audit_scenario": 3,
+          "incomplete_documents": 13,
+          "misleading_keywords": 12,
+          "role_complexity": 10,
+          "scarce_skills": 29,
+          "source_shift": 8,
+          "typical": 105
+        },
+        "score_availability": {
+          "not_applicable": 769,
+          "not_reached": 94,
+          "observed": 72
+        },
+        "stage_events": {
+          "application_received": 180,
+          "application_rejected": 159,
+          "application_withdrawn": 8,
+          "assessment_assigned": 44,
+          "assessment_result": 44,
+          "assessment_skipped": 34,
+          "employment_started": 5,
+          "first_contact": 179,
+          "interview_result": 39,
+          "interview_scheduled": 39,
+          "offer_accepted": 6,
+          "offer_declined": 8,
+          "offer_sent": 15,
+          "screening_result": 175
+        },
+        "terminal_states": {
+          "application_rejected": 159,
+          "application_withdrawn": 8,
+          "employment_started": 5,
+          "in_progress": 8
+        },
+        "unique_applications": 180,
+        "vacancy_states": {
+          "filled": 5,
+          "open": 3,
+          "unfilled": 19
+        }
+      }
+    },
+    "code_commit": "git:6c2cbe97f245e8d2e7c6020f623f38e10b18c624",
+    "configuration": {
+      "data/config/analytical_schema_v1.yml": "sha256:cc7ba6df2fee415c6c0762a93d0dc2502cef379a4d05a181da33992ec14088bb",
+      "data/config/engineering_skills.yml": "sha256:a920183169a8ea21693b08a898a26d3e3c68330cec16fd4a279cb666948a6cd4",
+      "data/config/generator.yml": "sha256:38c99ed95df339363bf464f272a00dc6f048fd21e96bf7d1a85f78052c4bf64b",
+      "data/config/role_profiles.yml": "sha256:be4879aa23e7141fa9eddd74752443a83b4d48a1a17431876949a61a34298d2a",
+      "ml/data_generation/synthetic_population.py": "sha256:8a3c8b7c4e1c35b915a870b2c178a225ae0ee9d97876853910c22168125d3d86",
+      "reports/source-evidence/b6-v1/manifest.json": "sha256:2515611a3567cec3a0e00efa2a353e085205432a4011c29f156f15abcfe42a66"
+    },
+    "contract": {
+      "config_sha256": {
+        "data/config/analytical_schema_v1.yml": "sha256:cc7ba6df2fee415c6c0762a93d0dc2502cef379a4d05a181da33992ec14088bb",
+        "data/config/metric_definitions.yml": "sha256:34eb436e9f7e2ebde5d6c80ef3cfb5a01db441674b64c0470b59d02aef3a9f56",
+        "data/config/quality_labels_v1.yml": "sha256:c649172c21ada769c228e3502bce585e1ac184f879ba97e5a97cc3f2b40c0b46"
+      },
+      "labels": "quality_labels_v1",
+      "metrics": "recruitment_metrics_v1",
+      "schema": "analytical_schema_v1",
+      "tables": {
+        "application_events": 11,
+        "applications": 7,
+        "candidates": 11,
+        "documents": 10,
+        "employment_outcomes": 22,
+        "fairness_pairs": 7,
+        "match_snapshots": 14,
+        "offers": 13,
+        "training_labels": 13,
+        "vacancies": 19,
+        "vacancy_cost_events": 13,
+        "vacancy_requirements": 10
+      }
+    },
+    "data_origin": "synthetic_recruitment_timeline",
+    "dataset_version": "synthetic-v1",
+    "files": {
+      "audit": {
+        "fairness_pairs": {
+          "path": "fairness_pairs.parquet",
+          "rows": 120,
+          "sha256": "sha256:19a5abba3884cc68279e767ba024d77d98f719300d7732b058521a052cf42c0a"
+        }
+      },
+      "test": {
+        "application_events": {
+          "path": "test/application_events.parquet",
+          "rows": 1827,
+          "sha256": "sha256:6e73c33f7e9577adf1c76fcacc2e22cbdececbcf7ad00d9573972bbe6a48ccf4"
+        },
+        "applications": {
+          "path": "test/applications.parquet",
+          "rows": 360,
+          "sha256": "sha256:dce7fadb7ecb69fd39df1844a3e74158054d9f63f0a31100c6b5466c46c9eca2"
+        },
+        "candidates": {
+          "path": "test/candidates.parquet",
+          "rows": 135,
+          "sha256": "sha256:53f66c6e5abc9dfa7d8b59d2c64eaac4ec181200b7d5f0c707aa5e9026951e54"
+        },
+        "documents": {
+          "path": "test/documents.parquet",
+          "rows": 189,
+          "sha256": "sha256:8fd6033bc6edc263122fda433b3d00fd754b74ae79a7712f7894e15c4f5c413d"
+        },
+        "employment_outcomes": {
+          "path": "test/employment_outcomes.parquet",
+          "rows": 360,
+          "sha256": "sha256:32caef485e7e7f4c41e95ba148f1ec9065f110d2015a1c6f19f62ed2dc2721e6"
+        },
+        "match_snapshots": {
+          "path": "test/match_snapshots.parquet",
+          "rows": 360,
+          "sha256": "sha256:426c51086269626b3e7d03caac6186d60ec650a037b4016504d1603b362ca557"
+        },
+        "offers": {
+          "path": "test/offers.parquet",
+          "rows": 32,
+          "sha256": "sha256:c5f56df9f70a9ff297e5d0df572a9a66c406bd786d09bb0851ad8a779a0e1797"
+        },
+        "training_labels": {
+          "path": "test/training_labels.parquet",
+          "rows": 360,
+          "sha256": "sha256:9ae5131f9ac7d93091bd9e85265f48f2755361cf08578fa63ce8bad7b3309f41"
+        },
+        "vacancies": {
+          "path": "test/vacancies.parquet",
+          "rows": 54,
+          "sha256": "sha256:4b17c3b9a08ab812b729a9f75f382d65d8c38c368c768518cf73b3d626c25c7e"
+        },
+        "vacancy_cost_events": {
+          "path": "test/vacancy_cost_events.parquet",
+          "rows": 586,
+          "sha256": "sha256:4ab9f5557c9dc3df6cbf7c90e5f40c29fdecf0428a0698ffae0a344c1e96f016"
+        },
+        "vacancy_requirements": {
+          "path": "test/vacancy_requirements.parquet",
+          "rows": 233,
+          "sha256": "sha256:855b1b63390557cadcde41e40834d1dd11ee8af7171ce600e7666371f98f08ad"
+        }
+      },
+      "train": {
+        "application_events": {
+          "path": "train/application_events.parquet",
+          "rows": 8653,
+          "sha256": "sha256:b5ca55c9ffc919c3542a83da104c51937e02f254cda4f10e882756ffd66e64e3"
+        },
+        "applications": {
+          "path": "train/applications.parquet",
+          "rows": 1680,
+          "sha256": "sha256:a156662b8432ee83dd2b21546580047324b5647b8254bdbe3d8a0f82c32a63b4"
+        },
+        "candidates": {
+          "path": "train/candidates.parquet",
+          "rows": 630,
+          "sha256": "sha256:fd23294625fdb58e1071ec6a339b098ee31389612512921b5aba1a395043aa24"
+        },
+        "documents": {
+          "path": "train/documents.parquet",
+          "rows": 882,
+          "sha256": "sha256:67507c43346e569ffa8de011c80ff848fbbc16ef06f0531382ceeaed5e3680ee"
+        },
+        "employment_outcomes": {
+          "path": "train/employment_outcomes.parquet",
+          "rows": 1680,
+          "sha256": "sha256:66209f1ca1aed2c47377019e66b181349d6716b5e13135ea17cc003c90451856"
+        },
+        "match_snapshots": {
+          "path": "train/match_snapshots.parquet",
+          "rows": 1680,
+          "sha256": "sha256:9a7dd6f1e5400b79e6356ce41080c527dd474a01d3a79c0fabb1d3728ab78fcb"
+        },
+        "offers": {
+          "path": "train/offers.parquet",
+          "rows": 111,
+          "sha256": "sha256:c3c659669fcddebe50cad5bc49c20b5881f7adcc10d6f9df5865e69459958fd7"
+        },
+        "training_labels": {
+          "path": "train/training_labels.parquet",
+          "rows": 1680,
+          "sha256": "sha256:cf560d5a4c1bd5d1125a4edb31588c8269eefff5f462065361f498f172c4e529"
+        },
+        "vacancies": {
+          "path": "train/vacancies.parquet",
+          "rows": 252,
+          "sha256": "sha256:b7165b291312df90ad8ebd84730140bdc80e1ad44c6164793f1bce92b8b05aab"
+        },
+        "vacancy_cost_events": {
+          "path": "train/vacancy_cost_events.parquet",
+          "rows": 2771,
+          "sha256": "sha256:9f6c726d80d8cbd7f4abc5bca3783c30113d9862f08f0900aade9c32d1b71696"
+        },
+        "vacancy_requirements": {
+          "path": "train/vacancy_requirements.parquet",
+          "rows": 1085,
+          "sha256": "sha256:b6ca08f32d5bcbf3bd42e6a765c24494196caaa3483ead9700f8546dacc31477"
+        }
+      },
+      "validation_calibration": {
+        "application_events": {
+          "path": "validation_calibration/application_events.parquet",
+          "rows": 921,
+          "sha256": "sha256:6f81bbfb1fb23ce5f1b54c4f0c66f12037703c920a0d0dc15e496789a0161615"
+        },
+        "applications": {
+          "path": "validation_calibration/applications.parquet",
+          "rows": 180,
+          "sha256": "sha256:869a5f89e83563e6593c13bfb8214554b00959e2789a26d245397f69f67cf753"
+        },
+        "candidates": {
+          "path": "validation_calibration/candidates.parquet",
+          "rows": 68,
+          "sha256": "sha256:898f5baae66da8085f9dba9963e25d805735fa8cc82857db752ffbc49c15913e"
+        },
+        "documents": {
+          "path": "validation_calibration/documents.parquet",
+          "rows": 95,
+          "sha256": "sha256:8e2e6472109741215be87eb1e07d581aa890d5dbe66ff0e4a5bd52beddd320a7"
+        },
+        "employment_outcomes": {
+          "path": "validation_calibration/employment_outcomes.parquet",
+          "rows": 180,
+          "sha256": "sha256:30a065250142e4547f976de82c15cccbd552bc3656677b2b61ac3c2d1753ea69"
+        },
+        "match_snapshots": {
+          "path": "validation_calibration/match_snapshots.parquet",
+          "rows": 180,
+          "sha256": "sha256:4fb9fda627beba7425fa5d46334eca5882c858400fca408f73fb2c2d3c015ad0"
+        },
+        "offers": {
+          "path": "validation_calibration/offers.parquet",
+          "rows": 14,
+          "sha256": "sha256:684bd4bffde8b67beadca7c889fb23f117b3310d218818f6ee0a0215f78ed889"
+        },
+        "training_labels": {
+          "path": "validation_calibration/training_labels.parquet",
+          "rows": 180,
+          "sha256": "sha256:14095078dd848aaca7144f965d4f88e2430fff8c4726130337fb44f28f7ecdb9"
+        },
+        "vacancies": {
+          "path": "validation_calibration/vacancies.parquet",
+          "rows": 27,
+          "sha256": "sha256:665797be447924e24d74485afdb90c0802db82da541684d303bee2e929b837b1"
+        },
+        "vacancy_cost_events": {
+          "path": "validation_calibration/vacancy_cost_events.parquet",
+          "rows": 292,
+          "sha256": "sha256:113b6e658d6ce97bfd984b69a65a548655d89b7e811c216f9de054225b4763de"
+        },
+        "vacancy_requirements": {
+          "path": "validation_calibration/vacancy_requirements.parquet",
+          "rows": 115,
+          "sha256": "sha256:30e4160f4ac52b39fbd1b1f4bcd86e24843c5b306363acacb1fe80b267f502e1"
+        }
+      },
+      "validation_select": {
+        "application_events": {
+          "path": "validation_select/application_events.parquet",
+          "rows": 935,
+          "sha256": "sha256:7922fb320658ab209b85848cc4a1af55e4fbadba4e0b0c34fcc2c833ea735a5c"
+        },
+        "applications": {
+          "path": "validation_select/applications.parquet",
+          "rows": 180,
+          "sha256": "sha256:79b181e45931b5dde116faffdbcf866133af051cc3bb19f123c23ce61ceea181"
+        },
+        "candidates": {
+          "path": "validation_select/candidates.parquet",
+          "rows": 67,
+          "sha256": "sha256:e6776e00f17ec788c3e32dde66916c1667e81bc81662b74c90bd516e623862b0"
+        },
+        "documents": {
+          "path": "validation_select/documents.parquet",
+          "rows": 94,
+          "sha256": "sha256:46e61e342e823e12f42d783a6b932ddb8901089cab5aedb6b6c2f520534bffe4"
+        },
+        "employment_outcomes": {
+          "path": "validation_select/employment_outcomes.parquet",
+          "rows": 180,
+          "sha256": "sha256:a5e2045f98cb68f3d10ff0227bbb13b954df7e599df060eeff24652d5b0e0c11"
+        },
+        "match_snapshots": {
+          "path": "validation_select/match_snapshots.parquet",
+          "rows": 180,
+          "sha256": "sha256:4c4c6c045a66c0f3d67c339d057b4163bb89bc39549e372168331661f4560916"
+        },
+        "offers": {
+          "path": "validation_select/offers.parquet",
+          "rows": 15,
+          "sha256": "sha256:9df54a39708695aed01c3df2f84a1a30df0395ceb6611b8b14d1bd50c9e7ffe0"
+        },
+        "training_labels": {
+          "path": "validation_select/training_labels.parquet",
+          "rows": 180,
+          "sha256": "sha256:52c6703a86604f78ce625391d92e2dcb67f38c09b06d419ba49b8f4c120aa1f6"
+        },
+        "vacancies": {
+          "path": "validation_select/vacancies.parquet",
+          "rows": 27,
+          "sha256": "sha256:1cb63c9eb780521b3ecbf0c313b0c35463edc52b26fdfed0ab9a15bca1c8104f"
+        },
+        "vacancy_cost_events": {
+          "path": "validation_select/vacancy_cost_events.parquet",
+          "rows": 300,
+          "sha256": "sha256:62fda51dd83aca571090105fdb59796d2da70f2e7a6ae7e4095fca05a2efa2c1"
+        },
+        "vacancy_requirements": {
+          "path": "validation_select/vacancy_requirements.parquet",
+          "rows": 115,
+          "sha256": "sha256:2878948160b761b611abf5f2f036db3f008d3a33cf8bae8efb5e79bd58c46e97"
+        }
+      }
+    },
+    "label_origin": "scenario_dag_and_configured_potential_and_censored_observed_outcomes",
+    "operation_as_of": "2026-11-30T23:59:59.999999+03:00",
+    "population": {
+      "fairness": {
+        "identity_sha256": "sha256:3a40f2860d8b8fbaad3ddfda17e42bbdbc31fd5ac2610eccab138223b6924d97",
+        "pairs": 60
+      },
+      "inputs": {
+        "data/config/analytical_schema_v1.yml": "sha256:cc7ba6df2fee415c6c0762a93d0dc2502cef379a4d05a181da33992ec14088bb",
+        "data/config/engineering_skills.yml": "sha256:a920183169a8ea21693b08a898a26d3e3c68330cec16fd4a279cb666948a6cd4",
+        "data/config/generator.yml": "sha256:38c99ed95df339363bf464f272a00dc6f048fd21e96bf7d1a85f78052c4bf64b",
+        "data/config/role_profiles.yml": "sha256:be4879aa23e7141fa9eddd74752443a83b4d48a1a17431876949a61a34298d2a",
+        "ml/data_generation/synthetic_population.py": "sha256:8a3c8b7c4e1c35b915a870b2c178a225ae0ee9d97876853910c22168125d3d86",
+        "reports/source-evidence/b6-v1/manifest.json": "sha256:2515611a3567cec3a0e00efa2a353e085205432a4011c29f156f15abcfe42a66"
+      },
+      "partitions": {
+        "test": {
+          "applications_by_family": {
+            "equipment_selection": 87,
+            "installation": 50,
+            "service_commissioning": 36,
+            "system_design": 50,
+            "technical_procurement": 58,
+            "technical_sales": 79
+          },
+          "counts": {
+            "applications": 360,
+            "candidates": 135,
+            "vacancies": 54
+          },
+          "cross_family_applications": 61,
+          "identity_sha256": {
+            "applications": "sha256:e6cbf722f093612fe1742c91c7075cd3b6da506d66fd36bfc9228f52cab2bf49",
+            "candidates": "sha256:03803f4ed5a08d9c0748f70ca24ca003b8a55dd0fe68aa24eef55fb6eebcfeda",
+            "vacancies": "sha256:415f2e1a9ae9f1f22481325cf75eea67dbbc160f87fabb7b02e56bc8a6cf58e7"
+          },
+          "maximum_applications_per_candidate": 5
+        },
+        "train": {
+          "applications_by_family": {
+            "equipment_selection": 403,
+            "installation": 235,
+            "service_commissioning": 168,
+            "system_design": 235,
+            "technical_procurement": 269,
+            "technical_sales": 370
+          },
+          "counts": {
+            "applications": 1680,
+            "candidates": 630,
+            "vacancies": 252
+          },
+          "cross_family_applications": 286,
+          "identity_sha256": {
+            "applications": "sha256:1b6aa78bfb57c53f8eb6bc33476e8c11e25e03bd01c8a5ec593e1d31bc428c2b",
+            "candidates": "sha256:e73a18251cbd012adad74a1402f3f0319eccd1862e10e2e5e0e052767f9049e1",
+            "vacancies": "sha256:23472adfbd4c722e2c9d505e4b430b116a4b60eb6d2e08d2ebadbbe0ea7c4011"
+          },
+          "maximum_applications_per_candidate": 8
+        },
+        "validation_calibration": {
+          "applications_by_family": {
+            "equipment_selection": 43,
+            "installation": 25,
+            "service_commissioning": 18,
+            "system_design": 25,
+            "technical_procurement": 29,
+            "technical_sales": 40
+          },
+          "counts": {
+            "applications": 180,
+            "candidates": 68,
+            "vacancies": 27
+          },
+          "cross_family_applications": 31,
+          "identity_sha256": {
+            "applications": "sha256:ae232a1b8ee9bd3704d709801aa2412b0d8d72589a354f9bb09f43c0fb1bb900",
+            "candidates": "sha256:b6867febf599eb9852b1c09ab53c7f68c8ff6765f999525e37048c09d1a47652",
+            "vacancies": "sha256:31cd96667295126a15a1dbd3bfe74f9c83778e35ebd36c7795538cc896246270"
+          },
+          "maximum_applications_per_candidate": 5
+        },
+        "validation_select": {
+          "applications_by_family": {
+            "equipment_selection": 43,
+            "installation": 25,
+            "service_commissioning": 18,
+            "system_design": 25,
+            "technical_procurement": 29,
+            "technical_sales": 40
+          },
+          "counts": {
+            "applications": 180,
+            "candidates": 67,
+            "vacancies": 27
+          },
+          "cross_family_applications": 31,
+          "identity_sha256": {
+            "applications": "sha256:4fba0b5427b34090ad058d307b2da24979b83b59ff086a1a786be9e6928251b9",
+            "candidates": "sha256:5983b71559bee1faf16bc99b32efba89d115fa5882333c089dc64a9b229a6a22",
+            "vacancies": "sha256:6e9a83a43ea36b38de58056ad977379b108b1ce4eeb5a1207b23d83209304156"
+          },
+          "maximum_applications_per_candidate": 5
+        }
+      },
+      "population_profile": "acceptance",
+      "seed": 20261030,
+      "version": "synthetic-v1"
+    },
+    "population_profile": "acceptance",
+    "reproduce_command": "./.venv/bin/python -m ml.data_generation.build_dataset --profile acceptance",
+    "seed": 20261030,
+    "settings": {
+      "candidate.ability": {
+        "candidate_fit_mean": 0,
+        "candidate_fit_sd": 1,
+        "role_residual_sd": 0.55,
+        "skill_signal_noise_sd": 0.65
+      },
+      "candidate.experience": {
+        "fallback": "uniform_within_role_band",
+        "source_column": "experience_years",
+        "transform": "nearest_whole_month",
+        "within_band": "empirical_cdf"
+      },
+      "candidate.mobility": {
+        "availability_delay_days": [
+          0,
+          45
+        ],
+        "cross_family_application_share": 0.17,
+        "expected_pay_to_role_midpoint": [
+          0.8,
+          1.25
+        ]
+      },
+      "candidate.qualification": {
+        "qualification_evidence_base": 0.82,
+        "relevant_experience_share_bounds": [
+          0.3,
+          1.0
+        ],
+        "role_skill_evidence_base": 0.66,
+        "verified_equivalent_share": 0.16
+      },
+      "economics.costs": {
+        "assessment_cost_rub": [
+          900,
+          3200
+        ],
+        "coverage_gap_share": 0.06,
+        "interview_cost_rub": [
+          1500,
+          5500
+        ],
+        "offer_admin_cost_rub": [
+          250,
+          900
+        ],
+        "posting_cost_rub": [
+          2000,
+          11000
+        ],
+        "screening_cost_rub": [
+          250,
+          950
+        ]
+      },
+      "economics.duration": {
+        "endpoint": "first_effective_offer_accepted",
+        "fill_origin": "vacancy_opened",
+        "hire_origin": "application_first_contact"
+      },
+      "economics.references": {
+        "backoff": [
+          "family_level",
+          "family",
+          "overall"
+        ],
+        "lookback_months": 12,
+        "minimum_n": 30
+      },
+      "employment.adaptation": {
+        "ability_logit_coefficient": 0.65,
+        "base_pass_probability": 0.83,
+        "resolution_days": [
+          55,
+          100
+        ]
+      },
+      "employment.observation": {
+        "incomplete_performance_record_share": 0.07,
+        "incomplete_probation_record_share": 0.05,
+        "observation_cutoff": "2026-11-30"
+      },
+      "employment.performance": {
+        "ability_loading": 0.2,
+        "normalized_score_center": 0.61,
+        "residual_sd": 0.14,
+        "role_kpi_bounds": "versioned_quality_config",
+        "window_days": [
+          90,
+          180
+        ]
+      },
+      "employment.ramp": {
+        "bounds": "versioned_quality_config",
+        "no_attainment_share": 0.12,
+        "residual_days_sd": 26,
+        "typical_days": 85
+      },
+      "employment.retention": {
+        "ability_log_hazard_coefficient": -0.25,
+        "exit_time_shape": 1.2,
+        "horizon_days": 365,
+        "reference_retention_day365": 0.76
+      },
+      "experiment.calibration": {
+        "isotonic_min_per_class": 1000,
+        "one_class_fallback": "train_profile_backoff",
+        "two_class_fallback": "platt"
+      },
+      "experiment.distribution": {
+        "compare_original_and_trimmed": true,
+        "winsorize_quantiles_when_supported": [
+          0.01,
+          0.99
+        ]
+      },
+      "experiment.fairness": {
+        "change": "protected_attribute_only",
+        "include_in_standard_fit": false,
+        "pair_count": 1200
+      },
+      "experiment.quality": {
+        "adaptation": 0.2,
+        "performance": 0.4,
+        "ramp_up_speed": 0.1,
+        "retention_12m": 0.3
+      },
+      "experiment.scenarios": {
+        "bias_audit_scenario": 0.03,
+        "incomplete_documents": 0.08,
+        "misleading_keywords": 0.08,
+        "role_complexity": 0.06,
+        "scarce_skills": 0.12,
+        "source_shift": 0.05,
+        "typical": 0.58
+      },
+      "experiment.smoothing": {
+        "backoff": [
+          "role_level",
+          "role_family",
+          "overall"
+        ],
+        "laplace_alpha": 1,
+        "minimum_support": 30
+      },
+      "funnel.accept": {
+        "base_probability": 0.66,
+        "competing_offer_logit_coefficient": -0.55,
+        "pay_gap_logit_coefficient": 1.1
+      },
+      "funnel.assessment": {
+        "assigned_share": 0.62,
+        "completion_probability": 0.88,
+        "score_center": 0.57,
+        "score_residual_sd": 0.17
+      },
+      "funnel.capacity": {
+        "headcount_choices": [
+          1,
+          2,
+          3
+        ],
+        "max_active_offers_per_open_seat": 1,
+        "shares": [
+          0.91,
+          0.08,
+          0.01
+        ]
+      },
+      "funnel.channel": {
+        "inbound": 0.66,
+        "internal": 0.03,
+        "referral": 0.09,
+        "sourcing": 0.22
+      },
+      "funnel.interview": {
+        "assessment_logit_coefficient": 0.8,
+        "base_probability": 0.64,
+        "score_center": 0.57,
+        "score_residual_sd": 0.19,
+        "show_probability": 0.92
+      },
+      "funnel.offer": {
+        "assessment_logit_coefficient": 0.4,
+        "base_probability": 0.4,
+        "interview_logit_coefficient": 1.15
+      },
+      "funnel.screen": {
+        "base_probability": 0.44,
+        "experience_logit_coefficient": 0.3,
+        "missing_evidence_logit_coefficient": -0.45,
+        "skill_logit_coefficient": 0.85
+      },
+      "funnel.stage_delays": {
+        "acceptance": [
+          0,
+          14
+        ],
+        "applied_to_contact": [
+          0,
+          14
+        ],
+        "assessment": [
+          2,
+          14
+        ],
+        "contact_to_screen": [
+          0,
+          10
+        ],
+        "interview": [
+          2,
+          21
+        ],
+        "offer": [
+          1,
+          14
+        ]
+      },
+      "funnel.start": {
+        "base_start_probability": 0.89,
+        "withdrawal_before_start_share": 0.06
+      },
+      "funnel.start_delay": {
+        "simulation_max_days": 60,
+        "simulation_median_days": 14,
+        "source_field": "source_hire_to_join_days",
+        "transform": "median_rescale"
+      },
+      "match.components": {
+        "experience": 0.2,
+        "qualification": 0.15,
+        "skill": 0.5,
+        "text": 0.15
+      },
+      "match.noise": {
+        "false_keyword_score_delta": 0.2,
+        "text_residual_sd": 0.2
+      },
+      "population.arrival": {
+        "applicant_volume_gamma_shape": 2.5,
+        "max_time_open_days": 120,
+        "min_time_open_days": 21,
+        "opening_span_days": 730,
+        "repeat_application_cap": 8
+      },
+      "population.partition": {
+        "test": 30000,
+        "train": 140000,
+        "validation_calibration": 15000,
+        "validation_select": 15000
+      },
+      "population.release": {
+        "applications": 200000,
+        "candidates": 75000,
+        "seed": 20261030,
+        "vacancies": 30000
+      },
+      "role.family": {
+        "minimum_share_per_family_per_partition": 0.08,
+        "weights": {
+          "equipment_selection": 0.24,
+          "installation": 0.14,
+          "service_commissioning": 0.1,
+          "system_design": 0.14,
+          "technical_procurement": 0.16,
+          "technical_sales": 0.22
+        }
+      },
+      "role.level": {
+        "associate": 0.25,
+        "senior": 0.2,
+        "specialist": 0.55
+      },
+      "role.pay": {
+        "ranges": "role_profiles.families.monthly_pay_rub",
+        "within_band": "triangular_midpoint"
+      },
+      "role.requirements": {
+        "admission_default": "unconfirmed",
+        "mandatory_weight_share": 0.65,
+        "profile_release": "engineering-role-profiles-v1"
+      },
+      "text.evidence": {
+        "negative_types": [
+          "negated",
+          "unconfirmed",
+          "different_task"
+        ],
+        "source": "engineering-skills-v1"
+      },
+      "text.missingness": {
+        "missing_employment_dates": 0.11,
+        "missing_qualification_proof": 0.14,
+        "missing_resume_text": 0.03,
+        "typo_variant_share": 0.07,
+        "wrong_context_share": 0.08
+      },
+      "text.variants": {
+        "evidence_partitions_allowed": [
+          "development"
+        ],
+        "language": "ru",
+        "max_variants": 40,
+        "min_variants": 20
+      }
+    },
+    "sources": [
+      {
+        "date_obtained": "2026-12-12",
+        "license_or_terms": "Apache 2.0",
+        "source_id": "resume-screening-200k",
+        "url": "https://www.kaggle.com/datasets/rhythmghai/resume-screening-dataset-200k-candidates",
+        "version": "v1"
+      },
+      {
+        "date_obtained": "2026-12-12",
+        "license_or_terms": "Companion site is CC BY-NC-ND 4.0. Verify whether the pinned workbook states separate terms.",
+        "source_id": "hrmd-recruitment",
+        "url": "https://hr-metrics-and-analytics.yuvijen.com/3-diversity-selection-performance-and-training-analytics/22-recruitment-and-selection-analytics.html",
+        "version": "git:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3"
+      },
+      {
+        "date_obtained": "2026-12-12",
+        "license_or_terms": "Publicly displayed vacancy details, recorded as short observations with references.",
+        "source_id": "engineering-market-b5",
+        "url": "https://finder.work/vacancies/38667999",
+        "version": "engineering-cards-v1"
+      },
+      {
+        "date_obtained": "2026-12-12",
+        "license_or_terms": "Public classification. Capture the terms stated with the selected download.",
+        "source_id": "esco-en",
+        "url": "https://esco.ec.europa.eu/en/use-esco/download",
+        "version": "1.2.1"
+      }
+    ],
+    "split_membership_sha256": "sha256:4d885262f99be92592ad5acbb421af247c984b5795253b59eb77b18a5077407f",
+    "toolchain": {
+      "parquet_compression": "snappy",
+      "pyarrow": "26.0.1"
+    },
+    "working_tree_generator_sources": {
+      "data/config/metric_definitions.yml": "sha256:34eb436e9f7e2ebde5d6c80ef3cfb5a01db441674b64c0470b59d02aef3a9f56",
+      "data/config/quality_labels_v1.yml": "sha256:c649172c21ada769c228e3502bce585e1ac184f879ba97e5a97cc3f2b40c0b46",
+      "ml/data_generation/analytical_contract.py": "sha256:26d1f719dac8630b1f0a0965749231ece27116a675aab5a4fb873f819693760d",
+      "ml/data_generation/analytical_schema.py": "sha256:7b98e0bcf7084b477bfb3beed8f52c2028fc168ec8ab4fff0179bf0abe46491e",
+      "ml/data_generation/build_dataset.py": "sha256:28fc5c573233acd59747fe24b013bb6ac6ed9699fdbb5f4df5fae8bea701d4d3",
+      "ml/data_generation/synthetic_outcomes.py": "sha256:7e846b70ff410beacfd943bbd919e3abf5f2f0837287d917f203d01ca6518f9b",
+      "ml/data_generation/synthetic_people.py": "sha256:9128d05cd77657227ce4ef71a8b8ce544ab98523a56181fdf81bc64f7c0500f4",
+      "ml/data_generation/synthetic_population.py": "sha256:8a3c8b7c4e1c35b915a870b2c178a225ae0ee9d97876853910c22168125d3d86",
+      "ml/data_generation/synthetic_process.py": "sha256:fc18d3cd218e50c84b3b3417ce4b76f439b934c59d94009412228352d570f881",
+      "ml/data_generation/synthetic_text.py": "sha256:dd96b66bc76cf70c98c0040454f2ef3a51464cc9c305811b0cd2a679c19c9c76",
+      "ml/data_generation/synthetic_validation.py": "sha256:e423f012813b4794f8b85a705bf4ca1bda29b8b124f165f148eb454aa6e0ad95",
+      "ml/evaluation/definitions.py": "sha256:899c71622081bda8cb785f2d1d15e092c8744e28fd08b42c75937887a513a0d0",
+      "ml/evaluation/matching.py": "sha256:08bb5a0014355f5581b9a74beff66c6c618192f37c00c29f8e12bb60e118f370",
+      "ml/evaluation/quality.py": "sha256:2bedfcefc2775ed8c54cd7d636b6bf8905f280632e1b92a748ccda115cf90f92"
+    }
+  },
+  "replay": {
+    "bytes_per_run": 2663327,
+    "files_compared": 46,
+    "identical": true,
+    "local_paths": [
+      ".local/c3/c4-verified-a",
+      ".local/c3/c4-verified-b"
+    ],
+    "manifest_sha256": "sha256:f38306b7e0f4d0f90909d720d4192e7df553ca8189979f1ce65c3337d235bfc0"
+  }
+}

@@ -374,3 +374,26 @@
 - Repository verification — All 72 tests, static checks, the frontend build and the secret scan passed in `scripts/check.sh`. Relative report links and the staged diff check passed.
 - Follow-up — Use the frozen assignments to generate persona and vacancy facts, text, recruiting events, potential and observed outcomes, and fairness pair contents.
 - Related entries — [032](./DECISIONS.md#032--freeze-synthetic-assignments-before-generating-events)
+
+### R035 — Linked synthetic recruitment timeline generated
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C3 Link profiles and generate the synthetic timeline, §§ 5.2–5.3 and 6.1–6.3, build the first full acceptance fixture
+- Kind — Final
+- Action — Generated profiles, requirements, Russian documents, match evidence, application events, offers, vacancy costs and potential and observed quality outcomes from the frozen acceptance population.
+- Outcome — The first run wrote 45 Parquet files and a manifest. It contains 2,400 unique applications and potential targets, 93 confirmed starts and 27 complete observed Q values. All seven scenarios reached each main partition. The audit table has 60 independent pairs changing only the controlled age field.
+- Evidence — `.local/logs/c3-timeline-smoke-01.log`, `.local/c3/timeline-smoke-01` and [generator](../ml/data_generation/build_dataset.py).
+- Follow-up — Validate exact membership and repeat the run on C4.
+- Related entries — [033](./DECISIONS.md#033--generate-recruitment-evidence-in-operational-order)
+
+### R036 — Acceptance release reproduced byte for byte
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C4 Reproduce the acceptance dataset, §§ 5.2–5.4, verify generated files and edge cases
+- Kind — Final
+- Action — Generated and independently checked `.local/c3/c4-verified-a` and `.local/c3/c4-verified-b`. Compared all file paths and bytes and saved the manifest, per-file digests and validation summaries.
+- Outcome — All 46 files match, including the manifest. The four partitions have 1,680, 180, 180 and 360 applications and disjoint entity membership. The chronological checks cover stage skips, missing attendance, offers, seat capacity and outcome censoring. A first regression-test invocation used the wrong selection partition key. The corrected tests passed and rejected a vacancy role reassignment with a matching file hash, future-confirmed transition evidence and an altered audit pair. The first repository secret scan identified two public Git revisions as potential secrets. The final manifests use an explicit `git:` qualifier for these revision references.
+- Evidence — [Validation report](../reports/synthetic/v1/acceptance/validation.md), [replay receipt](../reports/synthetic/v1/acceptance/replay.json), `.local/logs/c4-verified-replay.log` and `.local/logs/c4-regression-tests.log`.
+- Repository verification — `scripts/check.sh` passed all 75 tests, static checks, frontend build, Rust checks and the secret scan. B6 evidence, the C1 contract and the frozen release population passed their standalone checks. Full logs are in `.local/logs/c4-verified-check.log` and `.local/logs/c4-contracts.log`.
+- Follow-up — Compare five generator methods on a compatible source table in C5. Produce the full 200,000-application dataset on C6.
+- Related entries — [034](./DECISIONS.md#034--validate-exact-replay-and-physical-parquet-membership)

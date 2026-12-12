@@ -46,3 +46,7 @@
 ## C3 — состав выборок генератора
 
 - [Квоты и контрольные суммы идентификаторов](synthetic/v1/population_manifest.json) · [Конфигурация генератора](../data/config/generator.yml)
+
+## C4 — воспроизводимость малого прогона
+
+- [Результат проверки и команды](synthetic/v1/acceptance/validation.md) · [Манифест прогона и контрольные суммы](synthetic/v1/acceptance/replay.json)
