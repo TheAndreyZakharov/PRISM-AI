@@ -954,4 +954,14 @@
 - Finding — In the native window, the draft token survived saving the destination and a failed credential write. The command manifest and main-window capability lacked the permissions for the provider actions registered by the dispatcher.
 - Outcome — Added the eight missing app commands and their corresponding main-window permissions. The new contract check reproduced the mismatch after commit `c0ee82b` and passed with both lists corrected.
 - Native verification — In a fresh development profile, entered a synthetic token before saving Account ID and Gateway ID. The draft survived the settings save, Keychain accepted the token, and the input cleared after success. A subsequent invalid token left the existing Keychain entry and the new draft available while the window showed the validation error.
+- Project checks — All 120 Python tests and the frontend, contract, Rust lint and secret checks passed. The five default Rust unit tests passed as well.
 - Evidence — [Dispatcher permission contract](../tests/test_api_contract.py), [main window capability](../apps/desktop/src-tauri/capabilities/default.json) and [080](./DECISIONS.md#080--declare-the-native-integration-commands-for-the-main-window).
+
+### R088 — Signed arm64 app verified with Cloudflare file import
+
+- Date and phase — 2026-12-12, phases F and I
+- Step and plan reference — F3 and I1–I2, §§ 7.6 and 13, bundle refresh and native import
+- Build — `dist/acceptance/arm64-independent-v7/PRISM-AI.app` contains the desktop source from `e5c96a9` and the matching frozen service. The local signature passed strict verification and the manifest covers 7,767 resources.
+- Verification — The signed application imported a synthetic `.env.local` credential into Keychain using an isolated packaged profile. SQLite contained the account and default gateway, and the credential was absent from the database and local launch log. The frozen workflow verified private loopback startup, OCR, E5 matching, backup, restore, schema upgrade, native child lifetime and unchanged bundle resources.
+- Follow-up — A live Cloudflare response requires the owner's token and chosen gateway. The standalone acceptance bundle covers workflows independent of the D6 forecast models.
+- Evidence — `.local/logs/cloudflare-arm64-v7-build.log`, `.local/logs/cloudflare-arm64-v7-import.log`, [frozen workflow verifier](../scripts/verify_macos_bundle.py) and [081](./DECISIONS.md#081--refresh-the-local-acceptance-app-after-the-desktop-permission-fix).

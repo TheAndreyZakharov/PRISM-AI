@@ -795,3 +795,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Declare the actual native invoke commands in the Tauri app manifest and grant each permission in the local main-window capability. Check that these declarations match the dispatcher in the contract suite.
 - Reason — A credential field could be edited while the window was denied permission to save it. The same mismatch affected integration diagnostics, the Horilla directory and export, and the public vacancy link opener. Explicit per-command permissions retain the main-window boundary.
 - Evidence — [App manifest](../apps/desktop/src-tauri/build.rs), [main window capability](../apps/desktop/src-tauri/capabilities/default.json), [contract test](../tests/test_api_contract.py) and [Tauri capability documentation](https://v2.tauri.app/security/capabilities/).
+
+### 081 — Refresh the local acceptance app after the desktop permission fix
+
+- Date and phase — 2026-12-12, phases F and I
+- Step and plan reference — F3 and I1–I2, §§ 7.6 and 13, signed local app and Cloudflare setup
+- Decision — Rebuild the Tauri application from the permission fix and reuse the frozen service from the immediately preceding local build after checking the source diff. Sign and inventory the new arm64 bundle in a separate acceptance directory.
+- Reason — The intervening changes touched desktop permissions, tests and project records. The frozen service and resources still match that source. The new bundle can be verified against its own profile and manifest while earlier paths remain available.
+- Evidence — `.local/logs/cloudflare-arm64-v7-build.log` and `dist/acceptance/arm64-independent-v7/manifest.json`.
