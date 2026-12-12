@@ -5,6 +5,8 @@ from pathlib import Path
 
 import httpx
 import pytest
+from alembic import command
+from alembic.config import Config
 
 from services.api.access import JSON_LIMIT
 from services.api.db.profile import prepare_database, profile_lock
@@ -47,6 +49,44 @@ def test_failed_migration_preserves_existing_profile_and_recovery_copy(tmp_path)
                 assert db.execute(
                     "SELECT version_num FROM alembic_version"
                 ).fetchall() == [("future",)]
+
+
+def test_interrupted_upgrade_keeps_original_and_can_be_repeated(tmp_path, monkeypatch):
+    database = tmp_path / "recruitment.sqlite3"
+    config = Config(CONFIG)
+    config.attributes["profile_database"] = str(database)
+    upgrade = command.upgrade
+    upgrade(config, "0007")
+    with closing(sqlite3.connect(database)) as db, db:
+        db.execute(
+            "INSERT INTO candidate (id, display_name, source, created_at) "
+            "VALUES ('fixture', 'Synthetic original', 'fixture', 1)"
+        )
+    original = database.read_bytes()
+
+    def interrupted(migration, target):
+        upgrade(migration, target)
+        staged = migration.attributes["profile_database"]
+        assert staged != str(database)
+        with closing(sqlite3.connect(staged)) as db, db:
+            db.execute("DELETE FROM candidate")
+        raise RuntimeError(
+            "Injected interruption after a temporary database was changed."
+        )
+
+    with profile_lock(tmp_path):
+        with monkeypatch.context() as patch:
+            patch.setattr(command, "upgrade", interrupted)
+            with pytest.raises(RuntimeError, match="migration failed"):
+                prepare_database(tmp_path, CONFIG)
+        assert database.read_bytes() == original
+        assert len(list((tmp_path / "recovery").glob("*.sqlite3"))) == 1
+        assert prepare_database(tmp_path, CONFIG) == database
+    with closing(sqlite3.connect(database)) as db:
+        assert db.execute("SELECT display_name FROM candidate").fetchall() == [
+            ("Synthetic original",)
+        ]
+    assert inspect_profile(database).status == "ready"
 
 
 def test_local_session_origin_and_body_limits():

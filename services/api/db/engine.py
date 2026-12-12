@@ -4,6 +4,7 @@ from typing import Any
 
 from sqlalchemy import URL, create_engine, event
 from sqlalchemy.engine import Engine
+from sqlalchemy.pool import NullPool
 
 
 def sqlite_engine(path: Path) -> Engine:
@@ -11,6 +12,7 @@ def sqlite_engine(path: Path) -> Engine:
     engine = create_engine(
         URL.create("sqlite", database=str(database)),
         connect_args={"autocommit": False},
+        poolclass=NullPool,
     )
 
     @event.listens_for(engine, "connect")

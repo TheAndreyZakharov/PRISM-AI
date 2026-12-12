@@ -855,3 +855,11 @@
 - Live scope — Horilla was verified on loopback with a synthetic fixture. The direct hh.ru probe remained blocked by HTTP 403. Cloudflare diagnostics used a synthetic provider response with exact gateway headers. No real gateway credentials or forecast data were used.
 - Evidence — [Transport test](../tests/test_integration_http.py), [connection tests](../tests/test_integration_connections.py), `.local/logs/g2-network-check.log` and `.local/logs/g2-keychain-check.log`.
 - Related entries — [068](./DECISIONS.md#068--keep-integration-credentials-in-the-profile-bound-macos-keychain-entry).
+
+### R077 — Failed upgrades leave the original profile intact
+
+- Date and phase — 2026-12-12, phase G
+- Step and plan reference — G3 Verify interrupted operations and recovery, §§ 11–13, interrupted migration, retries and verified restore
+- Outcome — A test upgraded a private copy of schema 0007, removed the synthetic row from that copy and injected an interruption. The original database was byte-for-byte identical, and its recovery snapshot was retained. A successful retry published schema 0008 and preserved the row. Valid, corrupted, wrong-password and interrupted backup paths were checked alongside durable job recovery.
+- Evidence — [Migration failure test](../tests/test_local_profile.py), [profile backup test](../tests/test_profile_backup.py), [durable jobs test](../tests/test_local_jobs.py) and `.local/logs/g3-recovery-check.log`.
+- Related entries — [071](./DECISIONS.md#071--verify-profile-migrations-on-a-copy-before-replacing-the-database).

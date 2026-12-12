@@ -3,12 +3,14 @@
 import fcntl
 import os
 import sqlite3
-import subprocess
-import sys
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from shutil import copyfile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+
+from alembic import command
+from alembic.config import Config
 
 from services.api.readiness import inspect_profile
 
@@ -45,32 +47,44 @@ def prepare_database(directory: Path, config: Path) -> Path:
             "The profile database is unreadable. Use a verified backup to recover it."
         )
 
-    if database.exists():
-        recovery = directory / "recovery"
-        if recovery.is_symlink():
-            raise RuntimeError("The profile recovery directory must be local.")
-        recovery.mkdir(mode=0o700, exist_ok=True)
-        with NamedTemporaryFile(
-            dir=recovery, prefix="before-migration-", suffix=".sqlite3", delete=False
-        ) as snapshot:
-            backup = snapshot.name
-        with (
-            closing(
-                sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True)
-            ) as source,
-            closing(sqlite3.connect(backup)) as target,
-        ):
-            source.backup(target)
-
-    result = subprocess.run(
-        [sys.executable, "-m", "alembic", "-c", str(config), "upgrade", "head"],
-        env=os.environ | {"PRISM_MIGRATION_DB": str(database)},
-        capture_output=True,
-        check=False,
-    )
-    if result.returncode or inspect_profile(database).status != "ready":
-        raise RuntimeError(
-            "The database migration failed. Review the profile recovery snapshots before retrying."
-        )
-    database.chmod(0o600)
+    with TemporaryDirectory(prefix=".migration-", dir=directory) as working:
+        staged = Path(working) / database.name
+        try:
+            if database.exists():
+                recovery = directory / "recovery"
+                if recovery.is_symlink():
+                    raise RuntimeError("The profile recovery directory must be local.")
+                recovery.mkdir(mode=0o700, exist_ok=True)
+                with NamedTemporaryFile(
+                    dir=recovery,
+                    prefix="before-migration-",
+                    suffix=".sqlite3",
+                    delete=False,
+                ) as snapshot:
+                    backup = snapshot.name
+                with (
+                    closing(
+                        sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True)
+                    ) as source,
+                    closing(sqlite3.connect(backup)) as target,
+                ):
+                    source.backup(target)
+                copyfile(backup, staged)
+            migration = Config(config)
+            migration.attributes["profile_database"] = str(staged)
+            command.upgrade(migration, "head")
+            if inspect_profile(staged).status != "ready":
+                raise RuntimeError("Unexpected database revision.")
+            with closing(sqlite3.connect(staged)) as checked:
+                if checked.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                    raise RuntimeError("The migrated database is inconsistent.")
+                if checked.execute("PRAGMA foreign_key_check").fetchone() is not None:
+                    raise RuntimeError("The migrated database has invalid references.")
+                checked.execute("PRAGMA journal_mode = DELETE")
+            staged.chmod(0o600)
+            os.replace(staged, database)
+        except Exception as error:
+            raise RuntimeError(
+                "The database migration failed. Review the profile recovery snapshots before retrying."
+            ) from error
     return database

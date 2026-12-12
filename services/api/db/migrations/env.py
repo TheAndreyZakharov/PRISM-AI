@@ -9,7 +9,9 @@ from services.api.db.schema import metadata
 if context.is_offline_mode():
     raise RuntimeError("Run migrations against an explicitly selected SQLite profile.")
 
-database = os.environ.get("PRISM_MIGRATION_DB")
+database = context.config.attributes.get("profile_database") or os.environ.get(
+    "PRISM_MIGRATION_DB"
+)
 if not database:
     raise RuntimeError("Set PRISM_MIGRATION_DB to an absolute SQLite file path.")
 path = Path(database)

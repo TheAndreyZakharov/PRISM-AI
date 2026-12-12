@@ -715,3 +715,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Enable SQLite secure deletion for normal profile connections and add confirmed deletion of one completed encrypted backup from the active profile. Keep the same idempotent request protocol as other profile actions. Treat downloaded copies and records exported to another application as separately managed destinations.
 - Reason — Candidate erasure should cover linked local snapshots and originals. Backup removal is a separate owner decision. The storage screen can identify and remove one retained file without altering a restored profile or a separately saved copy.
 - Verification — [Local profile tests](../tests/test_local_profile.py) and [storage workflow test](../tests/test_storage_workflows.py).
+
+### 071 — Verify profile migrations on a copy before replacing the database
+
+- Date and phase — 2026-12-12, phase G
+- Step and plan reference — G3 Verify interrupted operations and recovery, §§ 11–13, automatic migration and rollback
+- Decision — Preserve a dated SQLite Backup API snapshot, run Alembic against a private temporary sibling using an explicit configuration path, verify the resulting revision and integrity, and publish with atomic replacement. Open a fresh SQLite connection for each checkout so a pool cannot reuse the pre-replacement database.
+- Reason — An interrupted migration can write to the temporary database without affecting the active one. The recovery snapshot remains available after failures and successful retries. The same Alembic entry point can run inside the packaged service.
+- Verification — [Migration and recovery tests](../tests/test_local_profile.py), [job recovery tests](../tests/test_local_jobs.py) and [backup verification tests](../tests/test_profile_backup.py).
