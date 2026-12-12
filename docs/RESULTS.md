@@ -433,3 +433,26 @@
 - Repository verification — All 75 tests, static checks, build and secret scan passed. The 45 staged LFS pointers match every release digest and file size. Links, rendered charts and completed notebook outputs were verified. Full repository log is in `.local/logs/c6-check.log`.
 - Follow-up — Load and verify this exact release in D1. Build stage-specific model inputs from confirmed evidence and keep the test fold unavailable during selection and calibration.
 - Related entries — [037](./DECISIONS.md#037--validate-the-full-release-and-keep-the-synthetic-test-for-model-assessment)
+
+### R040 — Stage availability and chronological development coverage measured
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D1 Implement stage-aware preprocessing, § 7.1, verify the first source-backed feature pass
+- Kind — Intermediate
+- Action — Checked the full C6 release against its manifest and projected match, screening, assessment, interview and offer snapshots using confirmed facts. Split the train timeline and removed shared people and vacancies from its earlier segment.
+- Outcome — Train has 140,000 match, 134,158 screening, 33,447 assessment, 25,687 interview and 9,680 offer snapshots. The chronological split retains 80,301 earlier applications and 21,000 later applications, with 38,699 earlier applications excluded for shared entities. Both validation folds produced stage-specific inputs.
+- Evidence — `.local/logs/d1-fit-release.log` and [preprocessing verification](../reports/models/preprocessing/v1/validation.md).
+- Follow-up — Apply the final professional-text projection and repeat the full fit.
+- Related entries — [038](./DECISIONS.md#038--use-a-common-stage-snapshot-and-train-only-transformations)
+
+### R041 — Stage preprocessing replay and evidence guards verified
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D1 Implement stage-aware preprocessing, §§ 5.4 and 7.1–7.2, verify transformations and local inference parity
+- Kind — Final
+- Action — Repeated the full development preprocessing fit from synthetic-v1 with the professional text projection enabled. Reopened and compared both preprocessor JSON files and manifests. Transformed both validation folds with the train parameters.
+- Outcome — Both files matched by SHA-256 across runs. Four focused tests cover late and tied facts, stage fallback, numeric zero and missing masks, unseen categories, grouping across the time boundary and explicit personal text. The same functions build and transform both offline and local prediction snapshots. No test facts were used to fit the preprocessors.
+- Evidence — [Manifest](../reports/models/preprocessing/v1/manifest.json), [verification report](../reports/models/preprocessing/v1/validation.md), `.local/logs/d1-verified-replay.log` and [regression tests](../tests/test_stage_features.py).
+- Repository verification — All 79 tests, lint, formatting, contract checks, desktop build, Rust checks and the secret scan passed. Full log is in `.local/logs/d1-check.log`.
+- Follow-up — Freeze the baseline and selection protocol and run the model artifact smoke test on D2.
+- Related entries — [038](./DECISIONS.md#038--use-a-common-stage-snapshot-and-train-only-transformations)

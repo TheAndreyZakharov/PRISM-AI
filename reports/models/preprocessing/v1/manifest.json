@@ -1,0 +1,55 @@
+{
+  "coverage": {
+    "train": {
+      "assessment": 33447,
+      "interview": 25687,
+      "match": 140000,
+      "offer": 9680,
+      "screening": 134158
+    },
+    "validation_calibration": {
+      "assessment": 3488,
+      "interview": 2636,
+      "match": 15000,
+      "offer": 1021,
+      "screening": 14269
+    },
+    "validation_select": {
+      "assessment": 3540,
+      "interview": 2695,
+      "match": 15000,
+      "offer": 1031,
+      "screening": 14193
+    }
+  },
+  "feature_contract_sha256": "sha256:9331b411c3db20d288a4ed8a50b914343d620c0e75dd5043cc9e92e84c808906",
+  "frozen_membership_sha256": "sha256:dde93582aec1e7d11623fad79d06b14d1930a0afafba9f96f22dd6590a5c27a7",
+  "preprocessors_sha256": "sha256:112c583aa086bc14cd3b8d93bd56de7412d185bd61be0947e446830fb29ff476",
+  "release_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+  "replay": {
+    "files": [
+      "preprocessors.json",
+      "manifest.json"
+    ],
+    "identical": true,
+    "runs": [
+      ".local/d1/preprocessing-v1-final",
+      ".local/d1/preprocessing-v1-replay"
+    ]
+  },
+  "source_release": "synthetic-v1",
+  "source_sha256": {
+    "fit_release.py": "sha256:3b9b8ad03ca91f7dd723279c417ee9ce7e434c757db8af7bab5bdf2707bc6a96",
+    "preprocessing.py": "sha256:b16cfb027576c52bfaf3c9d31682829bb94fd03ea3fa31222256b54baa5b79f7",
+    "professional_text.py": "sha256:0898f6492a04d6ea213f3c26e8dc2eb526273d7167af623aa5da5e6c82d353d0",
+    "release.py": "sha256:d876ef7f3f09f3d35fcdbcdd537cacf94230c3a1c5c7ccb3b0400ff61ffc12b6",
+    "stages.py": "sha256:fc9f24a95a05ff0178825d21fdda77122eb2144ffbc2609f5e362a818970d7ea",
+    "temporal.py": "sha256:01c1fcac89452aad85296bb7b2959dc2bc0c0ae06652f641d5882ffa496ca27f"
+  },
+  "temporal_train_split": {
+    "cutoff": "2026-09-15T04:58:31.245564+00:00",
+    "excluded_overlap": 38699,
+    "train": 80301,
+    "validation": 21000
+  }
+}

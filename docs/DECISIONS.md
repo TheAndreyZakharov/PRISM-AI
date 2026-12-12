@@ -414,3 +414,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — The release manifest fixes the data profile, versions and file hashes for D1. The standalone report records the synthetic development limitations and the separate fairness audit population.
 - Verification plan — Verify bitwise replay, actual stored split membership, capped offer occupancy, evidence cutoff, all retention states and release data access in the repository.
 - Evidence — [Release manifest](../data/synthetic/v1/manifest.json) and [validation report](../reports/synthetic/v1/release/validation.md).
+
+### 038 — Use a common stage snapshot and train-only transformations
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D1 Implement stage-aware preprocessing, §§ 5.4 and 7.1–7.2, bind the feature contract to confirmed facts
+- Decision — Define a versioned list of permitted facts for each of five checkpoints. Share the cutoff and transformation logic for Parquet inputs and local inference. Use confirmation time and sequence to order events, keep IDs as join metadata, remove explicitly labeled personal text and fit separate numeric and categorical transformations on each stage's train records.
+- Rationale — A score may exist after the activity occurs and before its confirmation becomes available. Preserving the confirmation date and sequence lets later assessments coexist with immutable early snapshots. Skipped stages and scoreless no-shows do not create a new prediction basis. Median imputation with a missing mask preserves useful distinctions. Separate missing and unknown category codes allow new categories during inference.
+- Alternatives — Joining the latest candidate and vacancy records unconditionally would expose updated evidence to earlier predictions. Sharing one preprocessor for all stages would fit transforms against the wrong population. Treating skipped or scoreless events as observations would overstate stage coverage.
+- Consequences — Feature preparation uses the immutable C6 manifest. The CLI reads model inputs only from development folds and checks release invariants separately. Explicit text masking covers recognizable labels. Proxy and fairness checks remain part of later model assessment. A separate chronological split purges shared people and vacancies before diagnostic fitting.
+- Verification plan — Check late and tied evidence, skip fallback, missing and zero values, unseen categories, text pairs and temporal membership. Repeat the full development fit and compare the output hashes.
+- Evidence — [Feature contract](../data/config/stage_features_v1.yml) and [preprocessing verification](../reports/models/preprocessing/v1/validation.md).

@@ -1,0 +1,29 @@
+version: stage_features_v1
+analytical_schema: analytical_schema_v1
+checkpoints:
+  match: {event: application_received, requires: confirmed_match}
+  screening: {event: screening_result, requires: screening_decision}
+  assessment: {event: assessment_result, requires: observed_score}
+  interview: {event: interview_result, requires: observed_score}
+  offer: {event: offer_sent, requires: sent_offer}
+features:
+  vacancy_family: {available_from: match, type: category, source: vacancies.role_family, missing: reserved_code}
+  vacancy_seniority: {available_from: match, type: category, source: vacancies.seniority, missing: reserved_code}
+  vacancy_headcount: {available_from: match, type: number, source: vacancies.headcount, missing: median_and_mask}
+  total_experience_months: {available_from: match, type: number, source: candidates.total_experience_months, missing: median_and_mask}
+  relevant_experience_months: {available_from: match, type: number, source: candidates.relevant_experience_months, missing: median_and_mask}
+  skill_score: {available_from: match, type: number, source: match_snapshots.skill_score, missing: median_and_mask}
+  experience_score: {available_from: match, type: number, source: match_snapshots.experience_score, missing: median_and_mask}
+  qualification_score: {available_from: match, type: number, source: match_snapshots.qualification_score, missing: median_and_mask}
+  text_score: {available_from: match, type: number, source: match_snapshots.text_score, missing: median_and_mask}
+  match_score: {available_from: match, type: number, source: match_snapshots.match_score, missing: median_and_mask}
+  mandatory_evidence: {available_from: match, type: category, source: match_snapshots.mandatory_evidence, missing: reserved_code}
+  resume_text: {available_from: match, type: text, source: documents.text, missing: absent_text, projection: professional_text}
+  vacancy_text: {available_from: match, type: text, source: documents.text, missing: absent_text, projection: professional_text}
+  application_channel: {available_from: screening, type: category, source: applications.channel, missing: reserved_code}
+  screening_result: {available_from: screening, type: category, source: application_events.result, missing: reserved_code}
+  assessment_score: {available_from: assessment, type: number, source: application_events.score, missing: median_and_mask}
+  assessment_evidence: {available_from: assessment, type: category, source: application_events.score_state, missing: reserved_code}
+  interview_score: {available_from: interview, type: number, source: application_events.score, missing: median_and_mask}
+  interview_evidence: {available_from: interview, type: category, source: application_events.score_state, missing: reserved_code}
+  offer_to_vacancy_midpoint: {available_from: offer, type: number, source: 'offers.salary_minor compared with vacancies.salary_min_minor and vacancies.salary_max_minor in the same currency', missing: median_and_mask}
