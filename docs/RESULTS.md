@@ -530,3 +530,13 @@
 - Evidence — `.local/d3/experiment-inventory-06.json`, `.local/d3/audit-observed-v1/audit.json`, `.local/logs/d3-inventory-inconsistent-artifacts.log` and `.local/logs/d3-strict-inventory-check.log`.
 - Follow-up — Complete all remaining fit schedules and verify the full paired reports before selecting the model release.
 - Related entries — [044](./DECISIONS.md#044--replay-outcome-metrics-and-fit-selection-before-publishing-the-d3-comparison)
+
+### R048 — Interview and offer compared on a shared cohort across five seeds
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.4 and 7.2, compare the completed interview and offer model cohort
+- Kind — Intermediate
+- Action — Matched the five interview and five offer models on the same 1,031 validation selection applications. Verified Q labels across the stage snapshots and reused the frozen paired bootstrap protocol.
+- Outcome — The mean interview MAE minus offer MAE was −0.000786 with a sample standard deviation of 0.003837. Offer error was lower on two seeds and higher on three. One seed interval included zero.
+- Evidence — [Five-seed paired metrics and bootstrap intervals](../reports/models/training/v1/interview-offer-five-seeds.json) and `.local/logs/d3-interview-offer-paired-seeds.log`.
+- Follow-up — Compare the remaining neighboring stages when their five seeds finish.
