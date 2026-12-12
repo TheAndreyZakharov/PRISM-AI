@@ -362,3 +362,15 @@
 - Repository verification — `scripts/check.sh` passed all 69 tests, the frontend and Rust checks, and the secret scan. The B6 evidence verifier and the C1 analytical contract also passed. Full log in `.local/logs/c2-check.log`.
 - Follow-up — Consume the approved settings and label functions when generating the linked synthetic recruitment timeline on C3. Compare fitted models on phase D.
 - Related entries — [030](./DECISIONS.md#030--implement-shared-evidence-and-quality-calculations), [031](./DECISIONS.md#031--compute-report-cohorts-and-model-comparisons-from-explicit-inputs)
+
+### R034 — Synthetic membership and application quotas frozen
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C3 Link profiles and generate the synthetic timeline, §§ 5.2 and 5.3, validate entity splits and quota allocation before timeline generation
+- Kind — Intermediate
+- Action — Generated the acceptance and release membership receipts and repeated both from the locked inputs. Verified the application cap, family quotas, cross-family share and use of development role profiles. Checked source histogram support and the scenario fallback.
+- Outcome — The first acceptance allocation could exhaust one randomly selected vacancy's eligible pool. Redrawing the vacancy and candidate under the same family quota corrected the failure and preserved unique pairs. The canonical population now contains 75,000 candidates, 30,000 vacancies and 200,000 unique candidate-vacancy pairs, with 140,000, 15,000, 15,000 and 30,000 applications in the four declared groups. All allocated entities are referenced. Every family has at least 10 percent of each release split, and each split has the approved 17 percent cross-family application share. Both population receipts reproduced exactly. The release reserves 1,200 independent audit pair IDs. The acceptance plan contains 2,400 applications and reserves 60 pair IDs.
+- Evidence — [Population receipt](../reports/synthetic/v1/population_manifest.json), [generator configuration](../data/config/generator.yml), `.local/logs/c3-population-acceptance.log`, `.local/logs/c3-population-acceptance-final.log`, `.local/logs/c3-population-release.log` and `.local/logs/c3-population-replay.log`.
+- Repository verification — All 72 tests, static checks, the frontend build and the secret scan passed in `scripts/check.sh`. Relative report links and the staged diff check passed.
+- Follow-up — Use the frozen assignments to generate persona and vacancy facts, text, recruiting events, potential and observed outcomes, and fairness pair contents.
+- Related entries — [032](./DECISIONS.md#032--freeze-synthetic-assignments-before-generating-events)

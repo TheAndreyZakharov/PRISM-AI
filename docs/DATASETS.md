@@ -94,3 +94,15 @@ source scripts/project_env.sh
 ./.venv/bin/python -m ml.data_generation.analytical_contract
 ./.venv/bin/python -m pytest tests/test_analytical_schema.py -q
 ```
+
+## Зафиксированный состав синтетических выборок
+
+[Конфигурация генератора](../data/config/generator.yml) связывает управляемые параметры с выпуском B6. [Манифест состава](../reports/synthetic/v1/population_manifest.json) хранит квоты и хеши назначений кандидатов, вакансий и заявок. Все назначения живут внутри своей группы. Кандидат может откликаться на разные вакансии, и одна и та же пара встречается один раз. По каждой группе проверяются доли всех шести отраслевых семейств и охват выделенных кандидатов и вакансий. Пары для проверки справедливости зарезервированы отдельно.
+
+Форма распределения стажа взята из обучающей части исходного набора по диапазонам уровней. При недостатке наблюдений применяется явно указанный сценарный диапазон. Генератор использует ролевые профили из части B5 для разработки.
+
+```bash
+source scripts/project_env.sh
+./.venv/bin/python -m ml.data_generation.synthetic_population --check
+./.venv/bin/python -m ml.data_generation.synthetic_population --profile acceptance
+```

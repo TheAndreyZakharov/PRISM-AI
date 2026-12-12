@@ -42,3 +42,7 @@
 ## C2 — контрольные расчёты
 
 - [Проверенные примеры меток и метрик](evaluation/c2/calculation_cases.md)
+
+## C3 — состав выборок генератора
+
+- [Квоты и контрольные суммы идентификаторов](synthetic/v1/population_manifest.json) · [Конфигурация генератора](../data/config/generator.yml)

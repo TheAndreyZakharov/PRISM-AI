@@ -1,0 +1,24 @@
+version: synthetic-v1
+evidence_release: reports/source-evidence/b6-v1/manifest.json
+analytical_schema: data/config/analytical_schema_v1.yml
+role_profiles: data/config/role_profiles.yml
+skill_dictionary: data/config/engineering_skills.yml
+role_profile_partition: development
+parameter_groups:
+  - population
+  - role
+  - candidate
+  - text
+  - match
+  - funnel
+  - employment
+  - economics
+  - experiment
+profiles:
+  release:
+    from_evidence: true
+  acceptance:
+    applications: 2400
+    vacancies: 360
+    candidates: 900
+    fairness_pairs: 60

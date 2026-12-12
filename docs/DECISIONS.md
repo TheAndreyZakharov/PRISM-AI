@@ -349,3 +349,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — Summing applicant-level costs would repeat vacancy expenses. Using a different cohort per stage would mix model improvement with changes in coverage. Refitting censoring probabilities on the test cohort would change the evaluation protocol.
 - Consequences — Currency conversion consumes a supplied dated rate together with its source. Survival metrics report their support and suppress unsupported horizons. Plans for actual model comparison and weight-sensitivity runs remain on phase D.
 - Verification plan — Check closed vacancy costs with zero hires, offer revocation, historical backoff, scenario ROI, tied risks, NDCG grouping, analytical Brier and paired uncertainty. [IPCW definition](https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.brier_score.html)
+
+### 032 — Freeze synthetic assignments before generating events
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C3 Link profiles and generate the synthetic timeline, §§ 5.2 and 5.3, allocate entities and application quotas
+- Decision — Build a versioned population plan from the complete B6 parameter register. Shuffle opaque candidate and vacancy identities into sealed groups with the approved seed, then assign application pairs within each group. Allocate exact family and cross-family quotas. Use development role profiles and the training experience histogram. Reserve a separate fairness namespace and a separate acceptance profile.
+- Rationale — Allocating the entities first prevents person and vacancy overlap for valid assignment rows. An initial same-family assignment for each person and every vacancy provides real entity coverage. Repeating across distinct vacancies models a candidate's search without duplicating a person or application. Drawing jointly from eligible candidates and vacancies preserves allocations when a small vacancy pool saturates.
+- Alternatives — Splitting rows after generation would allow related applications across groups. Unconstrained pairing could leave unused entities and duplicate pairs. Moving holdout phrases into generation would weaken the separate matching benchmark.
+- Consequences — The release has a reproducible membership fingerprint and independent coverage checks before timeline facts or labels are generated. The acceptance profile has its own scale and identities. The next generator steps consume the approved assignments.
+- Verification plan — Reproduce the full release and acceptance manifests, check role and split quotas, reject a cross-partition link and verify supported experience sampling and fallback.

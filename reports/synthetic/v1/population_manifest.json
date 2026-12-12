@@ -1,0 +1,107 @@
+{
+  "fairness": {
+    "identity_sha256": "sha256:3f5cd1507f1b6038b1342601f5eaaab353c68c90b058ad04be7b4cc3590827f8",
+    "pairs": 1200
+  },
+  "inputs": {
+    "data/config/analytical_schema_v1.yml": "sha256:cc7ba6df2fee415c6c0762a93d0dc2502cef379a4d05a181da33992ec14088bb",
+    "data/config/engineering_skills.yml": "sha256:a920183169a8ea21693b08a898a26d3e3c68330cec16fd4a279cb666948a6cd4",
+    "data/config/generator.yml": "sha256:38c99ed95df339363bf464f272a00dc6f048fd21e96bf7d1a85f78052c4bf64b",
+    "data/config/role_profiles.yml": "sha256:be4879aa23e7141fa9eddd74752443a83b4d48a1a17431876949a61a34298d2a",
+    "ml/data_generation/synthetic_population.py": "sha256:8a3c8b7c4e1c35b915a870b2c178a225ae0ee9d97876853910c22168125d3d86",
+    "reports/source-evidence/b6-v1/manifest.json": "sha256:2515611a3567cec3a0e00efa2a353e085205432a4011c29f156f15abcfe42a66"
+  },
+  "partitions": {
+    "test": {
+      "applications_by_family": {
+        "equipment_selection": 7200,
+        "installation": 4200,
+        "service_commissioning": 3000,
+        "system_design": 4200,
+        "technical_procurement": 4800,
+        "technical_sales": 6600
+      },
+      "counts": {
+        "applications": 30000,
+        "candidates": 11250,
+        "vacancies": 4500
+      },
+      "cross_family_applications": 5100,
+      "identity_sha256": {
+        "applications": "sha256:808228d826f758c4edf19094e215b70854d625237f6dc07b4c889bbacc7aa7e0",
+        "candidates": "sha256:8bedbd8d35fbc3832e298e9e615c3e8de9f12096e89107d34bb34e096b434495",
+        "vacancies": "sha256:d8fc06735b990e5ac38e35ee63dff11a41f4ca2d5f1964973a0b7d99aa669b5f"
+      },
+      "maximum_applications_per_candidate": 8
+    },
+    "train": {
+      "applications_by_family": {
+        "equipment_selection": 33600,
+        "installation": 19600,
+        "service_commissioning": 14000,
+        "system_design": 19600,
+        "technical_procurement": 22400,
+        "technical_sales": 30800
+      },
+      "counts": {
+        "applications": 140000,
+        "candidates": 52500,
+        "vacancies": 21000
+      },
+      "cross_family_applications": 23800,
+      "identity_sha256": {
+        "applications": "sha256:7833fca47fc941447d7e80517eb7cde3419a62dbf7256bcb1481c9a33e968080",
+        "candidates": "sha256:b6e0a30b8d57da631c6c0665e0b8d0c40f813dbcda51dad48226323c23276227",
+        "vacancies": "sha256:b31177c2e7090298ea03ccc2d42b70f1c54b865ff3b3e80544e5850df3b33810"
+      },
+      "maximum_applications_per_candidate": 8
+    },
+    "validation_calibration": {
+      "applications_by_family": {
+        "equipment_selection": 3600,
+        "installation": 2100,
+        "service_commissioning": 1500,
+        "system_design": 2100,
+        "technical_procurement": 2400,
+        "technical_sales": 3300
+      },
+      "counts": {
+        "applications": 15000,
+        "candidates": 5625,
+        "vacancies": 2250
+      },
+      "cross_family_applications": 2550,
+      "identity_sha256": {
+        "applications": "sha256:97bdb25e9edd9ac25c480016c31a575ba753c3563de837fd5249e6efe4360926",
+        "candidates": "sha256:c3026207ed6e91fcff435b41e57e263e489ae29479e69c23c1200b34d1546a75",
+        "vacancies": "sha256:d7fe5fb30056ace9230493ba178859991b3dc2c02ec46a9ce1793cdebb6bb204"
+      },
+      "maximum_applications_per_candidate": 8
+    },
+    "validation_select": {
+      "applications_by_family": {
+        "equipment_selection": 3600,
+        "installation": 2100,
+        "service_commissioning": 1500,
+        "system_design": 2100,
+        "technical_procurement": 2400,
+        "technical_sales": 3300
+      },
+      "counts": {
+        "applications": 15000,
+        "candidates": 5625,
+        "vacancies": 2250
+      },
+      "cross_family_applications": 2550,
+      "identity_sha256": {
+        "applications": "sha256:34c302dd26900f59835d2d49625c2dc49dc4447e2582aff678994c2ecc004dc4",
+        "candidates": "sha256:cdb03e4c1c0d95b7f2923816d34e5fdbe327fbd8b2b6c5f40cf6178c86facb24",
+        "vacancies": "sha256:dd77369190c5de7100cd1d59808a39fcc28a62f5579ce27db59ebae84de87e60"
+      },
+      "maximum_applications_per_candidate": 8
+    }
+  },
+  "population_profile": "release",
+  "seed": 20261030,
+  "version": "synthetic-v1"
+}
