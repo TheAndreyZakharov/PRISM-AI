@@ -837,3 +837,12 @@
 - Deferred — Forecast output and forecast-specific acceptance remain dependent on model results.
 - Evidence — [Integration test](../tests/test_horilla_export.py), `.local/logs/f4-horilla-live-check.log` and `.local/logs/f4-horilla-check.log`.
 - Related entries — [069](./DECISIONS.md#069--map-a-reviewed-local-export-to-private-horilla-recruitment-records).
+
+### R075 — Profile persistence and selected backup removal verified
+
+- Date and phase — 2026-12-12, phase G
+- Step and plan reference — G1 Verify profile storage and retention, §§ 8 and 11, persistence and removal
+- Outcome — Verified profile reopen, exclusive ownership, deletion of a confirmed original, export invalidation and availability of an unrelated candidate. The matching service computes live vectors in process memory. Durable criterion evidence and matching results are local SQLite records. Uploaded drafts, confirmed originals, reports, backups and migration recovery files use scoped profile directories. Development tool caches and logs stay under `.local`.
+- Removal check — SQLite reported secure deletion enabled. An unconfirmed request preserved the test backup. An explicitly confirmed request removed the selected file, including on a replay, while the restored profile and separately saved copy remained available.
+- Evidence — [Profile lifecycle test](../tests/test_local_profile.py), [storage workflow test](../tests/test_storage_workflows.py) and `.local/logs/g1-storage-check.log`.
+- Related entries — [070](./DECISIONS.md#070--make-profile-backup-removal-explicit-and-limited-to-one-managed-copy).

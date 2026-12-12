@@ -8,13 +8,15 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Request
 from fastapi.responses import FileResponse
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, StrictBool
+from sqlalchemy import update
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import ClientDisconnect
 
 from services.api.access import RESTORE_REQUEST_LIMIT
+from services.api.db.schema import import_job
 from services.api.jobs import _queue
-from services.api.local_store import LocalModel, engine_for
+from services.api.local_store import LocalModel, engine_for, mutation
 from services.api.operations import ApiError, IdempotencyKey, replay_action
 from services.api.storage.encryption import HEADER, MAGIC, TAG_BYTES
 from services.api.storage.maintenance import job_record
@@ -34,6 +36,10 @@ class BackupInput(LocalModel):
 class RestoreInput(LocalModel):
     source_handle: UUID
     encryption_handle: UUID
+
+
+class RemoveBackup(LocalModel):
+    confirmation: StrictBool
 
 
 def _maintenance(request):
@@ -115,6 +121,44 @@ def download_backup(request: Request, job_id: UUID):
         media_type="application/octet-stream",
         headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
     )
+
+
+@router.delete("/backups/{job_id}")
+def remove_backup(
+    request: Request, job_id: UUID, body: RemoveBackup, idempotency_key: IdempotencyKey
+):
+    service = _maintenance(request)
+    if body.confirmation is not True:
+        raise ApiError(
+            422, "confirmation_required", "Подтвердите удаление локальной копии."
+        )
+
+    def remove(db):
+        row = job_record(db, str(job_id), "backup")
+        result = row["result_data"] or {}
+        if row["state"] != "completed":
+            raise ApiError(
+                409, "backup_unavailable", "Удалить можно завершённую копию."
+            )
+        if identity := result.get("artifact_id"):
+            try:
+                service.artifact("backups", identity).unlink(missing_ok=True)
+            except OSError:
+                raise ApiError(
+                    409,
+                    "backup_file_locked",
+                    "Не удалось удалить файл копии. Повторите действие.",
+                ) from None
+            db.execute(
+                update(import_job)
+                .where(import_job.c.id == str(job_id))
+                .values(
+                    result_data={"download_available": False, "removed": True},
+                )
+            )
+        return {"removed": True}
+
+    return mutation(request, idempotency_key, body, remove)
 
 
 def _save_restore_receipt(engine, key, identity, size, digest):

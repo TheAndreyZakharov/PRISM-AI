@@ -707,3 +707,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Use the same local record selection as the CSV/JSON export. Require an explicit Horilla company, position and starting date, show the projected payload and recheck its digest both on confirmation and immediately before the background job sends it. Create unpublished recruitments first. Horilla stores the candidate and application as a single candidate row scoped to the recruitment. Transfer only the opted-in name, email, supported stage and original confirmed PDF. Select the document from saved originals and verify its checksum before sending.
 - Reason — Horilla 2.5.0 can commit before returning an error. A local vacancy ID in the unpublished description and an application ID in the resume filename allow recovery from an ambiguous response. Database links are scoped to the destination and cascade when the corresponding local records are removed. Existing unmarked remote records are left alone. Known links keep retries safe, and unsupported stages, requirements, history, notes and optional records can travel through the separate file export.
 - Verification — [Lifecycle and retry checks](../tests/test_horilla_export.py) and [Horilla release 2.5.0](https://github.com/horilla/horilla-hr/releases/tag/2.5.0).
+
+### 070 — Make profile backup removal explicit and limited to one managed copy
+
+- Date and phase — 2026-12-12, phase G
+- Step and plan reference — G1 Verify storage and retention, §§ 8 and 11, selection, removal and restart
+- Decision — Enable SQLite secure deletion for normal profile connections and add confirmed deletion of one completed encrypted backup from the active profile. Keep the same idempotent request protocol as other profile actions. Treat downloaded copies and records exported to another application as separately managed destinations.
+- Reason — Candidate erasure should cover linked local snapshots and originals. Backup removal is a separate owner decision. The storage screen can identify and remove one retained file without altering a restored profile or a separately saved copy.
+- Verification — [Local profile tests](../tests/test_local_profile.py) and [storage workflow test](../tests/test_storage_workflows.py).

@@ -1041,6 +1041,24 @@ paths:
       responses:
         '202': { $ref: '#/components/responses/Job' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/storage/backups/{job_id}:
+    delete:
+      operationId: deleteSavedProfileBackup
+      parameters:
+        - { $ref: '#/components/parameters/JobId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [confirmation], properties: { confirmation: { const: true } } }
+      responses:
+        '200':
+          description: Removed the selected backup from the active profile
+          content:
+            application/json:
+              schema: { type: object, required: [removed], properties: { removed: { const: true } } }
+        default: { $ref: '#/components/responses/Error' }
   /v1/storage/restores:
     post:
       operationId: prepareRestore

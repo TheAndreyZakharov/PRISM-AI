@@ -241,13 +241,19 @@ function BackupControls() {
   const [message, setMessage] = useState("");
   const [problem, setProblem] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [removeId, setRemoveId] = useState<string>();
+  const [backupCursor, setBackupCursor] = useState<string>();
   const current = useJob(jobId);
   const activation = useJob(activationId);
-  const existing = useResource<{ items: Job[] }>("/v1/jobs", {
-    kind: "backup",
-    state: "completed",
-    limit: 10,
-  });
+  const existing = useResource<{ items: Job[]; next_cursor: string | null }>(
+    "/v1/jobs",
+    {
+      cursor: backupCursor,
+      kind: "backup",
+      state: "completed",
+      limit: 10,
+    },
+  );
   const active =
     !!jobId && ["queued", "running"].includes(current.job?.state ?? "queued");
 
@@ -314,6 +320,64 @@ function BackupControls() {
     }
   }
 
+  async function remove(job: string) {
+    setBusy(true);
+    setProblem("");
+    setMessage("");
+    try {
+      await localApi(`/v1/storage/backups/${job}`, {
+        method: "DELETE",
+        body: { confirmation: true },
+        idempotencyKey: newRequestKey(),
+      });
+      setRemoveId(undefined);
+      setMessage("Копия удалена из текущего профиля.");
+      current.refresh();
+      existing.refresh();
+    } catch (failure) {
+      setProblem(errorText(failure));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function removeControls(job: string) {
+    return removeId === job ? (
+      <form
+        className="inset-editor editor"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void remove(job);
+        }}
+      >
+        <label className="inline-check">
+          <input type="checkbox" required />
+          Удалить эту зашифрованную копию из профиля
+        </label>
+        <p>Файлы, сохранённые отдельно, управляются через Finder.</p>
+        <div className="editor-actions">
+          <button disabled={busy}>Подтвердить удаление</button>
+          <button
+            type="button"
+            className="quiet-button"
+            onClick={() => setRemoveId(undefined)}
+          >
+            Отмена
+          </button>
+        </div>
+      </form>
+    ) : (
+      <button
+        type="button"
+        className="quiet-button"
+        disabled={busy}
+        onClick={() => setRemoveId(job)}
+      >
+        Удалить из профиля
+      </button>
+    );
+  }
+
   return (
     <section className="workspace-card editor">
       <h3>Резервное копирование и восстановление</h3>
@@ -375,21 +439,26 @@ function BackupControls() {
         </div>
       )}
       {jobId && current.job?.result?.download_available && (
-        <button
-          className="quiet-button"
-          disabled={busy}
-          onClick={() => void save(jobId)}
-        >
-          Сохранить зашифрованную копию
-        </button>
+        <div className="editor-actions">
+          <button
+            className="quiet-button"
+            disabled={busy}
+            onClick={() => void save(jobId)}
+          >
+            Сохранить зашифрованную копию
+          </button>
+          {removeControls(jobId)}
+        </div>
       )}
-      {existing.data?.items.some(
-        (job) => job.id !== jobId && job.result?.download_available,
-      ) && (
+      {(backupCursor ||
+        existing.data?.next_cursor ||
+        existing.data?.items.some(
+          (job) => job.id !== jobId && job.result?.download_available,
+        )) && (
         <details>
           <summary>Ранее подготовленные копии</summary>
           <ul className="record-list">
-            {existing.data.items
+            {existing.data?.items
               .filter(
                 (job) => job.id !== jobId && job.result?.download_available,
               )
@@ -404,9 +473,32 @@ function BackupControls() {
                   >
                     Сохранить
                   </button>
+                  {removeControls(job.id)}
                 </li>
               ))}
           </ul>
+          <div className="job-pagination">
+            {backupCursor && (
+              <button
+                type="button"
+                className="quiet-button"
+                onClick={() => setBackupCursor(undefined)}
+              >
+                К первым копиям
+              </button>
+            )}
+            {existing.data?.next_cursor && (
+              <button
+                type="button"
+                className="quiet-button"
+                onClick={() =>
+                  setBackupCursor(existing.data?.next_cursor ?? undefined)
+                }
+              >
+                Ещё копии
+              </button>
+            )}
+          </div>
         </details>
       )}
       {jobId && current.job?.result?.restore_ready && !activationId && (

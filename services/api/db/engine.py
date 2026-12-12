@@ -20,6 +20,7 @@ def sqlite_engine(path: Path) -> Engine:
         connection.autocommit = True
         try:
             connection.execute("PRAGMA foreign_keys = ON").close()
+            connection.execute("PRAGMA secure_delete = ON").close()
         finally:
             connection.autocommit = original_autocommit
 

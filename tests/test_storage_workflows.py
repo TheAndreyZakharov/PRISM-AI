@@ -156,6 +156,8 @@ def test_storage_jobs_export_restore_selection_and_candidate_erasure(tmp_path):
                 f"/v1/storage/backups/{backup_job['id']}/download"
             )
             assert downloaded.status_code == 200
+            downloaded_copy = tmp_path / "downloaded.prism-backup"
+            downloaded_copy.write_bytes(downloaded.content)
             uploaded = await api.post(
                 "/v1/storage/restore-files",
                 content=downloaded.content,
@@ -217,5 +219,20 @@ def test_storage_jobs_export_restore_selection_and_candidate_erasure(tmp_path):
             assert (
                 await api.get(f"/v1/storage/backups/{backup_job['id']}/download")
             ).status_code == 200
+            artifact = next((active / "maintenance" / "backups").glob("*.prism-backup"))
+            backup_path = f"storage/backups/{backup_job['id']}"
+            await request("DELETE", backup_path, {"confirmation": False}, status=422)
+            assert artifact.is_file()
+            remove_key = str(uuid4())
+            for _ in range(2):
+                assert await request(
+                    "DELETE", backup_path, {"confirmation": True}, key=remove_key
+                ) == {"removed": True}
+            assert not artifact.exists()
+            await request("GET", f"{backup_path}/download", status=409)
+            assert (home / restored["profile_id"] / database.name).is_file()
+            assert downloaded_copy.read_bytes() == downloaded.content
 
     asyncio.run(run())
+    with app.state.jobs.engine.connect() as connection:
+        assert connection.exec_driver_sql("PRAGMA secure_delete").scalar_one() == 1
