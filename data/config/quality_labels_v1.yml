@@ -1,0 +1,113 @@
+version: quality_labels_v1
+time_zone: Europe/Moscow
+units: local_calendar_days_from_confirmed_start
+target_names:
+  potential: [potential_P, potential_R12, potential_A, potential_V, potential_Q]
+  observed: [observed_P, observed_R12, observed_A, observed_V, observed_Q]
+potential_policy: Defined for every synthetic application by the simulated potential hire, including applications without a start. Store separately from modeling inputs.
+observed_policy: A confirmed start is required. Use evidence available at the observation cutoff and keep unavailable components null.
+components:
+  P:
+    type: normalized_continuous
+    window_start_day: 90
+    window_end_day: 180
+    inclusion: inclusive
+    requires: Completed role KPI measurement for the defined window, with source, window and availability time.
+    increasing_formula: clip((kpi - lower_bound) / (upper_bound - lower_bound), 0, 1)
+    decreasing_formula: 1 - clip((kpi - lower_bound) / (upper_bound - lower_bound), 0, 1)
+    unknown: Incomplete window, missing KPI or unverified role bounds.
+  R12:
+    type: binary
+    checkpoint_day: 365
+    exit_semantics: First calendar day outside employment.
+    positive: Confirmed employment spans day 365, or a confirmed exit is after day 365.
+    negative: Confirmed exit is at or before day 365.
+    unknown: Observation ends before day 365 with no confirmed timely exit.
+  A:
+    type: binary
+    positive: Explicit confirmed probation pass.
+    negative: Explicit confirmed probation failure.
+    unknown: Probation remains open or the result is missing.
+  V:
+    type: normalized_continuous
+    attainment: First confirmed achievement of the role KPI threshold.
+    formula: 1 - clip((days_to_attainment - d_min) / (d_max - d_min), 0, 1)
+    no_attainment: Return zero if performance observation fully covers the role's d_max and the threshold was never reached by then.
+    unknown: Observation is incomplete before d_max and there is no confirmed attainment.
+  Q:
+    type: normalized_continuous
+    aggregation: weighted_sum
+    observed_requires_all_components: true
+quality_weights_v1: {performance: 0.40, retention_12m: 0.30, adaptation: 0.20, ramp_up_speed: 0.10}
+sensitivity_weights:
+  equal: {performance: 0.25, retention_12m: 0.25, adaptation: 0.25, ramp_up_speed: 0.25}
+  performance_focus: {performance: 0.50, retention_12m: 0.25, adaptation: 0.15, ramp_up_speed: 0.10}
+  retention_focus: {performance: 0.30, retention_12m: 0.40, adaptation: 0.20, ramp_up_speed: 0.10}
+role_kpi_scope: Synthetic role KPI thresholds fixed before any generator calibration or model fitting. The values are educational scenario settings.
+role_kpis:
+  equipment_selection:
+    id: first_review_technical_acceptance_share
+    description: Доля подобранных спецификаций, принятых инженером с первой профильной проверки.
+    unit: share
+    aggregation: ratio_of_window_totals
+    direction: increasing
+    lower_bound: 0.50
+    upper_bound: 0.98
+    attainment_threshold: 0.88
+    d_min: 25
+    d_max: 155
+  technical_sales:
+    id: verified_proposal_follow_through_share
+    description: Доля проверенных коммерческих предложений, по которым согласован дальнейший шаг с заказчиком.
+    unit: share
+    aggregation: ratio_of_window_totals
+    direction: increasing
+    lower_bound: 0.15
+    upper_bound: 0.80
+    attainment_threshold: 0.60
+    d_min: 20
+    d_max: 155
+  technical_procurement:
+    id: on_time_spec_compliant_order_share
+    description: Доля закупок с поставкой в согласованный срок и соблюдением спецификации.
+    unit: share
+    aggregation: ratio_of_window_totals
+    direction: increasing
+    lower_bound: 0.50
+    upper_bound: 0.98
+    attainment_threshold: 0.88
+    d_min: 25
+    d_max: 165
+  system_design:
+    id: plan_review_acceptance_share
+    description: Доля рабочих комплектов, прошедших профильное согласование без существенных замечаний.
+    unit: share
+    aggregation: ratio_of_window_totals
+    direction: increasing
+    lower_bound: 0.45
+    upper_bound: 0.96
+    attainment_threshold: 0.86
+    d_min: 35
+    d_max: 180
+  installation:
+    id: rework_share
+    description: Доля проверенных участков работ, требующих повторного монтажа.
+    unit: share
+    aggregation: ratio_of_window_totals
+    direction: decreasing
+    lower_bound: 0.01
+    upper_bound: 0.22
+    attainment_threshold: 0.06
+    d_min: 15
+    d_max: 120
+  service_commissioning:
+    id: first_visit_verified_restoration_share
+    description: Доля заявок с подтверждённым восстановлением оборудования на первом выезде.
+    unit: share
+    aggregation: ratio_of_window_totals
+    direction: increasing
+    lower_bound: 0.45
+    upper_bound: 0.95
+    attainment_threshold: 0.85
+    d_min: 20
+    d_max: 150

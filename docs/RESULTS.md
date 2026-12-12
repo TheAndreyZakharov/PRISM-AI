@@ -328,3 +328,25 @@
 - Repository verification — `scripts/check.sh` passed all 53 tests, the frontend and Rust checks, and the secret scan. Full log in `.local/logs/b6-check.log`.
 - Follow-up — Define the storage schema and target rules on C1 and consume the approved settings when implementing C3.
 - Related entries — [R029](#r029--source-measurement-compatibility-reviewed), [026](./DECISIONS.md#026--register-generator-settings-with-bounded-source-transfers), [027](./DECISIONS.md#027--check-source-binary-scores-under-separate-calibration-and-assessment)
+
+### R031 — Parquet list field round-trip corrected
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C1 Define canonical schemas and label configuration, §§ 5.2 and 5.3, verify nested field metadata
+- Kind — Intermediate
+- Action — Installed locked PyArrow 26.0.1 and wrote the synthetic schema fixture as Snappy Parquet. Compared the returned field names, types and metadata.
+- Outcome — The qualification list returned with the Parquet-compliant child name `element` where the initial Arrow schema used `item`. The stored values and role metadata were intact. Aligned the declared schema with the compliant representation and repeated the round trip for all 12 tables.
+- Evidence — `.local/logs/c1-schema-smoke.log`, `.local/logs/c1-schema-verified.log`, [analytical schema](../ml/data_generation/analytical_schema.py) and [round-trip test](../tests/test_analytical_schema.py).
+- Related entries — [028](./DECISIONS.md#028--use-a-typed-relational-parquet-release)
+
+### R032 — Analytical contract and label definitions verified
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C1 Define canonical schemas and label configuration, §§ 5.2 and 6.1–6.5, accept the schema and metric definitions
+- Kind — Final
+- Action — Verified the typed storage contract against the B6 register, wrote all declared tables with Snappy and read them back, and checked relational partitioning and as-of feasibility on a small fixture.
+- Outcome — All 12 tables retain exact field types, roles, nullability and schema metadata on round trip. A person can apply to two distinct vacancies in one partition. Cross-partition references, naive timestamps, nonfinite scores, future-confirmed documents and measured employment outcomes without a start are rejected. Observed `0.0` and `false` remain distinct from null. The target configuration defines six role KPI windows and bounds and the approved quality weight sets. Cost and duration definitions preserve eligibility, endpoints and denominators.
+- Evidence — [Schema](../data/config/analytical_schema_v1.yml), [quality rules](../data/config/quality_labels_v1.yml), [metric rules](../data/config/metric_definitions.yml), `.local/logs/c1-contract-final.log`, `.local/logs/c1-schema-verified.log` and `.local/logs/c1-check.log`.
+- Repository verification — `scripts/check.sh` passed all 56 tests, static and frontend checks, and the secret scan. The B6 evidence verifier also passed against the updated project state.
+- Follow-up — Implement the configured calculations and validate known-output cases on C2.
+- Related entries — [R031](#r031--parquet-list-field-round-trip-corrected), [028](./DECISIONS.md#028--use-a-typed-relational-parquet-release), [029](./DECISIONS.md#029--fix-model-target-windows-and-business-measure-endpoints)

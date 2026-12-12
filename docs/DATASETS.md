@@ -82,3 +82,15 @@ source scripts/project_env.sh
 ./.venv/bin/python -m ml generator-evidence --check
 ./.venv/bin/python -m ml generator-evidence --output .local/generator-evidence-repeat
 ```
+
+## Схема аналитического выпуска
+
+[Схема v1](../data/config/analytical_schema_v1.yml) задаёт 12 таблиц, типы столбцов, ключи, связи и момент доступности каждого блока данных. Кандидат может иметь несколько заявок на разные вакансии. Связанные строки используют один раздел выборки. Время хранится в UTC с точностью до микросекунд, календарные метрики считаются в часовом поясе профиля, денежные суммы хранятся в младших единицах валюты.
+
+Признаки берутся из подтверждённых версий, доступных на момент оценки. Пропуск этапа, ещё не достигнутый этап и неизвестное значение различаются в статусах и полях. `training_labels` и `employment_outcomes` хранят учебные и наблюдаемые исходы отдельно от источников признаков. Отдельная таблица парных проверок использует собственные тестовые данные. [Окна, ролевые KPI и веса](../data/config/quality_labels_v1.yml) · [Определения показателей](../data/config/metric_definitions.yml)
+
+```bash
+source scripts/project_env.sh
+./.venv/bin/python -m ml.data_generation.analytical_contract
+./.venv/bin/python -m pytest tests/test_analytical_schema.py -q
+```

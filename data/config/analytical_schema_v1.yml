@@ -1,0 +1,287 @@
+version: analytical_schema_v1
+format: {storage: parquet, compression: snappy, timestamps: utc_microsecond, money: currency_minor_units}
+partitions: [train, validation_select, validation_calibration, test]
+column_roles: [key, candidate_pre_application, vacancy_at_open, match, screening, assessment, interview, offer, post_hire_outcomes, costs_and_duration, provenance, restricted_label, audit_only]
+null_semantics:
+  unknown: The value may exist but is unconfirmed or pending at the specified cutoff.
+  not_applicable: The measure is undefined for this row or the stage was intentionally skipped.
+  not_reached: No eligible event has occurred in the workflow at the specified cutoff.
+  zero: A measured zero is distinct from unknown, skipped and not reached.
+  false: A confirmed negative outcome is distinct from a missing outcome.
+availability:
+  comparator: available_at <= cutoff
+  tie_break: order by available_at and event sequence when timings are equal
+  reported_at: Dates of business events and facts can precede their availability to the model.
+  static_records: Candidate and vacancy fields are usable only from their available_at. Later observations go to dependent records.
+  release_provenance: The release manifest records data_origin, label_origin, source versions and terms, generator config, seed, and file fingerprints.
+stage_checkpoints:
+  match: {event: application_received, max_stage_role: match}
+  screening: {event: screening_result, max_stage_role: screening}
+  assessment: {event: assessment_result, max_stage_role: assessment}
+  interview: {event: interview_result, max_stage_role: interview}
+  offer: {event: offer_sent, max_stage_role: offer}
+event_stages:
+  application_received: new
+  first_contact: screening
+  screening_result: screening
+  assessment_assigned: assessment
+  assessment_skipped: assessment
+  assessment_result: assessment
+  interview_scheduled: interview
+  interview_result: interview
+  offer_sent: offer
+  offer_accepted: offer
+  offer_declined: offer
+  offer_revoked: offer
+  employment_started: hired
+  application_rejected: rejected
+  application_withdrawn: withdrawn
+
+tables:
+  candidates:
+    grain: One person independent of the number of applications.
+    visibility: model_source
+    primary_key: [candidate_id]
+    fields:
+      candidate_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      available_at: {type: timestamp, role: provenance}
+      role_family: {type: string, role: candidate_pre_application}
+      seniority: {type: seniority, role: candidate_pre_application}
+      region: {type: string, role: candidate_pre_application}
+      total_experience_months: {type: int16, role: candidate_pre_application, nullable: true, min: 0}
+      relevant_experience_months: {type: int16, role: candidate_pre_application, nullable: true, min: 0}
+      qualification_codes: {type: strings, role: candidate_pre_application, nullable: true}
+      salary_expectation_minor: {type: int64, role: candidate_pre_application, nullable: true, min: 0}
+      salary_currency: {type: currency, role: candidate_pre_application, nullable: true}
+    ordered_fields: [[relevant_experience_months, total_experience_months]]
+
+  vacancies:
+    grain: One administrative search with a fixed seat capacity.
+    visibility: model_source
+    primary_key: [vacancy_id]
+    fields:
+      vacancy_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      available_at: {type: timestamp, role: provenance}
+      opened_at: {type: timestamp, role: vacancy_at_open}
+      closed_at: {type: timestamp, role: costs_and_duration, nullable: true}
+      close_available_at: {type: timestamp, role: provenance, nullable: true}
+      close_status: {type: string, role: costs_and_duration, nullable: true, values: [filled, unfilled, cancelled]}
+      role_profile_id: {type: string, role: vacancy_at_open}
+      role_family: {type: string, role: vacancy_at_open}
+      role_track: {type: string, role: vacancy_at_open}
+      seniority: {type: seniority, role: vacancy_at_open}
+      region: {type: string, role: vacancy_at_open}
+      title: {type: string, role: vacancy_at_open}
+      salary_min_minor: {type: int64, role: vacancy_at_open, nullable: true, min: 0}
+      salary_max_minor: {type: int64, role: vacancy_at_open, nullable: true, min: 0}
+      salary_currency: {type: currency, role: vacancy_at_open, nullable: true}
+      headcount: {type: int16, role: vacancy_at_open, min: 1}
+      costs_complete_through: {type: timestamp, role: costs_and_duration, nullable: true}
+      costs_coverage_available_at: {type: timestamp, role: provenance, nullable: true}
+    ordered_fields: [[opened_at, available_at], [opened_at, closed_at], [closed_at, close_available_at], [opened_at, costs_complete_through], [costs_complete_through, costs_coverage_available_at], [salary_min_minor, salary_max_minor]]
+
+  vacancy_requirements:
+    grain: One requirement within one approved vacancy version.
+    visibility: model_source
+    primary_key: [vacancy_id, version, requirement_id]
+    references: [{field: vacancy_id, table: vacancies, key: vacancy_id}]
+    fields:
+      vacancy_id: {type: id, role: key}
+      version: {type: int16, role: provenance, min: 1}
+      requirement_id: {type: string, role: key}
+      partition: {type: partition, role: key}
+      available_at: {type: timestamp, role: provenance}
+      kind: {type: string, role: vacancy_at_open, values: [skill, experience, education, admission]}
+      description: {type: string, role: vacancy_at_open}
+      mandatory: {type: bool, role: vacancy_at_open}
+      weight: {type: score, role: vacancy_at_open}
+      required_months: {type: int16, role: vacancy_at_open, nullable: true, min: 0}
+
+  documents:
+    grain: One version of synthetic resume text or vacancy description with its owner.
+    visibility: model_source
+    primary_key: [document_id]
+    unique: [[candidate_id, version], [vacancy_id, version]]
+    references: [{field: candidate_id, table: candidates, key: candidate_id}, {field: vacancy_id, table: vacancies, key: vacancy_id}]
+    one_of: [[candidate_id, vacancy_id]]
+    fields:
+      document_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      candidate_id: {type: id, role: key, nullable: true}
+      vacancy_id: {type: id, role: key, nullable: true}
+      version: {type: int16, role: provenance, min: 1}
+      available_at: {type: timestamp, role: provenance}
+      document_type: {type: string, role: provenance, values: [resume, vacancy]}
+      language: {type: string, role: provenance, values: [ru]}
+      text: {type: string, role: match, nullable: true}
+      text_state: {type: string, role: provenance, values: [present, unknown, not_applicable]}
+
+  applications:
+    grain: One candidate's application to one vacancy.
+    visibility: model_source
+    primary_key: [application_id]
+    unique: [[candidate_id, vacancy_id]]
+    references: [{field: candidate_id, table: candidates, key: candidate_id}, {field: vacancy_id, table: vacancies, key: vacancy_id}]
+    fields:
+      application_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      candidate_id: {type: id, role: key}
+      vacancy_id: {type: id, role: key}
+      applied_at: {type: timestamp, role: screening}
+      available_at: {type: timestamp, role: provenance}
+      channel: {type: string, role: screening, values: [inbound, sourcing, referral, internal]}
+    ordered_fields: [[applied_at, available_at]]
+
+  match_snapshots:
+    grain: One evaluation of one application at a known cutoff with a specific requirement version.
+    visibility: model_source
+    primary_key: [snapshot_id]
+    references: [{field: application_id, table: applications, key: application_id}, {field: candidate_document_id, table: documents, key: document_id}, {field: vacancy_document_id, table: documents, key: document_id}]
+    fields:
+      snapshot_id: {type: id, role: key}
+      application_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      candidate_document_id: {type: id, role: key, nullable: true}
+      vacancy_document_id: {type: id, role: key, nullable: true}
+      requirement_version: {type: int16, role: provenance, min: 1}
+      cutoff_at: {type: timestamp, role: provenance}
+      available_at: {type: timestamp, role: provenance}
+      skill_score: {type: score, role: match, nullable: true}
+      experience_score: {type: score, role: match, nullable: true}
+      qualification_score: {type: score, role: match, nullable: true}
+      text_score: {type: score, role: match, nullable: true}
+      match_score: {type: score, role: match, nullable: true}
+      mandatory_evidence: {type: string, role: match, values: [confirmed, partial, mismatch, needs_verification, not_applicable]}
+    ordered_fields: [[cutoff_at, available_at]]
+
+  application_events:
+    grain: One dated application fact attributable to a workflow stage.
+    visibility: model_source
+    primary_key: [event_id]
+    unique: [[application_id, sequence]]
+    references: [{field: application_id, table: applications, key: application_id}]
+    fields:
+      event_id: {type: id, role: key}
+      application_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      sequence: {type: int16, role: provenance, min: 1}
+      event_type: {type: string, role: provenance, enum: event_types}
+      stage: {type: stage, role: provenance}
+      occurred_at: {type: timestamp, role: provenance}
+      available_at: {type: timestamp, role: provenance}
+      result: {type: string, role: provenance, nullable: true, values: [advanced, passed, failed, no_show, skipped, rejected, withdrawn, confirmed]}
+      score: {type: score, role: provenance, nullable: true}
+      score_state: {type: string, role: provenance, values: [observed, unknown, not_applicable, not_reached]}
+    ordered_fields: [[occurred_at, available_at]]
+
+  offers:
+    grain: One individually tracked offer to one application.
+    visibility: model_source
+    primary_key: [offer_id]
+    references: [{field: application_id, table: applications, key: application_id}]
+    fields:
+      offer_id: {type: id, role: key}
+      application_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      sent_at: {type: timestamp, role: offer}
+      sent_available_at: {type: timestamp, role: provenance}
+      salary_minor: {type: int64, role: offer, nullable: true, min: 0}
+      salary_currency: {type: currency, role: offer, nullable: true}
+      accepted_at: {type: timestamp, role: offer, nullable: true}
+      accepted_available_at: {type: timestamp, role: provenance, nullable: true}
+      declined_at: {type: timestamp, role: offer, nullable: true}
+      declined_available_at: {type: timestamp, role: provenance, nullable: true}
+      revoked_at: {type: timestamp, role: offer, nullable: true}
+      revoked_available_at: {type: timestamp, role: provenance, nullable: true}
+    ordered_fields: [[sent_at, sent_available_at], [sent_at, accepted_at], [sent_at, declined_at], [sent_at, revoked_at], [accepted_at, accepted_available_at], [declined_at, declined_available_at], [revoked_at, revoked_available_at]]
+
+  vacancy_cost_events:
+    grain: One expense attached once to a vacancy with optional applicant attribution.
+    visibility: model_source
+    primary_key: [expense_id]
+    references: [{field: vacancy_id, table: vacancies, key: vacancy_id}, {field: application_id, table: applications, key: application_id}]
+    fields:
+      expense_id: {type: id, role: key}
+      vacancy_id: {type: id, role: key}
+      application_id: {type: id, role: key, nullable: true}
+      partition: {type: partition, role: key}
+      incurred_at: {type: timestamp, role: costs_and_duration}
+      available_at: {type: timestamp, role: provenance}
+      expense_type: {type: string, role: costs_and_duration, values: [posting, screening, assessment, interview, offer_admin, other]}
+      amount_minor: {type: int64, role: costs_and_duration, min: 0}
+      currency: {type: currency, role: costs_and_duration}
+      rub_amount_minor: {type: int64, role: costs_and_duration, nullable: true, min: 0}
+      rub_fx_rate: {type: float64, role: provenance, nullable: true, min_exclusive: 0}
+      rub_fx_date: {type: date, role: provenance, nullable: true}
+      fx_source: {type: string, role: provenance, nullable: true}
+    ordered_fields: [[incurred_at, available_at]]
+
+  training_labels:
+    grain: One set of simulated potential targets and latent quantities per application.
+    visibility: labels_only
+    primary_key: [application_id]
+    references: [{field: application_id, table: applications, key: application_id}]
+    fields:
+      application_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      generator_scenario: {type: string, role: restricted_label}
+      latent_fit: {type: float64, role: restricted_label}
+      potential_P: {type: score, role: restricted_label}
+      potential_R12: {type: bool, role: restricted_label}
+      potential_A: {type: bool, role: restricted_label}
+      potential_V: {type: score, role: restricted_label}
+      potential_Q: {type: score, role: restricted_label}
+      potential_exit_days: {type: int32, role: restricted_label, min: 0}
+      potential_attainment_days: {type: int32, role: restricted_label, nullable: true, min: 0}
+      hire_decision: {type: bool, role: restricted_label}
+      as_of: {type: timestamp, role: provenance}
+
+  employment_outcomes:
+    grain: One observation record per application. Applications without a start have null employment and measured outcomes.
+    visibility: outcomes_only
+    primary_key: [application_id]
+    references: [{field: application_id, table: applications, key: application_id}, {field: accepted_offer_id, table: offers, key: offer_id}]
+    fields:
+      application_id: {type: id, role: key}
+      partition: {type: partition, role: key}
+      accepted_offer_id: {type: id, role: key, nullable: true}
+      as_of: {type: timestamp, role: provenance}
+      start_at: {type: timestamp, role: post_hire_outcomes, nullable: true}
+      start_available_at: {type: timestamp, role: provenance, nullable: true}
+      employment_observed_through: {type: timestamp, role: post_hire_outcomes, nullable: true}
+      performance_observed_through: {type: timestamp, role: post_hire_outcomes, nullable: true}
+      exit_at: {type: timestamp, role: post_hire_outcomes, nullable: true}
+      exit_available_at: {type: timestamp, role: provenance, nullable: true}
+      survival_days: {type: int32, role: post_hire_outcomes, nullable: true, min: 0}
+      survival_event: {type: bool, role: post_hire_outcomes, nullable: true}
+      raw_kpi: {type: score, role: post_hire_outcomes, nullable: true}
+      kpi_available_at: {type: timestamp, role: provenance, nullable: true}
+      probation_available_at: {type: timestamp, role: provenance, nullable: true}
+      attainment_at: {type: timestamp, role: post_hire_outcomes, nullable: true}
+      attainment_available_at: {type: timestamp, role: provenance, nullable: true}
+      observed_P: {type: score, role: post_hire_outcomes, nullable: true}
+      observed_R12: {type: bool, role: post_hire_outcomes, nullable: true}
+      observed_A: {type: bool, role: post_hire_outcomes, nullable: true}
+      observed_V: {type: score, role: post_hire_outcomes, nullable: true}
+      observed_Q: {type: score, role: post_hire_outcomes, nullable: true}
+    ordered_fields: [[start_at, start_available_at], [start_at, employment_observed_through], [start_at, performance_observed_through], [start_at, exit_at], [exit_at, exit_available_at], [start_at, attainment_at], [attainment_at, attainment_available_at], [start_available_at, as_of], [exit_available_at, as_of], [kpi_available_at, as_of], [probation_available_at, as_of], [attainment_available_at, as_of]]
+
+  fairness_pairs:
+    grain: One variant of an independent controlled counterfactual pair outside the ordinary release partitions.
+    visibility: audit_only
+    primary_key: [pair_id, variant]
+    fields:
+      pair_id: {type: id, role: key}
+      variant: {type: int16, role: audit_only, min: 0, max: 1}
+      scenario_key: {type: string, role: audit_only}
+      professional_signature: {type: string, role: audit_only}
+      changed_attribute: {type: string, role: audit_only}
+      changed_value: {type: string, role: audit_only}
+      controlled_text: {type: string, role: audit_only}
+
+dictionaries:
+  seniority: [associate, specialist, senior]
+  stage: [new, screening, assessment, interview, offer, hired, rejected, withdrawn]
+  event_types: [application_received, first_contact, screening_result, assessment_assigned, assessment_skipped, assessment_result, interview_scheduled, interview_result, offer_sent, offer_accepted, offer_declined, offer_revoked, employment_started, application_rejected, application_withdrawn]

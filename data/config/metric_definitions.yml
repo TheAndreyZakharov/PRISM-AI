@@ -1,0 +1,65 @@
+version: recruitment_metrics_v1
+calendar:
+  timezone_source: profile
+  synthetic_release_timezone: Europe/Moscow
+  day_definition: Difference of calendar dates in the profile timezone.
+match:
+  weights_version: match_weights_v1
+  defaults: {skill: 0.50, experience: 0.20, qualification: 0.15, text: 0.15}
+  evidence_values: {confirmed: 1.0, partial: 0.5, mismatch: 0.0, needs_verification: null}
+  skill_aggregation: Sum evidence values weighted by applicable requirement weights.
+  no_applicable_skill: not_applicable
+  relevance_experience_formula: min(confirmed_relevant_months / required_months, 1.0)
+  experience_zero_threshold: not_applicable
+  text_similarity_formula: (1 + cosine_similarity) / 2
+  aggregate: Renormalize positive weights over applicable components. Any applicable positively weighted unknown component makes the aggregate unknown.
+efficiency:
+  version: efficiency_v1
+  economics_currency: RUB
+  currency_basis: Actual expense amount in minor units plus official dated FX rate if a conversion is needed.
+  beta_cost: 0.50
+  beta_duration: 0.50
+  epsilon_currency_units: 1
+  epsilon_days: 1
+  reference_min_n: 30
+  reference_lookback_calendar_months: 12
+  reference_backoff: [family_level, family, overall]
+  reference_unit: filled_vacancy
+  reference_metrics: [median_cost, median_time_to_fill]
+  reference_eligibility: Filled before the evaluation as-of time, with fully observed comparable cost and duration, restricted to development history for model fitting.
+  vacancy_quality: Mean observed Q across starts attached to a vacancy, accompanied by count of observed Q.
+  application_quality: Predicted Q at the same cutoff as the predictions for its vacancy cost and fill time.
+  raw_formula: Q * (reference_cost / max(cost, epsilon_cost)) ** beta_cost * (reference_days / max(days, epsilon_days)) ** beta_duration
+  normalized_formula: raw / (1 + raw)
+  missing_component: unknown
+reporting:
+  time_endpoints: {fill_origin: vacancy_opened, hire_origin: application_first_contact, endpoint: first_effective_offer_accepted}
+  period_selection: Half-open profile-calendar period of administrative vacancy close, evaluated as of the reporting snapshot.
+  vacancy_open: The confirmed start of the search.
+  fill_event: Earliest accepted offer for the vacancy with acceptance known at cutoff and without a pre-start revocation known at cutoff.
+  hire_event: Confirmed actual employment start known at the report cutoff.
+  time_to_fill: Calendar days from vacancy opening to the earliest effective accepted offer of that vacancy.
+  time_to_hire: Calendar days from first contact of the application to the effective accepted offer of that application.
+  missing_duration: Unfilled vacancies and missing endpoints stay null and are excluded from duration aggregates.
+  cost_aggregation: Sum covered vacancy expenses once per vacancy, including zero-hire vacancies in the same administratively closed cohort.
+  cost_hire_denominator: Confirmed starts attached to the same covered vacancies, including observations before as-of time.
+  count_no_hires: null
+  numeric_summaries: [median, mean, p25, p75, n]
+  required_coverage: [closed_vacancy_count, covered_vacancy_count, confirmed_start_count, covered_confirmed_start_count]
+  scenario_comparison:
+    comparability: Use matched segment, period, currency and an explicitly equal modeled hire volume.
+    savings: hires * (baseline_cost_per_hire - model_cost_per_hire)
+    roi: (savings - system_cost) / system_cost * 100
+    baseline_zero_relative_change: null
+    system_cost_zero_roi: null
+    cost_delta_direction: baseline_minus_model
+    duration_delta_direction: baseline_minus_model
+    quality_delta_direction: model_minus_baseline
+model_assessment:
+  regression: {targets: [Q, P, V, E, cost, time], primary: mae, other: [rmse, r2, uncertainty_coverage]}
+  binary: {targets: [R12, A], primary: brier, other: [roc_auc, pr_auc, log_loss, calibration_error]}
+  ranking: {primary: ndcg_at_10, group: vacancy_id}
+  survival: {primary: concordance_index, other: [time_dependent_brier], minimum_events: 100, minimum_censored: 100}
+  stage_comparison: Compare shared held-out applications and the same target at each cutoff, with paired bootstrap intervals.
+  stage_mae_delta: previous_stage_mae_minus_current_stage_mae
+  minimum_seed_repeats: 5

@@ -309,3 +309,23 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — An in-sample calibrator would overstate predictive agreement. Carrying source selection probabilities directly into the simulation would import an unknown label rule and prevalence.
 - Consequences — These metrics remain diagnostic. The published receipts record eligible future calibration paths without adopting the fitted coefficients as production or generator settings.
 - Verification plan — Record the actual calibration counts and metrics for each probe. Unit-check the isotonic, Platt and one-class fallback branches.
+
+### 028 — Use a typed relational Parquet release
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C1 Define canonical schemas and label configuration, §§ 5.2 and 5.3, freeze grains, types and split boundaries
+- Decision — Define candidate and vacancy entities, one unique application per pair, and separate versioned records for requirements, documents, matches, events, offers and expenses. Store potential labels, observed employment outcomes and fairness fixtures with separate visibility rules. Lock PyArrow and use the compliant Parquet list element name to preserve the typed schema across a Snappy round trip.
+- Rationale — Recruiting events and decisions occur at different grains and need independent occurrence and availability times. UTC microseconds align with local storage. The financial quantities retain exact minor units. A dedicated label boundary prevents latent fit, future outcomes and synthetic scenarios from leaking into the feature sources.
+- Alternatives — A wide table would duplicate candidates and vacancy costs and flatten event history. Plain CSV would lose nullability, timezone and Arrow field role metadata.
+- Consequences — The analytical validator checks types, nullable fields, unique keys, same-partition references, contextual document ownership, cutoff availability and measured-outcome eligibility. Phase C3 will fill these tables and Phase C4 will verify whole-release chronology and replay.
+- Verification plan — Write and read every declared table with Snappy. Verify duplicate and cross-partition constraints, later document rejection and distinct missing and zero values.
+
+### 029 — Fix model target windows and business measure endpoints
+
+- Date and phase — 2026-12-12, phase C
+- Step and plan reference — C1 Define canonical schemas and label configuration, §§ 6.1–6.5, approve label and metric rules before experimentation
+- Decision — Adopt the planned quality and match weights and version role KPI ranges, observation windows, analytical endpoints and aggregation rules. Use two configuration files whose covered settings are checked against the B6 register. Treat the six role KPI ranges as synthetic scenario settings.
+- Rationale — Role-specific bounds preserve the intended direction of each KPI. The installation rework measure illustrates why some targets require inversion. Effective acceptance gives a fill date while a confirmed start gives a hire count. Keeping these endpoints distinct allows comparable vacancy costs and duration reporting.
+- Alternatives — Learning bounds after viewing predictions would weaken the fixed target definition. Treating an offer or a status flag as an employment start would inflate hires and hide revocations.
+- Consequences — C2 implements the configured calculations, including an unknown result when observation or coverage is insufficient. The alternative quality weight sets remain available for the phase D sensitivity experiment.
+- Verification plan — Check that all role families have valid bounds and windows, that weights agree with reviewed settings and that the contract agrees with the schema's target fields.
