@@ -232,6 +232,38 @@ def vacancy_ranking_curve(
     }
 
 
+def vacancy_leader_changes(
+    reference: np.ndarray, candidate: np.ndarray, vacancies: np.ndarray
+) -> dict:
+    """Compare the sets of top-scoring applications within shared vacancies."""
+    if (
+        reference.shape != candidate.shape
+        or reference.shape != vacancies.shape
+        or reference.ndim != 1
+        or not np.isfinite(reference).all()
+        or not np.isfinite(candidate).all()
+    ):
+        raise ValueError("Ranking changes require aligned finite scores.")
+    _, group, sizes = np.unique(vacancies, return_inverse=True, return_counts=True)
+    maximum = np.full((2, len(sizes)), -np.inf)
+    np.maximum.at(maximum[0], group, reference)
+    np.maximum.at(maximum[1], group, candidate)
+    previous = reference == maximum[0, group]
+    current = candidate == maximum[1, group]
+    changed = np.bincount(group[previous ^ current], minlength=len(sizes)) > 0
+    shared = np.bincount(group[previous & current], minlength=len(sizes)) > 0
+    comparable = sizes > 1
+    total = int(comparable.sum())
+    different = int(np.count_nonzero(comparable & changed))
+    return {
+        "compared_vacancies": total,
+        "single_application_vacancies": int(np.count_nonzero(~comparable)),
+        "changed_leader_set": different,
+        "disjoint_leader_sets": int(np.count_nonzero(comparable & ~shared)),
+        "changed_leader_set_fraction": different / total if total else None,
+    }
+
+
 def _paired_ids(targets, previous, current):
     if (previous.keys() | current.keys()) - targets.keys():
         raise ValueError(

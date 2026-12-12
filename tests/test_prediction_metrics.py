@@ -3,6 +3,7 @@ from random import Random
 
 import pytest
 
+np = pytest.importorskip("numpy")
 pytest.importorskip("sklearn")
 
 from ml.evaluation.prediction import (  # noqa: E402
@@ -10,6 +11,7 @@ from ml.evaluation.prediction import (  # noqa: E402
     paired_stage_comparison,
     predictive_spread,
     regression_metrics,
+    vacancy_leader_changes,
     vacancy_ndcg,
 )
 from ml.evaluation.quality import Survival  # noqa: E402
@@ -70,6 +72,33 @@ def test_vacancy_ranking_and_paired_stage_changes():
     assert predictive_spread([{"a": i} for i in range(5)]) == {
         "a": pytest.approx(math.sqrt(2.5))
     }
+
+
+def test_vacancy_leader_changes_handles_exact_ties_and_single_applications():
+    # The first vacancy changes from a two-way tie to one of its previous leaders.
+    reference = np.array([0.8, 0.8, 0.2, 0.9, 0.3, 0.5, 0.5, 0.9])
+    candidate = np.array([0.7, 0.8, 0.3, 0.4, 0.9, 0.7, 0.7, 0.1])
+    vacancies = np.array([1, 1, 1, 2, 2, 3, 3, 4])
+    expected = {
+        "compared_vacancies": 3,
+        "single_application_vacancies": 1,
+        "changed_leader_set": 2,
+        "disjoint_leader_sets": 1,
+        "changed_leader_set_fraction": 2 / 3,
+    }
+    assert vacancy_leader_changes(reference, candidate, vacancies) == expected
+    assert (
+        vacancy_leader_changes(reference[::-1], candidate[::-1], vacancies[::-1])
+        == expected
+    )
+    assert (
+        vacancy_leader_changes(reference[-1:], candidate[-1:], vacancies[-1:])[
+            "changed_leader_set_fraction"
+        ]
+        is None
+    )
+    with pytest.raises(ValueError, match="aligned finite scores"):
+        vacancy_leader_changes(np.array([np.nan]), candidate[-1:], vacancies[-1:])
 
 
 def test_survival_support_counts_and_hand_computed_ipcw_brier():

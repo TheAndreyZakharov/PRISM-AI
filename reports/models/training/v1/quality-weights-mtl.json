@@ -1,0 +1,2254 @@
+{
+  "fold": "validation_select",
+  "protocol_sha256": "sha256:ae42052cc17dd9c912d43ac0a4e6750dbea16fd83d20ab925be9a8443938566b",
+  "stage_data_sha256": "sha256:2268b66b3ebf6d405243f573f1d5f67994af595a12cdcc6bb75103ad3f76a3db",
+  "stages": {
+    "assessment": {
+      "aggregates": {
+        "equal": {
+          "leader_change_mean": 0.011646586345381526,
+          "leader_change_standard_deviation": 0.004999959677907122,
+          "mean_canonical_ndcg_at_10": 0.9735143562674408,
+          "mean_own_target_mae": 0.14699873966447047,
+          "mean_own_target_ndcg_at_10": 0.971476726255912
+        },
+        "performance_focus": {
+          "leader_change_mean": 0.0048192771084337345,
+          "leader_change_standard_deviation": 0.0030453315036351606,
+          "mean_canonical_ndcg_at_10": 0.9735664036177836,
+          "mean_own_target_mae": 0.1371911991707544,
+          "mean_own_target_ndcg_at_10": 0.9767494242008332
+        },
+        "retention_focus": {
+          "leader_change_mean": 0.005823293172690763,
+          "leader_change_standard_deviation": 0.0031269902615255894,
+          "mean_canonical_ndcg_at_10": 0.9734033708127932,
+          "mean_own_target_mae": 0.17504902527367402,
+          "mean_own_target_ndcg_at_10": 0.9670794171642451
+        }
+      },
+      "by_seed": {
+        "20261030": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1920928955078125e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.910057462785028,
+                  "10": 0.973375982637659,
+                  "3": 0.9639251207563743,
+                  "5": 0.9718952920146388
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 5,
+                "changed_leader_set_fraction": 0.0050200803212851405,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 5,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14630538676947613,
+                "prediction_coverage": 1.0,
+                "r2": 0.16470596963988304,
+                "rmse": 0.17962947741147514
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9015109629854693,
+                  "10": 0.9712822240893296,
+                  "3": 0.9614068503774217,
+                  "5": 0.9697018716367317
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9095102948892426,
+                  "10": 0.9732496680095613,
+                  "3": 0.9636544655748808,
+                  "5": 0.9717678970959249
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 0,
+                "changed_leader_set_fraction": 0.0,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 0,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13729861696694035,
+                "prediction_coverage": 1.0,
+                "r2": 0.27370833674826756,
+                "rmse": 0.17032784095698264
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9192975309067913,
+                  "10": 0.9764539982305505,
+                  "3": 0.9679774031075307,
+                  "5": 0.9751413186847921
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9090485776049911,
+                  "10": 0.9731199824211015,
+                  "3": 0.9634204111116276,
+                  "5": 0.9716382115074651
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.001004016064257028,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1747731012859813,
+                "prediction_coverage": 1.0,
+                "r2": 0.13464004016443443,
+                "rmse": 0.20985227518141125
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.8909251174180827,
+                  "10": 0.966640822448207,
+                  "3": 0.9547697778015622,
+                  "5": 0.9648887308240933
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261031": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.0728836064011205e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9090521773408665,
+                  "10": 0.9733206214293261,
+                  "3": 0.9642371731151258,
+                  "5": 0.9719388721254116
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 15,
+                "changed_leader_set_fraction": 0.015060240963855422,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 15,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14710501635366247,
+                "prediction_coverage": 1.0,
+                "r2": 0.16436554984424556,
+                "rmse": 0.1796660772187009
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9009069565403317,
+                  "10": 0.9712954442245091,
+                  "3": 0.9617528483103028,
+                  "5": 0.9698121115032573
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9108667121936748,
+                  "10": 0.97372411773976,
+                  "3": 0.964777885178475,
+                  "5": 0.972357038884174
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 6,
+                "changed_leader_set_fraction": 0.006024096385542169,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 6,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1369088628931934,
+                "prediction_coverage": 1.0,
+                "r2": 0.26955327595551026,
+                "rmse": 0.1708143625898593
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9209505434356695,
+                  "10": 0.9769715830586003,
+                  "3": 0.9691724602524653,
+                  "5": 0.9757636966537732
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9098647391306793,
+                  "10": 0.973409501844584,
+                  "3": 0.9643338087365404,
+                  "5": 0.97203879465578
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 5,
+                "changed_leader_set_fraction": 0.0050200803212851405,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 5,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.17422975764566465,
+                "prediction_coverage": 1.0,
+                "r2": 0.1330760727778053,
+                "rmse": 0.2100418228686916
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.8920034203257354,
+                  "10": 0.9670596831981623,
+                  "3": 0.9557453605191736,
+                  "5": 0.9654286114895091
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261101": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1324882498442435e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9112753793533968,
+                  "10": 0.9737849120310983,
+                  "3": 0.9645147312001099,
+                  "5": 0.9725089859213804
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 17,
+                "changed_leader_set_fraction": 0.01706827309236948,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 17,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14609638613331036,
+                "prediction_coverage": 1.0,
+                "r2": 0.16824996239046996,
+                "rmse": 0.1792480056016911
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9025169766423776,
+                  "10": 0.9716589229432978,
+                  "3": 0.9620819345497144,
+                  "5": 0.9702807322137628
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9102633103303215,
+                  "10": 0.973439193255526,
+                  "3": 0.964252912476841,
+                  "5": 0.9721794728748182
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 8,
+                "changed_leader_set_fraction": 0.008032128514056224,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 8,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13580743693768987,
+                "prediction_coverage": 1.0,
+                "r2": 0.27631853885515445,
+                "rmse": 0.17002149690703086
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9199503197546672,
+                  "10": 0.9766219063789268,
+                  "3": 0.968561232765697,
+                  "5": 0.9755535851385604
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9101178220156028,
+                  "10": 0.9734997866177721,
+                  "3": 0.9642410103608374,
+                  "5": 0.9722479285649953
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 8,
+                "changed_leader_set_fraction": 0.008032128514056224,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 8,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1725971203358807,
+                "prediction_coverage": 1.0,
+                "r2": 0.1352684945665692,
+                "rmse": 0.20977606034285673
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.8930889004022797,
+                  "10": 0.9673487104693347,
+                  "3": 0.9558533549294692,
+                  "5": 0.965813833364921
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261102": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.2516975400611585e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9096387373359314,
+                  "10": 0.973374537031494,
+                  "3": 0.9643976587014871,
+                  "5": 0.9720565832115098
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 13,
+                "changed_leader_set_fraction": 0.013052208835341365,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 13,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1479385768952924,
+                "prediction_coverage": 1.0,
+                "r2": 0.1654927753010289,
+                "rmse": 0.17954485643815835
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9014578011873,
+                  "10": 0.9713640662125722,
+                  "3": 0.9618112973070189,
+                  "5": 0.9699392493939012
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9118088431390475,
+                  "10": 0.9738585147120967,
+                  "3": 0.9649364123589945,
+                  "5": 0.9725054708758931
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 6,
+                "changed_leader_set_fraction": 0.006024096385542169,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 6,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13840371033267546,
+                "prediction_coverage": 1.0,
+                "r2": 0.2735804647225052,
+                "rmse": 0.170342834387715
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9215462526684088,
+                  "10": 0.9770505454321481,
+                  "3": 0.9692522019411148,
+                  "5": 0.9758658896256961
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9096802304219723,
+                  "10": 0.9733835928929513,
+                  "3": 0.9644206942693133,
+                  "5": 0.9720650051832939
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 6,
+                "changed_leader_set_fraction": 0.006024096385542169,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 6,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.17718193647050492,
+                "prediction_coverage": 1.0,
+                "r2": 0.134089229122754,
+                "rmse": 0.20991905118683135
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.8919052181310999,
+                  "10": 0.9669854852949701,
+                  "3": 0.9558612660400322,
+                  "5": 0.9653888405195126
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261103": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.0728836064011205e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9103587838197211,
+                  "10": 0.9737157282076262,
+                  "3": 0.9644938070572399,
+                  "5": 0.9723854748885445
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 8,
+                "changed_leader_set_fraction": 0.008032128514056224,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 8,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14754833217061092,
+                "prediction_coverage": 1.0,
+                "r2": 0.16804668298769143,
+                "rmse": 0.17926990833678516
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.902465597582275,
+                  "10": 0.9717829738098512,
+                  "3": 0.9621850487147056,
+                  "5": 0.9703306652550743
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9096360266829077,
+                  "10": 0.9735605243719739,
+                  "3": 0.9642528204675013,
+                  "5": 0.9722298310236253
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 4,
+                "changed_leader_set_fraction": 0.004016064257028112,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 4,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13753736872327288,
+                "prediction_coverage": 1.0,
+                "r2": 0.2776434770090652,
+                "rmse": 0.16986578532555277
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.919027072101635,
+                  "10": 0.9766490879039406,
+                  "3": 0.9683969280262337,
+                  "5": 0.9754817061339154
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.9100040133458803,
+                  "10": 0.9736039902875566,
+                  "3": 0.9642671268064708,
+                  "5": 0.9723311380664001
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 9,
+                "changed_leader_set_fraction": 0.009036144578313253,
+                "compared_vacancies": 996,
+                "disjoint_leader_sets": 9,
+                "single_application_vacancies": 708
+              },
+              "own_target": {
+                "eligible_n": 3540,
+                "evaluated_n": 3540,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.17646321063033849,
+                "prediction_coverage": 1.0,
+                "r2": 0.13616183826623462,
+                "rmse": 0.20966767378216944
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1704,
+                "evaluated_vacancies": 996,
+                "ndcg": {
+                  "1": 0.892705616171696,
+                  "10": 0.967362384410551,
+                  "3": 0.9558903435621197,
+                  "5": 0.9658289059364922
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        }
+      },
+      "predictions": {
+        "20261030": "sha256:988cb5bbeb3d8d01823d042354bae31ee2f55428f3442622149e9a367a9a9287",
+        "20261031": "sha256:99c12cdf90d60ca4d431163b0e7ce7b68d17f266819dbdfb444c673296b11067",
+        "20261101": "sha256:088119199aa942a23ba43cd47719026ba004e469c428a4411a16abf2cb120a8e",
+        "20261102": "sha256:4a8df1c6a07b30427ef9b689a33bcd6743c8175df29a1f68873d3519d8be2bf8",
+        "20261103": "sha256:77f75034c694f38ae6e3c4314f974e7fcf74038873ea1c200f4ecc179fea1bc9"
+      }
+    },
+    "interview": {
+      "aggregates": {
+        "equal": {
+          "leader_change_mean": 0.009264305177111716,
+          "leader_change_standard_deviation": 0.0035264793203119305,
+          "mean_canonical_ndcg_at_10": 0.9761879150163026,
+          "mean_own_target_mae": 0.14105396186964023,
+          "mean_own_target_ndcg_at_10": 0.9743849927897397
+        },
+        "performance_focus": {
+          "leader_change_mean": 0.002997275204359673,
+          "leader_change_standard_deviation": 0.0011398637963679502,
+          "mean_canonical_ndcg_at_10": 0.976242888125452,
+          "mean_own_target_mae": 0.13049007382535538,
+          "mean_own_target_ndcg_at_10": 0.9793625413479873
+        },
+        "retention_focus": {
+          "leader_change_mean": 0.005994550408719346,
+          "leader_change_standard_deviation": 0.0015533725137590435,
+          "mean_canonical_ndcg_at_10": 0.9761524131194291,
+          "mean_own_target_mae": 0.16833103313970213,
+          "mean_own_target_ndcg_at_10": 0.9704719550657804
+        }
+      },
+      "by_seed": {
+        "20261030": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1324882498442435e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9127653258251678,
+                  "10": 0.9760641026815818,
+                  "3": 0.9703747849520699,
+                  "5": 0.9756754193422955
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 4,
+                "changed_leader_set_fraction": 0.005449591280653951,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 4,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1412655048531952,
+                "prediction_coverage": 1.0,
+                "r2": 0.1788537652863439,
+                "rmse": 0.17286220908202976
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9075595926320319,
+                  "10": 0.9743888277020955,
+                  "3": 0.9683631487412018,
+                  "5": 0.9739977499892176
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.912586841236676,
+                  "10": 0.9759315011259411,
+                  "3": 0.9702189725276834,
+                  "5": 0.9755401414756024
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.0013623978201634877,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13015990446859035,
+                "prediction_coverage": 1.0,
+                "r2": 0.30089170342824967,
+                "rmse": 0.16095667034075387
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9227053627203364,
+                  "10": 0.9790627518057825,
+                  "3": 0.9742053150159521,
+                  "5": 0.9787170435011896
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9120430054217021,
+                  "10": 0.9758470967729694,
+                  "3": 0.9702717032751853,
+                  "5": 0.9754578957434951
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 3,
+                "changed_leader_set_fraction": 0.004087193460490463,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 3,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1686614163048524,
+                "prediction_coverage": 1.0,
+                "r2": 0.14669607033680443,
+                "rmse": 0.20205690440085017
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.8951192479925795,
+                  "10": 0.9701633459283819,
+                  "3": 0.9631074492812656,
+                  "5": 0.9696607493688781
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261031": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.0728836064011205e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9141615546007876,
+                  "10": 0.9761896647534929,
+                  "3": 0.9707480361464601,
+                  "5": 0.9759161974125439
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 10,
+                "changed_leader_set_fraction": 0.013623978201634877,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 10,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14170874466874217,
+                "prediction_coverage": 1.0,
+                "r2": 0.17891713493686157,
+                "rmse": 0.172855538876004
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9079226058711647,
+                  "10": 0.9742877290489427,
+                  "3": 0.9684999513386977,
+                  "5": 0.9739787408055933
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9180585219113979,
+                  "10": 0.9770532452974255,
+                  "3": 0.9716150641136752,
+                  "5": 0.9767797779564766
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 2,
+                "changed_leader_set_fraction": 0.0027247956403269754,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 2,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1320618775528415,
+                "prediction_coverage": 1.0,
+                "r2": 0.29619971256361755,
+                "rmse": 0.16149588890077626
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9274385865236163,
+                  "10": 0.9800441216163382,
+                  "3": 0.9754731614932018,
+                  "5": 0.9798183225924354
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9168243289254108,
+                  "10": 0.9768252361743094,
+                  "3": 0.9713932948751252,
+                  "5": 0.9765504894621639
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 4,
+                "changed_leader_set_fraction": 0.005449591280653951,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 4,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.17025345394336006,
+                "prediction_coverage": 1.0,
+                "r2": 0.14483973366324776,
+                "rmse": 0.20227656931361013
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.90088845405233,
+                  "10": 0.9713101820571939,
+                  "3": 0.9643282689409931,
+                  "5": 0.9709373120380348
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261101": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1324882498442435e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.915002140450497,
+                  "10": 0.9763551231041023,
+                  "3": 0.9708984317110112,
+                  "5": 0.9759888931152653
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 5,
+                "changed_leader_set_fraction": 0.006811989100817439,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 5,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14093338899307492,
+                "prediction_coverage": 1.0,
+                "r2": 0.18230515700918415,
+                "rmse": 0.1724985446045664
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9093447825504547,
+                  "10": 0.9746852117233611,
+                  "3": 0.9688871578449696,
+                  "5": 0.9743135174250657
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9140452964806964,
+                  "10": 0.976119422269165,
+                  "3": 0.9705627748418054,
+                  "5": 0.9757536237321469
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 2,
+                "changed_leader_set_fraction": 0.0027247956403269754,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 2,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13036428031430394,
+                "prediction_coverage": 1.0,
+                "r2": 0.3026297183542527,
+                "rmse": 0.16075647304795468
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9241046565827169,
+                  "10": 0.9792477689626335,
+                  "3": 0.9746177778220068,
+                  "5": 0.9789346522629072
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.913140517684028,
+                  "10": 0.9758589207201371,
+                  "3": 0.9702927430571803,
+                  "5": 0.975493643519472
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 4,
+                "changed_leader_set_fraction": 0.005449591280653951,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 4,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.16880880398990272,
+                "prediction_coverage": 1.0,
+                "r2": 0.147347282316314,
+                "rmse": 0.2019797882723646
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.8957473947111265,
+                  "10": 0.9699819103318398,
+                  "3": 0.9628018269593922,
+                  "5": 0.9694974555869706
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261102": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1324882498442435e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.913531242942687,
+                  "10": 0.9758501518572106,
+                  "3": 0.9701539055604058,
+                  "5": 0.9754866576433022
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 6,
+                "changed_leader_set_fraction": 0.008174386920980926,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 6,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14069744944883467,
+                "prediction_coverage": 1.0,
+                "r2": 0.17916728686136385,
+                "rmse": 0.17282920569975044
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9074754390942161,
+                  "10": 0.9740201868166874,
+                  "3": 0.9679004172097212,
+                  "5": 0.9736514163828901
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9137792360469392,
+                  "10": 0.9760294817863747,
+                  "3": 0.9703186762433389,
+                  "5": 0.9756659529866012
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 3,
+                "changed_leader_set_fraction": 0.004087193460490463,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 3,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13016403150359424,
+                "prediction_coverage": 1.0,
+                "r2": 0.2959075505473845,
+                "rmse": 0.16152940556005976
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9241767213093132,
+                  "10": 0.9792412215577406,
+                  "3": 0.9743865803803597,
+                  "5": 0.9789305789838184
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.915074364088922,
+                  "10": 0.9762650224184732,
+                  "3": 0.9705704004446601,
+                  "5": 0.975900394614037
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 5,
+                "changed_leader_set_fraction": 0.006811989100817439,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 5,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.16695044429188316,
+                "prediction_coverage": 1.0,
+                "r2": 0.14508792263607917,
+                "rmse": 0.20224721431490403
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.8984452989659365,
+                  "10": 0.9706225811328103,
+                  "3": 0.9634203198883582,
+                  "5": 0.9701381419802139
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261103": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1324882498442435e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9159510064306879,
+                  "10": 0.9764805326851254,
+                  "3": 0.9709597561694095,
+                  "5": 0.9761122536998342
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 9,
+                "changed_leader_set_fraction": 0.01226158038147139,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 9,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14066472138435424,
+                "prediction_coverage": 1.0,
+                "r2": 0.17907451989136147,
+                "rmse": 0.17283897162922607
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9094288358586639,
+                  "10": 0.9745430086576119,
+                  "3": 0.9686254945276618,
+                  "5": 0.9741681590682807
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9138923659867628,
+                  "10": 0.9760807901483538,
+                  "3": 0.970401687553876,
+                  "5": 0.9757124765771973
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 3,
+                "changed_leader_set_fraction": 0.004087193460490463,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 3,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.12970027528744682,
+                "prediction_coverage": 1.0,
+                "r2": 0.29669993957726426,
+                "rmse": 0.16143848698775554
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.923879840304708,
+                  "10": 0.9792168427974415,
+                  "3": 0.9744302052757364,
+                  "5": 0.9789021577706978
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.9138084169012312,
+                  "10": 0.9759657895112563,
+                  "3": 0.9703301808832505,
+                  "5": 0.9755970346973394
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 6,
+                "changed_leader_set_fraction": 0.008174386920980926,
+                "compared_vacancies": 734,
+                "disjoint_leader_sets": 6,
+                "single_application_vacancies": 778
+              },
+              "own_target": {
+                "eligible_n": 2695,
+                "evaluated_n": 2695,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1669810471685123,
+                "prediction_coverage": 1.0,
+                "r2": 0.14364916636641223,
+                "rmse": 0.20241732661749778
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 1512,
+                "evaluated_vacancies": 734,
+                "ndcg": {
+                  "1": 0.897086929855141,
+                  "10": 0.9702817558786764,
+                  "3": 0.9631204367846148,
+                  "5": 0.9697930233174474
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        }
+      },
+      "predictions": {
+        "20261030": "sha256:bbf57601009acfe3be85fa698836a78ac542422b20355104c427a9db69870771",
+        "20261031": "sha256:ae1e3dc60c8b434c3a96dfd875ed938cdadd66ba9cfc57fa33fb24a4bd0b9a87",
+        "20261101": "sha256:d39d215eae3f675e0af462b4c5ba322179802293ebd75717f6c86b68abd5b863",
+        "20261102": "sha256:9753dfde405e2bef71716f79dc90683acf8740f79223f929008f519984c49869",
+        "20261103": "sha256:b2d13c6975daf3643b6c9fcd5d89afe0738fdb4b42caa54efec3c499a711039d"
+      }
+    },
+    "offer": {
+      "aggregates": {
+        "equal": {
+          "leader_change_mean": 0.009836065573770493,
+          "leader_change_standard_deviation": 0.0068578690699514396,
+          "mean_canonical_ndcg_at_10": 0.9840689161575031,
+          "mean_own_target_mae": 0.1369468698168768,
+          "mean_own_target_ndcg_at_10": 0.9830226207205255
+        },
+        "performance_focus": {
+          "leader_change_mean": 0.00819672131147541,
+          "leader_change_standard_deviation": 0.005795957222840554,
+          "mean_canonical_ndcg_at_10": 0.9841064845978833,
+          "mean_own_target_mae": 0.12945522421571698,
+          "mean_own_target_ndcg_at_10": 0.9857843441168134
+        },
+        "retention_focus": {
+          "leader_change_mean": 0.011475409836065573,
+          "leader_change_standard_deviation": 0.00934570020573064,
+          "mean_canonical_ndcg_at_10": 0.984230396737475,
+          "mean_own_target_mae": 0.16545086330577918,
+          "mean_own_target_ndcg_at_10": 0.980947956594496
+        }
+      },
+      "by_seed": {
+        "20261030": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1920928955078125e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9474587438307492,
+                  "10": 0.9854494810419588,
+                  "3": 0.9854494810419588,
+                  "5": 0.9854494810419588
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 0,
+                "changed_leader_set_fraction": 0.0,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 0,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13810639124441346,
+                "prediction_coverage": 1.0,
+                "r2": 0.16495056434323974,
+                "rmse": 0.1715736077450717
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9413083704299179,
+                  "10": 0.9836533739145662,
+                  "3": 0.9836533739145662,
+                  "5": 0.9836533739145662
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9481883255247826,
+                  "10": 0.9856204689735851,
+                  "3": 0.9856204689735851,
+                  "5": 0.9856204689735851
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13142178385680187,
+                "prediction_coverage": 1.0,
+                "r2": 0.270850298188117,
+                "rmse": 0.1610133491341564
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9533601244927531,
+                  "10": 0.9873397304620991,
+                  "3": 0.9873397304620991,
+                  "5": 0.9873397304620991
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.945998760105543,
+                  "10": 0.9850946447674139,
+                  "3": 0.9850946447674139,
+                  "5": 0.9850946447674139
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1685698543146802,
+                "prediction_coverage": 1.0,
+                "r2": 0.14264324220021662,
+                "rmse": 0.20097950806253234
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9380133125309874,
+                  "10": 0.9822202013453495,
+                  "3": 0.9822202013453495,
+                  "5": 0.9822202013453495
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261031": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1324882498442435e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9432139493571239,
+                  "10": 0.9842731136101751,
+                  "3": 0.9842731136101751,
+                  "5": 0.9842731136101751
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13429484906119488,
+                "prediction_coverage": 1.0,
+                "r2": 0.17628161979217838,
+                "rmse": 0.1704055629729037
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9425817073741041,
+                  "10": 0.9838628450599602,
+                  "3": 0.9838628450599602,
+                  "5": 0.9838628450599602
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9423167003623996,
+                  "10": 0.9840614035343698,
+                  "3": 0.9840614035343698,
+                  "5": 0.9840614035343698
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 2,
+                "changed_leader_set_fraction": 0.01639344262295082,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 2,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.12583857190593806,
+                "prediction_coverage": 1.0,
+                "r2": 0.2817854374595974,
+                "rmse": 0.15980142054884416
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9473168262543088,
+                  "10": 0.9857527556435346,
+                  "3": 0.9857527556435346,
+                  "5": 0.9857527556435346
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9424059706577993,
+                  "10": 0.984070506826892,
+                  "3": 0.984070506826892,
+                  "5": 0.984070506826892
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1605485546696212,
+                "prediction_coverage": 1.0,
+                "r2": 0.15148371881420108,
+                "rmse": 0.19994064147548452
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9331428499168066,
+                  "10": 0.980806431325549,
+                  "3": 0.980806431325549,
+                  "5": 0.980806431325549
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261101": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.043081283569336e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9397689509270133,
+                  "10": 0.98324199164389,
+                  "3": 0.98324199164389,
+                  "5": 0.98324199164389
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 2,
+                "changed_leader_set_fraction": 0.01639344262295082,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 2,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.14030774451013578,
+                "prediction_coverage": 1.0,
+                "r2": 0.1676753804130089,
+                "rmse": 0.17129345156361603
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.93549793602006,
+                  "10": 0.9820135291827677,
+                  "3": 0.9820135291827677,
+                  "5": 0.9820135291827677
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9386946890849233,
+                  "10": 0.98297548221012,
+                  "3": 0.98297548221012,
+                  "5": 0.98297548221012
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13307805095142555,
+                "prediction_coverage": 1.0,
+                "r2": 0.2671491301359664,
+                "rmse": 0.16142148420580155
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9439436335024344,
+                  "10": 0.9847109245021732,
+                  "3": 0.9847109245021732,
+                  "5": 0.9847109245021732
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9374535917134367,
+                  "10": 0.982665738115465,
+                  "3": 0.982665738115465,
+                  "5": 0.982665738115465
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 2,
+                "changed_leader_set_fraction": 0.01639344262295082,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 2,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.17127559412899496,
+                "prediction_coverage": 1.0,
+                "r2": 0.14118516605161946,
+                "rmse": 0.2011503348146961
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9274960148319069,
+                  "10": 0.9791870817072769,
+                  "3": 0.9791870817072769,
+                  "5": 0.9791870817072769
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261102": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.1920928955078125e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9372307258006071,
+                  "10": 0.9828014641203675,
+                  "3": 0.9828014641203675,
+                  "5": 0.9828014641203675
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.1365777031332435,
+                "prediction_coverage": 1.0,
+                "r2": 0.17798499101204335,
+                "rmse": 0.17022928054825895
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9318962912467113,
+                  "10": 0.9812234274734527,
+                  "3": 0.9812234274734527,
+                  "5": 0.9812234274734527
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9386068884752031,
+                  "10": 0.9830220151292776,
+                  "3": 0.9830220151292776,
+                  "5": 0.9830220151292776
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 1,
+                "changed_leader_set_fraction": 0.00819672131147541,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 1,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.12935707790525963,
+                "prediction_coverage": 1.0,
+                "r2": 0.27831915865072343,
+                "rmse": 0.16018657672685852
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9434595041551301,
+                  "10": 0.9846756750086688,
+                  "3": 0.9846756750086688,
+                  "5": 0.9846756750086688
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9438106030788621,
+                  "10": 0.98446804083554,
+                  "3": 0.98446804083554,
+                  "5": 0.98446804083554
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 3,
+                "changed_leader_set_fraction": 0.02459016393442623,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 3,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.16437442411264816,
+                "prediction_coverage": 1.0,
+                "r2": 0.14774026552026076,
+                "rmse": 0.20038120152660396
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9337849621439135,
+                  "10": 0.981037009790092,
+                  "3": 0.981037009790092,
+                  "5": 0.981037009790092
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        },
+        "20261103": {
+          "quality_formula": {
+            "absolute_tolerance": 4.76837158203125e-07,
+            "maximum_absolute_difference": 1.0132789607375514e-07
+          },
+          "weight_sensitivity": {
+            "equal": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9444547431321486,
+                  "10": 0.9845785303711242,
+                  "3": 0.9845785303711242,
+                  "5": 0.9845785303711242
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 2,
+                "changed_leader_set_fraction": 0.01639344262295082,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 2,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.13544766113539627,
+                "prediction_coverage": 1.0,
+                "r2": 0.17408436270418803,
+                "rmse": 0.170632688820346
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9441115680147121,
+                  "10": 0.9843599279718808,
+                  "3": 0.9843599279718808,
+                  "5": 0.9843599279718808
+                }
+              },
+              "weights": {
+                "adaptation": 0.25,
+                "performance": 0.25,
+                "ramp_up_speed": 0.25,
+                "retention_12m": 0.25
+              }
+            },
+            "performance_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.945069585802053,
+                  "10": 0.9848530531420642,
+                  "3": 0.9848530531420642,
+                  "5": 0.9848530531420642
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 0,
+                "changed_leader_set_fraction": 0.0,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 0,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.12758063645915976,
+                "prediction_coverage": 1.0,
+                "r2": 0.28278511300737574,
+                "rmse": 0.15969016883652204
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9496761136169738,
+                  "10": 0.986442634967591,
+                  "3": 0.986442634967591,
+                  "5": 0.986442634967591
+                }
+              },
+              "weights": {
+                "adaptation": 0.15,
+                "performance": 0.5,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.25
+              }
+            },
+            "retention_focus": {
+              "canonical_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.945069585802053,
+                  "10": 0.9848530531420642,
+                  "3": 0.9848530531420642,
+                  "5": 0.9848530531420642
+                }
+              },
+              "leader_changes": {
+                "changed_leader_set": 0,
+                "changed_leader_set_fraction": 0.0,
+                "compared_vacancies": 122,
+                "disjoint_leader_sets": 0,
+                "single_application_vacancies": 779
+              },
+              "own_target": {
+                "eligible_n": 1031,
+                "evaluated_n": 1031,
+                "interval_coverage": null,
+                "interval_n": 0,
+                "mae": 0.16248588930295146,
+                "prediction_coverage": 1.0,
+                "r2": 0.15028977937525345,
+                "rmse": 0.20008125934428458
+              },
+              "own_target_ranking": {
+                "eligible_vacancies": 901,
+                "evaluated_vacancies": 122,
+                "ndcg": {
+                  "1": 0.9355678303094603,
+                  "10": 0.9814890588042126,
+                  "3": 0.9814890588042126,
+                  "5": 0.9814890588042126
+                }
+              },
+              "weights": {
+                "adaptation": 0.2,
+                "performance": 0.3,
+                "ramp_up_speed": 0.1,
+                "retention_12m": 0.4
+              }
+            }
+          }
+        }
+      },
+      "predictions": {
+        "20261030": "sha256:b9f51ff199395d20cd9f716dc6a6fbf0005cb7efc8195d354b38583721d3b6ee",
+        "20261031": "sha256:b83c9756b02d5cdac2f83983732e4bc6015a4fbd7065223f5629d204986c2ed7",
+        "20261101": "sha256:3fccbc717bcccd6f9ee920bb9993b02060032c05b2450dea4013cd19c57e8739",
+        "20261102": "sha256:ad2bb39718b8d04ba532a37d764ab9e23daefb2e6e847bacaf344b66aad6ce88",
+        "20261103": "sha256:c0490f0b18def542276ce46a0d2e4086710ab0c1790e4cbc38c4b5d97521815e"
+      }
+    }
+  }
+}

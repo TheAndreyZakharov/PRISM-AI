@@ -616,3 +616,16 @@
 - Evidence — [Observed baseline metrics](../reports/models/training/v1/observed-baselines.json), `.local/d3/observed-baselines-v1`, `.local/d3/observed-baselines-diagnostics-v1`, `.local/logs/d3-observed-baseline-diagnostics-v1.log`, `.local/logs/d3-potential-baselines-replay-v1.log`, `.local/logs/d3-baselines-checked-report-replay.log` and `.local/logs/d3-observed-baselines-repository-check.log`.
 - Follow-up — Include the observed neural comparison on these cohorts in the complete development report.
 - Related entries — [049](./DECISIONS.md#049--fit-a-baseline-on-each-available-observed-outcome)
+
+### R055 — Quality-weight sensitivity verified for Ridge and completed MTL stages
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.2 and 7.2, evaluate the alternative quality-weight configurations
+- Kind — Intermediate
+- Action — Refit and saved the 15 Ridge models for the three alternative formulas across all five stages. Reweighted the four heads of 15 completed MTL fits at assessment, interview and offer. Compared tied leader sets within each vacancy and computed ranking metrics against both kinds of relevance.
+- Outcome — The alternative Ridge variants changed the leader sets of 0.27% to 2.56% of comparable vacancies, depending on stage and formula. The largest count was 56 of 2,189 screening vacancies under equal weights. For potential-Q MTL fits, the five-seed mean change ranged from 0.30% to 1.17% over the three completed stages and three formulas.
+- Verification — Reopened 15 fitted Ridge artifacts and independently reproduced each own-target MAE, NDCG@10 and leader count. The previous paired results and canonical relevance metrics matched exactly. Independently checked the leader sets for 45 MTL rankings and verified the canonical score formula against the saved predictions.
+- Repository verification — All 96 Python tests, frontend lint and contracts, the desktop web build and Rust checks passed. The comparison command rejected an observed manifest in place of the canonical baseline.
+- Evidence — [Ridge results and artifact hashes](../reports/models/training/v1/stage-diagnostics.json), [MTL metrics by seed](../reports/models/training/v1/quality-weights-mtl.json), `.local/d3/stage-comparison-v2/sensitivity`, `.local/logs/d3-stage-comparison-v2-replay.log` and `.local/logs/d3-mtl-weight-sensitivity-v1.log`.
+- Follow-up — Complete the MTL weight comparison at screening and matching from the remaining model runs.
+- Related entries — [050](./DECISIONS.md#050--measure-how-alternative-quality-weights-change-vacancy-rankings)

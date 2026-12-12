@@ -9,7 +9,12 @@ import numpy as np
 from ml.data_generation.engineering_profiles import ROOT, read_yaml
 from ml.data_generation.generator_evidence import digest, write_json
 from ml.evaluation.definitions import quality_definitions
-from ml.evaluation.prediction import paired_stage_comparison, vacancy_ndcg
+from ml.evaluation.prediction import (
+    paired_stage_comparison,
+    vacancy_leader_changes,
+    vacancy_ndcg,
+    vacancy_ranking_curve,
+)
 from ml.modeling.matrices import load_stage, tabular_matrix
 from ml.modeling.stage_data import PROTOCOL_FILE
 from ml.training.baselines import fit_baseline, measure, portable_predict
@@ -49,9 +54,20 @@ def _ranking(inputs, metadata, actual, scores):
     }
 
 
-def _sensitivity(train, validation, spec, x_train, x_valid, protocol):
+def _sensitivity(
+    train, validation, spec, x_train, x_valid, protocol, reference, output
+):
     groups = quality_definitions()["sensitivity_weights"]
     positions = [spec["target_columns"].index(target) for target in COMPONENTS]
+    identifiers = validation["application_id"]
+    vacancies = validation["vacancy_id"]
+    groups_by_application = {
+        app.decode("ascii"): group.decode("ascii")
+        for app, group in zip(identifiers, vacancies, strict=True)
+    }
+    canonical = validation["potential"][:, spec["target_columns"].index("Q")]
+    canonical_relevance = _mapping(identifiers, canonical)
+    output.mkdir(parents=True)
     reports = {}
     for name, weights in groups.items():
         numeric_weights = np.asarray([weights[key] for key in WEIGHT_FIELDS])
@@ -61,24 +77,23 @@ def _sensitivity(train, validation, spec, x_train, x_valid, protocol):
             x_train, earlier, "regression", "linear", protocol["baselines"]
         )
         prediction = portable_predict(model, x_valid)
-        identifiers = validation["application_id"]
-        vacancy = {
-            app.decode("ascii"): group.decode("ascii")
-            for app, group in zip(
-                identifiers,
-                validation["vacancy_id"],
-                strict=True,
-            )
-        }
-        canonical = validation["potential"][:, spec["target_columns"].index("Q")]
+        artifact = output / f"{name}.json"
+        write_json(artifact, {"weights": weights, "parameters": model})
         reports[name] = {
             "weights": weights,
+            "training_rows": len(earlier),
+            "artifact": {
+                "path": artifact.relative_to(output.parent.parent).as_posix(),
+                "sha256": digest(artifact),
+            },
             "own_target": measure("regression", later, prediction),
+            "own_target_ranking": vacancy_ranking_curve(later, prediction, vacancies),
             "ranking_against_canonical_quality": vacancy_ndcg(
-                _mapping(identifiers, canonical),
+                canonical_relevance,
                 _mapping(identifiers, prediction),
-                vacancy,
+                groups_by_application,
             ),
+            "leader_changes": vacancy_leader_changes(reference, prediction, vacancies),
         }
     return reports
 
@@ -86,8 +101,13 @@ def _sensitivity(train, validation, spec, x_train, x_valid, protocol):
 def run(data: Path, baselines: Path, output: Path) -> None:
     protocol = read_yaml(PROTOCOL_FILE)
     receipt = json.loads((baselines / "manifest.json").read_text(encoding="utf-8"))
-    if receipt["stage_data_sha256"] != digest(data / "manifest.json"):
+    if (
+        receipt["stage_data_sha256"] != digest(data / "manifest.json")
+        or receipt["protocol_sha256"] != digest(PROTOCOL_FILE)
+        or receipt.get("label_origin", "potential") != "potential"
+    ):
         raise ValueError("The full baselines were fitted on a different cohort.")
+    output.mkdir(parents=True, exist_ok=False)
     scores, actual, results = {}, {}, {}
     for stage in protocol["checkpoints"]:
         train, metadata = load_stage(data, "train", stage)
@@ -110,7 +130,14 @@ def run(data: Path, baselines: Path, output: Path) -> None:
         results[stage] = {
             "ranking": _ranking(validation, metadata, y, prediction),
             "weight_sensitivity": _sensitivity(
-                train, validation, metadata, x_train, x_valid, protocol
+                train,
+                validation,
+                metadata,
+                x_train,
+                x_valid,
+                protocol,
+                prediction,
+                output / "sensitivity" / stage,
             ),
         }
         print(
@@ -127,7 +154,6 @@ def run(data: Path, baselines: Path, output: Path) -> None:
         )
         for previous, current in zip(stages, stages[1:], strict=False)
     }
-    output.mkdir(parents=True, exist_ok=False)
     write_json(
         output / "manifest.json",
         {

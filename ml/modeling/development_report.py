@@ -22,6 +22,7 @@ from ml.evaluation.model_charts import (
     ranking_chart,
     trial_chart,
 )
+from ml.evaluation.prediction import vacancy_leader_changes
 from ml.evaluation.prediction import vacancy_ranking_curve as _ranking
 from ml.features.release import DEFAULT_RELEASE
 from ml.modeling.compare_multitask import compare as paired_multitask
@@ -98,10 +99,13 @@ def _weight_sensitivity(
     for name, config in definitions["sensitivity_weights"].items():
         weights = np.asarray([config[key] for key in WEIGHT_FIELDS])
         scores = forecasts @ weights
+        reweighted_outcome = outcomes @ weights
         result[name] = {
             "weights": config,
-            "own_target": measure("regression", outcomes @ weights, scores),
+            "own_target": measure("regression", reweighted_outcome, scores),
+            "own_target_ranking": _ranking(reweighted_outcome, scores, vacancies),
             "canonical_ranking": _ranking(actual, scores, vacancies),
+            "leader_changes": vacancy_leader_changes(stored, scores, vacancies),
         }
     return result, {
         "absolute_tolerance": tolerance,

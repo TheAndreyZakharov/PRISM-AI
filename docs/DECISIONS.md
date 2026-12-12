@@ -530,3 +530,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Observed post-hire measurements have different support for each target. A baseline fitted on available labels uses the same information and evaluation rows as the corresponding neural head. Comparing that head to a baseline fitted on potential outcomes would change the prediction task.
 - Consequences — The report records the labeled train and selection counts per target. Observed Q comparisons use rows with all four measured components, and observed outcomes have their own metric series.
 - Verification plan — Replay portable model predictions on labeled rows, verify role coverage and preserve the frozen potential baseline results exactly.
+
+### 050 — Measure how alternative quality weights change vacancy rankings
+
+- Date and phase — 2026-12-12, phase D
+- Step and plan reference — D3 Compare recruitment models by stage, §§ 6.2 and 7.2, fit and assess the three alternative quality formulas
+- Decision — Retain all stage-specific Ridge fits for the alternative formulas. Evaluate regression and ranking against each formula's own target and keep the comparison against canonical Q. Compare the set of highest-scoring applications with the canonical model within vacancies that have at least two applications. Apply the same comparison to reweighted MTL forecasts.
+- Rationale — Each formula defines a different regression target. A common relevance scale shows how rankings compare with the application's selected formula. Comparing the full leader sets captures changes to a vacancy's first position and treats ties independently of application order.
+- Consequences — The report shows the number of comparable vacancies, changes to the leader set, disjoint leader sets and alternative relevance curves. The fitted research artifacts stay in the project-local experiment directory.
+- Verification plan — Reopen each alternative Ridge artifact, replay its regression and ranking, cross-check leader sets directly and test tied scores and singleton vacancies.
