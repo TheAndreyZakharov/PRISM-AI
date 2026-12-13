@@ -1001,3 +1001,23 @@
 - Evidence — `.local/d3/training-runs/fresh-v1/summary.md`, `report/index.md`, `report/inventory.json`, `report/manifest.json` and `stage-comparison/manifest.json` within that run.
 - Follow-up — Start D4 model selection and calibration. Preserve the sealed test split until the candidate and its acceptance criteria are frozen.
 - Related entries — R090, R091.
+
+### R093 — Preliminary calibration exposed an overly strict display rule
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D4, §§ 7.2–7.4, preliminary calibration and missing input handling
+- Kind — Intermediate
+- Outcome — The initial sandboxed MPS invocation could not access Metal. A local Metal invocation completed the preliminary calibration. Requiring a complete match score left only 5,321 of 15,000 match-stage calibration rows eligible even though the stage checkpoint and partial evidence were confirmed. The exploratory candidate also used the lowest-MAE seed by checkpoint.
+- Evidence — `.local/d4/candidate-v1/manifest.json`, `.local/d4/candidate-v1-charts/`.
+- Follow-up — Keep the exploratory artifact for comparison. Repeat on the same development calibration fold with the predetermined seed and explicit support for partial evidence.
+- Related entries — R092, 085.
+
+### R094 — Five-stage release candidate calibrated and frozen
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D4, §§ 7.2–7.4, fixed weights, probability calibration, uncertainty and local Shapley explanations
+- Kind — Final
+- Outcome — Reused the five stage weights for seed 20261030. Calibrated A and R12 on the dedicated validation calibration fold. Eligibility was 14,997/15,000 for match, 14,266/14,269 for screening, 3,487/3,488 for assessment, 2,636/2,636 for interview and 1,021/1,021 for offer. Calibration-set ECE was at most 0.01167. The five Q interval radii, in stage order, were 0.31085, 0.31158, 0.28145, 0.27002 and 0.25890. Local contribution checks reconstructed the calibrated Q. Only aggregated importance, contribution distributions and dependence summaries were saved in the report.
+- Evidence — `python -m ml calibrate --version candidate-v2`, `.local/d4/candidate-v2/manifest.json` (SHA-256 `4faecec02135e7fd8378e4c55c95d27cd39d3568a0994df6423520bbe38778ec`), `.local/d4/candidate-v2-charts/`. Inference regression tests cover partial evidence, missing professional facts, unknown roles and explanation reconstruction.
+- Follow-up — Complete export parity and run the sealed final evaluation once for this candidate on D5.
+- Related entries — R092, R093, 085.

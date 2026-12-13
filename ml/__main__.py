@@ -14,7 +14,8 @@ def main() -> None:
             "       python -m ml train --run-id ID --preprocessors PATH [--resume] [--stop-after COUNT]\n"
             "       python -m ml train classical --help\n"
             "       python -m ml train neural --help\n"
-            "       python -m ml evaluate --run-id ID [--partial]"
+            "       python -m ml evaluate --run-id ID [--partial]\n"
+            "       python -m ml calibrate [--version VERSION]"
         )
         return
     command = sys.argv.pop(1)
@@ -58,6 +59,10 @@ def main() -> None:
 
             sys.argv[0] = "python -m ml evaluate"
             evaluate()
+        case "calibrate":
+            from ml.modeling.calibrate_release import main as calibrate
+
+            calibrate()
         case _:
             raise SystemExit(f"Unknown command {command!r}.")
 

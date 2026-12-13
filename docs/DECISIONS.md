@@ -827,3 +827,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Render a terminal dashboard from the same task schedule the launcher executes. Count completed artifacts for the overall percentage and use explicit trainer events for the current epoch, Optuna trial and seed refit. Estimate duration from observed task times with stage row counts, and report when the available samples support only a partial estimate. Capture the full subprocess output and preserve timing across restarts.
 - Reason — The owner needs a single launch command, a view of which fits still need to run and a result they can inspect when they return. Epoch early stopping and stage-specific data sizes make a constant rate across fits misleading. A terminal dashboard can monitor the actual processes on the same Mac without adding a separate runtime.
 - Evidence — [Training progress](../ml/training/progress.py), [Launcher](../scripts/train.sh) and [Non-fitting checks](../tests/test_training_progress.py).
+
+### 085 — Freeze a calibrated four-head candidate for each checkpoint
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D4 Choose and calibrate models, §§ 7.2–7.4, release weights and prediction display
+- Decision — Use the four-head FT-Transformer architecture at all five checkpoints and freeze the first seed in the protocol, 20261030. Fit sigmoid calibration independently for R12 and A on validation calibration and calculate the Q range from the 90th percentile of absolute error after calibration.
+- Rationale — The four-head architecture preserves the required component decomposition. All of its seed runs share the same parameter count. Keeping the predetermined seed avoids selecting a favorable initialization from the same validation scores used to compare models.
+- Alternatives — The preliminary per-stage best-seed recipe was kept as a development-only artifact. A second preliminary display rule required a complete matching score. Calibration showed that this withheld predictions from most supported rows where evidence was only partially confirmed. The candidate uses the training preprocessor's explicit missingness and requires a confirmed checkpoint, a known role family and professional evidence. A missing complete match score remains a separate matching state and only limits participation in ranking comparisons.
+- Consequences — The candidate manifest freezes the seeds, checksums, calibration and acceptance protocol. Explanations use 32 deterministic feature permutations with a neutral reference, keeping numeric values and their missing indicators together. The attribution describes predictions relative to that reference and has no causal interpretation.
+- Verification plan — Check reconstruction and calibration coverage on the dedicated fold. Replay the exported candidate independently and then measure final test performance under D5.
+- Related results — R093, R094.
