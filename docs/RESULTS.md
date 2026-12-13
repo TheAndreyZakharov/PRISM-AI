@@ -1609,3 +1609,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — On the signed macOS app, Tab reached the history disclosure and the Q-series switch, Space toggled the series, and the switch had a visible focus outline. Tab then reached the exact-values disclosure, and Space exposed all three stage rows with their forecast and interval values in the accessibility tree. Added the keyboard-operable text-size setting and scaled the chart text and plot area.
 - Evidence — [Chart](../apps/desktop/src/ComparisonChart.tsx), [Settings](../apps/desktop/src/Settings.tsx) and `.local/logs/text-size-accessibility-check.log`.
 - Related entries — R142, R155 and decision 126.
+
+### R157 — Model metrics remain readable with large text
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E6 and J3, §§ 9.5 and 12.1
+- Kind — Intermediate for full accessibility acceptance
+- Outcome — The signed window exposed the text-size control through Tab, displayed 125% and 150%, and restored the starting preference of 100%. At 125%, the unstyled model metrics table had overlapping headings. It now uses the workspace table styling, explicit column headers and a named, keyboard-focusable scroll region.
+- Evidence — [Model metrics table](../apps/desktop/src/Settings.tsx) and `.local/logs/text-size-table-check.log`.
+- Related entries — R156 and decision 126.
