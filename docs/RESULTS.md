@@ -1475,3 +1475,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added a visible-on-focus skip action and restored keyboard focus to the named main landmark when the user opens a different workspace or record. Enabled application drill-down from individual stage-duration and matching rows in the vacancy view. The full repository check passed 135 Python tests and desktop and Rust checks.
 - Evidence — [Workspace navigation](../apps/desktop/src/App.tsx), [Vacancy charts](../apps/desktop/src/Analytics.tsx) and `.local/logs/workspace-focus-final-check.log`.
 - Related entries — R132, R140 and decision 118.
+
+### R142 — Keyboard navigation checked in the signed macOS release
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 9.5 and 12.1
+- Kind — Final for the tested navigation, intermediate for full manual accessibility acceptance
+- Outcome — Built the updated Tauri shell and compared all 7,796 paths with the prior release. Only the shell executable changed. In an isolated native window, Tab revealed the skip action and its focus outline. Space activated it and the next Tab reached the first overview action. In Vacancies, the next Tab focused the create button and Space opened its form. The packaged verifier passed from a separate profile, including OCR, forecasts, comparison exports, encrypted backup and restore. Activated the checked app and retained one generated release bundle.
+- Evidence — [Active release receipt](../reports/acceptance/prism-v1-keyboard.json), `.local/logs/prism-v1-keyboard-verified.log` and `.local/logs/prism-v1-keyboard-retention.log`.
+- Related entries — R139–R141.
