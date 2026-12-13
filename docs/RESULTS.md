@@ -990,3 +990,14 @@
 - Outcome — `./scripts/train.sh` opens a live dashboard for the default `fresh-v1` run and prevents idle sleep for the lifetime of the launcher. The dashboard separates elapsed active time from wall time and shows progress by model family and stage. The run writes raw logs, individual task states, and a Markdown and JSON summary with artifact links, model parameters, validation metrics and wall times.
 - Verification — The no-fit preflight verified the prepared matrices, E5 inputs and Metal and found 9 auxiliary tasks, 100 classical studies and 100 neural runs. The subprocess fixtures checked updates during quiet periods, evidence-based ETA, interruption and restart state, and the final summary contents. No real training run was started.
 - Evidence — [Non-fitting checks](../tests/test_training_progress.py), [Progress dashboard](../ml/training/progress.py) and [084](./DECISIONS.md#084--track-the-exact-training-queue-in-a-live-terminal-dashboard).
+
+### R092 — Full D3 comparison completed and verified
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D3, § 7.2, full model comparison and weight sensitivity
+- Kind — Final
+- Action — Verified the owner-run `fresh-v1` comparison against the frozen protocol on synthetic v1 train and validation selection. Rechecked the experiment inventory, report checksums and training log.
+- Outcome — 209 of 209 tasks completed in 11 h 19 min 41 s, including 100 classical studies with 30 trials and five seed refits each, and 100 neural fits. All 959 report files matched their recorded checksums. The report provides per-seed and role-family metrics, paired stage comparisons, and quality-weight sensitivity. Mean potential Q MAE for MTL ranged from 0.1415 to 0.1647 across the five stages. The observed Q branch trailed simple baselines. No survival cohort met the event minimum. Final test data remained closed.
+- Evidence — `.local/d3/training-runs/fresh-v1/summary.md`, `report/index.md`, `report/inventory.json`, `report/manifest.json` and `stage-comparison/manifest.json` within that run.
+- Follow-up — Start D4 model selection and calibration. Preserve the sealed test split until the candidate and its acceptance criteria are frozen.
+- Related entries — R090, R091.
