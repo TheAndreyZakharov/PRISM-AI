@@ -6,7 +6,7 @@ from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO
-from statistics import median
+from statistics import mean, median
 from time import monotonic, sleep
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
@@ -377,6 +377,7 @@ def _trudvsem_listing(entry):
             502, "market_invalid_response", "Не удалось прочитать карточку вакансии."
         )
     requirement = _object(item.get("requirement"))
+    experience = str(requirement.get("experience", ""))
     sections = dict.fromkeys(
         _plain_html(value)
         for value in (
@@ -400,6 +401,9 @@ def _trudvsem_listing(entry):
         "location": _object(item.get("region")).get("name"),
         "role_family": _object(item.get("category")).get("specialisation"),
         "published_at": item.get("creation-date"),
+        "experience_months": int(experience) * 12
+        if re.fullmatch(r"[0-9]{1,2}", experience)
+        else None,
         "description": "\n\n".join(filter(None, sections))[:30_000],
         "skills": list(
             dict.fromkeys(
@@ -817,6 +821,21 @@ def compare_market(request: Request, snapshot_id: UUID, vacancy_id: UUID):
     ]
     comparable = [item for item in ruble_ranges if item.get("salary_gross") is True]
     advertised = [item for item in ruble_ranges if item.get("salary_gross") is None]
+    experience = [
+        item["experience_months"] for item in listings if "experience_months" in item
+    ]
+    required_experience = [
+        item["minimum_months"]
+        for item in criteria
+        if item["kind"] == "experience"
+        and item["mandatory"]
+        and item.get("minimum_months") is not None
+    ]
+    skills_per_listing = [
+        len(terms)
+        for item in listings
+        if (terms := {skill.casefold() for skill in item["skills"]})
+    ]
     skills = Counter(skill for item in listings for skill in set(item["skills"]))
     normalized = [{skill.casefold() for skill in item["skills"]} for item in listings]
     descriptions = [
@@ -851,6 +870,10 @@ def compare_market(request: Request, snapshot_id: UUID, vacancy_id: UUID):
         "salary": _salary_summary(comparable),
         "advertised_salary_n": len(advertised),
         "advertised_salary": _salary_summary(advertised),
+        "market_experience_months": _market_sample(experience),
+        "local_experience_months": max(required_experience, default=None),
+        "market_skill_counts": _market_sample(skills_per_listing),
+        "local_skill_count": sum(item["kind"] == "skill" for item in criteria),
         "local_salary_min_minor": role["salary_min_minor"],
         "local_salary_max_minor": role["salary_max_minor"],
         "local_salary_currency": role["salary_currency"],
@@ -865,8 +888,14 @@ def _salary_summary(items):
     return {
         "median_min_minor": median(item["salary_min_minor"] for item in items),
         "median_max_minor": median(item["salary_max_minor"] for item in items),
+        "mean_min_minor": mean(item["salary_min_minor"] for item in items),
+        "mean_max_minor": mean(item["salary_max_minor"] for item in items),
         "currency": "RUB",
     }
+
+
+def _market_sample(values):
+    return {"records": len(values), "mean": mean(values) if values else None}
 
 
 @router.post("/import", status_code=202)

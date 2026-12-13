@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from ml.features.stages import stage_contract
 
 API_VERSION = "1.0.0"
-DATABASE_REVISION = "0008"
+DATABASE_REVISION = "0009"
 FEATURE_SCHEMA_VERSION = "features-v1"
 
 ReadinessProblem = Literal[

@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
+import ComparisonChart, { type ComparisonRow } from "./ComparisonChart";
 import EntityPicker from "./EntityPicker";
 import { useJob } from "./Imports";
 import { dateTime, formValue, useLocalWrite, useResource } from "./workspace";
@@ -16,15 +17,163 @@ function amount(value: number | null | undefined, currency?: string | null) {
     : `${(value / 100).toLocaleString("ru-RU")} ${currency ?? ""}`;
 }
 
+function MarketComparisonCharts({
+  snapshot,
+  data,
+}: {
+  snapshot: Snapshot;
+  data: S["MarketComparison"];
+}) {
+  const publicSource = snapshot.provider === "trudvsem";
+  const marketSalary = publicSource ? data.advertised_salary : data.salary;
+  const salaryCount = publicSource ? data.advertised_salary_n : data.salary_n;
+  const rubles = (value: number | null | undefined) =>
+    value == null ? null : value / 100;
+  const inYears = (months: number | null) =>
+    months == null ? null : months / 12;
+  const salaryRows: ComparisonRow[] = [];
+  if (data.local_salary_currency === "RUB")
+    salaryRows.push({
+      id: "local",
+      label: "Наша вакансия",
+      values: [
+        rubles(data.local_salary_min_minor),
+        rubles(data.local_salary_max_minor),
+      ],
+    });
+  if (marketSalary)
+    salaryRows.push({
+      id: "market-average",
+      label: "Рынок · среднее",
+      values: [
+        rubles(marketSalary.mean_min_minor),
+        rubles(marketSalary.mean_max_minor),
+      ],
+      note: `${salaryCount} полных вилок`,
+    });
+  else
+    salaryRows.push(
+      ...snapshot.listings
+        .filter(
+          (item) =>
+            item.salary_currency === "RUB" &&
+            (publicSource
+              ? item.salary_gross == null
+              : item.salary_gross === true) &&
+            item.salary_min_minor != null &&
+            item.salary_max_minor != null &&
+            item.salary_min_minor <= item.salary_max_minor,
+        )
+        .slice(0, 6)
+        .map((item) => ({
+          id: item.provider_id,
+          label: item.title,
+          values: [
+            rubles(item.salary_min_minor),
+            rubles(item.salary_max_minor),
+          ],
+          note: item.employer,
+        })),
+    );
+
+  return (
+    <div className="comparison-grid">
+      <ComparisonChart
+        title="Зарплатные вилки"
+        unit="₽"
+        series={[{ label: "Нижняя граница" }, { label: "Верхняя граница" }]}
+        rows={salaryRows}
+        note={[
+          marketSalary
+            ? "Средние границы по полным опубликованным вилкам."
+            : `Малая выборка · ${salaryCount} полных вилок. Показаны до шести отдельных объявлений.`,
+          publicSource
+            ? "Налоговый статус рынка неизвестен."
+            : "Рыночные суммы указаны до налогов.",
+          data.local_salary_currency && data.local_salary_currency !== "RUB"
+            ? "Внутренняя вилка указана в другой валюте."
+            : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      />
+      <ComparisonChart
+        title="Требуемый опыт"
+        unit="лет"
+        series={[{ label: "Опыт" }]}
+        rows={[
+          {
+            id: "local",
+            label: "Наша вакансия",
+            values: [inYears(data.local_experience_months)],
+            note: "Наибольший порог среди обязательных критериев",
+          },
+          {
+            id: "market",
+            label: "Рынок · среднее",
+            values: [inYears(data.market_experience_months.mean)],
+            note: `${data.market_experience_months.records} из ${data.records} карточек с числовым опытом`,
+          },
+        ]}
+        note={
+          data.market_experience_months.records < 30
+            ? "Малая выборка. Среднее описывает этот снимок."
+            : "Средний опубликованный минимум опыта."
+        }
+      />
+      <ComparisonChart
+        title="Количество требований к навыкам"
+        unit="навыков"
+        series={[{ label: "Количество навыков" }]}
+        rows={[
+          {
+            id: "local",
+            label: "Наша вакансия",
+            values: [data.local_skill_count],
+            note: "Критерии типа «Навык»",
+          },
+          {
+            id: "market",
+            label: "Рынок · среднее",
+            values: [data.market_skill_counts.mean],
+            note: `${data.market_skill_counts.records} из ${data.records} карточек со структурированными навыками`,
+          },
+        ]}
+        note="Для рынка учитываются заполненные теги навыков. Обязанности и текст требований в этот подсчёт не входят."
+      />
+      {data.local_skills.length > 0 && (
+        <ComparisonChart
+          title="Какие из наших навыков встречаются на рынке"
+          unit="вакансий"
+          series={[{ label: "Упоминания" }]}
+          max={data.records || undefined}
+          rows={data.local_skills
+            .slice()
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 12)
+            .map(([label, count], index) => ({
+              id: String(index),
+              label,
+              values: [count],
+            }))}
+          note={`До 12 навыков по числу упоминаний. Всего карточек в снимке · ${data.records}.`}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function Market({
   open,
+  initialVacancyId,
 }: {
   open: (section: "imports", id?: string) => void;
+  initialVacancyId?: string;
 }) {
   const [jobId, setJobId] = useState<string>();
   const [picked, setPicked] = useState<string>();
   const [previous, setPrevious] = useState<string>();
-  const [role, setRole] = useState("");
+  const [role, setRole] = useState(initialVacancyId ?? "");
   const [cursor, setCursor] = useState<string>();
   const [openError, setOpenError] = useState("");
   const pending = useJob(jobId);
@@ -306,8 +455,12 @@ export default function Market({
             </p>
           )}
           {comparison.data && (
-            <div>
+            <div className="editor">
               <h3>Сравнение · {comparison.data.title}</h3>
+              <MarketComparisonCharts
+                snapshot={snapshot}
+                data={comparison.data}
+              />
               <p>
                 Внутренняя зарплатная вилка ·{" "}
                 {amount(
@@ -371,6 +524,9 @@ export default function Market({
                     {[
                       item.location,
                       item.role_family,
+                      item.experience_months != null
+                        ? `Опыт от ${(item.experience_months / 12).toLocaleString("ru-RU")} лет`
+                        : undefined,
                       item.published_at
                         ? dateTime(item.published_at)
                         : undefined,

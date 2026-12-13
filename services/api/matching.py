@@ -39,6 +39,7 @@ from services.api.db.schema import (
 )
 from services.api.local_store import LocalModel, Text, engine_for, mutation, row_by_id
 from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
+from services.api.pay_expectations import pay_view
 from services.api.vacancies import Revision
 
 router = APIRouter(prefix="/v1")
@@ -618,6 +619,7 @@ def compare_matches(
             results.append(
                 {
                     "candidate_name": person["display_name"],
+                    "pay_expectation": pay_view(db, application_id)["expectation"],
                     "match": _public_match(_evaluate(db, *pair)),
                 }
             )

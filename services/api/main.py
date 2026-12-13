@@ -35,6 +35,7 @@ from services.api.matching import router as matching_router
 from services.api.operations import ApiError
 from services.api.outcomes import router as outcomes_router
 from services.api.overview import router as overview_router
+from services.api.pay_expectations import router as pay_router
 from services.api.readiness import API_VERSION, Readiness, inspect_profile
 from services.api.settings import router as settings_router
 from services.api.storage.exports import build_export
@@ -132,6 +133,7 @@ def create_app(
     app.include_router(candidates_router)
     app.include_router(tasks_router)
     app.include_router(applications_router)
+    app.include_router(pay_router)
     app.include_router(overview_router)
     app.include_router(importing_router)
     app.include_router(document_router)

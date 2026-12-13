@@ -178,6 +178,32 @@ def test_matching_is_scoped_to_current_requirements_and_preserves_saved_results(
                 "GET", f"vacancies/{first_role}/compare?ids={main},{peer}"
             )
             assert [row["match"]["application_id"] for row in compared] == [main, peer]
+            pay_path = f"applications/{main}/pay-expectation"
+            assert (await send("GET", pay_path))["expectation"] is None
+            pay = {"amount_minor": 12_000_000, "currency": "RUB"}
+            assert (
+                await send(
+                    "PATCH", pay_path, {"expected_revision": 0, "expectation": pay}
+                )
+            )["expectation"] == pay
+            await send(
+                "PATCH",
+                pay_path,
+                {"expected_revision": 0, "expectation": None},
+                status=409,
+            )
+            with_pay = await send(
+                "GET", f"vacancies/{first_role}/compare?ids={main},{peer}"
+            )
+            assert [row["pay_expectation"] for row in with_pay] == [pay, None]
+            assert [row["match"] for row in with_pay] == [
+                row["match"] for row in compared
+            ]
+            assert (
+                await send(
+                    "PATCH", pay_path, {"expected_revision": 1, "expectation": None}
+                )
+            )["expectation"] is None
             await send(
                 "GET", f"vacancies/{first_role}/compare?ids={main},{other}", status=409
             )

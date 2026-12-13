@@ -1,6 +1,13 @@
 import { useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
-import { dateTime, formValue, useLocalWrite, useResource } from "./workspace";
+import ComparisonChart from "./ComparisonChart";
+import {
+  dateTime,
+  formValue,
+  minorUnitFactor,
+  useLocalWrite,
+  useResource,
+} from "./workspace";
 
 type S = components["schemas"];
 type Application = S["Application"];
@@ -552,6 +559,7 @@ export function MatchComparison({
   vacancyId: string;
   ids: string[];
 }) {
+  const [experienceKey, setExperienceKey] = useState<string>();
   const result = useResource<S["MatchComparison"][]>(
     ids.length >= 2 ? `/v1/vacancies/${vacancyId}/compare` : undefined,
     { ids: ids.join(",") },
@@ -561,6 +569,21 @@ export function MatchComparison({
   for (const comparison of matches ?? [])
     for (const criterion of comparison.match.criteria)
       criteria.set(criterion.criterion_key, criterion);
+  const experiences = [...criteria.values()].filter(
+    (criterion) => criterion.kind === "experience",
+  );
+  const selectedExperience =
+    experiences.find((item) => item.criterion_key === experienceKey) ??
+    experiences[0];
+  const statuses = Object.keys(statusLabels) as S["MatchStatus"][];
+  const componentKeys = Object.keys(componentLabels) as Component[];
+  const payCurrencies = [
+    ...new Set(
+      (matches ?? []).flatMap(({ pay_expectation }) =>
+        pay_expectation ? [pay_expectation.currency] : [],
+      ),
+    ),
+  ];
   return (
     <section className="workspace-card editor" aria-label="Сравнение заявок">
       <h4>Сравнение заявок</h4>
@@ -570,6 +593,130 @@ export function MatchComparison({
         </p>
       )}
       {!result.error && !matches && <p role="status">Сопоставляем заявки…</p>}
+      {matches && (
+        <div className="comparison-grid">
+          <ComparisonChart
+            title="Компоненты соответствия"
+            unit="%"
+            max={100}
+            series={componentKeys.map((key) => ({
+              label: componentLabels[key],
+            }))}
+            rows={matches.map(({ candidate_name, match }) => ({
+              id: match.application_id,
+              label: candidate_name,
+              values: componentKeys.map((key) =>
+                match.components[key] == null
+                  ? null
+                  : match.components[key] * 100,
+              ),
+              note: `Требования версии ${match.requirements_version}`,
+            }))}
+          />
+          <ComparisonChart
+            title="Проверка требований"
+            unit="критериев"
+            stacked
+            series={statuses.map((status) => ({
+              label: statusLabels[status],
+              color: {
+                confirmed: "#28715a",
+                partial: "#c29845",
+                unmet: "#aa5b31",
+                unknown: "#758279",
+              }[status],
+            }))}
+            rows={matches.map(({ candidate_name, match }) => ({
+              id: match.application_id,
+              label: candidate_name,
+              values: statuses.map(
+                (status) =>
+                  match.criteria.filter((item) => item.status === status)
+                    .length,
+              ),
+            }))}
+          />
+          {selectedExperience && (
+            <div className="editor">
+              <label>
+                Критерий опыта
+                <select
+                  value={selectedExperience.criterion_key}
+                  onChange={(event) => setExperienceKey(event.target.value)}
+                >
+                  {experiences.map((item) => (
+                    <option key={item.criterion_key} value={item.criterion_key}>
+                      {item.label || item.criterion_key}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <ComparisonChart
+                title="Релевантный опыт"
+                unit="лет"
+                series={[
+                  { label: "Проверенный опыт" },
+                  { label: "Минимум по требованиям" },
+                ]}
+                rows={matches.map(({ candidate_name, match }) => {
+                  const item = match.criteria.find(
+                    (criterion) =>
+                      criterion.criterion_key ===
+                      selectedExperience.criterion_key,
+                  );
+                  return {
+                    id: match.application_id,
+                    label: candidate_name,
+                    values: [
+                      item?.confirmed_months == null
+                        ? null
+                        : item.confirmed_months / 12,
+                      item?.minimum_months == null
+                        ? null
+                        : item.minimum_months / 12,
+                    ],
+                    note: item
+                      ? statusLabels[item.status]
+                      : "Критерий отсутствует в версии заявки",
+                  };
+                })}
+                note="Длительность берётся из проверенных периодов именно по выбранному критерию."
+              />
+            </div>
+          )}
+          {payCurrencies.map((currency) => (
+            <ComparisonChart
+              key={currency}
+              title={`Зарплатные ожидания · ${currency}`}
+              unit={`${currency}/мес.`}
+              series={[{ label: "Ожидаемая сумма" }]}
+              note="Рекрутер вносит сумму в карточке заявки. Валюты показаны отдельно."
+              rows={matches
+                .filter(
+                  ({ pay_expectation }) =>
+                    !pay_expectation || pay_expectation.currency === currency,
+                )
+                .map(({ candidate_name, match, pay_expectation }) => ({
+                  id: match.application_id,
+                  label: candidate_name,
+                  values: [
+                    pay_expectation
+                      ? pay_expectation.amount_minor / minorUnitFactor(currency)
+                      : null,
+                  ],
+                  note: pay_expectation
+                    ? undefined
+                    : "Ожидания пока неизвестны",
+                }))}
+            />
+          ))}
+          {!payCurrencies.length && (
+            <p className="empty-state">
+              Зарплатные ожидания появятся здесь после записи в карточке заявки.
+            </p>
+          )}
+        </div>
+      )}
       {matches && (
         <div className="table-scroll">
           <table className="workspace-table">

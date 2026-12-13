@@ -574,6 +574,32 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Outcome' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/applications/{application_id}/pay-expectation:
+    get:
+      operationId: getPayExpectation
+      parameters: [{ $ref: '#/components/parameters/ApplicationId' }]
+      responses:
+        '200': { $ref: '#/components/responses/ApplicationPayExpectation' }
+        default: { $ref: '#/components/responses/Error' }
+    patch:
+      operationId: updatePayExpectation
+      parameters:
+        - { $ref: '#/components/parameters/ApplicationId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expected_revision, expectation]
+              properties:
+                expected_revision: { type: integer, minimum: 0 }
+                expectation: { $ref: '#/components/schemas/PayExpectation' }
+      responses:
+        '200': { $ref: '#/components/responses/ApplicationPayExpectation' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/applications/{application_id}/match:
     get:
       operationId: getMatch
@@ -1327,6 +1353,11 @@ components:
     ApplicationId: { name: application_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
     JobId: { name: job_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
   responses:
+    ApplicationPayExpectation:
+      description: Current recruiter-entered monthly pay expectation
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApplicationPayExpectation' }
     CandidateNote:
       description: Saved private recruiter note
       content:
@@ -2008,7 +2039,21 @@ components:
       required: [candidate_name, match]
       properties:
         candidate_name: { type: string }
+        pay_expectation: { $ref: '#/components/schemas/PayExpectation' }
         match: { $ref: '#/components/schemas/Match' }
+    PayExpectation:
+      type: [object, 'null']
+      required: [amount_minor, currency]
+      properties:
+        amount_minor: { $ref: '#/components/schemas/AmountMinor' }
+        currency: { $ref: '#/components/schemas/Currency' }
+    ApplicationPayExpectation:
+      type: object
+      required: [expectation, revision, updated_at]
+      properties:
+        expectation: { $ref: '#/components/schemas/PayExpectation' }
+        revision: { type: integer, minimum: 0 }
+        updated_at: { $ref: '#/components/schemas/ArchiveTime' }
     PredictionInput:
       type: object
       additionalProperties: false
@@ -2063,7 +2108,7 @@ components:
       additionalProperties: false
       required: [metric, from, until, cutoff_at]
       properties:
-        metric: { type: string, enum: [overview, funnel, volume, stage_duration, time_to_fill, time_to_hire, cost_per_hire, match_distribution, skill_coverage, outcomes, efficiency, model_quality, scenario_effect] }
+        metric: { type: string, enum: [overview, funnel, volume, stage_duration, time_to_fill, time_to_hire, cost_per_hire, match_distribution, skill_coverage, vacancy_comparison, outcomes, efficiency, model_quality, scenario_effect] }
         from: { $ref: '#/components/schemas/Day' }
         until: { $ref: '#/components/schemas/Day' }
         cutoff_at: { $ref: '#/components/schemas/Instant' }
@@ -2072,6 +2117,7 @@ components:
         seniority: { type: string }
         stage: { $ref: '#/components/schemas/Stage' }
         source: { type: string }
+        open_vacancies_only: { type: boolean }
         model_version: { type: string }
         scenario:
           type: object
@@ -2269,6 +2315,7 @@ components:
               title: { type: string }
               url: { type: string, format: uri }
               published_at: { type: string }
+              experience_months: { type: integer, minimum: 0 }
               employer: { type: string }
               location: { type: string }
               description: { type: string }
@@ -2280,20 +2327,31 @@ components:
               salary_gross: { type: boolean }
     MarketComparison:
       type: object
-      required: [title, records, salary_n, salary, advertised_salary_n, advertised_salary, local_salary_min_minor, local_salary_max_minor, local_salary_currency, leading_skills, local_skills]
+      required: [title, records, salary_n, salary, advertised_salary_n, advertised_salary, local_salary_min_minor, local_salary_max_minor, local_salary_currency, leading_skills, local_skills, market_experience_months, local_experience_months, market_skill_counts, local_skill_count]
       properties:
         title: { type: string }
         records: { type: integer }
         salary_n: { type: integer }
         salary: &market_salary_summary
           type: [object, 'null']
-          required: [median_min_minor, median_max_minor, currency]
+          required: [median_min_minor, median_max_minor, mean_min_minor, mean_max_minor, currency]
           properties:
             median_min_minor: { type: number }
             median_max_minor: { type: number }
+            mean_min_minor: { type: number }
+            mean_max_minor: { type: number }
             currency: { const: RUB }
         advertised_salary_n: { type: integer }
         advertised_salary: *market_salary_summary
+        market_experience_months: &market_sample
+          type: object
+          required: [records, mean]
+          properties:
+            records: { type: integer, minimum: 0 }
+            mean: { type: [number, 'null'], minimum: 0 }
+        local_experience_months: { type: [integer, 'null'], minimum: 0 }
+        market_skill_counts: *market_sample
+        local_skill_count: { type: integer, minimum: 0 }
         local_salary_min_minor: { type: [integer, 'null'] }
         local_salary_max_minor: { type: [integer, 'null'] }
         local_salary_currency: { type: [string, 'null'] }

@@ -121,6 +121,9 @@ def exercise(client, scan, expected_model):
             "title": "Инженер ВК",
             "role_family": "system_design",
             "description": "Проектирование внутренних систем водоснабжения, ВК и AutoCAD.",
+            "salary_min_minor": 12_000_000,
+            "salary_max_minor": 15_000_000,
+            "salary_currency": "RUB",
             "requirements": {
                 "criteria": [],
                 "applicable_stages": ["interview"],
@@ -198,6 +201,45 @@ def exercise(client, scan, expected_model):
         },
         status=201,
     )
+    second_person = request(
+        client,
+        "POST",
+        "candidates",
+        {"display_name": "Мария Синтетическая", "source": "synthetic acceptance"},
+        status=201,
+    )
+    comparison_application = request(
+        client,
+        "POST",
+        "applications",
+        {
+            "candidate_id": second_person["id"],
+            "vacancy_id": role["id"],
+            "source": "synthetic acceptance",
+            "applied_at": datetime.now(UTC).isoformat(),
+        },
+        status=201,
+    )
+    pay_values = [
+        {"amount_minor": amount, "currency": "RUB"}
+        for amount in (12_500_000, 14_000_000)
+    ]
+    for identity, expectancy in zip(
+        (application_id, comparison_application["id"]), pay_values, strict=True
+    ):
+        saved_pay = request(
+            client,
+            "PATCH",
+            f"applications/{identity}/pay-expectation",
+            {"expected_revision": 0, "expectation": expectancy},
+        )
+        assert saved_pay["expectation"] == expectancy and saved_pay["revision"] == 1
+    comparison = client.get(
+        f"/v1/vacancies/{role['id']}/compare",
+        params={"ids": f"{application_id},{comparison_application['id']}"},
+    )
+    assert comparison.status_code == 200
+    assert [row["pay_expectation"] for row in comparison.json()] == pay_values
     forecast = None
     if expected_model:
         model = request(client, "GET", "model")
@@ -292,6 +334,29 @@ def exercise(client, scan, expected_model):
             and analytics["dataset_version"] == expected_model["dataset"]
         )
     assert analytics["series"]
+    staffing = request(
+        client,
+        "POST",
+        "analytics",
+        report_query | {"metric": "vacancy_comparison", "open_vacancies_only": True},
+    )
+    responses = [row for row in staffing["series"] if row["key"] == "vacancy_responses"]
+    assert [(row["vacancy_id"], row["value"]) for row in responses] == [
+        (role["id"], 2),
+        (second_role["id"], 1),
+    ]
+    assert (
+        next(
+            row
+            for row in staffing["series"]
+            if row["vacancy_id"] == role["id"] and row["key"] == "vacancy_salary_max"
+        )["value"]
+        == 150_000
+    )
+    print(
+        "Comparisons verified for two vacancies and two candidates, including monthly pay expectations.",
+        flush=True,
+    )
     for kind, marker in (("csv", b"metric"), ("pdf", b"%PDF"), ("png", b"\x89PNG")):
         chart = client.get(
             "/v1/analytics/export",
@@ -507,6 +572,9 @@ def main():
             == "PRISM Synthetic Acceptance"
         )
         assert request(client, "GET", f"applications/{peer_id}")["stage"] == "new"
+        assert request(client, "GET", f"applications/{application_id}/pay-expectation")[
+            "expectation"
+        ] == {"amount_minor": 12_500_000, "currency": "RUB"}
         if forecast:
             assert (
                 request(client, "GET", f"applications/{application_id}/forecast")[

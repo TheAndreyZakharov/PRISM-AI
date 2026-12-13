@@ -208,7 +208,8 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
                 "salary_max": 120000 + index * 1000,
                 "duty": "Монтаж и обслуживание оборудования",
                 "requirement": {
-                    "qualification": "<p>Опыт AutoCAD</p><script>Discarded</script>"
+                    "qualification": "<p>Опыт AutoCAD</p><script>Discarded</script>",
+                    "experience": 3,
                 },
                 "requirements": "Допуск для работ",
                 "skills": ["Ремонт", "Ремонт"],
@@ -298,6 +299,7 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
                 and item["salary_currency"] == "RUB"
             )
             assert "salary_gross" not in item and "contact_list" not in item
+            assert item["experience_months"] == 36
             assert item["description"].endswith("Опыт AutoCAD\n\nДопуск для работ")
             assert item["skills"] == ["Ремонт"] and item["url"].startswith(
                 "https://trudvsem.ru/"
@@ -334,6 +336,10 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
             assert comparison["salary"] is None and comparison["salary_n"] == 0
             assert comparison["advertised_salary_n"] == 30
             assert comparison["advertised_salary"]["median_min_minor"] == 10_450_000
+            assert comparison["advertised_salary"]["mean_min_minor"] == 10_450_000
+            assert comparison["market_experience_months"] == {"records": 30, "mean": 36}
+            assert comparison["market_skill_counts"] == {"records": 30, "mean": 1}
+            assert comparison["local_skill_count"] == 1
 
             schedules = await send(
                 "POST",

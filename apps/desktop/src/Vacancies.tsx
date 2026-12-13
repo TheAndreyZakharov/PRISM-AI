@@ -4,11 +4,12 @@ import type {
   paths,
 } from "../../../packages/contracts/api.generated";
 import { LocalApiError, localApi } from "./api";
+import { VacancyCharts } from "./Analytics";
 import Applications from "./Applications";
 import { VacancyFinance } from "./RecruitmentObservations";
 import Tasks from "./Tasks";
 import ListActions from "./ListActions";
-import { useResource } from "./workspace";
+import { minorUnitFactor, useResource } from "./workspace";
 
 type Schemas = components["schemas"];
 type Vacancy = Schemas["Vacancy"];
@@ -56,15 +57,6 @@ function errorText(error: unknown) {
   return error instanceof LocalApiError
     ? error.message
     : "Локальный сервис недоступен. Повторите запрос.";
-}
-
-function minorUnitFactor(currency: string | null | undefined) {
-  const digits =
-    new Intl.NumberFormat("ru-RU", {
-      style: "currency",
-      currency: currency || "RUB",
-    }).resolvedOptions().maximumFractionDigits ?? 2;
-  return 10 ** digits;
 }
 
 function useVacancyWrite() {
@@ -315,7 +307,7 @@ function VacancyForm({
     const data = new FormData(event.currentTarget);
     const text = (key: string) => String(data.get(key) ?? "").trim();
     const currency = text("currency").toUpperCase() || null;
-    const factor = minorUnitFactor(currency);
+    const factor = minorUnitFactor(currency || undefined);
     const money = (key: string) =>
       text(key) ? Math.round(Number(text(key)) * factor) : null;
     const fields = {
@@ -408,7 +400,7 @@ function VacancyForm({
               record?.salary_min_minor == null
                 ? ""
                 : record.salary_min_minor /
-                  minorUnitFactor(record.salary_currency)
+                  minorUnitFactor(record.salary_currency ?? undefined)
             }
           />
         </label>
@@ -423,7 +415,7 @@ function VacancyForm({
               record?.salary_max_minor == null
                 ? ""
                 : record.salary_max_minor /
-                  minorUnitFactor(record.salary_currency)
+                  minorUnitFactor(record.salary_currency ?? undefined)
             }
           />
         </label>
@@ -655,9 +647,11 @@ function VacancyDetails({
 export default function Vacancies({
   initialId,
   openAnalytics,
+  openMarket,
 }: {
   initialId?: string;
   openAnalytics?: (id: string) => void;
+  openMarket?: (id: string) => void;
 }) {
   const [cursor, setCursor] = useState<string>();
   const [problem, setProblem] = useState("");
@@ -863,14 +857,26 @@ export default function Vacancies({
                 edit={() => setEditor("edit")}
                 saved={saved}
               />
-              {openAnalytics && (
-                <button
-                  className="quiet-button"
-                  onClick={() => openAnalytics(selected.id)}
-                >
-                  Графики вакансии
-                </button>
-              )}
+              <VacancyCharts vacancyId={selected.id} />
+              <div className="editor-actions">
+                {openAnalytics && (
+                  <button
+                    className="quiet-button"
+                    onClick={() => openAnalytics(selected.id)}
+                  >
+                    Все отчёты по вакансии
+                  </button>
+                )}
+                {openMarket && (
+                  <button
+                    type="button"
+                    className="quiet-button"
+                    onClick={() => openMarket(selected.id)}
+                  >
+                    Сравнить с рынком
+                  </button>
+                )}
+              </div>
               <VacancyFinance vacancy={selected} />
               <Applications scope={{ vacancy: selected }} inline />
               <Tasks scope={{ vacancy: selected }} inline />

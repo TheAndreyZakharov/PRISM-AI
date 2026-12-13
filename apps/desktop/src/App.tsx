@@ -112,12 +112,17 @@ export default function App() {
             openRecord={open}
           />
         ) : section === "market" ? (
-          <Market open={open} />
+          <Market
+            key={recordId ?? "market"}
+            initialVacancyId={recordId}
+            open={open}
+          />
         ) : section === "vacancies" ? (
           <Vacancies
             key={recordId ?? "list"}
             initialId={recordId}
             openAnalytics={(id) => open("analytics", id)}
+            openMarket={(id) => open("market", id)}
           />
         ) : section === "candidates" ? (
           <Candidates key={recordId ?? "list"} initialId={recordId} />

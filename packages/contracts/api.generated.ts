@@ -419,6 +419,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/applications/{application_id}/pay-expectation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPayExpectation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updatePayExpectation"];
+        trace?: never;
+    };
     "/v1/applications/{application_id}/match": {
         parameters: {
             query?: never;
@@ -1595,7 +1611,17 @@ export interface components {
         };
         MatchComparison: {
             candidate_name: string;
+            pay_expectation?: components["schemas"]["PayExpectation"];
             match: components["schemas"]["Match"];
+        };
+        PayExpectation: {
+            amount_minor: components["schemas"]["AmountMinor"];
+            currency: components["schemas"]["Currency"];
+        } | null;
+        ApplicationPayExpectation: {
+            expectation: components["schemas"]["PayExpectation"];
+            revision: number;
+            updated_at: components["schemas"]["ArchiveTime"];
         };
         PredictionInput: {
             expected_revision: components["schemas"]["Revision"];
@@ -1633,7 +1659,7 @@ export interface components {
         };
         AnalyticsQuery: {
             /** @enum {string} */
-            metric: "overview" | "funnel" | "volume" | "stage_duration" | "time_to_fill" | "time_to_hire" | "cost_per_hire" | "match_distribution" | "skill_coverage" | "outcomes" | "efficiency" | "model_quality" | "scenario_effect";
+            metric: "overview" | "funnel" | "volume" | "stage_duration" | "time_to_fill" | "time_to_hire" | "cost_per_hire" | "match_distribution" | "skill_coverage" | "vacancy_comparison" | "outcomes" | "efficiency" | "model_quality" | "scenario_effect";
             from: components["schemas"]["Day"];
             until: components["schemas"]["Day"];
             cutoff_at: components["schemas"]["Instant"];
@@ -1642,6 +1668,7 @@ export interface components {
             seniority?: string;
             stage?: components["schemas"]["Stage"];
             source?: string;
+            open_vacancies_only?: boolean;
             model_version?: string;
             scenario?: {
                 segment: string;
@@ -1808,6 +1835,7 @@ export interface components {
                 /** Format: uri */
                 url: string;
                 published_at?: string;
+                experience_months?: number;
                 employer?: string;
                 location?: string;
                 description: string;
@@ -1826,6 +1854,8 @@ export interface components {
             salary: {
                 median_min_minor: number;
                 median_max_minor: number;
+                mean_min_minor: number;
+                mean_max_minor: number;
                 /** @constant */
                 currency: "RUB";
             } | null;
@@ -1833,9 +1863,21 @@ export interface components {
             advertised_salary: {
                 median_min_minor: number;
                 median_max_minor: number;
+                mean_min_minor: number;
+                mean_max_minor: number;
                 /** @constant */
                 currency: "RUB";
             } | null;
+            market_experience_months: {
+                records: number;
+                mean: number | null;
+            };
+            local_experience_months: number | null;
+            market_skill_counts: {
+                records: number;
+                mean: number | null;
+            };
+            local_skill_count: number;
             local_salary_min_minor: number | null;
             local_salary_max_minor: number | null;
             local_salary_currency: string | null;
@@ -2018,6 +2060,15 @@ export interface components {
         };
     };
     responses: {
+        /** @description Current recruiter-entered monthly pay expectation */
+        ApplicationPayExpectation: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ApplicationPayExpectation"];
+            };
+        };
         /** @description Saved private recruiter note */
         CandidateNote: {
             headers: {
@@ -3128,6 +3179,46 @@ export interface operations {
                     "application/json": components["schemas"]["Outcome"];
                 };
             };
+            default: components["responses"]["Error"];
+        };
+    };
+    getPayExpectation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["ApplicationPayExpectation"];
+            default: components["responses"]["Error"];
+        };
+    };
+    updatePayExpectation: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    expected_revision: number;
+                    expectation: components["schemas"]["PayExpectation"];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["ApplicationPayExpectation"];
             default: components["responses"]["Error"];
         };
     };

@@ -1239,3 +1239,23 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Updated the current plan, documentation index, dataset guidance and dissertation reminder to name Trudvsem. Integration tests confirmed the default, normalization of a compatible URL, rejection of invalid URLs, use of the override for search and vacancy detail, and reset without losing existing schedules or snapshots. All 131 Python tests and the full repository check passed. The signed `prism-v1-trudvsem-settings` build passed the packaged verifier. On a fresh profile it reported the built-in address and completed an anonymous live search. An edited address persisted after restarting the packaged service, and reset restored the official address.
 - Evidence — `.local/logs/trudvsem-settings-full-check-retry.log`, `.local/logs/trudvsem-settings-build.log`, `.local/logs/trudvsem-settings-packaged-check.log` and `.local/logs/trudvsem-settings-packaged-live.log`.
 - Related entries — R114, R115 and decision 093.
+
+### R117 — Comparison data and offline release exercised
+
+- Date and phase — 2026-12-13, phases E, F and I
+- Step and plan reference — E5, F2 and I2, §§ 9.3–9.4, 10.1 and 13, comparison metrics and isolated acceptance
+- Kind — Intermediate
+- Outcome — Pinned Apache ECharts and its React binding, implemented comparisons for vacancies, candidates and market snapshots, and added optional local application pay expectations. The full repository check passed. The signed arm64 build passed the frozen verifier with public TCP blocked and loopback available. The verifier checked a confirmed forecast, synthetic comparison cohorts, stored pay observations, exports, backups, restores, migration and native child lifetime. The live synthetic Horilla export passed independently. A native click on the initial production chart exposed a rendering failure even though the data checks passed. The corrected build uses the ESM wrapper, registers the scrollable legend and confines chart errors to their panel.
+- Evidence — `.local/logs/comparison-full-check.log`, `.local/logs/comparison-packaged-offline.log`, `.local/logs/comparison-horilla-live.log` and `dist/releases/prism-v1-comparisons/manifest.json`.
+- Follow-up — Recheck chart rendering, disclosure controls, drill-down, keyboard access and integrated market and explanation workflows in the corrected build.
+- Related entries — R106, R113, R114 and decisions 094–095.
+
+### R118 — Signed desktop comparisons verified
+
+- Date and phase — 2026-12-13, phases E, F and I
+- Step and plan reference — E5, F2 and I2, §§ 9.3–9.4, 10.1 and 13, corrected chart rendering and integrated comparison
+- Kind — Final for the comparison work, intermediate for overall acceptance
+- Outcome — The signed `prism-v1-comparisons-ui` app rendered the vacancy chart in a separate native acceptance window. Its bars and accessible table showed two and one applications for the two synthetic vacancies. The metric selector switched to the RUB ranges, and the CSV control opened the native save dialog. Selecting two applicants and confirming the comparison displayed component, requirement and monthly-pay charts. From the vacancy, the market shortcut carried its selection into Trudvsem, ran an anonymous Saint Petersburg search, saved six of 766 listings and displayed salary, experience and skills charts. The salary table showed the internal 120,000–150,000 RUB range and individual market ranges with the small-sample and unknown-tax labels. Tab navigation moved between the chart's accessible tables. The full repository check passed 131 Python tests, desktop and Rust checks, and the secret scan.
+- Other checks — The frozen API rejected an unconfirmed Cloudflare explanation request and stored a validated live explanation without changing the numerical forecast. A live Trudvsem request populated six cards and the structured experience comparison. The local synthetic Horilla export passed. The source inventory matched 21 artifacts across 11 sources, and the synthetic release checker confirmed 200,000 applications in the four frozen partitions and 1,200 fairness pairs.
+- Evidence — `.local/logs/comparison-full-check-final.log`, `.local/logs/comparison-ui-build.log`, native acceptance profile `.local/profiles/acceptance-comparisons-ui-v2/`, `.local/logs/comparison-integrations-live.log`, `.local/logs/comparison-horilla-live.log`, `.local/logs/final-source-inventory-check.log` and `.local/logs/final-dataset-check.log`.
+- Related entries — R117, R113 and R114.

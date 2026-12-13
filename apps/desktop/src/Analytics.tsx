@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import { stageLabels } from "./Applications";
+import ComparisonChart, { type ComparisonRow } from "./ComparisonChart";
 import EntityPicker from "./EntityPicker";
 import { localApi } from "./api";
 import {
@@ -28,6 +29,7 @@ const metrics: Partial<Record<Metric, string>> = {
   cost_per_hire: "Расходы и стоимость найма",
   match_distribution: "Распределение оценок соответствия",
   skill_coverage: "Покрытие навыков",
+  vacancy_comparison: "Сравнение вакансий",
   outcomes: "Наблюдаемые результаты после выхода",
   efficiency: "Эффективность заполнения",
   model_quality: "Итоговая оценка модели",
@@ -56,6 +58,15 @@ const rowLabels: Record<string, string> = {
   partial: "Частично подтверждено",
   unmet: "Не соответствует",
   unknown: "Нужно проверить",
+  vacancy_responses: "Отклики",
+  vacancy_match: "Медиана соответствия",
+  vacancy_required: "Обязательные критерии",
+  vacancy_optional: "Желательные критерии",
+  vacancy_experience: "Максимальный обязательный порог опыта",
+  vacancy_salary_min: "Зарплата от",
+  vacancy_salary_max: "Зарплата до",
+  vacancy_duration: "Срок заполнения",
+  vacancy_cost: "Учтённые затраты",
 };
 const definitions: Partial<Record<Metric, string>> = {
   funnel:
@@ -70,6 +81,8 @@ const definitions: Partial<Record<Metric, string>> = {
     "Учитываются сохранённые оценки для действующей на дату среза версии требований.",
   skill_coverage:
     "Проверки навыков сгруппированы по вакансии и версии требований каждой заявки.",
+  vacancy_comparison:
+    "Отклики считаются по выбранному периоду. Опыт и требования берутся из версии на дату среза, зарплата и статус вакансии — из текущей карточки.",
   outcomes:
     "Когорта фактических выходов. Охват каждого результата указан отдельно.",
   efficiency:
@@ -81,6 +94,19 @@ const label = (key: string) =>
 const rowName = (row: Row, index: number) =>
   row.application_id === row.key ? `Заявка ${index + 1}` : label(row.key);
 
+function reportDates(days: number) {
+  const now = new Date();
+  const start = new Date(now);
+  const end = new Date(now);
+  start.setDate(start.getDate() - days + 1);
+  end.setDate(end.getDate() + 1);
+  return {
+    from: localTimeInput(start).slice(0, 10),
+    until: localTimeInput(end).slice(0, 10),
+    cutoff_at: now.toISOString(),
+  };
+}
+
 function valueLabel(value: number | null, unit: string) {
   if (value === null) return "—";
   if (unit === "RUB")
@@ -88,6 +114,8 @@ function valueLabel(value: number | null, unit: string) {
       style: "currency",
       currency: "RUB",
     }).format(value);
+  if (/^[A-Z]{3}$/.test(unit))
+    return `${value.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} ${unit}`;
   const formatted = (value * (unit === "share" ? 100 : 1)).toLocaleString(
     "ru-RU",
     { maximumFractionDigits: 2 },
@@ -98,7 +126,136 @@ function valueLabel(value: number | null, unit: string) {
       ? "%"
       : unit === "days"
         ? " дн."
-        : "")
+        : unit === "years"
+          ? " лет"
+          : "")
+  );
+}
+
+const vacancyChartGroups: Record<string, string[]> = {
+  Отклики: ["vacancy_responses"],
+  "Текущие этапы": Object.keys(stageLabels),
+  Соответствие: ["vacancy_match"],
+  Требования: ["vacancy_required", "vacancy_optional"],
+  "Требуемый опыт": ["vacancy_experience"],
+  Оплата: ["vacancy_salary_min", "vacancy_salary_max"],
+  "Срок заполнения": ["vacancy_duration"],
+  "Учтённые затраты": ["vacancy_cost"],
+};
+
+function VacancyReportCharts({
+  report,
+  onRow,
+}: {
+  report: Report;
+  onRow: (id: string) => void;
+}) {
+  const [group, setGroup] = useState("Отклики");
+  const [page, setPage] = useState(0);
+  const keys = vacancyChartGroups[group];
+  const byVacancy = new Map<string, Row[]>();
+  for (const row of report.series) {
+    if (!row.vacancy_id || row.group !== group) continue;
+    const entries = byVacancy.get(row.vacancy_id) ?? [];
+    entries.push(row);
+    byVacancy.set(row.vacancy_id, entries);
+  }
+  const limit = 10;
+  const from = page * limit;
+  const units = new Map<string, ComparisonRow[]>();
+  for (const [id, rows] of Array.from(byVacancy).slice(from, from + limit)) {
+    const unit = rows[0].unit ?? "count";
+    const chartRows = units.get(unit) ?? [];
+    chartRows.push({
+      id,
+      label: rows[0].vacancy_title ?? "Вакансия",
+      values: keys.map((key) => {
+        const value = rows.find((row) => row.key === key)?.value;
+        return value == null ? null : value * (unit === "share" ? 100 : 1);
+      }),
+      note:
+        group === "Соответствие"
+          ? `${rows[0].records} сохранённых оценок`
+          : undefined,
+    });
+    units.set(unit, chartRows);
+  }
+  const labels: Record<string, string> = {
+    count: group === "Требования" ? "критериев" : "заявок",
+    share: "%",
+    years: "лет",
+    days: "дн.",
+    RUB: "₽",
+    money: "",
+  };
+  return (
+    <section className="workspace-card editor">
+      <div className="panel-heading">
+        <h3>Вакансии в выбранном срезе</h3>
+        <label>
+          Показатель сравнения
+          <select
+            value={group}
+            onChange={(event) => {
+              setGroup(event.target.value);
+              setPage(0);
+            }}
+          >
+            {Object.keys(vacancyChartGroups).map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {Array.from(units, ([unit, rows]) => (
+        <ComparisonChart
+          key={unit}
+          title={
+            group === "Оплата" && unit !== "money"
+              ? `${group} · ${unit}`
+              : group
+          }
+          unit={labels[unit] ?? unit}
+          rows={rows}
+          series={keys.map((key) => ({ label: label(key) }))}
+          stacked={group === "Текущие этапы" || group === "Требования"}
+          max={unit === "share" ? 100 : undefined}
+          onRow={onRow}
+          note={
+            group === "Оплата"
+              ? "Валюты показаны отдельно. Вилки взяты из текущих карточек."
+              : undefined
+          }
+        />
+      ))}
+      {byVacancy.size === 0 && (
+        <p className="empty-state">В этом срезе нет вакансий.</p>
+      )}
+      {byVacancy.size > limit && (
+        <div className="editor-actions">
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+          >
+            Назад
+          </button>
+          <span>
+            {from + 1}–{Math.min(from + limit, byVacancy.size)} из{" "}
+            {byVacancy.size}
+          </span>
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={from + limit >= byVacancy.size}
+            onClick={() => setPage(page + 1)}
+          >
+            Далее
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -325,6 +482,141 @@ function scenarioValues(form: FormData, prefix: string): S["ScenarioValues"] {
   };
 }
 
+const vacancyMetrics = {
+  funnel: "Воронка",
+  volume: "Динамика откликов",
+  match_distribution: "Соответствие кандидатов",
+  stage_duration: "Длительность этапов",
+} as const;
+
+export function VacancyCharts({ vacancyId }: { vacancyId: string }) {
+  const [metric, setMetric] = useState<keyof typeof vacancyMetrics>("funnel");
+  const [period, setPeriod] = useState(30);
+  const [revision, setRevision] = useState(0);
+  const [report, setReport] = useState<Report>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    const query: Query = {
+      metric,
+      vacancy_id: vacancyId,
+      ...reportDates(period),
+    };
+    void localApi<Report>("/v1/analytics", {
+      method: "POST",
+      body: query,
+    }).then(
+      (ready) => {
+        if (!controller.signal.aborted) {
+          setReport(ready);
+          setError("");
+        }
+      },
+      (failure: unknown) => {
+        if (!controller.signal.aborted) {
+          setReport(undefined);
+          setError(errorText(failure));
+        }
+      },
+    );
+    return () => controller.abort();
+  }, [metric, period, revision, vacancyId]);
+  const rows = (report?.series ?? []).filter((row) =>
+    metric === "funnel"
+      ? row.group === "Достигли этапа"
+      : metric === "stage_duration"
+        ? row.key === "median"
+        : true,
+  );
+  return (
+    <section className="workspace-card editor" aria-label="Графики вакансии">
+      <h3>Графики вакансии</h3>
+      <div className="editor-actions">
+        <label>
+          Показатель
+          <select
+            value={metric}
+            onChange={(event) => {
+              setReport(undefined);
+              setError("");
+              setMetric(event.target.value as keyof typeof vacancyMetrics);
+            }}
+          >
+            {Object.entries(vacancyMetrics).map(([key, title]) => (
+              <option key={key} value={key}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Период
+          <select
+            value={period}
+            onChange={(event) => {
+              setReport(undefined);
+              setError("");
+              setPeriod(Number(event.target.value));
+            }}
+          >
+            {[30, 90, 365].map((days) => (
+              <option key={days} value={days}>
+                {days} дней
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          className="quiet-button"
+          onClick={() => {
+            setReport(undefined);
+            setError("");
+            setRevision((previous) => previous + 1);
+          }}
+        >
+          Обновить
+        </button>
+      </div>
+      {error && (
+        <p className="problem" role="alert">
+          {error}
+        </p>
+      )}
+      {!report && !error && <p role="status">Считаем показатели…</p>}
+      {report &&
+        metric === "volume" &&
+        (rows.length ? (
+          <VolumeTrend rows={rows} />
+        ) : (
+          <p className="empty-state">Откликов и закрытий за период пока нет.</p>
+        ))}
+      {report && metric !== "volume" && (
+        <ComparisonChart
+          title={vacancyMetrics[metric]}
+          unit={metric === "stage_duration" ? "дн." : "заявок"}
+          series={[
+            { label: metric === "stage_duration" ? "Медиана" : "Количество" },
+          ]}
+          rows={rows.map((row, index) => ({
+            id: `${row.key}-${index}`,
+            label:
+              metric === "stage_duration"
+                ? label(row.group ?? row.key)
+                : label(row.key),
+            values: [row.value],
+            note:
+              metric === "stage_duration"
+                ? `${row.records} завершённых интервалов`
+                : undefined,
+          }))}
+          note={`Когорта заявок · ${report.records}.${report.records > 0 && report.records < 30 ? " Малая выборка." : ""}`}
+        />
+      )}
+    </section>
+  );
+}
+
 export default function Analytics({
   initialVacancyId,
   openRecord,
@@ -333,7 +625,7 @@ export default function Analytics({
   openRecord: Navigate;
 }) {
   const [metric, setMetric] = useState<Metric>(
-    initialVacancyId ? "funnel" : "overview",
+    initialVacancyId ? "funnel" : "vacancy_comparison",
   );
   const [vacancy, setVacancy] = useState(initialVacancyId ?? "");
   const [result, setResult] = useState<Report>();
@@ -426,6 +718,8 @@ export default function Analytics({
             seniority: formValue(form, "level") || undefined,
             source: formValue(form, "source") || undefined,
             stage: (formValue(form, "stage") as S["Stage"]) || undefined,
+            open_vacancies_only:
+              metric === "vacancy_comparison" && form.has("openOnly"),
           };
           if (metric === "scenario_effect") {
             query.scenario = {
@@ -506,6 +800,12 @@ export default function Analytics({
           value={vacancy}
           onChange={setVacancy}
         />
+        {metric === "vacancy_comparison" && (
+          <label className="inline-check">
+            <input type="checkbox" name="openOnly" defaultChecked />
+            Только вакансии, открытые сейчас
+          </label>
+        )}
         {metric === "scenario_effect" && <ScenarioFields />}
         <button className="primary-button" disabled={pending}>
           {pending ? "Считаем…" : "Построить отчёт"}
@@ -594,6 +894,13 @@ export default function Analytics({
           )}
           {result.query.metric === "skill_coverage" && !!rows.length && (
             <SkillsHeatmap rows={rows} openRecord={openRecord} />
+          )}
+          {result.query.metric === "vacancy_comparison" && (
+            <VacancyReportCharts
+              key={result.query.cutoff_at}
+              report={result}
+              onRow={(id) => openRecord("vacancies", id)}
+            />
           )}
           {result.series.length ? (
             <section className="workspace-card editor">

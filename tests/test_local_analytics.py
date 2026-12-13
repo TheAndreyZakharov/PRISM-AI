@@ -79,8 +79,19 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                     {
                         "title": f"Вакансия {index}",
                         "role_family": "equipment_selection",
+                        "salary_min_minor": 12_000_000,
+                        "salary_currency": "RUB",
                         "requirements": {
-                            "criteria": [],
+                            "criteria": [
+                                {
+                                    "key": "experience",
+                                    "label": "Профильный опыт",
+                                    "kind": "experience",
+                                    "mandatory": True,
+                                    "weight": 1,
+                                    "minimum_months": 36,
+                                }
+                            ],
                             "applicable_stages": [],
                             "reason": "fixture",
                         },
@@ -194,6 +205,36 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
             assert report["records"] == 3 and report["denominator"] == 3
             assert report["series"][0]["value"] == pytest.approx(22_000 / 3)
             assert report["series"][1]["value"] == 22_000
+            compare = await send(
+                "POST", "analytics", query | {"metric": "vacancy_comparison"}
+            )
+            responses = [
+                row for row in compare["series"] if row["key"] == "vacancy_responses"
+            ]
+            assert [row["value"] for row in responses] == [2, 1, 0]
+            assert [row["vacancy_title"] for row in responses] == [
+                "Вакансия 0",
+                "Вакансия 2",
+                "Вакансия 1",
+            ]
+            values = {
+                row["key"]: row["value"]
+                for row in compare["series"]
+                if row["vacancy_id"] == responses[0]["vacancy_id"]
+            }
+            assert values["vacancy_experience"] == 3 and values["vacancy_required"] == 1
+            assert (
+                values["vacancy_salary_min"] == 120_000
+                and values["vacancy_salary_max"] is None
+            )
+            assert values["vacancy_duration"] == 3 and values["vacancy_cost"] == 12_000
+            assert values["hired"] == 2 and values["vacancy_match"] is None
+            opened = await send(
+                "POST",
+                "analytics",
+                query | {"metric": "vacancy_comparison", "open_vacancies_only": True},
+            )
+            assert opened["series"] == []
             filling = await send(
                 "POST", "analytics", query | {"metric": "time_to_fill"}
             )

@@ -10,6 +10,7 @@ import {
   dateTime,
   formValue,
   localTimeInput,
+  minorUnitFactor,
   useLocalWrite,
   useResource,
 } from "./workspace";
@@ -489,6 +490,103 @@ function ChangeApplication({
   );
 }
 
+function ApplicationPay({ application }: { application: Application }) {
+  const path = `/v1/applications/${application.id}/pay-expectation` as const;
+  const resource = useResource<S["ApplicationPayExpectation"]>(path);
+  const write = useLocalWrite();
+  const value = resource.data;
+  const current = value?.expectation;
+  const currency = current?.currency ?? "RUB";
+  const amount = current
+    ? current.amount_minor / minorUnitFactor(currency)
+    : null;
+  return (
+    <details className="inset-editor editor">
+      <summary>
+        Зарплатные ожидания
+        {amount != null
+          ? ` · ${amount.toLocaleString("ru-RU")} ${currency} в месяц`
+          : ""}
+      </summary>
+      {(resource.error || write.error) && (
+        <p role="alert" className="problem">
+          {write.error || resource.error}
+        </p>
+      )}
+      {!value && !resource.error && <p role="status">Загружаем ожидания…</p>}
+      {value && !application.archived_at && (
+        <form
+          key={value.revision}
+          className="editor"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            const code = formValue(form, "currency").toUpperCase();
+            const amountMinor = Math.round(
+              Number(formValue(form, "amount")) * minorUnitFactor(code),
+            );
+            void write.write(
+              "PATCH",
+              path,
+              {
+                expected_revision: value.revision,
+                expectation: { amount_minor: amountMinor, currency: code },
+              },
+              resource.refresh,
+            );
+          }}
+        >
+          <div className="form-grid">
+            <label>
+              Сумма в месяц
+              <input
+                name="amount"
+                type="number"
+                min={0}
+                step="any"
+                defaultValue={amount ?? undefined}
+                required
+              />
+            </label>
+            <label>
+              Код валюты
+              <input
+                name="currency"
+                pattern="[A-Za-z]{3}"
+                maxLength={3}
+                defaultValue={currency}
+                required
+              />
+            </label>
+          </div>
+          <div className="editor-actions">
+            <button className="quiet-button" disabled={write.busy}>
+              Сохранить ожидания
+            </button>
+            {current && (
+              <button
+                type="button"
+                className="quiet-button"
+                disabled={write.busy}
+                onClick={() =>
+                  void write.write(
+                    "PATCH",
+                    path,
+                    { expected_revision: value.revision, expectation: null },
+                    resource.refresh,
+                  )
+                }
+              >
+                Очистить ожидания
+              </button>
+            )}
+          </div>
+        </form>
+      )}
+    </details>
+  );
+}
+
 export function ApplicationDetail({
   id,
   onChanged,
@@ -566,6 +664,7 @@ export function ApplicationDetail({
             Требования версии {application.requirements_version}
           </p>
           <ApplicationMatching application={application} onSnapshot={saved} />
+          <ApplicationPay application={application} />
           <Forecast
             key={application.id}
             application={application}

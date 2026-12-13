@@ -183,6 +183,25 @@ application = Table(
     Index(None, "vacancy_id", "stage", "archived_at"),
 )
 
+application_pay_expectation = Table(
+    "application_pay_expectation",
+    metadata,
+    Column(
+        "application_id",
+        String(36),
+        ForeignKey("application.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("amount_minor", BigInteger),
+    Column("currency", String(3)),
+    Column("revision", Integer, nullable=False),
+    timestamp("updated_at"),
+    CheckConstraint("amount_minor >= 0", name="amount_nonnegative"),
+    CheckConstraint(
+        "(amount_minor IS NULL) = (currency IS NULL)", name="currency_present"
+    ),
+)
+
 candidate_skill = Table(
     "candidate_skill",
     metadata,

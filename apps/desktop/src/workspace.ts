@@ -4,6 +4,15 @@ import { LocalApiError, localApi } from "./api";
 export type ApiPath = `/v1/${string}`;
 type Filters = Record<string, string | number | undefined>;
 
+export function minorUnitFactor(currency = "RUB") {
+  const digits =
+    new Intl.NumberFormat("ru-RU", {
+      style: "currency",
+      currency,
+    }).resolvedOptions().maximumFractionDigits ?? 2;
+  return 10 ** digits;
+}
+
 export function errorText(error: unknown) {
   return error instanceof LocalApiError
     ? error.message

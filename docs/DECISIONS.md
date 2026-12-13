@@ -916,3 +916,21 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The official vacancy API accepts anonymous requests, so a fresh installation can search immediately. The profile override supports a compatible official host without requiring a build. Restricting the URL to the public vacancy API keeps market jobs within the selected provider's published contract.
 - Consequences — Search, detail lookup, and scheduled refresh all read the same effective endpoint when a job starts. Previously saved snapshots keep their origin links. The endpoint setting has no credential field.
 - Related results — R116.
+
+### 094 — Compare vacancies, applications and published market evidence at their own scales
+
+- Date and phase — 2026-12-13, phases E and F
+- Step and plan reference — E5 and F2, §§ 9.3–9.4 and 10.1, comparison chart inputs and visualisation
+- Decision — Use the local analytics cohort for vacancy comparisons, the versioned match criteria for candidates, and a fixed Trudvsem snapshot for the public market. Use the ECharts SVG renderer and add keyboard-accessible data tables using the same chart values.
+- Rationale — Counts, experience, salaries and match scores have different units and evidence. A missing value must stay distinct from zero. Pay ranges must stay in their own currency and tax-status group. Vacancy intake is counted by application date, and confirmed experience is displayed for the selected criterion.
+- Consequences — Use the structured Trudvsem experience requirement in years and separately count structured skills where supplied. Show the number of available observations and show individual pay ranges below the 30-record aggregation threshold. Preserve the saved median as a distinct summary alongside the arithmetic means.
+- Related results — R117.
+
+### 095 — Store recruiter-entered monthly pay expectations outside the model
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E2 and E5, §§ 9.3–9.4, salary comparison for applications to the same vacancy
+- Decision — Add a revisioned, optional monthly pay observation per application, with automatic cleanup when the application is deleted. Use it only for local review and comparison.
+- Rationale — A candidate can have different expectations for different roles. An explicit operator observation preserves that context. A separate record also leaves the current stage, matching and forecast input versions independent of changes in pay expectations.
+- Consequences — Older profiles have an empty observation after the 0009 migration. The comparison keeps currencies separate and shows missing observations as missing.
+- Related results — R117.

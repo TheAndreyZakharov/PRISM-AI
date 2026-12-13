@@ -4,13 +4,14 @@ from collections import Counter, defaultdict
 from dataclasses import asdict
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from statistics import median
 from typing import Annotated, Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import AwareDatetime, Field, ValidationError
-from sqlalchemy import select
+from sqlalchemy import or_, select
 
 from ml.evaluation.definitions import Fact, metric_definitions
 from ml.evaluation.recruiting import (
@@ -62,6 +63,7 @@ Metric = Literal[
     "cost_per_hire",
     "match_distribution",
     "skill_coverage",
+    "vacancy_comparison",
     "outcomes",
     "efficiency",
     "model_quality",
@@ -105,6 +107,7 @@ class AnalyticsQuery(LocalModel):
     seniority: str | None = None
     stage: Stage | None = None
     source: str | None = None
+    open_vacancies_only: bool = False
     model_version: str | None = None
     scenario: ScenarioInput | None = None
 
@@ -152,6 +155,14 @@ class AnalyticsData:
         )
         self.as_of = query.cutoff_at.astimezone(self.zone).date()
         query_roles = select(vacancy).where(vacancy.c.created_at <= self.cutoff)
+        if query.metric == "vacancy_comparison":
+            query_roles = query_roles.where(
+                or_(
+                    vacancy.c.archived_at.is_(None), vacancy.c.archived_at > self.cutoff
+                )
+            )
+            if query.open_vacancies_only:
+                query_roles = query_roles.where(vacancy.c.status == "open")
         if not all_roles:
             if query.vacancy_id:
                 query_roles = query_roles.where(vacancy.c.id == str(query.vacancy_id))
@@ -529,7 +540,7 @@ def _durations(data):
     ] + rows
 
 
-def _matching(db, data):
+def _match_scores(db, data):
     snapshots = _latest(
         db.execute(
             select(application_match_snapshot)
@@ -543,29 +554,166 @@ def _matching(db, data):
         ).mappings(),
         "application_id",
     )
-    bins = Counter()
-    reviewed = set()
+    scores = {}
     for key, row in snapshots.items():
         active_version = data.events[key][-1]["requirements_version"]
         score = row["result"]["score"]
         if active_version == row["requirements_version"] and score is not None:
-            bins[min(int(score * 5), 4)] += 1
-            reviewed.add(key)
+            scores[key] = score
+    return scores
+
+
+def _matching(db, data):
+    scores = _match_scores(db, data)
+    bins = Counter(min(int(score * 5), 4) for score in scores.values())
     return [
         _series(
             f"{index * 20}–{(index + 1) * 20}%",
             bins[index],
-            len(reviewed),
+            len(scores),
             group="Сохранённые сопоставления",
         )
         for index in range(5)
     ] + [
         _series(
             "Оценка отсутствует",
-            len(data.cohort & data.active) - len(reviewed),
+            len(data.cohort & data.active) - len(scores),
             len(data.cohort & data.active),
         )
     ]
+
+
+def _vacancy_comparison(db, data, timing, activities):
+    counts = Counter(data.apps[key]["vacancy_id"] for key in data.cohort)
+    active_stages = _group(
+        (
+            {"vacancy_id": data.apps[key]["vacancy_id"], "stage": data.stages[key]}
+            for key in data.cohort & data.active
+        ),
+        "vacancy_id",
+    )
+    matches = defaultdict(list)
+    for key, score in _match_scores(db, data).items():
+        matches[data.apps[key]["vacancy_id"]].append(score)
+    requirements = _latest(
+        db.execute(
+            select(vacancy_requirements)
+            .where(
+                vacancy_requirements.c.vacancy_id.in_(data.roles),
+                vacancy_requirements.c.available_at <= data.cutoff,
+            )
+            .order_by(vacancy_requirements.c.version.desc())
+        ).mappings(),
+        "vacancy_id",
+    )
+    rows = []
+    roles = sorted(
+        _vacancies(db, data, timing, activities),
+        key=lambda role: (
+            -counts[role.vacancy_id],
+            data.roles[role.vacancy_id]["title"].casefold(),
+            role.vacancy_id,
+        ),
+    )
+    for vacancy_data in roles:
+        key = vacancy_data.vacancy_id
+        role = data.roles[key]
+        criteria = requirements[key]["criteria"] if key in requirements else []
+        experience = [
+            item["minimum_months"]
+            for item in criteria
+            if item["kind"] == "experience"
+            and item["mandatory"]
+            and item.get("minimum_months") is not None
+        ]
+        measure = vacancy_measures(
+            vacancy_data, data.query.cutoff_at, timezone=data.zone.key
+        )
+        salary_currency = role["salary_currency"]
+        salary_factor = 10 ** minor_digits(salary_currency) if salary_currency else 1
+        steps = Counter(item["stage"] for item in active_stages[key])
+        metrics = [
+            ("vacancy_responses", counts[key], counts[key], "count", "Отклики"),
+            *[
+                (stage, steps[stage], sum(steps.values()), "count", "Текущие этапы")
+                for stage in STAGES
+            ],
+            (
+                "vacancy_match",
+                median(matches[key]) if matches[key] else None,
+                len(matches[key]),
+                "share",
+                "Соответствие",
+            ),
+            (
+                "vacancy_required",
+                sum(item["mandatory"] for item in criteria),
+                len(criteria),
+                "count",
+                "Требования",
+            ),
+            (
+                "vacancy_optional",
+                sum(not item["mandatory"] for item in criteria),
+                len(criteria),
+                "count",
+                "Требования",
+            ),
+            (
+                "vacancy_experience",
+                max(experience) / 12 if experience else None,
+                len(experience),
+                "years",
+                "Требуемый опыт",
+            ),
+            (
+                "vacancy_salary_min",
+                None
+                if role["salary_min_minor"] is None
+                else role["salary_min_minor"] / salary_factor,
+                int(role["salary_min_minor"] is not None),
+                salary_currency or "money",
+                "Оплата",
+            ),
+            (
+                "vacancy_salary_max",
+                None
+                if role["salary_max_minor"] is None
+                else role["salary_max_minor"] / salary_factor,
+                int(role["salary_max_minor"] is not None),
+                salary_currency or "money",
+                "Оплата",
+            ),
+            (
+                "vacancy_duration",
+                measure.time_to_fill_days,
+                int(measure.time_to_fill_days is not None),
+                "days",
+                "Срок заполнения",
+            ),
+            (
+                "vacancy_cost",
+                None
+                if measure.cost_rub_minor is None
+                else measure.cost_rub_minor / 100,
+                int(measure.cost_rub_minor is not None),
+                "RUB",
+                "Учтённые затраты",
+            ),
+        ]
+        rows.extend(
+            _series(
+                metric,
+                value,
+                n,
+                group=group,
+                unit=unit,
+                vacancy_id=key,
+                vacancy_title=role["title"],
+            )
+            for metric, value, n, unit, group in metrics
+        )
+    return rows
 
 
 def _skills(db, data):
@@ -940,6 +1088,10 @@ def aggregate(db, query):
         series = _matching(db, data)
     elif query.metric == "skill_coverage":
         series = _skills(db, data)
+    elif query.metric == "vacancy_comparison":
+        activities, _, _ = _role_activities(db, data, timing)
+        series = _vacancy_comparison(db, data, timing, activities)
+        unit = "mixed"
     elif query.metric == "model_quality":
         series, dataset_version, reason = _model_quality(query)
         unit, origin = "share", "synthetic"
