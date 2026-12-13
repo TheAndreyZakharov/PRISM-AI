@@ -1547,3 +1547,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Forecast cards and paginated history show the dataset, feature schema, manifest checksum and matching snapshot stored for the prediction. Local integration tests verify exact values against the model manifest and saved matching record using both stubbed and approved predictors, cross-check the current response against history, and verify the response after reopening the profile.
 - Evidence — [Forecast regression](../tests/test_local_forecast.py) and [Packaged acceptance assertions](../scripts/verify_macos_bundle.py).
 - Related entries — R139, R148 and decision 123.
+
+### R150 — Forecast provenance verified in the signed macOS release
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 9.3 and 12.2
+- Kind — Final for packaged forecast provenance
+- Outcome — The packaged verifier matched the dataset to forecast history and the feature schema to the signed bundle, the forecast manifest hash to the embedded model, and the matching snapshot identifier to the saved matching snapshot. Match and interview history carried the same model hash. The full repository check passed all 135 Python tests, and the checked app was activated.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-4918a97.json).
+- Related entries — R148, R149 and decision 123.
