@@ -1269,3 +1269,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Checklist review — Reconciled supported implementation checkboxes against the prior published records and the new release tests. The infrastructure checks use R003–R011, the data and notebook checks use R019–R039 and the current inventory and release validation, and the model checks use R092, R094, R095 and R099–R103. Application, storage, privacy and integration checks use R061–R080, R106–R118 and the current release walkthrough. Specific requirements with missing or partial evidence retain their open status. Phase J stays with the owner.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-comparisons-ui.json), `.local/logs/comparison-final-packaged-offline.log`, `.local/logs/engineering-walkthrough-release.log`, `.local/logs/final-source-inventory-check.log` and `.local/logs/final-dataset-check.log`.
 - Related entries — R025, R039, R099, R113, R114, R117 and R118.
+
+### R120 — Forecast history and selected reports verified in the signed app
+
+- Date and phase — 2026-12-13, phases E, H and I
+- Step and plan reference — E4, E5, H3 and I2, §§ 8.2, 9.3–9.4, forecast history, report jobs and chart export
+- Kind — Final for the changes in this entry
+- Outcome — Verified two saved forecast checkpoints in the signed macOS app, including the Q bounds and component charts, test metrics, model and dataset version, and separate applicant context. The analytics button queued a report, displayed progress and cancellation, and posted a completed row to the background jobs panel. The selected response chart saved a native 1684 × 1190 PNG inside the acceptance folder.
+- Automated checks — The complete project check passed 131 Python tests and the desktop, contract, formatting, Rust and secret checks. The frozen verifier validated paginated history at match and interview, an empty history for a separate application, the queued report against the synchronous calculation, selected CSV/PDF/PNG output, local OCR and the engineering evidence walkthrough. It repeated backup, restore, migration and native child shutdown with public TCP denied. The test fixture also verified cancellation before calculation and missing chart page handling.
+- Research evidence — The approved final assessment records MAE/RMSE/R² for P, V and Q and ROC-AUC, PR-AUC, log loss, Brier and calibration for A and R12. The verified D3 report contains the five-seed prediction spread and combined E regression. The pinned environment uses Python 3.12.13 and PyTorch 2.15.0 on macOS arm64.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-forecast-history.json), `.local/logs/forecast-history-full-check.log`, `.local/logs/forecast-history-packaged-offline.log` and `.local/acceptance/ui-history-v1/vacancy-responses-native.png`.
+- Related entries — R092, R099, R118, R119 and decisions 097–098.

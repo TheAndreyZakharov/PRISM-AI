@@ -1,4 +1,5 @@
 import asyncio
+import itertools
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -9,7 +10,7 @@ import httpx
 import pymupdf
 import pytest
 
-from services.api import costs
+from services.api import access, costs
 from services.api.db.profile import prepare_database
 from services.api.main import create_app
 
@@ -19,6 +20,9 @@ CONFIG = Path(__file__).resolve().parents[1] / "alembic.ini"
 def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
     tmp_path, monkeypatch
 ):
+    # Advance the request clock independently of the tool's execution speed.
+    request_clock = itertools.count(step=0.25)
+    monkeypatch.setattr(access, "monotonic", lambda: next(request_clock))
     app = create_app(prepare_database(tmp_path, CONFIG), "analytics-session")
     now = datetime.now(UTC)
     origin = now.replace(hour=12, minute=0, second=0, microsecond=0) - timedelta(
@@ -205,6 +209,21 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
             assert report["records"] == 3 and report["denominator"] == 3
             assert report["series"][0]["value"] == pytest.approx(22_000 / 3)
             assert report["series"][1]["value"] == 22_000
+            job = await send("POST", "analytics/jobs", query, 202)
+            assert job["state"] == "queued" and job["result"] is None
+            app.state.jobs.process_one()
+            completed = await send("GET", f"jobs/{job['id']}")
+            assert completed["state"] == "completed"
+            assert completed["progress_count"] == completed["total_count"] == 1
+            assert completed["result"]["report"] == report
+            listing = await send("GET", "jobs?kind=analytics_report")
+            assert listing["items"][0]["id"] == job["id"]
+            assert listing["items"][0]["result"] is None
+            cancelled = await send("POST", "analytics/jobs", query, 202)
+            await send("POST", f"jobs/{cancelled['id']}/cancel", status=202)
+            app.state.jobs.process_one()
+            cancelled = await send("GET", f"jobs/{cancelled['id']}")
+            assert cancelled["state"] == "cancelled" and cancelled["result"] is None
             compare = await send(
                 "POST", "analytics", query | {"metric": "vacancy_comparison"}
             )
@@ -284,6 +303,31 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                         assert "Стоимость найма" in report_pdf[0].get_text()
                 else:
                     assert output.content.startswith(b"\x89PNG\r\n\x1a\n")
+
+            selection = {
+                "query": json.dumps(query | {"metric": "vacancy_comparison"}),
+                "chart_group": "Оплата",
+                "title": "Оплата по вакансиям",
+            }
+            for extension in ("csv", "pdf", "png"):
+                output = await api.get(
+                    "/v1/analytics/export", params=selection | {"format": extension}
+                )
+                assert output.status_code == 200, output.text
+                if extension == "csv":
+                    data = output.content.decode("utf-8-sig")
+                    assert "vacancy_salary_min,120000" in data
+                    assert "vacancy_responses" not in data
+                elif extension == "pdf":
+                    with pymupdf.open(stream=output.content, filetype="pdf") as pdf:
+                        assert "Оплата по вакансиям" in pdf[0].get_text()
+                        assert "vacancy_responses" not in pdf[0].get_text()
+                else:
+                    assert output.content.startswith(b"\x89PNG\r\n\x1a\n")
+            missing = await api.get(
+                "/v1/analytics/export", params=selection | {"format": "csv", "page": 1}
+            )
+            assert missing.status_code == 422
 
             await send(
                 "POST",

@@ -1,4 +1,9 @@
-import { BarChart, type BarSeriesOption } from "echarts/charts";
+import {
+  BarChart,
+  LineChart,
+  type BarSeriesOption,
+  type LineSeriesOption,
+} from "echarts/charts";
 import {
   GridComponent,
   LegendComponent,
@@ -13,6 +18,7 @@ import { Component, type ReactNode } from "react";
 
 use([
   BarChart,
+  LineChart,
   GridComponent,
   LegendComponent,
   LegendScrollComponent,
@@ -59,6 +65,7 @@ export default function ComparisonChart({
   unit,
   note,
   stacked = false,
+  trend = false,
   max,
   onRow,
 }: {
@@ -68,6 +75,7 @@ export default function ComparisonChart({
   unit?: string;
   note?: string;
   stacked?: boolean;
+  trend?: boolean;
   max?: number;
   onRow?: (id: string) => void;
 }) {
@@ -75,42 +83,50 @@ export default function ComparisonChart({
     `${number.format(value)}${unit ? ` ${unit}` : ""}`;
   const labels = new Map(rows.map((row) => [row.id, row.label]));
   const multiple = series.length > 1;
-  const option: ComposeOption<BarSeriesOption> = {
+  const numberAxis = {
+    type: "value" as const,
+    min: 0,
+    max,
+    name: unit,
+    nameLocation: "middle" as const,
+    nameGap: 26,
+    axisLabel: {
+      color: "#51645a",
+      formatter: (value: number) => number.format(value),
+    },
+    splitLine: { lineStyle: { color: "#dce6de" } },
+  };
+  const categories = {
+    type: "category" as const,
+    inverse: !trend,
+    data: rows.map((row) => row.id),
+    axisLine: { show: false },
+    axisTick: { show: false },
+    axisLabel: {
+      color: "#34463e",
+      overflow: "truncate" as const,
+      width: trend ? 80 : 115,
+      formatter: (id: string) => labels.get(id) ?? "",
+      interval: trend ? ("auto" as const) : 0,
+      hideOverlap: trend,
+    },
+  };
+  const option: ComposeOption<BarSeriesOption | LineSeriesOption> = {
     animation: false,
     color: series.map(
       (item, index) => item.color ?? colors[index % colors.length],
     ),
-    grid: { top: multiple ? 51 : 12, bottom: 44, left: "30%", right: "10%" },
+    grid: {
+      top: multiple ? 51 : 12,
+      bottom: 44,
+      left: trend ? 64 : "30%",
+      right: trend ? 18 : "10%",
+    },
     legend: multiple
       ? { type: "scroll", top: 4, left: 3, textStyle: { color: "#34463e" } }
       : undefined,
-    xAxis: {
-      type: "value",
-      min: 0,
-      max,
-      name: unit,
-      nameLocation: "middle",
-      nameGap: 26,
-      axisLabel: {
-        color: "#51645a",
-        formatter: (value: number) => number.format(value),
-      },
-      splitLine: { lineStyle: { color: "#dce6de" } },
-    },
-    yAxis: {
-      type: "category",
-      inverse: true,
-      data: rows.map((row) => row.id),
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: {
-        color: "#34463e",
-        overflow: "truncate",
-        width: 115,
-        formatter: (id: string) => labels.get(id) ?? "",
-        interval: 0,
-      },
-    },
+    xAxis: trend ? categories : numberAxis,
+    yAxis: trend ? numberAxis : categories,
     tooltip: {
       trigger: "axis",
       renderMode: "richText",
@@ -131,14 +147,27 @@ export default function ComparisonChart({
           .join("\n");
       },
     },
-    series: series.map((item, index) => ({
-      name: item.label,
-      type: "bar",
-      stack: stacked ? "total" : undefined,
-      barMaxWidth: 22,
-      cursor: onRow ? "pointer" : "default",
-      data: rows.map((row) => row.values[index]),
-    })),
+    series: series.map((item, index) => {
+      const data = rows.map((row) => row.values[index]);
+      if (trend)
+        return {
+          name: item.label,
+          data,
+          type: "line",
+          connectNulls: false,
+          showSymbol: rows.length < 32,
+          symbol: "circle",
+          symbolSize: 7,
+        };
+      return {
+        name: item.label,
+        data,
+        type: "bar",
+        stack: stacked ? "total" : undefined,
+        barMaxWidth: 22,
+        cursor: onRow ? "pointer" : "default",
+      };
+    }),
   };
 
   return (
@@ -155,12 +184,14 @@ export default function ComparisonChart({
                 opts={{ renderer: "svg" }}
                 notMerge
                 style={{
-                  height: Math.max(
-                    148,
-                    rows.length *
-                      (stacked ? 34 : Math.max(36, series.length * 14)) +
-                      (multiple ? 95 : 59),
-                  ),
+                  height: trend
+                    ? 248
+                    : Math.max(
+                        148,
+                        rows.length *
+                          (stacked ? 34 : Math.max(36, series.length * 14)) +
+                          (multiple ? 95 : 59),
+                      ),
                 }}
                 onEvents={
                   onRow

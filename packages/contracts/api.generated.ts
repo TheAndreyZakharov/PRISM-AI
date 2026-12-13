@@ -483,6 +483,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/applications/{application_id}/forecast/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listApplicationForecastHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/applications/{application_id}/forecast": {
         parameters: {
             query?: never;
@@ -596,6 +612,22 @@ export interface paths {
         put?: never;
         /** @description Returns an aggregate for UI, chart and export; this query has no mutation. */
         post: operations["queryAnalytics"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analytics/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["enqueueAnalyticsReport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1546,6 +1578,18 @@ export interface components {
                 cloudflare?: components["schemas"]["CloudflareExplanation"];
             };
         };
+        ForecastHistoryItem: {
+            id: components["schemas"]["Id"];
+            stage: components["schemas"]["ForecastStage"];
+            version: string;
+            dataset: string;
+            cutoff: components["schemas"]["Instant"];
+            created_at: components["schemas"]["Instant"];
+            requirements_version: components["schemas"]["Revision"];
+            outputs: {
+                [key: string]: components["schemas"]["Probability"];
+            };
+        };
         ForecastStatus: {
             model_version: string | null;
             stage: components["schemas"]["ForecastStage"] | null;
@@ -2022,7 +2066,7 @@ export interface components {
         /** @enum {string} */
         JobState: "queued" | "running" | "completed" | "failed" | "cancelled";
         /** @enum {string} */
-        JobKind: "import_preview" | "import_commit" | "export" | "prediction" | "explanation" | "market_capture" | "horilla_export" | "candidate_deletion" | "backup" | "restore_validate" | "restore_activate";
+        JobKind: "import_preview" | "import_commit" | "export" | "prediction" | "explanation" | "market_capture" | "analytics_report" | "horilla_export" | "candidate_deletion" | "backup" | "restore_validate" | "restore_activate";
         Job: {
             id: components["schemas"]["Id"];
             kind: components["schemas"]["JobKind"];
@@ -2033,6 +2077,7 @@ export interface components {
             finished_at: components["schemas"]["ArchiveTime"];
             result: {
                 resource_id?: components["schemas"]["Id"];
+                report?: components["schemas"]["AnalyticsResult"];
                 preview_available?: boolean;
                 download_available?: boolean;
                 succeeded?: number;
@@ -3331,6 +3376,36 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    listApplicationForecastHistory: {
+        parameters: {
+            query?: {
+                limit?: components["parameters"]["Limit"];
+                /** @description Opaque continuation valid for the same filters and sort. */
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Historical stage forecast summaries, latest cutoff first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ForecastHistoryItem"][];
+                        next_cursor: string | null;
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
     getApplicationForecast: {
         parameters: {
             query?: never;
@@ -3605,6 +3680,26 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    enqueueAnalyticsReport: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyticsQuery"];
+            };
+        };
+        responses: {
+            202: components["responses"]["Job"];
+            default: components["responses"]["Error"];
+        };
+    };
     exportAnalyticsReport: {
         parameters: {
             query: {
@@ -3613,6 +3708,8 @@ export interface operations {
                 query: string;
                 title?: string;
                 page?: number;
+                /** @description Export only the selected vacancy comparison metric and its current ten-vacancy page */
+                chart_group?: string;
             };
             header?: never;
             path?: never;

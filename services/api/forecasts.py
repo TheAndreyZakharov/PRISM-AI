@@ -36,7 +36,15 @@ from services.api.integrations.explanations import (
     local_explanation,
 )
 from services.api.jobs import JobExecution, _queue
-from services.api.local_store import LocalModel, engine_for, micros, row_by_id
+from services.api.local_store import (
+    Cursor,
+    Limit,
+    LocalModel,
+    engine_for,
+    micros,
+    page,
+    row_by_id,
+)
 from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
 from services.api.settings import cloudflare_model
 
@@ -206,6 +214,53 @@ def forecast_status(request: Request, application_id: UUID):
         "latest": latest,
         "cloudflare_available": cloudflare_reviewed(preferences(request)),
     }
+
+
+@router.get(f"{APPLICATION_FORECAST}/history")
+def forecast_history(
+    request: Request, application_id: UUID, limit: Limit = 20, cursor: Cursor = None
+):
+    app_id = str(application_id)
+    query = (
+        select(
+            prediction.c.id,
+            prediction.c.checkpoint,
+            prediction.c.created_at,
+            prediction.c.cutoff_at,
+            prediction.c.outputs,
+            prediction.c.requirements_version,
+            model_artifact.c.version,
+            model_artifact.c.data_version,
+        )
+        .join(model_artifact, prediction.c.model_artifact_id == model_artifact.c.id)
+        .where(prediction.c.application_id == app_id)
+    )
+
+    def summary(row):
+        return {
+            "id": row["id"],
+            "stage": STAGES[row["checkpoint"] - 1],
+            "version": row["version"],
+            "dataset": row["data_version"],
+            "cutoff": instant(row["cutoff_at"]),
+            "created_at": instant(row["created_at"]),
+            "outputs": row["outputs"],
+            "requirements_version": row["requirements_version"],
+        }
+
+    with engine_for(request).connect() as db:
+        row_by_id(db, application, app_id)
+        return page(
+            db,
+            query,
+            prediction.c.cutoff_at,
+            prediction.c.id,
+            descending=True,
+            limit=limit,
+            cursor=cursor,
+            scope=("forecast_history", app_id),
+            present=summary,
+        )
 
 
 @router.post(APPLICATION_FORECAST, status_code=202)

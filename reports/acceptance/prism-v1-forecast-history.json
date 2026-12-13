@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "release_id": "prism-v1-forecast-history",
+  "architecture": "arm64",
+  "profile_data": "synthetic fixtures on isolated profiles",
+  "source_base": "1f61fdf",
+  "runtime_source_diff_sha256": "sha256:b9b819c7d0fba0d2fdc8c2e9ca42b33495cf89764b832e8488696d48c52b71cf",
+  "runtime_source_diff_command": "git diff --binary HEAD -- apps/desktop packages/contracts services/api",
+  "bundle_manifest_sha256": "sha256:b7a1c1f8258d608b53fa4abb0757bab79734229f60d0381b05c7e696f361b0e4",
+  "approved_model": "candidate-v2",
+  "training_dataset": "synthetic-v1",
+  "checks": {
+    "full_repository": {"passed": true, "python_tests": 131, "log": ".local/logs/forecast-history-full-check.log"},
+    "frozen_application": {
+      "passed": true,
+      "network_scope": "loopback only",
+      "log": ".local/logs/forecast-history-packaged-offline.log",
+      "scenarios": ["match and interview forecasts with paginated history", "isolated history for a second application", "background report parity", "selected CSV, PDF and PNG", "reviewed engineering resumes", "backup, restore, prior schema and native child shutdown"]
+    },
+    "native_window": {
+      "passed": true,
+      "profile": ".local/profiles/acceptance-history-ui-v1",
+      "scenarios": ["open the application with two forecast checkpoints", "reveal exact values and model test metrics", "queue a comparison and observe progress", "save the response chart from the native dialog", "find the completed report in the job queue"],
+      "export": ".local/acceptance/ui-history-v1/vacancy-responses-native.png",
+      "export_sha256": "sha256:291c95153ad3e9254e2e594a2f6a21eb6d44becbccd98c045125e3a763d3c324",
+      "export_size_pixels": [1684, 1190]
+    }
+  }
+}

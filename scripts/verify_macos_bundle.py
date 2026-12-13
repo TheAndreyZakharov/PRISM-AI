@@ -498,8 +498,32 @@ def exercise(client, scan, expected_model):
         finished(client, job, timeout=90)
         forecast = request(client, "GET", route)["latest"]
         assert forecast["stage"] == "interview"
+        history_route = f"{route}/history"
+        history_response = client.get(f"/v1/{history_route}", params={"limit": 1})
+        assert history_response.status_code == 200, history_response.text
+        history = history_response.json()
+        assert len(history["items"]) == 1 and history["next_cursor"]
+        latest_entry = history["items"][0]
+        assert latest_entry["stage"] == "interview"
+        assert latest_entry["outputs"] == forecast["outputs"]
+        history_response = client.get(
+            f"/v1/{history_route}",
+            params={"limit": 1, "cursor": history["next_cursor"]},
+        )
+        assert history_response.status_code == 200, history_response.text
+        previous = history_response.json()
+        assert len(previous["items"]) == 1 and previous["next_cursor"] is None
+        assert previous["items"][0]["stage"] == "match"
+        assert (
+            request(
+                client,
+                "GET",
+                f"applications/{second_application['id']}/forecast/history",
+            )["items"]
+            == []
+        )
         print(
-            f"Offline approved {model['version']} forecast and local explanation verified at match and interview.",
+            f"Offline approved {model['version']} forecast, local explanation and paginated history verified at match and interview.",
             flush=True,
         )
     peer = request(client, "GET", f"applications/{second_application['id']}")
@@ -511,6 +535,9 @@ def exercise(client, scan, expected_model):
         "cutoff_at": datetime.now(UTC).isoformat(),
     }
     analytics = request(client, "POST", "analytics", report_query)
+    analytics_job = request(client, "POST", "analytics/jobs", report_query, status=202)
+    calculated = finished(client, analytics_job)
+    assert calculated["report"] == analytics
     if expected_model:
         assert (
             analytics["data_origin"] == "synthetic"
@@ -554,6 +581,20 @@ def exercise(client, scan, expected_model):
             kind,
             chart.status_code,
         )
+        selected = client.get(
+            "/v1/analytics/export",
+            params={
+                "format": kind,
+                "query": json.dumps(report_query | {"metric": "vacancy_comparison"}),
+                "chart_group": "Оплата",
+            },
+        )
+        assert selected.status_code == 200, (kind, selected.status_code)
+        if kind == "csv":
+            assert b"vacancy_salary_max" in selected.content
+            assert b"vacancy_responses" not in selected.content
+        else:
+            assert selected.content.startswith(marker), kind
     report = request(
         client,
         "POST",

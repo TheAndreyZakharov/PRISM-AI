@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException
 
 from services.api.access import LocalAccess, error_response
 from services.api.analytics import router as analytics_router
+from services.api.analytics import run_analytics_report
 from services.api.applications import router as applications_router
 from services.api.candidates import router as candidates_router
 from services.api.costs import router as costs_router
@@ -72,6 +73,7 @@ def create_app(
             "import_commit": partial(publish_review, storage=documents),
             "market_capture": capture_market,
             "prediction": run_forecast,
+            "analytics_report": run_analytics_report,
         }
         if documents
         else {}

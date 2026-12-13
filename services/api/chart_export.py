@@ -95,7 +95,7 @@ def _display(value, unit):
 
 
 def _chart_page(pdf, title, result, rows, page_number, page_count):
-    page = pdf.new_page(width=842, height=595)
+    page = pdf.new_page(width=842, height=max(595, 138 + len(rows) * 18.4))
     page.insert_font(fontname="PrismFont", fontbuffer=pymupdf.Font("cjk").buffer)
     ink, muted, accent = (0.10, 0.19, 0.16), (0.33, 0.42, 0.37), (0.20, 0.42, 0.33)
     scales = {}
@@ -160,9 +160,12 @@ def _chart_page(pdf, title, result, rows, page_number, page_count):
     return page
 
 
-def image_report(result, name: str, kind: str, page_index: int) -> bytes:
+def image_report(
+    result, name: str, kind: str, page_index: int, *, whole_png=False
+) -> bytes:
     rows = result["series"]
-    count = max(1, (len(rows) + ROW_LIMIT - 1) // ROW_LIMIT)
+    limit = max(ROW_LIMIT, len(rows)) if whole_png and kind == "png" else ROW_LIMIT
+    count = max(1, (len(rows) + limit - 1) // limit)
     with pymupdf.open() as pdf:
         if kind == "png":
             index = min(page_index, count - 1)
@@ -170,7 +173,7 @@ def image_report(result, name: str, kind: str, page_index: int) -> bytes:
                 pdf,
                 name,
                 result,
-                rows[index * ROW_LIMIT : (index + 1) * ROW_LIMIT],
+                rows[index * limit : (index + 1) * limit],
                 index + 1,
                 count,
             )

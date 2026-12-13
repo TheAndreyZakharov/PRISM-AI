@@ -942,3 +942,19 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Use the checked-in configuration in `data/config/`, project-local run directories under `.local/`, the model versions under `ml/artifacts/` and the evidence in `reports/`. Use the existing project scripts as the task entry points.
 - Rationale — The frozen training, calibration and packaging steps already refer to these locations. Referencing them in the plan makes the workflow executable without changing verified input hashes or creating duplicate source files.
 - Related results — R119.
+
+### 097 — Keep historical forecasts separate from the active assessment
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E4–E5, §§ 9.3–9.4, forecast history and model measurements
+- Decision — Read a paginated sequence of stored forecasts per application. Plot Q and its stored calibration interval alongside the component history. Show published test metrics for the installed version and dedicate a read-only forecast block to each application in the candidate card.
+- Rationale — Requirements, professional evidence and assessments change during selection. Each plotted value comes from its own frozen cutoff, requirement version and model version. Multiple applications by one candidate have independent histories.
+- Consequences — Historical response data contains only forecast outputs and provenance identifiers. The active explanation remains available in the detailed forecast. The plots use the same values as their accessible tables.
+
+### 098 — Queue dashboard reports and export the chosen comparison
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E1 and E5, §§ 8.2 and 9.4, report jobs and chart export
+- Decision — Run dashboard calculations in the local job queue. Preserve the last successful report when a subsequent calculation starts, fails or is cancelled. Limit selected-chart CSV, PDF and PNG to the active comparison metric and ten-vacancy page. Keep the full-report exports available.
+- Rationale — Long calculations can run while the recruiter works. The saved comparison should follow the same metric, cutoff and vacancy page shown on screen. Table rows and downloaded data use the same aggregation.
+- Consequences — The queue list shows status and progress. The individual job response supplies the report. A selected comparison preserves its cohorts and units in the export, and its PNG includes every metric row on the selected page.

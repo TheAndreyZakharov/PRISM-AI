@@ -86,6 +86,29 @@ export function ApplicationItem({
   );
 }
 
+function CandidateApplicationForecast({
+  application,
+}: {
+  application: Application;
+}) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <details
+      className="editor"
+      onToggle={(event) => setVisible(event.currentTarget.open)}
+    >
+      <summary>Прогноз по этой заявке</summary>
+      {visible && (
+        <Forecast
+          application={application}
+          revision={String(application.revision)}
+          readOnly
+        />
+      )}
+    </details>
+  );
+}
+
 function CreateApplication({
   scope,
   saved,
@@ -741,8 +764,8 @@ export function ApplicationDetail({
             />
           )}
           <section>
-            <h4>История этапов</h4>
-            <ol className="record-list">
+            <h4>Хронология этапов</h4>
+            <ol className="record-list stage-timeline">
               {currentEvents.map((event) => (
                 <li key={event.id}>
                   <strong>
@@ -1026,6 +1049,9 @@ export default function Applications({
                   setCreating(false);
                 }}
               />
+              {scope.candidate && (
+                <CandidateApplicationForecast application={application} />
+              )}
             </li>
           ))}
         </ul>

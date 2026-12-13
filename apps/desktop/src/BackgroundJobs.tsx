@@ -16,6 +16,7 @@ const kinds: Record<Job["kind"], string> = {
   prediction: "Прогноз",
   explanation: "Пояснение",
   market_capture: "Снимок рынка",
+  analytics_report: "Аналитический отчёт",
   horilla_export: "Экспорт в Horilla",
   candidate_deletion: "Удаление данных",
   backup: "Резервная копия",

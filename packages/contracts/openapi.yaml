@@ -662,6 +662,25 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/MatchEvidence' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/applications/{application_id}/forecast/history:
+    get:
+      operationId: listApplicationForecastHistory
+      parameters:
+        - { $ref: '#/components/parameters/ApplicationId' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200':
+          description: Historical stage forecast summaries, latest cutoff first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next_cursor]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/ForecastHistoryItem' } }
+                  next_cursor: { type: [string, 'null'] }
+        default: { $ref: '#/components/responses/Error' }
   /v1/applications/{application_id}/forecast:
     get:
       operationId: getApplicationForecast
@@ -814,6 +833,18 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/AnalyticsResult' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/analytics/jobs:
+    post:
+      operationId: enqueueAnalyticsReport
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnalyticsQuery' }
+      responses:
+        '202': { $ref: '#/components/responses/Job' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/analytics/export:
     get:
       operationId: exportAnalyticsReport
@@ -822,6 +853,7 @@ paths:
         - { name: query, in: query, required: true, schema: { type: string }, description: Serialized AnalyticsQuery from the applied report }
         - { name: title, in: query, schema: { type: string, maxLength: 120 } }
         - { name: page, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: chart_group, in: query, schema: { type: string, maxLength: 80 }, description: Export only the selected vacancy comparison metric and its current ten-vacancy page }
       responses:
         '200':
           description: Report attachment computed from the same query and cutoff
@@ -1952,6 +1984,20 @@ components:
                 contributions: { type: object, additionalProperties: { type: number } }
             preview: { type: object, additionalProperties: true }
             cloudflare: { $ref: '#/components/schemas/CloudflareExplanation' }
+    ForecastHistoryItem:
+      type: object
+      required: [id, stage, version, dataset, cutoff, created_at, requirements_version, outputs]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        stage: { $ref: '#/components/schemas/ForecastStage' }
+        version: { type: string }
+        dataset: { type: string }
+        cutoff: { $ref: '#/components/schemas/Instant' }
+        created_at: { $ref: '#/components/schemas/Instant' }
+        requirements_version: { $ref: '#/components/schemas/Revision' }
+        outputs:
+          type: object
+          additionalProperties: { $ref: '#/components/schemas/Probability' }
     ForecastStatus:
       type: object
       required: [model_version, stage, cutoff, checkpoint_token, unavailable, latest, cloudflare_available]
@@ -2518,7 +2564,7 @@ components:
         source_handle: { $ref: '#/components/schemas/Id' }
         encryption_handle: { $ref: '#/components/schemas/Id' }
     JobState: { type: string, enum: [queued, running, completed, failed, cancelled] }
-    JobKind: { type: string, enum: [import_preview, import_commit, export, prediction, explanation, market_capture, horilla_export, candidate_deletion, backup, restore_validate, restore_activate] }
+    JobKind: { type: string, enum: [import_preview, import_commit, export, prediction, explanation, market_capture, analytics_report, horilla_export, candidate_deletion, backup, restore_validate, restore_activate] }
     Job:
       type: object
       required: [id, kind, state, progress_count, total_count, created_at, finished_at, result, error]
@@ -2535,6 +2581,7 @@ components:
             - type: object
               properties:
                 resource_id: { $ref: '#/components/schemas/Id' }
+                report: { $ref: '#/components/schemas/AnalyticsResult' }
                 preview_available: { type: boolean }
                 download_available: { type: boolean }
                 succeeded: { type: integer, minimum: 0 }

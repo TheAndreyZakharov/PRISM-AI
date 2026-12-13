@@ -133,6 +133,29 @@ ul.record-list {
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.55rem;
 }
+
+.stage-timeline {
+  list-style: none;
+  border-inline-start: 2px solid #b8d0c1;
+  margin-inline-start: 0.6rem;
+  padding-inline-start: 1rem;
+}
+
+.stage-timeline li {
+  position: relative;
+}
+
+.stage-timeline li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.43rem;
+  top: 0.22rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: #28715a;
+  border: 2px solid #f7fbf8;
+  border-radius: 50%;
+}
 .record-list small,
 .task-row small {
   display: block;

@@ -1,9 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import { stageLabels } from "./Applications";
 import ComparisonChart, { type ComparisonRow } from "./ComparisonChart";
 import EntityPicker from "./EntityPicker";
+import { useJob } from "./Imports";
 import { localApi } from "./api";
 import {
   dateTime,
@@ -89,6 +90,8 @@ const definitions: Partial<Record<Metric, string>> = {
     "База — сопоставимые вакансии за 12 месяцев. Для расчёта нужны наблюдаемое качество, расход, срок и база от 30 записей.",
 };
 const pageSize = 24;
+type ExportFormat = "csv" | "png" | "pdf";
+const exportFormats: ExportFormat[] = ["csv", "png", "pdf"];
 const label = (key: string) =>
   rowLabels[key] || stageLabels[key as S["Stage"]] || key;
 const rowName = (row: Row, index: number) =>
@@ -146,9 +149,16 @@ const vacancyChartGroups: Record<string, string[]> = {
 function VacancyReportCharts({
   report,
   onRow,
+  onExport,
+  exporting,
 }: {
   report: Report;
   onRow: (id: string) => void;
+  onExport: (
+    format: ExportFormat,
+    chart: { group: string; page: number },
+  ) => void;
+  exporting: boolean;
 }) {
   const [group, setGroup] = useState("Отклики");
   const [page, setPage] = useState(0);
@@ -207,6 +217,24 @@ function VacancyReportCharts({
           </select>
         </label>
       </div>
+      {byVacancy.size > 0 && (
+        <div
+          className="editor-actions"
+          aria-label="Экспорт выбранного сравнения"
+        >
+          {exportFormats.map((format) => (
+            <button
+              key={format}
+              type="button"
+              className="quiet-button"
+              disabled={exporting}
+              onClick={() => onExport(format, { group, page })}
+            >
+              График {format.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      )}
       {Array.from(units, ([unit, rows]) => (
         <ComparisonChart
           key={unit}
@@ -260,95 +288,25 @@ function VacancyReportCharts({
 }
 
 function VolumeTrend({ rows }: { rows: Row[] }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [selected, setSelected] = useState<string>();
-  const dates = [...new Set(rows.map((row) => row.key))].sort();
-  const indices = new Map(dates.map((date, index) => [date, index]));
-  const encoded = JSON.stringify(rows);
-  useEffect(() => {
-    const element = canvas.current;
-    if (!element) return;
-    const values = JSON.parse(encoded) as Row[];
-    const days = [...new Set(values.map((row) => row.key))].sort();
-    const groups = ["Отклики", "Закрытия вакансий"];
-    const bounds = [48, 18, 720, 164] as const;
-    const largest = Math.max(1, ...values.map((row) => row.value ?? 0));
-    const context = element.getContext("2d");
-    if (!context) return;
-    context.clearRect(0, 0, element.width, element.height);
-    context.font = "13px sans-serif";
-    context.fillStyle = "#53665a";
-    context.fillText(String(largest), 6, bounds[1] + 5);
-    context.fillText("0", 6, bounds[3] + 4);
-    context.fillText(days[0] ?? "", bounds[0], 186);
-    context.fillText(days[days.length - 1] ?? "", bounds[2] - 68, 186);
-    context.strokeStyle = "#acbdb2";
-    context.beginPath();
-    context.moveTo(bounds[0], bounds[1]);
-    context.lineTo(bounds[0], bounds[3]);
-    context.lineTo(bounds[2], bounds[3]);
-    context.stroke();
-    groups.forEach((group, index) => {
-      context.strokeStyle = index ? "#98694d" : "#247352";
-      context.fillStyle = context.strokeStyle;
-      context.lineWidth = 2.5;
-      context.beginPath();
-      const points = new Map(
-        values
-          .filter((value) => value.group === group)
-          .map((value) => [value.key, value.value ?? 0]),
-      );
-      days.forEach((day, i) => {
-        const x =
-          bounds[0] +
-          ((bounds[2] - bounds[0]) * i) / Math.max(1, days.length - 1);
-        const y =
-          bounds[3] -
-          ((bounds[3] - bounds[1]) * (points.get(day) ?? 0)) / largest;
-        if (i === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
-        if (days.length === 1) context.fillRect(x - 2, y - 2, 4, 4);
-      });
-      context.stroke();
-    });
-  }, [encoded]);
+  const groups = ["Отклики", "Закрытия вакансий"];
+  const days = new Map<string, Map<string, number | null>>();
+  for (const row of rows) {
+    const counts = days.get(row.key) ?? new Map();
+    if (row.group) counts.set(row.group, row.value);
+    days.set(row.key, counts);
+  }
   return (
-    <div className="workspace-card editor">
-      <h3>Динамика по датам</h3>
-      <canvas
-        ref={canvas}
-        width={740}
-        height={200}
-        className="volume-canvas"
-        role="img"
-        aria-label="Линии количества откликов и закрытых вакансий. Точные значения приведены в таблице."
-        onClick={(event) => {
-          const box = event.currentTarget.getBoundingClientRect();
-          const location = ((event.clientX - box.left) / box.width) * 740;
-          const index = Math.min(
-            dates.length - 1,
-            Math.max(
-              0,
-              Math.round(((location - 48) / 672) * (dates.length - 1)),
-            ),
-          );
-          setSelected(dates[index]);
-        }}
-      />
-      <p className="trend-legend">
-        <span>Отклики</span>
-        <span>Закрытия вакансий</span>
-      </p>
-      {selected && indices.has(selected) && (
-        <p role="status">
-          {selected} ·{" "}
-          {rows
-            .filter((row) => row.key === selected)
-            .map((row) => `${row.group} ${row.value}`)
-            .join(" · ")}
-        </p>
-      )}
-    </div>
+    <ComparisonChart
+      title="Динамика по датам"
+      trend
+      unit="записей"
+      series={groups.map((label) => ({ label }))}
+      rows={Array.from(days, ([date, values]) => ({
+        id: date,
+        label: date,
+        values: groups.map((group) => values.get(group) ?? null),
+      }))}
+    />
   );
 }
 
@@ -628,8 +586,17 @@ export default function Analytics({
     initialVacancyId ? "funnel" : "vacancy_comparison",
   );
   const [vacancy, setVacancy] = useState(initialVacancyId ?? "");
-  const [result, setResult] = useState<Report>();
-  const [pending, setPending] = useState(false);
+  const [jobId, setJobId] = useState<string>();
+  const [previousReport, setPreviousReport] = useState<Report>();
+  const queue = useLocalWrite();
+  const operation = useLocalWrite();
+  const build = useJob(jobId);
+  const pending =
+    queue.busy ||
+    (!!jobId &&
+      !build.error &&
+      (!build.job || ["queued", "running"].includes(build.job.state)));
+  const result = build.job?.result?.report ?? previousReport;
   const [error, setError] = useState("");
   const [exporting, setExporting] = useState(false);
   const [exportStatus, setExportStatus] = useState("");
@@ -657,26 +624,20 @@ export default function Analytics({
   }
 
   async function calculate(query: Query) {
-    setPending(true);
+    setPreviousReport(result);
     setError("");
     setExportStatus("");
-    try {
-      setResult(
-        await localApi<Report>("/v1/analytics", {
-          method: "POST",
-          body: query,
-        }),
-      );
+    await queue.write<S["Job"]>("POST", "/v1/analytics/jobs", query, (job) => {
+      setJobId(job.id);
       setPage(0);
       setHighlighted(undefined);
-    } catch (problem) {
-      setError(errorText(problem));
-    } finally {
-      setPending(false);
-    }
+    });
   }
 
-  async function save(format: "csv" | "png" | "pdf") {
+  async function save(
+    format: ExportFormat,
+    chart?: { group: string; page: number },
+  ) {
     if (!result) return;
     setExporting(true);
     setExportStatus("");
@@ -686,11 +647,12 @@ export default function Analytics({
         await invoke<boolean>("save_analytics_report", {
           format,
           query: result.query,
-          title: name,
-          page,
+          title: chart ? `${name} · ${chart.group}` : name,
+          page: chart?.page ?? page,
+          chartGroup: chart?.group,
         })
       )
-        setExportStatus("Отчёт сохранён.");
+        setExportStatus(chart ? "График сохранён." : "Отчёт сохранён.");
     } catch {
       setError("Не удалось сохранить отчёт.");
     } finally {
@@ -810,7 +772,40 @@ export default function Analytics({
         <button className="primary-button" disabled={pending}>
           {pending ? "Считаем…" : "Построить отчёт"}
         </button>
+        {pending && jobId && (
+          <div className="editor-actions">
+            <progress
+              aria-label="Готовность отчёта"
+              value={build.job?.progress_count ?? 0}
+              max={build.job?.total_count ?? 1}
+            />
+            <button
+              type="button"
+              className="quiet-button"
+              disabled={operation.busy}
+              onClick={() =>
+                void operation.write(
+                  "POST",
+                  `/v1/jobs/${jobId}/cancel`,
+                  undefined,
+                  build.refresh,
+                )
+              }
+            >
+              Отменить расчёт
+            </button>
+          </div>
+        )}
       </form>
+      {build.job?.state === "cancelled" && <p role="status">Расчёт отменён.</p>}
+      {(queue.error || operation.error || build.error || build.job?.error) && (
+        <p role="alert" className="problem">
+          {queue.error ||
+            operation.error ||
+            build.error ||
+            build.job?.error?.message}
+        </p>
+      )}
       {error && (
         <p role="alert" className="problem">
           {error}
@@ -828,7 +823,7 @@ export default function Analytics({
                 </p>
               </div>
               <div className="editor-actions" aria-label="Экспорт отчёта">
-                {(["csv", "png", "pdf"] as const).map((format) => (
+                {exportFormats.map((format) => (
                   <button
                     key={format}
                     className="quiet-button"
@@ -900,6 +895,8 @@ export default function Analytics({
               key={result.query.cutoff_at}
               report={result}
               onRow={(id) => openRecord("vacancies", id)}
+              onExport={(format, chart) => void save(format, chart)}
+              exporting={exporting}
             />
           )}
           {result.series.length ? (

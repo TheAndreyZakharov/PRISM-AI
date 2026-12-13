@@ -182,6 +182,7 @@ async fn save_analytics_report(
     query: serde_json::Value,
     title: String,
     page: u16,
+    chart_group: Option<String>,
 ) -> Result<bool, &'static str> {
     if !matches!(format.as_str(), "csv" | "pdf" | "png") || title.len() > 480 || page > 1000 {
         return Err("invalid_report");
@@ -199,6 +200,12 @@ async fn save_analytics_report(
         .append_pair("query", &query)
         .append_pair("title", &title)
         .append_pair("page", &page.to_string());
+    if let Some(group) = chart_group {
+        if group.is_empty() || group.len() > 320 {
+            return Err("invalid_report");
+        }
+        url.query_pairs_mut().append_pair("chart_group", &group);
+    }
     let response = local_client()?
         .get(url)
         .timeout(Duration::from_secs(90))

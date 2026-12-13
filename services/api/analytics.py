@@ -48,8 +48,9 @@ from services.api.db.schema import (
     vacancy_timing,
 )
 from services.api.forecasts import active_model, evaluation_report
+from services.api.jobs import JobExecution, _queue
 from services.api.local_store import LocalModel, engine_for, micros
-from services.api.operations import ApiError, now_micros
+from services.api.operations import ApiError, IdempotencyKey, now_micros
 from services.api.outcomes import _datetime, measured_quality
 
 router = APIRouter(prefix="/v1/analytics")
@@ -1064,7 +1065,7 @@ def _model_quality(query):
     return series, model["dataset"], note
 
 
-def aggregate(db, query):
+def _validate_period(query):
     if query.until <= query.from_day or (query.until - query.from_day).days > 3660:
         raise ApiError(
             422,
@@ -1073,6 +1074,10 @@ def aggregate(db, query):
         )
     if micros(query.cutoff_at) > now_micros():
         raise ApiError(422, "invalid_cutoff", "Дата среза не может быть в будущем.")
+
+
+def aggregate(db, query):
+    _validate_period(query)
     data = AnalyticsData(db, query)
     timing = _load_timing(db, data)
     unit, denominator, records = "count", None, len(data.cohort)
@@ -1161,6 +1166,26 @@ def query_analytics(request: Request, body: AnalyticsQuery):
         return aggregate(db, body)
 
 
+@router.post("/jobs", status_code=202)
+def enqueue_analytics(
+    request: Request, body: AnalyticsQuery, idempotency_key: IdempotencyKey
+):
+    _validate_period(body)
+    return _queue(request).enqueue(
+        "analytics_report", idempotency_key, body.model_dump(by_alias=True, mode="json")
+    )
+
+
+def run_analytics_report(execution: JobExecution, inputs: dict):
+    if not execution.progress(0, 1):
+        return {}
+    with execution.engine.connect() as db:
+        report = aggregate(db, AnalyticsQuery.model_validate(inputs))
+    if execution.progress(1, 1):
+        execution.finish({"report": report})
+    return {}
+
+
 @router.get("/export")
 def export_report(
     request: Request,
@@ -1168,6 +1193,7 @@ def export_report(
     query: Annotated[str, Query(max_length=8192)],
     title: Annotated[str, Query(min_length=1, max_length=120)] = "Подбор персонала",
     page: Annotated[int, Query(ge=0, le=1000)] = 0,
+    chart_group: Annotated[str | None, Query(min_length=1, max_length=80)] = None,
 ):
     try:
         body = AnalyticsQuery.model_validate_json(query)
@@ -1175,10 +1201,28 @@ def export_report(
         raise ApiError(422, "invalid_report", "Проверьте параметры отчёта.") from None
     with engine_for(request).connect() as db:
         result = aggregate(db, body)
+    if chart_group is not None:
+        rows = [row for row in result["series"] if row.get("group") == chart_group]
+        if body.metric != "vacancy_comparison" or not rows:
+            raise ApiError(422, "invalid_report", "Выберите график сравнения вакансий.")
+        ids = list(dict.fromkeys(row["vacancy_id"] for row in rows))
+        selected = set(ids[page * 10 : (page + 1) * 10])
+        if not selected:
+            raise ApiError(422, "invalid_report", "Эта страница сравнения недоступна.")
+        result = result | {
+            "records": len(selected),
+            "series": [row for row in rows if row["vacancy_id"] in selected],
+        }
     data = (
         csv_report(result)
         if format == "csv"
-        else image_report(result, title, format, page)
+        else image_report(
+            result,
+            title,
+            format,
+            0 if chart_group else page,
+            whole_png=chart_group is not None,
+        )
     )
     return Response(
         data,

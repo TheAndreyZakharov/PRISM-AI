@@ -31,6 +31,7 @@ JobKind = Literal[
     "prediction",
     "explanation",
     "market_capture",
+    "analytics_report",
     "horilla_export",
     "candidate_deletion",
     "backup",
@@ -76,7 +77,7 @@ JOB_ERRORS = {
 }
 
 
-def job_view(row: RowMapping) -> dict[str, Any]:
+def job_view(row: RowMapping, *, include_report: bool = True) -> dict[str, Any]:
     code = row["result_code"] if row["state"] == "failed" else None
     return {
         "id": row["id"],
@@ -86,7 +87,9 @@ def job_view(row: RowMapping) -> dict[str, Any]:
         "total_count": row["total_count"],
         "created_at": instant(row["created_at"]),
         "finished_at": instant(row["finished_at"]),
-        "result": row["result_data"],
+        "result": row["result_data"]
+        if include_report or row["kind"] != "analytics_report"
+        else None,
         "error": {
             "code": code,
             "message": JOB_ERRORS.get(code, JOB_ERRORS["job_failed"]),
@@ -414,7 +417,7 @@ def list_jobs(
             json.dumps([state, kind, last["created_at"], last["id"]]).encode()
         ).decode()
     return {
-        "items": [job_view(row) for row in rows[:limit]],
+        "items": [job_view(row, include_report=False) for row in rows[:limit]],
         "next_cursor": next_cursor,
     }
 
