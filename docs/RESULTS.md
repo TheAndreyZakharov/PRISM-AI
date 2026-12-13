@@ -1466,3 +1466,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added individual completed intervals in vacancy charts and analytics. Checked that the API medians retain the same denominators as the interval rows. Rendered a cohort with two applications and three intervals, including a same-day transition, and verified keyboard-accessible record controls. Cohorts of 30 or more retain the summary view. Updated the metric guide to identify the local, development, calibration, release-test and external-source cohorts.
 - Evidence — [Duration charts](../apps/desktop/src/Analytics.tsx), [API regression](../tests/test_local_analytics.py), [Metrics guide](METRICS_AND_LABELS.md), `.local/logs/small-stage-duration-render.log` and `.local/logs/small-stage-duration-build.log`.
 - Related entries — R129, R139 and decision 117.
+
+### R141 — Workspace focus and vacancy chart drill-down implemented
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.4–9.5
+- Kind — Intermediate for accessibility and native acceptance
+- Outcome — Added a visible-on-focus skip action and restored keyboard focus to the named main landmark when the user opens a different workspace or record. Enabled application drill-down from individual stage-duration and matching rows in the vacancy view. The full repository check passed 135 Python tests and desktop and Rust checks.
+- Evidence — [Workspace navigation](../apps/desktop/src/App.tsx), [Vacancy charts](../apps/desktop/src/Analytics.tsx) and `.local/logs/workspace-focus-final-check.log`.
+- Related entries — R132, R140 and decision 118.

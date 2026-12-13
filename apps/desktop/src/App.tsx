@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import Applications from "./Applications";
 import Analytics from "./Analytics";
@@ -34,11 +34,25 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const [section, setSection] = useState<keyof typeof sections>("overview");
   const [recordId, setRecordId] = useState<string>();
+  const main = useRef<HTMLElement>(null);
+  const focusAfterNavigation = useRef(false);
 
   function open(next: keyof typeof sections, id?: string) {
+    if (next === section && id === recordId) {
+      main.current?.focus();
+      return;
+    }
+    focusAfterNavigation.current = true;
     setRecordId(id);
     setSection(next);
   }
+
+  useEffect(() => {
+    if (focusAfterNavigation.current) {
+      focusAfterNavigation.current = false;
+      main.current?.focus();
+    }
+  }, [section, recordId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -85,6 +99,9 @@ export default function App() {
     );
   return (
     <div className="recruiter-shell">
+      <button className="skip-navigation" onClick={() => main.current?.focus()}>
+        Перейти к содержимому
+      </button>
       <aside className="app-sidebar">
         <div className="app-brand">
           <img src="/prism-ai-mark.png" alt="" width="34" height="34" />
@@ -102,7 +119,12 @@ export default function App() {
           ))}
         </nav>
       </aside>
-      <main className="workspace">
+      <main
+        className="workspace"
+        aria-label={sections[section].label}
+        tabIndex={-1}
+        ref={main}
+      >
         {section === "overview" ? (
           <Overview open={open} />
         ) : section === "imports" ? (
@@ -123,6 +145,7 @@ export default function App() {
             initialId={recordId}
             openAnalytics={(id) => open("analytics", id)}
             openMarket={(id) => open("market", id)}
+            openApplication={(id) => open("applications", id)}
           />
         ) : section === "candidates" ? (
           <Candidates key={recordId ?? "list"} initialId={recordId} />

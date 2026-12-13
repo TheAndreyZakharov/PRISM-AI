@@ -551,7 +551,13 @@ const vacancyMetrics = {
   stage_duration: "Длительность этапов",
 } as const;
 
-export function VacancyCharts({ vacancyId }: { vacancyId: string }) {
+export function VacancyCharts({
+  vacancyId,
+  openApplication,
+}: {
+  vacancyId: string;
+  openApplication?: (id: string) => void;
+}) {
   const [metric, setMetric] = useState<keyof typeof vacancyMetrics>("funnel");
   const [period, setPeriod] = useState(30);
   const [revision, setRevision] = useState(0);
@@ -654,10 +660,10 @@ export function VacancyCharts({ vacancyId }: { vacancyId: string }) {
           <p className="empty-state">Откликов и закрытий за период пока нет.</p>
         ))}
       {report && metric === "match_distribution" && (
-        <SmallMatchCohort report={report} />
+        <SmallMatchCohort report={report} onRow={openApplication} />
       )}
       {report && metric === "stage_duration" && (
-        <SmallStageDuration report={report} />
+        <SmallStageDuration report={report} onRow={openApplication} />
       )}
       {report && metric !== "volume" && (
         <ComparisonChart

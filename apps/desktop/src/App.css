@@ -479,6 +479,16 @@ textarea {
   outline: 2px solid #468f71;
   outline-offset: 2px;
 }
+.skip-navigation {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 10;
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip-navigation:focus {
+  transform: none;
+}
 .archive-toggle,
 .stage-options label {
   display: flex;

@@ -648,10 +648,12 @@ export default function Vacancies({
   initialId,
   openAnalytics,
   openMarket,
+  openApplication,
 }: {
   initialId?: string;
   openAnalytics?: (id: string) => void;
   openMarket?: (id: string) => void;
+  openApplication?: (id: string) => void;
 }) {
   const [cursor, setCursor] = useState<string>();
   const [problem, setProblem] = useState("");
@@ -857,7 +859,10 @@ export default function Vacancies({
                 edit={() => setEditor("edit")}
                 saved={saved}
               />
-              <VacancyCharts vacancyId={selected.id} />
+              <VacancyCharts
+                vacancyId={selected.id}
+                openApplication={openApplication}
+              />
               <div className="editor-actions">
                 {openAnalytics && (
                   <button

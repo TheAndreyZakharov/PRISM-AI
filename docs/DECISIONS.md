@@ -1111,3 +1111,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Keep the existing stage medians and show the recorded intervals separately when fewer than 30 applications are in the cohort.
 - Rationale — An aggregate can conceal same-day transitions and small groups with uneven coverage. The API already retains the individual completed intervals.
 - Consequences — The analytics chart links individual rows to local applications. Each row keeps its stage, including measured zero days, and open intervals stay outside the duration calculation.
+
+### 118 — Keep keyboard focus on the next active workspace
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.4–9.5
+- Decision — Provide a keyboard-visible skip action for the main workspace and move focus there after application navigation. Enable the same application drill-down in vacancy charts as in shared analytics.
+- Rationale — Keyboard users need a direct path past repeated navigation and a stable focus target after opening a linked record.
+- Consequences — The section name is exposed as the main landmark label. Chart rows remain native buttons in the exact-value table.
