@@ -67,6 +67,8 @@ export default function ComparisonChart({
   onRow?: (id: string) => void;
 }) {
   const [hidden, setHidden] = useState<string[]>([]);
+  const scale =
+    Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   const format = (value: number) =>
     `${number.format(value)}${unit ? ` ${unit}` : ""}`;
   const labels = new Map(rows.map((row) => [row.id, row.label]));
@@ -84,9 +86,11 @@ export default function ComparisonChart({
     max,
     name: unit,
     nameLocation: "middle" as const,
-    nameGap: 26,
+    nameGap: 26 * scale,
+    nameTextStyle: { fontSize: 12 * scale },
     axisLabel: {
       color: "#51645a",
+      fontSize: 12 * scale,
       formatter: (value: number) => number.format(value),
     },
     splitLine: { lineStyle: { color: "#dce6de" } },
@@ -100,7 +104,8 @@ export default function ComparisonChart({
     axisLabel: {
       color: "#34463e",
       overflow: "truncate" as const,
-      width: trend ? 80 : 115,
+      width: (trend ? 80 : 115) * scale,
+      fontSize: 12 * scale,
       formatter: (id: string) => labels.get(id) ?? "",
       interval: trend ? ("auto" as const) : 0,
       hideOverlap: trend,
@@ -111,8 +116,8 @@ export default function ComparisonChart({
     color: visible.map((item) => item.color),
     grid: {
       top: 12,
-      bottom: 44,
-      left: trend ? 64 : "30%",
+      bottom: 44 * scale,
+      left: trend ? 64 * scale : "30%",
       right: trend ? 18 : "10%",
     },
     xAxis: trend ? categories : numberAxis,
@@ -121,6 +126,7 @@ export default function ComparisonChart({
       trigger: "axis",
       renderMode: "richText",
       confine: true,
+      textStyle: { fontSize: 14 * scale },
       formatter: (params: { dataIndex: number } | { dataIndex: number }[]) => {
         const first = Array.isArray(params) ? params[0] : params;
         const row = first && rows[first.dataIndex];
@@ -214,14 +220,16 @@ export default function ComparisonChart({
                 notMerge
                 style={{
                   width: "100%",
-                  height: trend
-                    ? 248
-                    : Math.max(
-                        148,
-                        rows.length *
-                          (stacked ? 34 : Math.max(36, series.length * 14)) +
-                          59,
-                      ),
+                  height:
+                    scale *
+                    (trend
+                      ? 248
+                      : Math.max(
+                          148,
+                          rows.length *
+                            (stacked ? 34 : Math.max(36, series.length * 14)) +
+                            59,
+                        )),
                 }}
                 onEvents={
                   onRow

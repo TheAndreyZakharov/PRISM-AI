@@ -1179,3 +1179,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Starting through the active app symlink failed during Tauri resource lookup. The bundle containing the resolved executable supplies the companion service.
 - Consequences — The release verifier exercises both the resolved executable and a separate app symlink. Each launch uses an isolated acceptance profile.
 - Related entries — R153 and R154.
+
+### 126 — Provide a persistent desktop text-size preference
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E6 and J3, §§ 9.5 and 12.1
+- Decision — Add a native select in Settings for 100%, 125%, and 150% text. Store the choice locally in the desktop webview and scale the chart labels with the surrounding interface.
+- Rationale — The app needs a discoverable keyboard-operable text control. Chart labels use pixel dimensions in the renderer and would otherwise keep their original size.
+- Consequences — The setting takes effect immediately and requires no storage schema change. Narrow navigation can wrap at larger sizes.
+- Related entries — R142, R155 and R156.

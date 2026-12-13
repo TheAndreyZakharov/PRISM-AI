@@ -8,12 +8,24 @@ import Candidates from "./Candidates";
 import Imports from "./Imports";
 import Market from "./Market";
 import Overview from "./Overview";
-import Settings from "./Settings";
+import Settings, { type TextScale } from "./Settings";
 import Tasks from "./Tasks";
 import Vacancies from "./Vacancies";
 import "./App.css";
 
 type Readiness = components["schemas"]["Readiness"];
+const textScaleKey = "prism.text-scale";
+
+function savedTextScale(): TextScale {
+  try {
+    const saved = localStorage.getItem(textScaleKey);
+    if (saved === "125" || saved === "150") return saved;
+  } catch {
+    // The preference remains usable for the current session.
+  }
+  return "100";
+}
+
 const apiVersion: Readiness["api_version"] = "1.0.0";
 const featureSchema: Readiness["feature_schema_version"] = "features-v1";
 const sections = {
@@ -34,8 +46,18 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const [section, setSection] = useState<keyof typeof sections>("overview");
   const [recordId, setRecordId] = useState<string>();
+  const [textScale, setTextScale] = useState(savedTextScale);
   const main = useRef<HTMLElement>(null);
   const focusAfterNavigation = useRef(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.textScale = textScale;
+    try {
+      localStorage.setItem(textScaleKey, textScale);
+    } catch {
+      // The preference remains usable for the current session.
+    }
+  }, [textScale]);
 
   function open(next: keyof typeof sections, id?: string) {
     if (next === section && id === recordId) {
@@ -160,7 +182,7 @@ export default function App() {
         ) : section === "tasks" ? (
           <Tasks />
         ) : section === "settings" ? (
-          <Settings />
+          <Settings textScale={textScale} onTextScale={setTextScale} />
         ) : (
           <BackgroundJobs />
         )}

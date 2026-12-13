@@ -1600,3 +1600,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — In the signed app on an isolated synthetic profile, Tab reached the event save button from the reason field and Return moved the application from interview to offer. The decision appeared with its reason in history. A fresh offer forecast displayed its score, interval, model and synthetic-v1 provenance. The full packaged verifier then confirmed that both the direct and symlink launches created and locked their intended profiles. The harness bypasses the macOS window-restoration prompt only for the acceptance process.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-c33f475.json), `.local/logs/prism-v1-c33f475-native-isolated.log` and `.local/logs/prism-v1-c33f475-native-sample.log`.
 - Related entries — R118, R124, R142, R154 and decision 125.
+
+### R156 — Forecast chart keyboard controls checked and text sizing implemented
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E6 and J3, §§ 9.4–9.5 and 12.1
+- Kind — Final for the tested chart interaction, intermediate for full accessibility acceptance
+- Outcome — On the signed macOS app, Tab reached the history disclosure and the Q-series switch, Space toggled the series, and the switch had a visible focus outline. Tab then reached the exact-values disclosure, and Space exposed all three stage rows with their forecast and interval values in the accessibility tree. Added the keyboard-operable text-size setting and scaled the chart text and plot area.
+- Evidence — [Chart](../apps/desktop/src/ComparisonChart.tsx), [Settings](../apps/desktop/src/Settings.tsx) and `.local/logs/text-size-accessibility-check.log`.
+- Related entries — R142, R155 and decision 126.

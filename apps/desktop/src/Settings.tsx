@@ -580,7 +580,15 @@ function BackupControls() {
   );
 }
 
-export default function Settings() {
+export type TextScale = "100" | "125" | "150";
+
+export default function Settings({
+  textScale,
+  onTextScale,
+}: {
+  textScale: TextScale;
+  onTextScale: (scale: TextScale) => void;
+}) {
   const [marketAddress, setMarketAddress] = useState<string | null>(null);
   const settings = useResource<S["Settings"]>("/v1/settings");
   const model = useResource<S["ApprovedModel"]>("/v1/model");
@@ -599,6 +607,25 @@ export default function Settings() {
       <header className="page-heading">
         <h1>Настройки</h1>
       </header>
+      <section
+        className="workspace-card editor"
+        aria-labelledby="display-settings"
+      >
+        <h2 id="display-settings">Отображение</h2>
+        <label>
+          Размер текста
+          <select
+            value={textScale}
+            onChange={(event) =>
+              onTextScale(event.currentTarget.value as TextScale)
+            }
+          >
+            <option value="100">100 %</option>
+            <option value="125">125 %</option>
+            <option value="150">150 %</option>
+          </select>
+        </label>
+      </section>
       {(settings.error || storage.error || write.error) && (
         <p className="problem" role="alert">
           {settings.error || storage.error || write.error}

@@ -9,6 +9,14 @@
   --accent: #1e5b4c;
 }
 
+:root[data-text-scale="125"] {
+  font-size: 125%;
+}
+
+:root[data-text-scale="150"] {
+  font-size: 150%;
+}
+
 body {
   margin: 0;
 }
@@ -658,6 +666,7 @@ textarea {
   }
   .app-sidebar nav {
     display: flex;
+    flex-wrap: wrap;
   }
   .form-grid {
     grid-template-columns: 1fr;
