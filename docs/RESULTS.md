@@ -1358,3 +1358,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The documented bundle verifier passed with the active signed build and a clean synthetic profile. The run checked forecasts and history, vacancy and application comparisons, forecast export, cache cleanup, OCR, encrypted backup, restore, migration and native child lifetime. The first attempt was denied local service startup under the shell sandbox. The rerun with loopback permission passed.
 - Evidence — `.local/logs/j-release-verified-v1.log`, [active release receipt](../reports/acceptance/prism-v1-recruiter-ui.json) and [setup guide](SETUP.md).
 - Related entries — R124 and R127.
+
+### R129 — Small match cohorts and metric provenance covered by regression checks
+
+- Date and phase — 2026-12-13, phases D and E
+- Step and plan reference — D5 and E5, §§ 9.4 and 12.2
+- Kind — Intermediate for the release
+- Outcome — Changed the source and desktop builds to expose individual match observations, keeping missing scores distinct from measured scores. The model-quality report gives the dataset, evaluation fold, generator release and target. The full repository check passed 135 Python tests together with desktop, Rust and contract checks. The active signed app previously verified in R128 predates this source change.
+- Evidence — [Analytics regression](../tests/test_local_analytics.py), [Forecast regression](../tests/test_local_forecast.py) and `.local/logs/match-cohort-full-check-final.log`.
+- Related entries — R124, R128 and decision 108.

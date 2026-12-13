@@ -384,3 +384,28 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
             assert fx_expense["amount_rub_kopecks"] == 50_000
 
     asyncio.run(run())
+
+
+def test_matching_small_cohort_keeps_missing_and_measured_rows(monkeypatch):
+    from types import SimpleNamespace
+
+    from services.api import analytics
+
+    monkeypatch.setattr(analytics, "_match_scores", lambda db, data: {"a": 0.8})
+    rows = analytics._matching(
+        None, SimpleNamespace(cohort={"a", "b"}, active={"a", "b", "c"})
+    )
+    observations = [
+        (row["application_id"], row["value"], row["unit"])
+        for row in rows
+        if row.get("application_id")
+    ]
+    assert observations == [("a", 0.8, "share"), ("b", None, "share")]
+    assert (
+        sum(
+            row["value"]
+            for row in rows
+            if row.get("group") == "Сохранённые сопоставления"
+        )
+        == 1
+    )

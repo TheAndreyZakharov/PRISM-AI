@@ -226,6 +226,8 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
         )
         assert analytics["data_origin"] == "synthetic"
         assert analytics["dataset_version"] == "synthetic-v1"
+        assert "набор synthetic-v1 · разбиение test" in analytics["reason"]
+        assert "выпуск генератора synthetic-v1" in analytics["reason"]
         assert all(item["group"] == "Сопоставление" for item in analytics["series"])
         quality = next(
             item for item in analytics["series"] if item["key"] == "MAE качества Q"

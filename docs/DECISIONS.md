@@ -1031,3 +1031,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Document the installed workflows and published artifacts in short linked guides. Replay grouped permutation and tree SHAP using the existing CatBoost quality comparators on the frozen validation-selection matrix.
 - Rationale — Operators need the actual startup commands and workflow boundaries. Replaying verified comparators explains model behavior while preserving the selected release.
 - Consequences — The audit publishes aggregate feature statistics, dependence bins and plots. The data release and fitted artifacts are unchanged.
+
+### 108 — Expose individual match observations and the metric split
+
+- Date and phase — 2026-12-13, phases D and E
+- Step and plan reference — D5 and E5, §§ 9.4 and 12.2
+- Decision — Keep the match histogram and display individual match values when the active cohort contains fewer than 30 applications. Label the model report with its evaluation fold read from the approved evaluation.
+- Rationale — The histogram can hide the difference between a measured zero and a missing match. A signed evaluation supplies the actual experimental fold.
+- Consequences — Match charts preserve missing scores and retain local drill-down. Report labels and stored report data use the same cohort.

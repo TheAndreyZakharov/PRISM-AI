@@ -567,7 +567,7 @@ def _match_scores(db, data):
 def _matching(db, data):
     scores = _match_scores(db, data)
     bins = Counter(min(int(score * 5), 4) for score in scores.values())
-    return [
+    rows = [
         _series(
             f"{index * 20}–{(index + 1) * 20}%",
             bins[index],
@@ -582,6 +582,21 @@ def _matching(db, data):
             len(data.cohort & data.active),
         )
     ]
+
+    cohort = data.cohort & data.active
+    if 0 < len(cohort) < 30:
+        rows.extend(
+            _series(
+                "Сохранённая оценка",
+                scores.get(key),
+                int(key in scores),
+                group="Наблюдения по заявкам",
+                application_id=key,
+                unit="share",
+            )
+            for key in sorted(cohort)
+        )
+    return rows
 
 
 def _vacancy_comparison(db, data, timing, activities):
@@ -1079,7 +1094,7 @@ def _model_quality(query):
                     )
                 )
     note = (
-        f"Модель {model['version']} · синтетический итоговый test · генератор {model['dataset']}. "
+        f"Модель {model['version']} · набор {model['dataset']} · разбиение {report['fold']} · выпуск генератора {model['dataset']}. "
         "Период локального профиля не меняет состав тестовой выборки."
     )
     return series, model["dataset"], note

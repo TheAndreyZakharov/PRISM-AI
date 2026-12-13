@@ -482,6 +482,32 @@ function scenarioValues(form: FormData, prefix: string): S["ScenarioValues"] {
   };
 }
 
+function SmallMatchCohort({
+  report,
+  onRow,
+}: {
+  report: Report;
+  onRow?: (applicationId: string) => void;
+}) {
+  const observations = report.series.filter((row) => row.application_id);
+  if (!observations.length) return null;
+  return (
+    <ComparisonChart
+      title="Наблюдения соответствия по заявкам"
+      unit="%"
+      series={[{ label: "Сохранённая оценка" }]}
+      rows={observations.map((row, index) => ({
+        id: row.application_id!,
+        label: `Заявка ${index + 1}`,
+        values: [row.value === null ? null : 100 * row.value],
+        note: row.value === null ? "Оценка отсутствует" : undefined,
+      }))}
+      onRow={onRow}
+      note={`Малая выборка · ${observations.length} заявок.`}
+    />
+  );
+}
+
 const vacancyMetrics = {
   funnel: "Воронка",
   volume: "Динамика откликов",
@@ -526,7 +552,7 @@ export function VacancyCharts({ vacancyId }: { vacancyId: string }) {
       ? row.group === "Достигли этапа"
       : metric === "stage_duration"
         ? row.key === "median"
-        : true,
+        : !row.application_id,
   );
   return (
     <section className="workspace-card editor" aria-label="Графики вакансии">
@@ -591,6 +617,9 @@ export function VacancyCharts({ vacancyId }: { vacancyId: string }) {
         ) : (
           <p className="empty-state">Откликов и закрытий за период пока нет.</p>
         ))}
+      {report && metric === "match_distribution" && (
+        <SmallMatchCohort report={report} />
+      )}
       {report && metric !== "volume" && (
         <ComparisonChart
           title={vacancyMetrics[metric]}
@@ -928,6 +957,12 @@ export default function Analytics({
           </section>
           {result.query.metric === "volume" && !!result.series.length && (
             <VolumeTrend rows={result.series} />
+          )}
+          {result.query.metric === "match_distribution" && (
+            <SmallMatchCohort
+              report={result}
+              onRow={(id) => openRecord("applications", id)}
+            />
           )}
           {result.query.metric === "outcomes" && (
             <SmallOutcomeCohort report={result} openRecord={openRecord} />
