@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from hashlib import sha256
 from itertools import accumulate
+from math import isclose, isfinite
 from pathlib import Path
 from random import Random
 from typing import Any
@@ -29,14 +30,18 @@ from ml.data_generation.generator_evidence import (
 )
 
 CONFIG = ROOT / "data/config/generator.yml"
+V2_CONFIG = ROOT / "data/config/generator_v2.yml"
 RECEIPT = ROOT / "reports/synthetic/v1/population_manifest.json"
 
 
 @dataclass(frozen=True, slots=True)
 class GeneratorConfig:
+    config_path: Path
+    quality_path: Path
     version: str
     seed: int
     settings: dict[str, Any]
+    outcome_signal: dict[str, Any]
     sizes: dict[str, dict[str, int]]
     split_weights: dict[str, int]
     active_profiles: tuple[RoleProfile, ...]
@@ -96,8 +101,13 @@ def apportion(total: int, weights: dict[str, int | float]) -> dict[str, int]:
     return result
 
 
-def load_generator() -> GeneratorConfig:
-    spec = read_yaml(CONFIG)
+def load_generator(
+    config_path: Path = CONFIG, *, seed_override: int | None = None
+) -> GeneratorConfig:
+    config_path = config_path.resolve()
+    if not config_path.is_relative_to(ROOT):
+        raise ValueError("Generator configuration must be inside the repository.")
+    spec = read_yaml(config_path)
     policy = load_evidence()
     input_groups = spec["parameter_groups"]
     if set(input_groups) != policy["parameter_groups"].keys() or len(
@@ -108,6 +118,15 @@ def load_generator() -> GeneratorConfig:
         )
     keys = [key for group in input_groups for key in policy["parameter_groups"][group]]
     settings = resolve_settings(policy, keys)
+    for key, value in spec.get("overrides", {}).items():
+        if key not in settings:
+            raise ValueError(f"Unregistered generator override: {key}.")
+        settings[key] = value
+    if seed_override is not None:
+        settings["population.release"] = {
+            **settings["population.release"],
+            "seed": seed_override,
+        }
     approved = settings["population.release"]
     quota = settings["population.partition"]
     paths = {
@@ -166,10 +185,18 @@ def load_generator() -> GeneratorConfig:
         raise ValueError(
             "Development role profiles must cover every family and seniority slot."
         )
-    if not spec["profiles"]["release"]["from_evidence"]:
-        raise ValueError("The release population must use the approved totals.")
+    release_profile = spec.get("release_profile", "release")
+    release_source = spec["profiles"][release_profile]
+    uses_evidence = release_source.get("from_evidence", False)
+    uses_scenario_config = release_source.get("from_scenario_config", False)
+    if uses_evidence == uses_scenario_config or (
+        uses_scenario_config and "population.release" not in spec.get("overrides", {})
+    ):
+        raise ValueError(
+            "A release population must explicitly use evidence or a versioned scenario config."
+        )
     sizes = {
-        "release": {
+        release_profile: {
             "candidates": approved["candidates"],
             "vacancies": approved["vacancies"],
             "applications": approved["applications"],
@@ -178,20 +205,50 @@ def load_generator() -> GeneratorConfig:
         "acceptance": spec["profiles"]["acceptance"],
     }
     accepted = sizes["acceptance"]
-    if accepted.keys() != sizes["release"].keys() or any(
-        not 0 < v < sizes["release"][k] for k, v in accepted.items()
+    if accepted.keys() != sizes[release_profile].keys() or any(
+        not 0 < v < sizes[release_profile][k] for k, v in accepted.items()
     ):
         raise ValueError(
             "The acceptance profile must reserve smaller positive cohorts."
         )
+    outcome_signal = spec.get("outcome_signal", {})
+    if outcome_signal:
+        weights = outcome_signal.get("weights", {})
+        if (
+            set(weights) != {"skill", "experience", "qualification"}
+            or any(not isfinite(value) or value < 0 for value in weights.values())
+            or not isclose(sum(weights.values()), 1.0)
+            or not 0 < outcome_signal.get("half_range", 0) <= 1
+            or not all(
+                isfinite(outcome_signal.get(key, float("nan")))
+                for key in (
+                    "center",
+                    "fallback_score",
+                    "observed_evidence_loading",
+                    "latent_ability_loading",
+                    "residual_sd",
+                )
+            )
+            or not 0 <= outcome_signal["fallback_score"] <= 1
+            or outcome_signal["observed_evidence_loading"] < 0
+            or outcome_signal["latent_ability_loading"] < 0
+            or outcome_signal["residual_sd"] < 0
+        ):
+            raise ValueError("Invalid v2 professional-evidence outcome signal.")
+    quality_path = (ROOT / spec.get("quality_labels", "data/config/quality_labels_v1.yml")).resolve()
+    if not quality_path.is_relative_to(ROOT) or not quality_path.is_file():
+        raise ValueError("The quality-label config must be inside the repository.")
     fingerprints = {
         path.relative_to(ROOT).as_posix(): digest(path)
-        for path in (CONFIG, receipt, *paths.values(), Path(__file__))
+        for path in (config_path, quality_path, receipt, *paths.values(), Path(__file__))
     }
     return GeneratorConfig(
+        config_path,
+        quality_path,
         spec["version"],
         approved["seed"],
         settings,
+        outcome_signal,
         sizes,
         quota,
         active,

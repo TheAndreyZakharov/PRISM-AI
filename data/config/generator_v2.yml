@@ -1,0 +1,76 @@
+version: synthetic-v2
+evidence_release: reports/source-evidence/b6-v1/manifest.json
+analytical_schema: data/config/analytical_schema_v1.yml
+quality_labels: data/config/quality_labels_v2.yml
+role_profiles: data/config/role_profiles.yml
+skill_dictionary: data/config/engineering_skills.yml
+role_profile_partition: development
+release_profile: synthetic-v2
+parameter_groups:
+  - population
+  - role
+  - candidate
+  - text
+  - match
+  - funnel
+  - employment
+  - economics
+  - experiment
+overrides:
+  population.release:
+    applications: 400000
+    vacancies: 60000
+    candidates: 150000
+    seed: 20261214
+  population.partition:
+    train: 280000
+    validation_select: 30000
+    validation_calibration: 30000
+    test: 60000
+  population.arrival:
+    opening_span_days: 1460
+    min_time_open_days: 21
+    max_time_open_days: 120
+    applicant_volume_gamma_shape: 2.5
+    repeat_application_cap: 8
+  employment.performance:
+    normalized_score_center: 0.61
+    ability_loading: 1.20
+    residual_sd: 0.08
+    window_days: [90, 180]
+    role_kpi_bounds: versioned_quality_config
+  employment.retention:
+    reference_retention_day365: 0.76
+    ability_log_hazard_coefficient: -1.4
+    exit_time_shape: 1.2
+    horizon_days: 365
+  employment.adaptation:
+    base_pass_probability: 0.74
+    ability_logit_coefficient: 1.8
+    resolution_days: [55, 100]
+  employment.ramp:
+    typical_days: 85
+    residual_days_sd: 8
+    no_attainment_share: 0.03
+    bounds: versioned_quality_config
+  employment.observation:
+    observation_cutoff: '2026-11-30'
+    incomplete_performance_record_share: 0.05
+    incomplete_probation_record_share: 0.04
+outcome_signal:
+  # Application-stage professional evidence drives later simulated work outcomes.
+  weights: {skill: 0.55, experience: 0.30, qualification: 0.15}
+  center: 0.5
+  half_range: 0.5
+  fallback_score: 0.5
+  observed_evidence_loading: 1.5
+  latent_ability_loading: 0.10
+  residual_sd: 0.15
+profiles:
+  synthetic-v2:
+    from_scenario_config: true
+  acceptance:
+    candidates: 4500
+    vacancies: 1800
+    applications: 12000
+    fairness_pairs: 120

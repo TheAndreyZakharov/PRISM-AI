@@ -1654,3 +1654,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The rebuilt package passed the full frozen verification on retry after an initial service startup timeout. The packaged comparison returned the expected three applications, and the approved model matched the preceding package. The verified app was activated and the superseded bundle removed with its manifest retained.
 - Evidence — [Final release receipt](../reports/acceptance/prism-v1-887b23f.json).
 - Related entries — R159–R160 and decision 128.
+
+### R162 — Synthetic-v2 generator pilot demonstrates feature-based signal
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K1
+- Step and plan reference — K1, §§ 5.2–5.4, 6.2 and 7.1
+- Kind — Final for the K1 generator design and pilot; intermediate for the complete v2 experiment
+- Outcome — Created independent v2 generator and quality-label configs and added version-aware generation. A controlled multi-seed pilot evaluated all five targets using match-stage skill, experience and qualification evidence plus role and seniority. Each tabular reference model fit only 8,400 train rows; binary thresholds were selected on 900 validation-calibration rows and evaluated on a separate 900 validation-selection rows. Across three 12,000-application cohorts, `potential_P` MAE averaged 0.050 and 82.4% of estimates were within ±0.10; `potential_V` MAE averaged 0.089 and 74.9% were within ±0.10; `potential_Q` MAE averaged 0.088 and 70.4% were within ±0.10. For the binary targets, mean ROC-AUC was 0.860 for `potential_A` and 0.837 for `potential_R12`; after threshold calibration, mean balanced accuracy was 0.773 and 0.759 respectively. Across seeds, mean AUC in each role slice was at least 0.830 for A and 0.804 for R12. Role-level continuous results vary: installation V was about 69.6% within tolerance and technical-procurement Q about 66.2%. Earlier, weaker v2 settings had materially higher P/V/Q errors and lower A/R12 AUC. These results justify the revised educational simulator settings, but are not final neural-network test results or evidence of real-world accuracy.
+- Evidence — [Pilot report and role slices](../reports/synthetic/v2/pilot/pilot-v2.md) · [Detailed metrics and observed-outcome coverage](../reports/synthetic/v2/pilot/pilot-v2.json) · v1 reference metrics in the same report.
+- Reproduction — `./.venv/bin/python -m ml.data_generation.synthetic_v2_pilot`
+- Related entries — Decision 129 and K1.

@@ -2,6 +2,7 @@
 
 import json
 from math import isclose
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pyarrow as pa
@@ -24,9 +25,12 @@ def _validate_weights(weights, keys):
         raise ValueError("Model weights need each named component and must sum to one.")
 
 
-def check_contract():
+def check_contract(labels_path: Path = LABELS):
     schema = load_schema()
-    labels = read_yaml(LABELS)
+    labels_path = labels_path.resolve()
+    if not labels_path.is_relative_to(ROOT):
+        raise ValueError("Quality-label config must be inside the repository.")
+    labels = read_yaml(labels_path)
     metrics = read_yaml(METRICS)
     keys = [
         "population.partition",
@@ -56,7 +60,7 @@ def check_contract():
                 f"The {namespace} labels do not match the analytical columns."
             )
 
-    quality = labels["quality_weights_v1"]
+    quality = labels[f"quality_weights_{labels['version'].rsplit('_', 1)[-1]}"]
     _validate_weights(
         quality, ("performance", "retention_12m", "adaptation", "ramp_up_speed")
     )
@@ -119,7 +123,7 @@ def check_contract():
     counts = {name: len(arrow_schema(schema, name)) for name in schema["tables"]}
     fingerprints = {
         path.relative_to(ROOT).as_posix(): "sha256:" + sha256_file(path)
-        for path in (SCHEMA_PATH, LABELS, METRICS)
+        for path in (SCHEMA_PATH, labels_path, METRICS)
     }
     return {
         "schema": schema["version"],

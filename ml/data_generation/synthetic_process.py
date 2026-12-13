@@ -213,8 +213,32 @@ def _person_applies(config, assignment, candidate, vacancy, split, cutoff, rng):
     identity = assignment.identity
     evidence = _evidence(candidate, vacancy, observed_at)
     ability = settings["candidate.ability"]
-    subordinate = rng.gauss(0, ability["role_residual_sd"])
-    fit = candidate.ability + subordinate
+    if config.outcome_signal:
+        signal = config.outcome_signal
+        weights = signal["weights"]
+        available = {
+            name: evidence[f"{name}_score"]
+            for name in weights
+            if evidence[f"{name}_score"] is not None
+        }
+        weight_sum = sum(weights[name] for name in available)
+        if weight_sum:
+            evidence_mean = sum(
+                weights[name] * available[name] for name in available
+            ) / weight_sum
+        else:
+            evidence_mean = signal["fallback_score"]
+        normalized_evidence = (
+            evidence_mean - signal["center"]
+        ) / signal["half_range"]
+        fit = (
+            signal["observed_evidence_loading"] * normalized_evidence
+            + signal["latent_ability_loading"] * candidate.ability
+            + rng.gauss(0, signal["residual_sd"])
+        )
+    else:
+        subordinate = rng.gauss(0, ability["role_residual_sd"])
+        fit = candidate.ability + subordinate
     if candidate.member.profile.family != vacancy.member.profile.family:
         fit -= ability["role_residual_sd"]
     app = dict(

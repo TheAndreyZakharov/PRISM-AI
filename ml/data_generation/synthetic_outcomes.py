@@ -42,8 +42,9 @@ def outcomes(
     as_of: datetime,
     parameters: dict,
     rng: Random,
+    quality_config: dict | None = None,
 ) -> tuple[dict, dict]:
-    definitions = quality_definitions()
+    definitions = quality_config or quality_definitions()
     role_kpi = definitions["role_kpis"][role_family]
     performance = parameters["employment.performance"]
     retention = parameters["employment.retention"]
@@ -99,6 +100,7 @@ def outcomes(
         retained=exit_day > retention["horizon_days"],
         passed_probation=pass_probation,
         days_to_attainment=attainment,
+        definitions=definitions,
     )
     labels = {
         "application_id": application_id,
@@ -195,7 +197,9 @@ def outcomes(
                     probation,
                     None,
                 )
-                return labels, _observed_row(row, role_family, as_of, observed)
+                return labels, _observed_row(
+                    row, role_family, as_of, observed, definitions
+                )
     return labels, _observed_row(
         row,
         role_family,
@@ -203,13 +207,18 @@ def outcomes(
         Employment(
             start, exit_fact, coverage, coverage, measurement, probation, reached
         ),
+        definitions,
     )
 
 
 def _observed_row(
-    row: dict, role_family: str, as_of: datetime, record: Employment
+    row: dict,
+    role_family: str,
+    as_of: datetime,
+    record: Employment,
+    definitions: dict,
 ) -> dict:
-    result = observed_quality(record, role_family, as_of)
+    result = observed_quality(record, role_family, as_of, definitions=definitions)
     survival = result.survival
     return dict(
         row,

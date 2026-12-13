@@ -1,0 +1,518 @@
+{
+  "input_fingerprints": {
+    "generator_config": "sha256:44a8b4016ce0e879821e98e9d7a109fb3e3de717395720633a28e5e0b43c38b7",
+    "quality_config": "sha256:8a891f7c486fac382a122c3d0254596595bf43f361a9e1a02824cb16193a8a88",
+    "v1_manifest": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6"
+  },
+  "protocol": {
+    "excluded": [
+      "latent_fit",
+      "potential targets outside the selected target",
+      "post-outcome fields"
+    ],
+    "features": [
+      "skill_score",
+      "experience_score",
+      "qualification_score",
+      "candidate_role_family",
+      "vacancy_role_family",
+      "seniority"
+    ],
+    "fit_partition": "train",
+    "model_families": [
+      "prior/median dummy",
+      "linear logistic/ridge",
+      "histogram gradient boosting"
+    ],
+    "purpose": "Check whether application-stage professional evidence carries learnable signal into synthetic employment outcomes.",
+    "seeds": [
+      20261214,
+      20261215,
+      20261216
+    ],
+    "selection_partition": "validation_select",
+    "validation_notice": "Pilot-only validation results select the v2 simulation settings and do not replace the sealed release test."
+  },
+  "results": [
+    {
+      "metrics": {
+        "mae": 0.18418801166290197,
+        "r2": -0.14930524963215897
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.15672823499903682,
+        "r2": 0.2872164158748495
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.14224206339087864,
+        "r2": 0.41952730177434006
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.12120481859410433,
+        "positive_rate": 0.8588888888888889,
+        "pr_auc": 0.8588888888888889,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.11785201496393061,
+        "positive_rate": 0.8588888888888889,
+        "pr_auc": 0.9171621077762518,
+        "roc_auc": 0.6625887482046633
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.11155861975758534,
+        "positive_rate": 0.8588888888888889,
+        "pr_auc": 0.9263668887100462,
+        "roc_auc": 0.6921697853744997
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.1751225812547241,
+        "positive_rate": 0.7744444444444445,
+        "pr_auc": 0.7744444444444445,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.1728943131565295,
+        "positive_rate": 0.7744444444444445,
+        "pr_auc": 0.8195436351631319,
+        "roc_auc": 0.578542098083977
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.17339816708380826,
+        "positive_rate": 0.7744444444444445,
+        "pr_auc": 0.8159984300344592,
+        "roc_auc": 0.5812737205900023
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.1732651206858384,
+        "r2": -0.10384500244307238
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.14122177417263243,
+        "r2": 0.3508934970880915
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.12758097282313244,
+        "r2": 0.4783536177341945
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.1329212962962963,
+        "positive_rate": 0.8422222222222222,
+        "pr_auc": 0.8422222222222222,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.12688206048071732,
+        "positive_rate": 0.8422222222222222,
+        "pr_auc": 0.9035133586284259,
+        "roc_auc": 0.6683637444721098
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.12506464917940413,
+        "positive_rate": 0.8422222222222222,
+        "pr_auc": 0.8982411662918937,
+        "roc_auc": 0.6702450852874503
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15736016628873775,
+        "positive_rate": 0.8044444444444444,
+        "pr_auc": 0.8044444444444444,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.1546444517027868,
+        "positive_rate": 0.8044444444444444,
+        "pr_auc": 0.8328754982132106,
+        "roc_auc": 0.5854627071823205
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15574579962673255,
+        "positive_rate": 0.8044444444444444,
+        "pr_auc": 0.8447904815645602,
+        "roc_auc": 0.595735497237569
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261215,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.16865358856956728,
+        "r2": -0.10290822172150738
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.14509607819660844,
+        "r2": 0.3016244173349696
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.13338101307811195,
+        "r2": 0.4092275253675237
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.11648822278911564,
+        "positive_rate": 0.8655555555555555,
+        "pr_auc": 0.8655555555555555,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.11037367339384414,
+        "positive_rate": 0.8655555555555555,
+        "pr_auc": 0.9285157730189163,
+        "roc_auc": 0.6846720207088979
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.11108011942651805,
+        "positive_rate": 0.8655555555555555,
+        "pr_auc": 0.9240408068250582,
+        "roc_auc": 0.6873189828027032
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15035918367346937,
+        "positive_rate": 0.8166666666666667,
+        "pr_auc": 0.8166666666666667,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.1484249569334076,
+        "positive_rate": 0.8166666666666667,
+        "pr_auc": 0.8592397409778713,
+        "roc_auc": 0.601010101010101
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15016512103228838,
+        "positive_rate": 0.8166666666666667,
+        "pr_auc": 0.8662095401120219,
+        "roc_auc": 0.6181900639043496
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot",
+      "seed": 20261216,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.172785806624398,
+        "r2": -0.053941382415612305
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.1715231077571594,
+        "r2": 0.03670745012337606
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "mae": 0.17227971397034764,
+        "r2": 0.03279679398807245
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15663731575963719,
+        "positive_rate": 0.8055555555555556,
+        "pr_auc": 0.8055555555555556,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15662544628825956,
+        "positive_rate": 0.8055555555555556,
+        "pr_auc": 0.8321153609597813,
+        "roc_auc": 0.5457142857142857
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.15949902040152186,
+        "positive_rate": 0.8055555555555556,
+        "pr_auc": 0.8194999704824631,
+        "roc_auc": 0.5246266009852216
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.20116358182161753,
+        "positive_rate": 0.7222222222222222,
+        "pr_auc": 0.7222222222222222,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.20091501473855822,
+        "positive_rate": 0.7222222222222222,
+        "pr_auc": 0.7392981306392125,
+        "roc_auc": 0.5259446153846155
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "metrics": {
+        "brier": 0.2029621756617789,
+        "positive_rate": 0.7222222222222222,
+        "pr_auc": 0.7222458710873789,
+        "roc_auc": 0.5069969230769231
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    }
+  ]
+}

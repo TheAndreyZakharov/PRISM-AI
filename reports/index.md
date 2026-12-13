@@ -79,3 +79,7 @@
 - [Достаточность событий для оценки времени до ухода](evaluation/survival-support-v1.json)
 - [Аудит прокси и калибровки по группам внешнего источника](evaluation/source-fairness-v1.json) · [Графики](evaluation/source-fairness-v1.svg)
 - [Объяснимость CatBoost по пяти этапам](evaluation/tabular-attribution-v1.json) · [Графики](evaluation/tabular-attribution-v1.svg)
+
+## Synthetic-v2 — пилот генератора и прогноза
+
+- [Результат K1 и сравнение по ролям](synthetic/v2/pilot/pilot-v2.md) · [Метрики, протокол и контрольные суммы](synthetic/v2/pilot/pilot-v2.json)

@@ -1,0 +1,5216 @@
+{
+  "generator_source_fingerprints": {
+    "data/config/generator_v2.yml": "sha256:d92c1f6de3da8b761c47fd675da58fb8efbfaa65e15a3afe96ed10152a626b5c",
+    "data/config/metric_definitions.yml": "sha256:34eb436e9f7e2ebde5d6c80ef3cfb5a01db441674b64c0470b59d02aef3a9f56",
+    "data/config/quality_labels_v2.yml": "sha256:8a891f7c486fac382a122c3d0254596595bf43f361a9e1a02824cb16193a8a88",
+    "ml/data_generation/analytical_contract.py": "sha256:98015109deb60e4ffdb1079a4fd3c3386bc8cfe4d7cc830a753686a0f15ae3df",
+    "ml/data_generation/analytical_schema.py": "sha256:7b98e0bcf7084b477bfb3beed8f52c2028fc168ec8ab4fff0179bf0abe46491e",
+    "ml/data_generation/build_dataset.py": "sha256:cb45de00c2ef18a98c5a14811ab03e1ac833c6538548e7661ea885cd3081535f",
+    "ml/data_generation/synthetic_outcomes.py": "sha256:eda046ccd0df010993092697426edf2dd4f016fc0f99e4fbd3e4d3156ff68bb2",
+    "ml/data_generation/synthetic_people.py": "sha256:9128d05cd77657227ce4ef71a8b8ce544ab98523a56181fdf81bc64f7c0500f4",
+    "ml/data_generation/synthetic_population.py": "sha256:ce22e1d3f490754043745a0fe6683c64fb99f9223f0a81aca210470a72b15da8",
+    "ml/data_generation/synthetic_process.py": "sha256:faa7ce9ba587ecae744d10a0dccdf88ef045f4b1c7643ac7bf5b1f8e3e2f9485",
+    "ml/data_generation/synthetic_text.py": "sha256:dd96b66bc76cf70c98c0040454f2ef3a51464cc9c305811b0cd2a679c19c9c76",
+    "ml/data_generation/synthetic_validation.py": "sha256:e423f012813b4794f8b85a705bf4ca1bda29b8b124f165f148eb454aa6e0ad95",
+    "ml/evaluation/definitions.py": "sha256:cac8adb50630384efb9a2fac21cf38460c29ae20b715cfbbd9f358fc3478e90a",
+    "ml/evaluation/matching.py": "sha256:08bb5a0014355f5581b9a74beff66c6c618192f37c00c29f8e12bb60e118f370",
+    "ml/evaluation/quality.py": "sha256:83f7b2e788b4f2cb14068e2570354c355f9cd40b1909e5549ebcce72694eb62a"
+  },
+  "input_fingerprints": {
+    "generator_config": "sha256:d92c1f6de3da8b761c47fd675da58fb8efbfaa65e15a3afe96ed10152a626b5c",
+    "pilot_analysis_code": "sha256:822d545e65646c8ec0f10b978d6f663d6b52b5eb86fa6a9c7c30ff1170b652ee",
+    "quality_config": "sha256:8a891f7c486fac382a122c3d0254596595bf43f361a9e1a02824cb16193a8a88",
+    "v1_manifest": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6"
+  },
+  "observed_outcome_coverage": [
+    {
+      "applications": 8400,
+      "non_null": {
+        "observed_A": 290,
+        "observed_P": 248,
+        "observed_Q": 212,
+        "observed_R12": 247,
+        "observed_V": 292
+      },
+      "partition": "train",
+      "release": "synthetic-v2-pilot-signal-v3-20261226"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_A": 29,
+        "observed_P": 24,
+        "observed_Q": 18,
+        "observed_R12": 24,
+        "observed_V": 31
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v2-pilot-signal-v3-20261226"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_A": 42,
+        "observed_P": 35,
+        "observed_Q": 29,
+        "observed_R12": 34,
+        "observed_V": 42
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v2-pilot-signal-v3-20261226"
+    },
+    {
+      "applications": 1800,
+      "non_null": {
+        "observed_A": 66,
+        "observed_P": 57,
+        "observed_Q": 43,
+        "observed_R12": 55,
+        "observed_V": 66
+      },
+      "partition": "test",
+      "release": "synthetic-v2-pilot-signal-v3-20261226"
+    },
+    {
+      "applications": 8400,
+      "non_null": {
+        "observed_A": 343,
+        "observed_P": 294,
+        "observed_Q": 248,
+        "observed_R12": 295,
+        "observed_V": 351
+      },
+      "partition": "train",
+      "release": "synthetic-v2-pilot-signal-v3-20261227"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_A": 38,
+        "observed_P": 36,
+        "observed_Q": 29,
+        "observed_R12": 33,
+        "observed_V": 39
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v2-pilot-signal-v3-20261227"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_A": 38,
+        "observed_P": 37,
+        "observed_Q": 28,
+        "observed_R12": 32,
+        "observed_V": 42
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v2-pilot-signal-v3-20261227"
+    },
+    {
+      "applications": 1800,
+      "non_null": {
+        "observed_A": 67,
+        "observed_P": 58,
+        "observed_Q": 43,
+        "observed_R12": 47,
+        "observed_V": 67
+      },
+      "partition": "test",
+      "release": "synthetic-v2-pilot-signal-v3-20261227"
+    },
+    {
+      "applications": 8400,
+      "non_null": {
+        "observed_A": 334,
+        "observed_P": 283,
+        "observed_Q": 232,
+        "observed_R12": 270,
+        "observed_V": 340
+      },
+      "partition": "train",
+      "release": "synthetic-v2-pilot-signal-v3-20261228"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_A": 32,
+        "observed_P": 29,
+        "observed_Q": 27,
+        "observed_R12": 30,
+        "observed_V": 32
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v2-pilot-signal-v3-20261228"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_A": 32,
+        "observed_P": 27,
+        "observed_Q": 23,
+        "observed_R12": 25,
+        "observed_V": 33
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v2-pilot-signal-v3-20261228"
+    },
+    {
+      "applications": 1800,
+      "non_null": {
+        "observed_A": 74,
+        "observed_P": 67,
+        "observed_Q": 53,
+        "observed_R12": 59,
+        "observed_V": 75
+      },
+      "partition": "test",
+      "release": "synthetic-v2-pilot-signal-v3-20261228"
+    },
+    {
+      "applications": 8400,
+      "non_null": {
+        "observed_Q": 249
+      },
+      "partition": "train",
+      "release": "synthetic-v2-pilot-retention-0.55-20261214"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_Q": 22
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v2-pilot-retention-0.55-20261214"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_Q": 25
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v2-pilot-retention-0.55-20261214"
+    },
+    {
+      "applications": 1800,
+      "non_null": {
+        "observed_Q": 49
+      },
+      "partition": "test",
+      "release": "synthetic-v2-pilot-retention-0.55-20261214"
+    },
+    {
+      "applications": 8400,
+      "non_null": {
+        "observed_Q": 199
+      },
+      "partition": "train",
+      "release": "synthetic-v2-pilot-retention-0.55-20261215"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_Q": 26
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v2-pilot-retention-0.55-20261215"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_Q": 23
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v2-pilot-retention-0.55-20261215"
+    },
+    {
+      "applications": 1800,
+      "non_null": {
+        "observed_Q": 34
+      },
+      "partition": "test",
+      "release": "synthetic-v2-pilot-retention-0.55-20261215"
+    },
+    {
+      "applications": 8400,
+      "non_null": {
+        "observed_Q": 225
+      },
+      "partition": "train",
+      "release": "synthetic-v2-pilot-retention-0.55-20261216"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_Q": 13
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v2-pilot-retention-0.55-20261216"
+    },
+    {
+      "applications": 900,
+      "non_null": {
+        "observed_Q": 27
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v2-pilot-retention-0.55-20261216"
+    },
+    {
+      "applications": 1800,
+      "non_null": {
+        "observed_Q": 36
+      },
+      "partition": "test",
+      "release": "synthetic-v2-pilot-retention-0.55-20261216"
+    },
+    {
+      "applications": 140000,
+      "non_null": {
+        "observed_A": 3766,
+        "observed_P": 2811,
+        "observed_Q": 1633,
+        "observed_R12": 2214,
+        "observed_V": 3854
+      },
+      "partition": "train",
+      "release": "synthetic-v1"
+    },
+    {
+      "applications": 15000,
+      "non_null": {
+        "observed_A": 415,
+        "observed_P": 298,
+        "observed_Q": 184,
+        "observed_R12": 251,
+        "observed_V": 417
+      },
+      "partition": "validation_select",
+      "release": "synthetic-v1"
+    },
+    {
+      "applications": 15000,
+      "non_null": {
+        "observed_A": 400,
+        "observed_P": 301,
+        "observed_Q": 172,
+        "observed_R12": 233,
+        "observed_V": 405
+      },
+      "partition": "validation_calibration",
+      "release": "synthetic-v1"
+    },
+    {
+      "applications": 30000,
+      "non_null": {
+        "observed_A": 825,
+        "observed_P": 618,
+        "observed_Q": 364,
+        "observed_R12": 495,
+        "observed_V": 840
+      },
+      "partition": "test",
+      "release": "synthetic-v1"
+    }
+  ],
+  "pilot_variants": {
+    "earlier_signal_settings": "sha256:44a8b4016ce0e879821e98e9d7a109fb3e3de717395720633a28e5e0b43c38b7",
+    "selected_signal_v3": "sha256:d92c1f6de3da8b761c47fd675da58fb8efbfaa65e15a3afe96ed10152a626b5c"
+  },
+  "protocol": {
+    "excluded": [
+      "latent_fit",
+      "potential targets outside the selected target",
+      "post-outcome fields"
+    ],
+    "features": [
+      "skill_score",
+      "experience_score",
+      "qualification_score",
+      "candidate_role_family",
+      "vacancy_role_family",
+      "seniority"
+    ],
+    "fit_partition": "train",
+    "initial_retention_ability_log_hazard_coefficient": -0.55,
+    "model_families": [
+      "prior/median dummy",
+      "linear logistic/ridge",
+      "histogram gradient boosting"
+    ],
+    "purpose": "Check whether application-stage professional evidence carries learnable signal into synthetic employment outcomes across independent seeds.",
+    "reproduce_command": "./.venv/bin/python -m ml.data_generation.synthetic_v2_pilot",
+    "seeds": [
+      20261226,
+      20261227,
+      20261228
+    ],
+    "selected_retention_ability_log_hazard_coefficient": -1.4,
+    "selected_signal_settings": {
+      "adaptation_ability_logit_coefficient": 1.8,
+      "adaptation_pass_probability": 0.74,
+      "latent_ability_loading": 0.1,
+      "observed_evidence_loading": 1.5,
+      "performance_ability_loading": 1.2,
+      "performance_residual_sd": 0.08,
+      "ramp_no_attainment_share": 0.03,
+      "ramp_residual_days_sd": 8,
+      "residual_sd": 0.15,
+      "retention_ability_log_hazard_coefficient": -1.4
+    },
+    "selection_partition": "validation_select",
+    "validation_notice": "Pilot-only validation results select the v2 simulation settings and do not replace the sealed release test."
+  },
+  "results": [
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.23568808676169548,
+            "r2": -0.3712581700084365,
+            "within_0_10": 0.6944444444444444
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.19208727882049148,
+            "r2": -0.2923786708098053,
+            "within_0_10": 0.7380952380952381
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.2913530981574303,
+            "r2": -0.5351020718664443,
+            "within_0_10": 0.6
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.27331283067845913,
+            "r2": -0.45126134926657135,
+            "within_0_10": 0.6507936507936508
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.21045141501425896,
+            "r2": -0.3148856644215081,
+            "within_0_10": 0.7430555555555556
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.21049297784031185,
+            "r2": -0.34676245682310136,
+            "within_0_10": 0.702020202020202
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.2308371474955531,
+        "r2": -0.3694679592236061,
+        "within_0_10": 0.6944444444444444
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.2022776403262821,
+            "r2": 0.6138222694818853,
+            "within_0_10": 0.21296296296296297
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.185673414091596,
+            "r2": 0.5862696087333054,
+            "within_0_10": 0.2698412698412698
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.18885453277249134,
+            "r2": 0.6782408501703588,
+            "within_0_10": 0.2777777777777778
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.19525040650158662,
+            "r2": 0.6755406200806411,
+            "within_0_10": 0.1746031746031746
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.19499607637121574,
+            "r2": 0.6068063844473933,
+            "within_0_10": 0.22916666666666666
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.19635047986793963,
+            "r2": 0.5804565804770497,
+            "within_0_10": 0.17676767676767677
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.19515789962894367,
+        "r2": 0.6225088598853832,
+        "within_0_10": 0.21666666666666667
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.045591004908782144,
+            "r2": 0.9331068102115531,
+            "within_0_10": 0.8379629629629629
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.04749710203385168,
+            "r2": 0.9120181575832768,
+            "within_0_10": 0.8492063492063492
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.06147815044782092,
+            "r2": 0.9358742195654383,
+            "within_0_10": 0.7111111111111111
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.04592626622810628,
+            "r2": 0.9542743858195633,
+            "within_0_10": 0.8095238095238095
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.04339889011847236,
+            "r2": 0.9399526972901971,
+            "within_0_10": 0.8611111111111112
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.04823008732784338,
+            "r2": 0.9166406405475651,
+            "within_0_10": 0.8181818181818182
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.04772336941064504,
+        "r2": 0.932548225844707,
+        "within_0_10": 0.8222222222222222
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7962962962962963,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16226495338876287,
+            "positive_rate": 0.7962962962962963,
+            "pr_auc": 0.7962962962962963,
+            "roc_auc": 0.5
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8333333333333334,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13976054421768708,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.8333333333333334,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8111111111111111,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.15326318972033254,
+            "positive_rate": 0.8111111111111111,
+            "pr_auc": 0.8111111111111111,
+            "roc_auc": 0.5
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7698412698412699,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.17833953136810282,
+            "positive_rate": 0.7698412698412699,
+            "pr_auc": 0.7698412698412699,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7916666666666666,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1650780045351474,
+            "positive_rate": 0.7916666666666666,
+            "pr_auc": 0.7916666666666666,
+            "roc_auc": 0.5
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8282828282828283,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1428293272864701,
+            "positive_rate": 0.8282828282828283,
+            "pr_auc": 0.8282828282828283,
+            "roc_auc": 0.5
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.8055555555555556,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.1566388510959939,
+        "positive_rate": 0.8055555555555556,
+        "pr_auc": 0.8055555555555556,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.835": 0.7546296296296297,
+            "balanced_accuracy_at_0.835": 0.7698202959830867,
+            "brier": 0.10379891876667367,
+            "positive_rate": 0.7962962962962963,
+            "pr_auc": 0.9666798148702502,
+            "roc_auc": 0.8840512684989429
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.835": 0.7777777777777778,
+            "balanced_accuracy_at_0.835": 0.7714285714285714,
+            "brier": 0.09863708021092187,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.9554447143747627,
+            "roc_auc": 0.8287981859410432
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.835": 0.6666666666666666,
+            "balanced_accuracy_at_0.835": 0.7268331990330379,
+            "brier": 0.14310455387643234,
+            "positive_rate": 0.8111111111111111,
+            "pr_auc": 0.8985942936915092,
+            "roc_auc": 0.7546333601933924
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.835": 0.7698412698412699,
+            "balanced_accuracy_at_0.835": 0.8142552435122645,
+            "brier": 0.09968858132233514,
+            "positive_rate": 0.7698412698412699,
+            "pr_auc": 0.9216419779265486,
+            "roc_auc": 0.8668681123355848
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.835": 0.7777777777777778,
+            "balanced_accuracy_at_0.835": 0.7368421052631579,
+            "brier": 0.13430722068415143,
+            "positive_rate": 0.7916666666666666,
+            "pr_auc": 0.9122314592857703,
+            "roc_auc": 0.7796783625730994
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.835": 0.7929292929292929,
+            "balanced_accuracy_at_0.835": 0.8050573888091822,
+            "brier": 0.09075736599198683,
+            "positive_rate": 0.8282828282828283,
+            "pr_auc": 0.9431266954393478,
+            "roc_auc": 0.8461262553802008
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.754516711833785,
+      "metrics": {
+        "accuracy_at_0.835": 0.7633333333333333,
+        "balanced_accuracy_at_0.835": 0.7750738916256157,
+        "brier": 0.10844356433400223,
+        "positive_rate": 0.8055555555555556,
+        "pr_auc": 0.9347803938929369,
+        "roc_auc": 0.8342896551724137
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.835,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.825": 0.8055555555555556,
+            "balanced_accuracy_at_0.825": 0.8017970401691332,
+            "brier": 0.09571955822322771,
+            "positive_rate": 0.7962962962962963,
+            "pr_auc": 0.9669610784113846,
+            "roc_auc": 0.892838266384778
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.825": 0.8253968253968254,
+            "balanced_accuracy_at_0.825": 0.8,
+            "brier": 0.08783631867158173,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.9714171379918541,
+            "roc_auc": 0.8759637188208617
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.825": 0.7,
+            "balanced_accuracy_at_0.825": 0.7248186946011281,
+            "brier": 0.1296404254185803,
+            "positive_rate": 0.8111111111111111,
+            "pr_auc": 0.914358143033809,
+            "roc_auc": 0.773972602739726
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.825": 0.8492063492063492,
+            "balanced_accuracy_at_0.825": 0.8658016352648419,
+            "brier": 0.08487458854808227,
+            "positive_rate": 0.7698412698412699,
+            "pr_auc": 0.949903954546598,
+            "roc_auc": 0.9004621400639886
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.825": 0.7777777777777778,
+            "balanced_accuracy_at_0.825": 0.7368421052631579,
+            "brier": 0.1167146437298407,
+            "positive_rate": 0.7916666666666666,
+            "pr_auc": 0.9349618184534232,
+            "roc_auc": 0.8260233918128654
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.825": 0.7929292929292929,
+            "balanced_accuracy_at_0.825": 0.8050573888091822,
+            "brier": 0.08510282132018099,
+            "positive_rate": 0.8282828282828283,
+            "pr_auc": 0.9679302509269949,
+            "roc_auc": 0.8842360114777619
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7560975609756098,
+      "metrics": {
+        "accuracy_at_0.825": 0.7966666666666666,
+        "balanced_accuracy_at_0.825": 0.7935960591133004,
+        "brier": 0.09751322721339997,
+        "positive_rate": 0.8055555555555556,
+        "pr_auc": 0.9550025984201631,
+        "roc_auc": 0.8678108374384236
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.825,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8287037037037037,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.14217217970521545,
+            "positive_rate": 0.8287037037037037,
+            "pr_auc": 0.8287037037037037,
+            "roc_auc": 0.5
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8253968253968254,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1442484268707483,
+            "positive_rate": 0.8253968253968254,
+            "pr_auc": 0.8253968253968254,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16019400510204085,
+            "positive_rate": 0.8,
+            "pr_auc": 0.8,
+            "roc_auc": 0.5
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8015873015873016,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.15919740646258507,
+            "positive_rate": 0.8015873015873016,
+            "pr_auc": 0.8015873015873016,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8472222222222222,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13054519557823133,
+            "positive_rate": 0.8472222222222222,
+            "pr_auc": 0.8472222222222222,
+            "roc_auc": 0.5
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8484848484848485,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1297524466604824,
+            "positive_rate": 0.8484848484848485,
+            "pr_auc": 0.8484848484848485,
+            "roc_auc": 0.5
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.8288888888888889,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.14205590986394562,
+        "positive_rate": 0.8288888888888889,
+        "pr_auc": 0.8288888888888889,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.840": 0.7546296296296297,
+            "balanced_accuracy_at_0.840": 0.7447531330212894,
+            "brier": 0.09758016068695162,
+            "positive_rate": 0.8287037037037037,
+            "pr_auc": 0.9490114238324106,
+            "roc_auc": 0.8238713573909104
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.840": 0.7857142857142857,
+            "balanced_accuracy_at_0.840": 0.7447552447552448,
+            "brier": 0.11505877799534989,
+            "positive_rate": 0.8253968253968254,
+            "pr_auc": 0.9109460155456265,
+            "roc_auc": 0.7576486013986014
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.840": 0.7111111111111111,
+            "balanced_accuracy_at_0.840": 0.7569444444444444,
+            "brier": 0.11129581990717444,
+            "positive_rate": 0.8,
+            "pr_auc": 0.9646344379447919,
+            "roc_auc": 0.8726851851851852
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.840": 0.746031746031746,
+            "balanced_accuracy_at_0.840": 0.7964356435643565,
+            "brier": 0.11330703329191862,
+            "positive_rate": 0.8015873015873016,
+            "pr_auc": 0.9240643873017946,
+            "roc_auc": 0.8267326732673267
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.840": 0.8055555555555556,
+            "balanced_accuracy_at_0.840": 0.7921013412816691,
+            "brier": 0.09666337293541596,
+            "positive_rate": 0.8472222222222222,
+            "pr_auc": 0.9556004281724046,
+            "roc_auc": 0.8179955290611028
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.840": 0.7777777777777778,
+            "balanced_accuracy_at_0.840": 0.786904761904762,
+            "brier": 0.07355421763810052,
+            "positive_rate": 0.8484848484848485,
+            "pr_auc": 0.974336290731691,
+            "roc_auc": 0.8873015873015873
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7938010132282578,
+      "metrics": {
+        "accuracy_at_0.840": 0.7666666666666667,
+        "balanced_accuracy_at_0.840": 0.771647923122454,
+        "brier": 0.09816810168585208,
+        "positive_rate": 0.8288888888888889,
+        "pr_auc": 0.9478300447209534,
+        "roc_auc": 0.8327530378468716
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.84,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.830": 0.7731481481481481,
+            "balanced_accuracy_at_0.830": 0.7559263173788313,
+            "brier": 0.0910124458068996,
+            "positive_rate": 0.8287037037037037,
+            "pr_auc": 0.9695124988887105,
+            "roc_auc": 0.8723388192661935
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.830": 0.7777777777777778,
+            "balanced_accuracy_at_0.830": 0.7220279720279721,
+            "brier": 0.11407404870536632,
+            "positive_rate": 0.8253968253968254,
+            "pr_auc": 0.9182593631755502,
+            "roc_auc": 0.7646416083916084
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.830": 0.7666666666666667,
+            "balanced_accuracy_at_0.830": 0.8125,
+            "brier": 0.10440807718538801,
+            "positive_rate": 0.8,
+            "pr_auc": 0.964362124462144,
+            "roc_auc": 0.8780864197530865
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.830": 0.8095238095238095,
+            "balanced_accuracy_at_0.830": 0.8510891089108912,
+            "brier": 0.08716988868870931,
+            "positive_rate": 0.8015873015873016,
+            "pr_auc": 0.9530510183282994,
+            "roc_auc": 0.8861386138613861
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.830": 0.7777777777777778,
+            "balanced_accuracy_at_0.830": 0.7757078986587183,
+            "brier": 0.08494773791577033,
+            "positive_rate": 0.8472222222222222,
+            "pr_auc": 0.9673628188959593,
+            "roc_auc": 0.8614008941877793
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.830": 0.803030303030303,
+            "balanced_accuracy_at_0.830": 0.8291666666666666,
+            "brier": 0.06703510954135876,
+            "positive_rate": 0.8484848484848485,
+            "pr_auc": 0.9819076087163188,
+            "roc_auc": 0.915079365079365
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7939065578384463,
+      "metrics": {
+        "accuracy_at_0.830": 0.7855555555555556,
+        "balanced_accuracy_at_0.830": 0.7907715608787995,
+        "brier": 0.08879730811298749,
+        "positive_rate": 0.8288888888888889,
+        "pr_auc": 0.962604993752701,
+        "roc_auc": 0.8679885797848265
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.83,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.10719241321093172,
+            "r2": -0.019267211880169777,
+            "within_0_10": 0.6805555555555556
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.214453682707651,
+            "r2": -2.2212481411870906,
+            "within_0_10": 0.18253968253968253
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.12214624881291553,
+            "r2": -0.2722354770602382,
+            "within_0_10": 0.6333333333333333
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.18313568083683024,
+            "r2": -0.03517793338391684,
+            "within_0_10": 0.3253968253968254
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.1057631540270429,
+            "r2": -0.006248171255849089,
+            "within_0_10": 0.6111111111111112
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.10404040404040404,
+            "r2": -0.087007045879117,
+            "within_0_10": 0.7626262626262627
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.13341430848135827,
+        "r2": -0.05966023587089375,
+        "within_0_10": 0.5633333333333334
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.10053906219373088,
+            "r2": 0.24335099359565926,
+            "within_0_10": 0.6898148148148148
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.07936691135359882,
+            "r2": 0.402000893537533,
+            "within_0_10": 0.7301587301587301
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.09624388447396968,
+            "r2": 0.2244500309399038,
+            "within_0_10": 0.6888888888888889
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.1305588270430099,
+            "r2": 0.2808225612394508,
+            "within_0_10": 0.6428571428571429
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.087747759971748,
+            "r2": 0.31974366977766233,
+            "within_0_10": 0.7430555555555556
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.08906962426913159,
+            "r2": 0.32196550771285193,
+            "within_0_10": 0.7626262626262627
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.09677832568410621,
+        "r2": 0.4023195508444042,
+        "within_0_10": 0.7133333333333334
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.08857376109288786,
+            "r2": 0.35007747389143995,
+            "within_0_10": 0.7361111111111112
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.07555284673746991,
+            "r2": 0.43253521842976284,
+            "within_0_10": 0.746031746031746
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.08995242671013087,
+            "r2": 0.3416326656926887,
+            "within_0_10": 0.6777777777777778
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.12032817540757379,
+            "r2": 0.34999779038003864,
+            "within_0_10": 0.6984126984126984
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.07682963532990361,
+            "r2": 0.4576211241676693,
+            "within_0_10": 0.7916666666666666
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.07843631591900016,
+            "r2": 0.44973998275974025,
+            "within_0_10": 0.7828282828282829
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.08722501958857691,
+        "r2": 0.48665054681435216,
+        "within_0_10": 0.7455555555555555
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.2001975993770429,
+            "r2": -0.35756970216716266,
+            "within_0_10": 0.6481481481481481
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.1758174105106956,
+            "r2": -0.39485108547469405,
+            "within_0_10": 0.6428571428571429
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.22156688028861313,
+            "r2": -0.5462839746158241,
+            "within_0_10": 0.5666666666666667
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.2336904221539149,
+            "r2": -0.3569505964591573,
+            "within_0_10": 0.626984126984127
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.18769514170777932,
+            "r2": -0.3167202431635774,
+            "within_0_10": 0.6527777777777778
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.17620645758983564,
+            "r2": -0.31496618393492315,
+            "within_0_10": 0.6616161616161617
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.19633185179540558,
+        "r2": -0.3597371703861867,
+        "within_0_10": 0.64
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.16483730902502206,
+            "r2": 0.5674709064016781,
+            "within_0_10": 0.26851851851851855
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.1497946331043497,
+            "r2": 0.5369669931316149,
+            "within_0_10": 0.38095238095238093
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.1576234325326063,
+            "r2": 0.5436794520500174,
+            "within_0_10": 0.36666666666666664
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.1858821877519756,
+            "r2": 0.5632756088397962,
+            "within_0_10": 0.23015873015873015
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.1747016990897371,
+            "r2": 0.4727407987386715,
+            "within_0_10": 0.3194444444444444
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.15595356158792822,
+            "r2": 0.5711212502752832,
+            "within_0_10": 0.2676767676767677
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.16458010774285362,
+        "r2": 0.5483655853071459,
+        "within_0_10": 0.2966666666666667
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.08737488952128548,
+            "r2": 0.8207485778028215,
+            "within_0_10": 0.7083333333333334
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.08972302239705664,
+            "r2": 0.7801197588394048,
+            "within_0_10": 0.6984126984126984
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.1037127298106116,
+            "r2": 0.7805871410678783,
+            "within_0_10": 0.6333333333333333
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.08645371951952371,
+            "r2": 0.8634966781891185,
+            "within_0_10": 0.7222222222222222
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.09933322405378814,
+            "r2": 0.7749468545742164,
+            "within_0_10": 0.6458333333333334
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.07510572160864559,
+            "r2": 0.8395234627990816,
+            "within_0_10": 0.7676767676767676
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.08842256493699906,
+        "r2": 0.8172677494649407,
+        "within_0_10": 0.7044444444444444
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.20566599586914572,
+            "r2": -0.3435797976720243,
+            "within_0_10": 0.7037037037037037
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.1550837498652488,
+            "r2": -0.23060598345616068,
+            "within_0_10": 0.7698412698412699
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.14526177683042865,
+            "r2": -0.1879788524837116,
+            "within_0_10": 0.8222222222222222
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.2418045358333472,
+            "r2": -0.426709617764349,
+            "within_0_10": 0.6428571428571429
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.19481077162868488,
+            "r2": -0.3199203029818438,
+            "within_0_10": 0.7013888888888888
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.22729125896950708,
+            "r2": -0.3965622774786852,
+            "within_0_10": 0.6616161616161617
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.2006241771233224,
+        "r2": -0.3267074972282069,
+        "within_0_10": 0.7066666666666667
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.18493235705773436,
+            "r2": 0.6039916401546558,
+            "within_0_10": 0.20833333333333334
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.20368538906312875,
+            "r2": 0.37456113051087603,
+            "within_0_10": 0.1746031746031746
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.18058904999602404,
+            "r2": 0.5999673148183338,
+            "within_0_10": 0.2
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.1803311116866358,
+            "r2": 0.6468185793443597,
+            "within_0_10": 0.19047619047619047
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.19016732057063587,
+            "r2": 0.553351010393621,
+            "within_0_10": 0.2152777777777778
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.20099157745237317,
+            "r2": 0.5550404276325817,
+            "within_0_10": 0.21717171717171718
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.19084989912924955,
+        "r2": 0.567134108202112,
+        "within_0_10": 0.20333333333333334
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.050167054468219355,
+            "r2": 0.9062445931551674,
+            "within_0_10": 0.8240740740740741
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.055952586431830376,
+            "r2": 0.88264783944788,
+            "within_0_10": 0.8174603174603174
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.02780961734298735,
+            "r2": 0.9595535140734534,
+            "within_0_10": 0.9333333333333333
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.04658842094635303,
+            "r2": 0.9188349203269675,
+            "within_0_10": 0.8333333333333334
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.046748243472685164,
+            "r2": 0.9262209190345868,
+            "within_0_10": 0.8472222222222222
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.06460057069296411,
+            "r2": 0.8755606531497053,
+            "within_0_10": 0.7676767676767676
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.05086864034769879,
+        "r2": 0.9069678437911344,
+        "within_0_10": 0.8266666666666667
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7962962962962963,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16260903407659358,
+            "positive_rate": 0.7962962962962963,
+            "pr_auc": 0.7962962962962963,
+            "roc_auc": 0.5
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8809523809523809,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.10905398242630385,
+            "positive_rate": 0.8809523809523809,
+            "pr_auc": 0.8809523809523809,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1602660005668934,
+            "positive_rate": 0.8,
+            "pr_auc": 0.8,
+            "roc_auc": 0.5
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7857142857142857,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16930341553287986,
+            "positive_rate": 0.7857142857142857,
+            "pr_auc": 0.7857142857142857,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8263888888888888,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.14357188681027966,
+            "positive_rate": 0.8263888888888888,
+            "pr_auc": 0.8263888888888888,
+            "roc_auc": 0.5
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8383838383838383,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13598365328454612,
+            "positive_rate": 0.8383838383838383,
+            "pr_auc": 0.8383838383838383,
+            "roc_auc": 0.5
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.8211111111111111,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.1469107095616024,
+        "positive_rate": 0.8211111111111111,
+        "pr_auc": 0.8211111111111111,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.810": 0.7546296296296297,
+            "balanced_accuracy_at_0.810": 0.6598837209302326,
+            "brier": 0.13137607750466113,
+            "positive_rate": 0.7962962962962963,
+            "pr_auc": 0.8995286023201008,
+            "roc_auc": 0.7404201902748414
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.810": 0.7380952380952381,
+            "balanced_accuracy_at_0.810": 0.7072072072072072,
+            "brier": 0.09601081428614637,
+            "positive_rate": 0.8809523809523809,
+            "pr_auc": 0.9576971328615346,
+            "roc_auc": 0.7468468468468469
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.810": 0.8555555555555555,
+            "balanced_accuracy_at_0.810": 0.8055555555555556,
+            "brier": 0.093393823319339,
+            "positive_rate": 0.8,
+            "pr_auc": 0.9153089051039822,
+            "roc_auc": 0.8306327160493827
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.810": 0.8174603174603174,
+            "balanced_accuracy_at_0.810": 0.7895622895622896,
+            "brier": 0.11128079830050416,
+            "positive_rate": 0.7857142857142857,
+            "pr_auc": 0.9647049183815802,
+            "roc_auc": 0.888327721661055
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.810": 0.7222222222222222,
+            "balanced_accuracy_at_0.810": 0.721344537815126,
+            "brier": 0.09966912695790502,
+            "positive_rate": 0.8263888888888888,
+            "pr_auc": 0.9415043050846295,
+            "roc_auc": 0.8052100840336135
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.810": 0.7777777777777778,
+            "balanced_accuracy_at_0.810": 0.7287274096385542,
+            "brier": 0.10974244978132104,
+            "positive_rate": 0.8383838383838383,
+            "pr_auc": 0.9150697692546238,
+            "roc_auc": 0.7456701807228916
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7609717868338558,
+      "metrics": {
+        "accuracy_at_0.810": 0.7711111111111111,
+        "balanced_accuracy_at_0.810": 0.7221694584758656,
+        "brier": 0.10998086596033908,
+        "positive_rate": 0.8211111111111111,
+        "pr_auc": 0.9273442787486409,
+        "roc_auc": 0.7836298842652905
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.8099999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.740": 0.7731481481481481,
+            "balanced_accuracy_at_0.740": 0.679968287526427,
+            "brier": 0.12282504204549924,
+            "positive_rate": 0.7962962962962963,
+            "pr_auc": 0.9022458348287479,
+            "roc_auc": 0.7669133192389006
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8412698412698413,
+            "balanced_accuracy_at_0.740": 0.7657657657657657,
+            "brier": 0.08263326545899653,
+            "positive_rate": 0.8809523809523809,
+            "pr_auc": 0.9633101951046872,
+            "roc_auc": 0.8054054054054054
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.740": 0.9,
+            "balanced_accuracy_at_0.740": 0.8125,
+            "brier": 0.08390369176467086,
+            "positive_rate": 0.8,
+            "pr_auc": 0.9399910332747826,
+            "roc_auc": 0.8873456790123456
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8253968253968254,
+            "balanced_accuracy_at_0.740": 0.7946127946127945,
+            "brier": 0.10339438661012933,
+            "positive_rate": 0.7857142857142857,
+            "pr_auc": 0.9646795992834473,
+            "roc_auc": 0.8900112233445566
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8194444444444444,
+            "balanced_accuracy_at_0.740": 0.7169747899159664,
+            "brier": 0.09601218157135533,
+            "positive_rate": 0.8263888888888888,
+            "pr_auc": 0.9511165130494789,
+            "roc_auc": 0.833781512605042
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.740": 0.7929292929292929,
+            "balanced_accuracy_at_0.740": 0.7251506024096386,
+            "brier": 0.09863977737959584,
+            "positive_rate": 0.8383838383838383,
+            "pr_auc": 0.9436526169398968,
+            "roc_auc": 0.8055346385542168
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7616129951553149,
+      "metrics": {
+        "accuracy_at_0.740": 0.8144444444444444,
+        "balanced_accuracy_at_0.740": 0.7364114675699074,
+        "brier": 0.10097495063199245,
+        "positive_rate": 0.8211111111111111,
+        "pr_auc": 0.9428771424276059,
+        "roc_auc": 0.8207877020314509
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.74,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8518518518518519,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.12768395061728396,
+            "positive_rate": 0.8518518518518519,
+            "pr_auc": 0.8518518518518519,
+            "roc_auc": 0.5
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.9047619047619048,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.0945269841269841,
+            "positive_rate": 0.9047619047619048,
+            "pr_auc": 0.9047619047619048,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8333333333333334,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13928888888888888,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.8333333333333334,
+            "roc_auc": 0.5
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8095238095238095,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.15420952380952385,
+            "positive_rate": 0.8095238095238095,
+            "pr_auc": 0.8095238095238095,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8333333333333334,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1392888888888889,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.8333333333333334,
+            "roc_auc": 0.5
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8131313131313131,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.15194882154882153,
+            "positive_rate": 0.8131313131313131,
+            "pr_auc": 0.8131313131313131,
+            "roc_auc": 0.5
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.84,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.13511111111111113,
+        "positive_rate": 0.84,
+        "pr_auc": 0.84,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.825": 0.8009259259259259,
+            "balanced_accuracy_at_0.825": 0.8057065217391304,
+            "brier": 0.09502199304410607,
+            "positive_rate": 0.8518518518518519,
+            "pr_auc": 0.9403200638816659,
+            "roc_auc": 0.8102921195652174
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.825": 0.7857142857142857,
+            "balanced_accuracy_at_0.825": 0.8070175438596492,
+            "brier": 0.06923308612149903,
+            "positive_rate": 0.9047619047619048,
+            "pr_auc": 0.976373672078789,
+            "roc_auc": 0.827485380116959
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.825": 0.8555555555555555,
+            "balanced_accuracy_at_0.825": 0.8600000000000001,
+            "brier": 0.08406438081582206,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.9679864821472014,
+            "roc_auc": 0.8782222222222221
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.825": 0.8174603174603174,
+            "balanced_accuracy_at_0.825": 0.8075980392156863,
+            "brier": 0.10437942470391008,
+            "positive_rate": 0.8095238095238095,
+            "pr_auc": 0.9437486800195616,
+            "roc_auc": 0.8641748366013071
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.825": 0.7847222222222222,
+            "balanced_accuracy_at_0.825": 0.8374999999999999,
+            "brier": 0.08274217393953218,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.9745106510439998,
+            "roc_auc": 0.9039930555555555
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.825": 0.7373737373737373,
+            "balanced_accuracy_at_0.825": 0.703206311901964,
+            "brier": 0.12512189478298932,
+            "positive_rate": 0.8131313131313131,
+            "pr_auc": 0.9211015379182645,
+            "roc_auc": 0.7450898103072015
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7704731944304544,
+      "metrics": {
+        "accuracy_at_0.825": 0.79,
+        "balanced_accuracy_at_0.825": 0.7906746031746031,
+        "brier": 0.09628303261030774,
+        "positive_rate": 0.84,
+        "pr_auc": 0.9505086336510937,
+        "roc_auc": 0.8301596487360378
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.825,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.690": 0.8379629629629629,
+            "balanced_accuracy_at_0.690": 0.7887228260869565,
+            "brier": 0.08233719264647822,
+            "positive_rate": 0.8518518518518519,
+            "pr_auc": 0.9536023615337931,
+            "roc_auc": 0.8395040760869565
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.690": 0.873015873015873,
+            "balanced_accuracy_at_0.690": 0.7807017543859649,
+            "brier": 0.06531449179060926,
+            "positive_rate": 0.9047619047619048,
+            "pr_auc": 0.9861671383746543,
+            "roc_auc": 0.8830409356725146
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.690": 0.8888888888888888,
+            "balanced_accuracy_at_0.690": 0.7733333333333333,
+            "brier": 0.08157621086347486,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.9786540224718269,
+            "roc_auc": 0.9062222222222223
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.690": 0.8571428571428571,
+            "balanced_accuracy_at_0.690": 0.7843137254901961,
+            "brier": 0.09197787335776811,
+            "positive_rate": 0.8095238095238095,
+            "pr_auc": 0.9462783158702288,
+            "roc_auc": 0.8935866013071896
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.690": 0.9027777777777778,
+            "balanced_accuracy_at_0.690": 0.825,
+            "brier": 0.08274289147374393,
+            "positive_rate": 0.8333333333333334,
+            "pr_auc": 0.9756724530336458,
+            "roc_auc": 0.9057291666666667
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.690": 0.7626262626262627,
+            "balanced_accuracy_at_0.690": 0.6666946449555144,
+            "brier": 0.11845075689688647,
+            "positive_rate": 0.8131313131313131,
+            "pr_auc": 0.9290999520998448,
+            "roc_auc": 0.7719489676011415
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.770047032752462,
+      "metrics": {
+        "accuracy_at_0.690": 0.8444444444444444,
+        "balanced_accuracy_at_0.690": 0.7612433862433863,
+        "brier": 0.08923750759538915,
+        "positive_rate": 0.84,
+        "pr_auc": 0.958593838678335,
+        "roc_auc": 0.856780019106408
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.69,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.0996031746031746,
+            "r2": -0.009526280677132126,
+            "within_0_10": 0.6898148148148148
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.18291761148904004,
+            "r2": -1.953401196395101,
+            "within_0_10": 0.23809523809523808
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.10137973137973137,
+            "r2": -0.1363211344222779,
+            "within_0_10": 0.7333333333333333
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.17719915552427876,
+            "r2": -0.09272660177222147,
+            "within_0_10": 0.2857142857142857
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.12108134920634922,
+            "r2": -0.014841592757076638,
+            "within_0_10": 0.6597222222222222
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.09660627438405216,
+            "r2": -0.10395244941929938,
+            "within_0_10": 0.7626262626262627
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.125085478662107,
+        "r2": -0.04814141200013733,
+        "within_0_10": 0.5855555555555556
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.09290336823394377,
+            "r2": 0.20610956695406701,
+            "within_0_10": 0.7083333333333334
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.09230696556126362,
+            "r2": 0.1140689490283533,
+            "within_0_10": 0.626984126984127
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.08459434474533188,
+            "r2": 0.3187880839931986,
+            "within_0_10": 0.7111111111111111
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.11408093924552633,
+            "r2": 0.2478020253498584,
+            "within_0_10": 0.6904761904761905
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.11371529891365177,
+            "r2": 0.07814495161083101,
+            "within_0_10": 0.7013888888888888
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.09264102128398717,
+            "r2": 0.2129568066335118,
+            "within_0_10": 0.7171717171717171
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.09822602203229176,
+        "r2": 0.2970970064769076,
+        "within_0_10": 0.6955555555555556
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.0847664584953817,
+            "r2": 0.3366528969250564,
+            "within_0_10": 0.7777777777777778
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.08361362679110548,
+            "r2": 0.2858742930973134,
+            "within_0_10": 0.6587301587301587
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.07519437785705722,
+            "r2": 0.4067549058742913,
+            "within_0_10": 0.7777777777777778
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.09805756029910177,
+            "r2": 0.37446956260102116,
+            "within_0_10": 0.7619047619047619
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.10892227214941423,
+            "r2": 0.09123515565520535,
+            "within_0_10": 0.7916666666666666
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.0807788015971559,
+            "r2": 0.36318520847340197,
+            "within_0_10": 0.7777777777777778
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.08849625391250693,
+        "r2": 0.3913632316371479,
+        "within_0_10": 0.7611111111111111
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.18196384327631349,
+            "r2": -0.3501053672563097,
+            "within_0_10": 0.625
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.1290591991146558,
+            "r2": -0.292660300122755,
+            "within_0_10": 0.7380952380952381
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.16158822721568794,
+            "r2": -0.25483828599075786,
+            "within_0_10": 0.7222222222222222
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.21288883286488944,
+            "r2": -0.345137592852405,
+            "within_0_10": 0.6349206349206349
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.1750721261117914,
+            "r2": -0.3056988292021725,
+            "within_0_10": 0.6597222222222222
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.18391183920820803,
+            "r2": -0.41708360261608957,
+            "within_0_10": 0.5808080808080808
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.17617501438871278,
+        "r2": -0.33408951623240624,
+        "within_0_10": 0.6477777777777778
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.1696742254037939,
+            "r2": 0.4585154901336548,
+            "within_0_10": 0.24537037037037038
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.15525855176587988,
+            "r2": 0.2645671251886157,
+            "within_0_10": 0.373015873015873
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.15500211361380467,
+            "r2": 0.5929872523226596,
+            "within_0_10": 0.34444444444444444
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.1683070984772108,
+            "r2": 0.560029528360162,
+            "within_0_10": 0.23809523809523808
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.16338901326117544,
+            "r2": 0.48746350546610506,
+            "within_0_10": 0.375
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.159654990529757,
+            "r2": 0.4785377995107407,
+            "within_0_10": 0.3333333333333333
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.1627875565306583,
+        "r2": 0.4833328875107278,
+        "within_0_10": 0.31222222222222223
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.09737418952027496,
+            "r2": 0.7355109581062897,
+            "within_0_10": 0.6759259259259259
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.08255436683939515,
+            "r2": 0.7380986984130005,
+            "within_0_10": 0.6666666666666666
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.07313043368092502,
+            "r2": 0.8591408054698686,
+            "within_0_10": 0.7555555555555555
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.08537808241672872,
+            "r2": 0.8161316916661734,
+            "within_0_10": 0.7380952380952381
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.09199490855227982,
+            "r2": 0.7749300894724853,
+            "within_0_10": 0.6805555555555556
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.09428094927675294,
+            "r2": 0.7405728428203776,
+            "within_0_10": 0.6666666666666666
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.08965438595806625,
+        "r2": 0.7722814406199399,
+        "within_0_10": 0.69
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261227,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.17385559231084416,
+            "r2": -0.2562472088107539,
+            "within_0_10": 0.7685185185185185
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.1837461153893292,
+            "r2": -0.28905723566253827,
+            "within_0_10": 0.7222222222222222
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.21261679545725481,
+            "r2": -0.377394411957684,
+            "within_0_10": 0.6777777777777778
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.2303172360922448,
+            "r2": -0.4051258425210382,
+            "within_0_10": 0.6587301587301587
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.16003173325676942,
+            "r2": -0.25188889728901764,
+            "within_0_10": 0.7430555555555556
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.2070342690916949,
+            "r2": -0.3323846758673372,
+            "within_0_10": 0.702020202020202
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.1921085074290044,
+        "r2": -0.3071399041739593,
+        "within_0_10": 0.7188888888888889
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.19078463488299396,
+            "r2": 0.5367472137163505,
+            "within_0_10": 0.2361111111111111
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.17007494483990293,
+            "r2": 0.6252722572758722,
+            "within_0_10": 0.23015873015873015
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.19923962224033795,
+            "r2": 0.5162993859644941,
+            "within_0_10": 0.25555555555555554
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.19112606967764625,
+            "r2": 0.5816713803743772,
+            "within_0_10": 0.21428571428571427
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.2118311876600149,
+            "r2": 0.3838829158592011,
+            "within_0_10": 0.1736111111111111
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.21369062567653707,
+            "r2": 0.5028060624262275,
+            "within_0_10": 0.13131313131313133
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.19718534430284979,
+        "r2": 0.5270203533968899,
+        "within_0_10": 0.2011111111111111
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.03886184031477394,
+            "r2": 0.9141420735548516,
+            "within_0_10": 0.8796296296296297
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.042217410756617696,
+            "r2": 0.9331876874077837,
+            "within_0_10": 0.8333333333333334
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.06041751665893552,
+            "r2": 0.9003696110459012,
+            "within_0_10": 0.7777777777777778
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.062042037543968316,
+            "r2": 0.8951169168070741,
+            "within_0_10": 0.753968253968254
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.05029961493808914,
+            "r2": 0.867036562888309,
+            "within_0_10": 0.8611111111111112
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.056306702573288805,
+            "r2": 0.8901168813391109,
+            "within_0_10": 0.797979797979798
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.05040032905973914,
+        "r2": 0.9008016328905617,
+        "within_0_10": 0.8244444444444444
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8379629629629629,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13653655832703454,
+            "positive_rate": 0.8379629629629629,
+            "pr_auc": 0.8379629629629629,
+            "roc_auc": 0.5
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8888888888888888,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.10491398337112622,
+            "positive_rate": 0.8888888888888888,
+            "pr_auc": 0.8888888888888888,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8666666666666667,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.11871292517006804,
+            "positive_rate": 0.8666666666666667,
+            "pr_auc": 0.8666666666666667,
+            "roc_auc": 0.5
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8492063492063492,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1295549508692366,
+            "positive_rate": 0.8492063492063492,
+            "pr_auc": 0.8492063492063492,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7569444444444444,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1868452003023432,
+            "positive_rate": 0.7569444444444444,
+            "pr_auc": 0.7569444444444444,
+            "roc_auc": 0.5
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8535353535353535,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.12686684532398818,
+            "positive_rate": 0.8535353535353535,
+            "pr_auc": 0.8535353535353535,
+            "roc_auc": 0.5
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.84,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.1352716553287982,
+        "positive_rate": 0.84,
+        "pr_auc": 0.84,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.750": 0.8333333333333334,
+            "balanced_accuracy_at_0.750": 0.8198895027624309,
+            "brier": 0.09281952647028636,
+            "positive_rate": 0.8379629629629629,
+            "pr_auc": 0.964907181061324,
+            "roc_auc": 0.8565114443567483
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.750": 0.8412698412698413,
+            "balanced_accuracy_at_0.750": 0.7857142857142857,
+            "brier": 0.0808809769068699,
+            "positive_rate": 0.8888888888888888,
+            "pr_auc": 0.9636027101501891,
+            "roc_auc": 0.8389668367346939
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.750": 0.8444444444444444,
+            "balanced_accuracy_at_0.750": 0.875,
+            "brier": 0.0687546494250719,
+            "positive_rate": 0.8666666666666667,
+            "pr_auc": 0.9902013716079584,
+            "roc_auc": 0.9391025641025641
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.750": 0.7936507936507936,
+            "balanced_accuracy_at_0.750": 0.748647319232661,
+            "brier": 0.11441225950986846,
+            "positive_rate": 0.8492063492063492,
+            "pr_auc": 0.9219514862571945,
+            "roc_auc": 0.780619773733399
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.750": 0.7708333333333334,
+            "balanced_accuracy_at_0.750": 0.7128440366972477,
+            "brier": 0.16296571094131057,
+            "positive_rate": 0.7569444444444444,
+            "pr_auc": 0.8587189495387114,
+            "roc_auc": 0.6967234600262123
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.750": 0.8080808080808081,
+            "balanced_accuracy_at_0.750": 0.7161803713527851,
+            "brier": 0.09487378647750548,
+            "positive_rate": 0.8535353535353535,
+            "pr_auc": 0.9654428163923884,
+            "roc_auc": 0.8357478065700877
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7880643166357453,
+      "metrics": {
+        "accuracy_at_0.750": 0.8144444444444444,
+        "balanced_accuracy_at_0.750": 0.7658730158730158,
+        "brier": 0.10343995116938018,
+        "positive_rate": 0.84,
+        "pr_auc": 0.945673706119964,
+        "roc_auc": 0.8109889403292181
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.7499999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8657407407407407,
+            "balanced_accuracy_at_0.740": 0.7931333859510655,
+            "brier": 0.08521451889197468,
+            "positive_rate": 0.8379629629629629,
+            "pr_auc": 0.9560123945802398,
+            "roc_auc": 0.8472770323599053
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8412698412698413,
+            "balanced_accuracy_at_0.740": 0.7857142857142857,
+            "brier": 0.07233488600021105,
+            "positive_rate": 0.8888888888888888,
+            "pr_auc": 0.9707266646439515,
+            "roc_auc": 0.8491709183673469
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8555555555555555,
+            "balanced_accuracy_at_0.740": 0.8108974358974359,
+            "brier": 0.06301137934275079,
+            "positive_rate": 0.8666666666666667,
+            "pr_auc": 0.9892309653968874,
+            "roc_auc": 0.9316239316239316
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.740": 0.7936507936507936,
+            "balanced_accuracy_at_0.740": 0.7270044269552385,
+            "brier": 0.10794118196897648,
+            "positive_rate": 0.8492063492063492,
+            "pr_auc": 0.9420090915773198,
+            "roc_auc": 0.8012788981800295
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.740": 0.7777777777777778,
+            "balanced_accuracy_at_0.740": 0.6689384010484928,
+            "brier": 0.14603632882956818,
+            "positive_rate": 0.7569444444444444,
+            "pr_auc": 0.8769417028991162,
+            "roc_auc": 0.7533420707732634
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.740": 0.8282828282828283,
+            "balanced_accuracy_at_0.740": 0.7565802897367884,
+            "brier": 0.08168994139602381,
+            "positive_rate": 0.8535353535353535,
+            "pr_auc": 0.9653651445075911,
+            "roc_auc": 0.8536013058559477
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.7928880643166358,
+      "metrics": {
+        "accuracy_at_0.740": 0.8288888888888889,
+        "balanced_accuracy_at_0.740": 0.7463624338624338,
+        "brier": 0.09332887170389141,
+        "positive_rate": 0.84,
+        "pr_auc": 0.9475167849596008,
+        "roc_auc": 0.8231968327454439
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.74,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8472222222222222,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13089402872260014,
+            "positive_rate": 0.8472222222222222,
+            "pr_auc": 0.8472222222222222,
+            "roc_auc": 0.5
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7857142857142857,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16891179138322,
+            "positive_rate": 0.7857142857142857,
+            "pr_auc": 0.7857142857142857,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7888888888888889,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16694958427815568,
+            "positive_rate": 0.7888888888888889,
+            "pr_auc": 0.7888888888888889,
+            "roc_auc": 0.5
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8412698412698413,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.13457316704459565,
+            "positive_rate": 0.8412698412698413,
+            "pr_auc": 0.8412698412698413,
+            "roc_auc": 0.5
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8263888888888888,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.14377101284958427,
+            "positive_rate": 0.8263888888888888,
+            "pr_auc": 0.8263888888888888,
+            "roc_auc": 0.5
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8383838383838383,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1363569916855631,
+            "positive_rate": 0.8383838383838383,
+            "pr_auc": 0.8383838383838383,
+            "roc_auc": 0.5
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.8266666666666667,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.14359931972789114,
+        "positive_rate": 0.8266666666666667,
+        "pr_auc": 0.8266666666666667,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.775": 0.8194444444444444,
+            "balanced_accuracy_at_0.775": 0.7940884252359662,
+            "brier": 0.08228949728427477,
+            "positive_rate": 0.8472222222222222,
+            "pr_auc": 0.9672670387270232,
+            "roc_auc": 0.8741513495611856
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.775": 0.8412698412698413,
+            "balanced_accuracy_at_0.775": 0.7643097643097643,
+            "brier": 0.11374863474142638,
+            "positive_rate": 0.7857142857142857,
+            "pr_auc": 0.9245863061175512,
+            "roc_auc": 0.8157500935278713
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.775": 0.8,
+            "balanced_accuracy_at_0.775": 0.7575982209043737,
+            "brier": 0.11200409545706468,
+            "positive_rate": 0.7888888888888889,
+            "pr_auc": 0.9276476743353184,
+            "roc_auc": 0.8532246108228317
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.775": 0.7936507936507936,
+            "balanced_accuracy_at_0.775": 0.7353773584905661,
+            "brier": 0.10077111022827616,
+            "positive_rate": 0.8412698412698413,
+            "pr_auc": 0.9508474962490677,
+            "roc_auc": 0.8141509433962265
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.775": 0.7777777777777778,
+            "balanced_accuracy_at_0.775": 0.7549579831932773,
+            "brier": 0.10478477035336205,
+            "positive_rate": 0.8263888888888888,
+            "pr_auc": 0.9625077350333108,
+            "roc_auc": 0.852436974789916
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.775": 0.8585858585858586,
+            "balanced_accuracy_at_0.775": 0.8147590361445782,
+            "brier": 0.09395497808873385,
+            "positive_rate": 0.8383838383838383,
+            "pr_auc": 0.9746496061590997,
+            "roc_auc": 0.8881777108433737
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.797644556001102,
+      "metrics": {
+        "accuracy_at_0.775": 0.8188888888888889,
+        "balanced_accuracy_at_0.775": 0.7739350703060381,
+        "brier": 0.09841831162575014,
+        "positive_rate": 0.8266666666666667,
+        "pr_auc": 0.9561636169880491,
+        "roc_auc": 0.8529733595257789
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.7749999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.795": 0.8194444444444444,
+            "balanced_accuracy_at_0.795": 0.7568306010928962,
+            "brier": 0.08313444153785937,
+            "positive_rate": 0.8472222222222222,
+            "pr_auc": 0.9743118407762915,
+            "roc_auc": 0.8789534691174036
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.795": 0.8095238095238095,
+            "balanced_accuracy_at_0.795": 0.7575757575757576,
+            "brier": 0.12037487162825357,
+            "positive_rate": 0.7857142857142857,
+            "pr_auc": 0.9456663922687863,
+            "roc_auc": 0.8434343434343434
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.795": 0.8,
+            "balanced_accuracy_at_0.795": 0.7961452928094885,
+            "brier": 0.10636264602437245,
+            "positive_rate": 0.7888888888888889,
+            "pr_auc": 0.9309515493864511,
+            "roc_auc": 0.8569310600444774
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.795": 0.7380952380952381,
+            "balanced_accuracy_at_0.795": 0.7429245283018868,
+            "brier": 0.10560343074218646,
+            "positive_rate": 0.8412698412698413,
+            "pr_auc": 0.9418745747856224,
+            "roc_auc": 0.811556603773585
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.795": 0.8055555555555556,
+            "balanced_accuracy_at_0.795": 0.7085714285714286,
+            "brier": 0.11339594390639032,
+            "positive_rate": 0.8263888888888888,
+            "pr_auc": 0.9489282658950025,
+            "roc_auc": 0.8
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.795": 0.8131313131313131,
+            "balanced_accuracy_at_0.795": 0.8254894578313253,
+            "brier": 0.0755209437913295,
+            "positive_rate": 0.8383838383838383,
+            "pr_auc": 0.9803245994254212,
+            "roc_auc": 0.9164156626506024
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": 0.8058480516697787,
+      "metrics": {
+        "accuracy_at_0.795": 0.8011111111111111,
+        "balanced_accuracy_at_0.795": 0.7657154673283706,
+        "brier": 0.09698345156250004,
+        "positive_rate": 0.8266666666666667,
+        "pr_auc": 0.9562586408906442,
+        "roc_auc": 0.8552608905431486
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.7949999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.11791970032710772,
+            "r2": -0.016874672020808168,
+            "within_0_10": 0.6481481481481481
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.19590996892584198,
+            "r2": -1.917458423174358,
+            "within_0_10": 0.23015873015873015
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.11054447610003165,
+            "r2": -0.1320775795534117,
+            "within_0_10": 0.7222222222222222
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.1617628575482981,
+            "r2": -0.23160674895239697,
+            "within_0_10": 0.31746031746031744
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.1377572016460905,
+            "r2": -0.009377096243280203,
+            "within_0_10": 0.6111111111111112
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.10007482229704452,
+            "r2": -0.038521906482666735,
+            "within_0_10": 0.7222222222222222
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.1334869845636129,
+        "r2": -0.03631972636765246,
+        "within_0_10": 0.5611111111111111
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.1064083156872859,
+            "r2": 0.20386274124655268,
+            "within_0_10": 0.6666666666666666
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.08921023228294282,
+            "r2": 0.2812729016735397,
+            "within_0_10": 0.6111111111111112
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.09149660414715793,
+            "r2": 0.3369738083701165,
+            "within_0_10": 0.7
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.10139297661529655,
+            "r2": 0.19214901964557296,
+            "within_0_10": 0.6904761904761905
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.14187436117873004,
+            "r2": 0.050440409936379105,
+            "within_0_10": 0.5763888888888888
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.08442694730934532,
+            "r2": 0.3294099522486065,
+            "within_0_10": 0.7727272727272727
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.1026459316220707,
+        "r2": 0.32826284753413015,
+        "within_0_10": 0.6744444444444444
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.09132114431244785,
+            "r2": 0.2791486452897636,
+            "within_0_10": 0.7777777777777778
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.08191288879768321,
+            "r2": 0.3509868270386566,
+            "within_0_10": 0.6825396825396826
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.07477804419315259,
+            "r2": 0.540741567950126,
+            "within_0_10": 0.7666666666666667
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.10106026964746788,
+            "r2": 0.2403877892841887,
+            "within_0_10": 0.6587301587301587
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.11071581352312289,
+            "r2": 0.24186547966892247,
+            "within_0_10": 0.7152777777777778
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.0787626317669929,
+            "r2": 0.4281529417626744,
+            "within_0_10": 0.7878787878787878
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.09005343038906198,
+        "r2": 0.42458186356028105,
+        "within_0_10": 0.7388888888888889
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.16128779748524183,
+            "r2": -0.26418490063652467,
+            "within_0_10": 0.6990740740740741
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.16250071372942781,
+            "r2": -0.3731697736697408,
+            "within_0_10": 0.6587301587301587
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.1768900230262068,
+            "r2": -0.3235349321075547,
+            "within_0_10": 0.6333333333333333
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.18046054724461874,
+            "r2": -0.33212493167519574,
+            "within_0_10": 0.626984126984127
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.18360374268542382,
+            "r2": -0.3900747819579231,
+            "within_0_10": 0.5902777777777778
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.16934754006263644,
+            "r2": -0.29337080989923026,
+            "within_0_10": 0.6767676767676768
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.17104570787889306,
+        "r2": -0.3180193958358757,
+        "within_0_10": 0.6544444444444445
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.15520695259572134,
+            "r2": 0.5109084175838701,
+            "within_0_10": 0.3472222222222222
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.13752036397090023,
+            "r2": 0.5732944865813043,
+            "within_0_10": 0.40476190476190477
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.17004347273112422,
+            "r2": 0.4870688305736226,
+            "within_0_10": 0.3
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.14436368889352122,
+            "r2": 0.4896002376284426,
+            "within_0_10": 0.3333333333333333
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.17386592249810148,
+            "r2": 0.36903413873583746,
+            "within_0_10": 0.3333333333333333
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.17387716502077788,
+            "r2": 0.44691950911203326,
+            "within_0_10": 0.25252525252525254
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.15978930720137188,
+        "r2": 0.4777907971587707,
+        "within_0_10": 0.32555555555555554
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.0794786955536085,
+            "r2": 0.7991772408925019,
+            "within_0_10": 0.7638888888888888
+          },
+          "n": 216
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.07745517485930095,
+            "r2": 0.8115087964080228,
+            "within_0_10": 0.746031746031746
+          },
+          "n": 126
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.07904536557296987,
+            "r2": 0.8063281548234763,
+            "within_0_10": 0.7777777777777778
+          },
+          "n": 90
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.09949566870832245,
+            "r2": 0.7076825361019317,
+            "within_0_10": 0.6428571428571429
+          },
+          "n": 126
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.09796970305903341,
+            "r2": 0.7251529344263233,
+            "within_0_10": 0.6597222222222222
+          },
+          "n": 144
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.08697409694251163,
+            "r2": 0.7847139444453997,
+            "within_0_10": 0.7121212121212122
+          },
+          "n": 198
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.08656199540642821,
+        "r2": 0.7755312586905001,
+        "within_0_10": 0.7177777777777777
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-signal-v3",
+      "seed": 20261228,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.18418801166290197,
+        "r2": -0.14930524963215897
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.15672823499903682,
+        "r2": 0.2872164158748495
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.14224206339087864,
+        "r2": 0.41952730177434006
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.12120481859410433,
+        "positive_rate": 0.8588888888888889,
+        "pr_auc": 0.8588888888888889,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.11785201496393061,
+        "positive_rate": 0.8588888888888889,
+        "pr_auc": 0.9171621077762518,
+        "roc_auc": 0.6625887482046633
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.11155861975758534,
+        "positive_rate": 0.8588888888888889,
+        "pr_auc": 0.9263668887100462,
+        "roc_auc": 0.6921697853744997
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.1751225812547241,
+        "positive_rate": 0.7744444444444445,
+        "pr_auc": 0.7744444444444445,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.1728943131565295,
+        "positive_rate": 0.7744444444444445,
+        "pr_auc": 0.8195436351631319,
+        "roc_auc": 0.578542098083977
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.17339816708380826,
+        "positive_rate": 0.7744444444444445,
+        "pr_auc": 0.8159984300344592,
+        "roc_auc": 0.5812737205900023
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261214,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.1732651206858384,
+        "r2": -0.10384500244307238
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.14122177417263243,
+        "r2": 0.3508934970880915
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.12758097282313244,
+        "r2": 0.4783536177341945
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.1329212962962963,
+        "positive_rate": 0.8422222222222222,
+        "pr_auc": 0.8422222222222222,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.12688206048071732,
+        "positive_rate": 0.8422222222222222,
+        "pr_auc": 0.9035133586284259,
+        "roc_auc": 0.6683637444721098
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.12506464917940413,
+        "positive_rate": 0.8422222222222222,
+        "pr_auc": 0.8982411662918937,
+        "roc_auc": 0.6702450852874503
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.15736016628873775,
+        "positive_rate": 0.8044444444444444,
+        "pr_auc": 0.8044444444444444,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.1546444517027868,
+        "positive_rate": 0.8044444444444444,
+        "pr_auc": 0.8328754982132106,
+        "roc_auc": 0.5854627071823205
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.15574579962673255,
+        "positive_rate": 0.8044444444444444,
+        "pr_auc": 0.8447904815645602,
+        "roc_auc": 0.595735497237569
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261215,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.16865358856956728,
+        "r2": -0.10290822172150738
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.14509607819660844,
+        "r2": 0.3016244173349696
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "mae": 0.13338101307811195,
+        "r2": 0.4092275253675237
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_Q",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.11648822278911564,
+        "positive_rate": 0.8655555555555555,
+        "pr_auc": 0.8655555555555555,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.11037367339384414,
+        "positive_rate": 0.8655555555555555,
+        "pr_auc": 0.9285157730189163,
+        "roc_auc": 0.6846720207088979
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.11108011942651805,
+        "positive_rate": 0.8655555555555555,
+        "pr_auc": 0.9240408068250582,
+        "roc_auc": 0.6873189828027032
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_A",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.15035918367346937,
+        "positive_rate": 0.8166666666666667,
+        "pr_auc": 0.8166666666666667,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.1484249569334076,
+        "positive_rate": 0.8166666666666667,
+        "pr_auc": 0.8592397409778713,
+        "roc_auc": 0.601010101010101
+      },
+      "model": "linear",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": null,
+      "metrics": {
+        "brier": 0.15016512103228838,
+        "positive_rate": 0.8166666666666667,
+        "pr_auc": 0.8662095401120219,
+        "roc_auc": 0.6181900639043496
+      },
+      "model": "tabular",
+      "release": "synthetic-v2-pilot-retention-0.55",
+      "seed": 20261216,
+      "target": "potential_R12",
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.20849393055503276,
+            "r2": -0.0005586282257270536,
+            "within_0_10": 0.3121951219512195
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.20737523275247927,
+            "r2": -9.902180165544117e-05,
+            "within_0_10": 0.291044776119403
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.20868673076966365,
+            "r2": -0.016269216735282255,
+            "within_0_10": 0.25925925925925924
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.20601287660103038,
+            "r2": -0.012375430496675222,
+            "within_0_10": 0.32432432432432434
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.20585118496162602,
+            "r2": -0.006565485289453665,
+            "within_0_10": 0.3333333333333333
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.1957491002287165,
+            "r2": -0.0035097827166883366,
+            "within_0_10": 0.28865979381443296
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.20478428538998286,
+        "r2": -2.4023058196043223e-06,
+        "within_0_10": 0.30444444444444446
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.2023021904984711,
+            "r2": 0.0526723226643,
+            "within_0_10": 0.28780487804878047
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.19692751971166594,
+            "r2": 0.0968593051332628,
+            "within_0_10": 0.2462686567164179
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.19750777205264805,
+            "r2": 0.038108269149614515,
+            "within_0_10": 0.2962962962962963
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.1979083566919787,
+            "r2": 0.061698823205104,
+            "within_0_10": 0.34459459459459457
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.19095383507580393,
+            "r2": 0.11757985189062226,
+            "within_0_10": 0.32608695652173914
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.18822912750458326,
+            "r2": 0.03819644487066909,
+            "within_0_10": 0.3247422680412371
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.19557431444064138,
+        "r2": 0.07188820189316514,
+        "within_0_10": 0.3055555555555556
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.20080680214821905,
+            "r2": 0.0663611334554558,
+            "within_0_10": 0.32195121951219513
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.19595998348360197,
+            "r2": 0.09640691300885096,
+            "within_0_10": 0.31343283582089554
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.19612725957645027,
+            "r2": 0.05966828557749093,
+            "within_0_10": 0.345679012345679
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.19970352521412382,
+            "r2": 0.027351693884348327,
+            "within_0_10": 0.33783783783783783
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.19097810133939883,
+            "r2": 0.11827876856455566,
+            "within_0_10": 0.3115942028985507
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.18305812919914072,
+            "r2": 0.09670877713237569,
+            "within_0_10": 0.3247422680412371
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.19414968559337856,
+        "r2": 0.08248845660367199,
+        "within_0_10": 0.3244444444444444
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_P",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7170731707317073,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.20390160389358997,
+            "positive_rate": 0.7170731707317073,
+            "pr_auc": 0.7170731707317073,
+            "roc_auc": 0.5
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8059701492537313,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.15962244221071517,
+            "positive_rate": 0.8059701492537313,
+            "pr_auc": 0.8059701492537313,
+            "roc_auc": 0.5
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7654320987654321,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.17981425212060131,
+            "positive_rate": 0.7654320987654321,
+            "pr_auc": 0.7654320987654321,
+            "roc_auc": 0.5
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7297297297297297,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.19759743212600356,
+            "positive_rate": 0.7297297297297297,
+            "pr_auc": 0.7297297297297297,
+            "roc_auc": 0.5
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7898550724637681,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16764928522133493,
+            "positive_rate": 0.7898550724637681,
+            "pr_auc": 0.7898550724637681,
+            "roc_auc": 0.5
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7371134020618557,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.19391966009771608,
+            "positive_rate": 0.7371134020618557,
+            "pr_auc": 0.7371134020618557,
+            "roc_auc": 0.5
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.7522222222222222,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.1863940287226002,
+        "positive_rate": 0.7522222222222222,
+        "pr_auc": 0.7522222222222222,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.760": 0.5609756097560976,
+            "balanced_accuracy_at_0.760": 0.5477363359136758,
+            "brier": 0.20447462094481567,
+            "positive_rate": 0.7170731707317073,
+            "pr_auc": 0.752742271739825,
+            "roc_auc": 0.5469739619985925
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.760": 0.26119402985074625,
+            "balanced_accuracy_at_0.760": 0.49786324786324787,
+            "brier": 0.16332861965231388,
+            "positive_rate": 0.8059701492537313,
+            "pr_auc": 0.7755753979726134,
+            "roc_auc": 0.390491452991453
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.760": 0.35802469135802467,
+            "balanced_accuracy_at_0.760": 0.47113752122241087,
+            "brier": 0.17774386779752638,
+            "positive_rate": 0.7654320987654321,
+            "pr_auc": 0.7857213423581813,
+            "roc_auc": 0.5895585738539898
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.760": 0.28378378378378377,
+            "balanced_accuracy_at_0.760": 0.4777777777777778,
+            "brier": 0.19664975095458506,
+            "positive_rate": 0.7297297297297297,
+            "pr_auc": 0.7388853763500112,
+            "roc_auc": 0.5184027777777778
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.760": 0.38405797101449274,
+            "balanced_accuracy_at_0.760": 0.5215121796899715,
+            "brier": 0.16689693267717726,
+            "positive_rate": 0.7898550724637681,
+            "pr_auc": 0.8289719582371937,
+            "roc_auc": 0.5566276494780132
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.760": 0.4329896907216495,
+            "balanced_accuracy_at_0.760": 0.5081585081585082,
+            "brier": 0.1924613793939609,
+            "positive_rate": 0.7371134020618557,
+            "pr_auc": 0.76554196964567,
+            "roc_auc": 0.5609488550665022
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": 0.5171845186708891,
+      "metrics": {
+        "accuracy_at_0.760": 0.3977777777777778,
+        "balanced_accuracy_at_0.760": 0.5019705771307073,
+        "brier": 0.1863044811909493,
+        "positive_rate": 0.7522222222222222,
+        "pr_auc": 0.7623596750531283,
+        "roc_auc": 0.5140225606242259
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.7599999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.755": 0.6536585365853659,
+            "balanced_accuracy_at_0.755": 0.5601688951442646,
+            "brier": 0.20315274768853078,
+            "positive_rate": 0.7170731707317073,
+            "pr_auc": 0.7446495184847881,
+            "roc_auc": 0.555653295801079
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.755": 0.39552238805970147,
+            "balanced_accuracy_at_0.755": 0.4935897435897436,
+            "brier": 0.15883792823626516,
+            "positive_rate": 0.8059701492537313,
+            "pr_auc": 0.8554227960798704,
+            "roc_auc": 0.5651709401709402
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.755": 0.4074074074074074,
+            "balanced_accuracy_at_0.755": 0.5033955857385399,
+            "brier": 0.17585648120853992,
+            "positive_rate": 0.7654320987654321,
+            "pr_auc": 0.8258059440784219,
+            "roc_auc": 0.6014431239388796
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.755": 0.4391891891891892,
+            "balanced_accuracy_at_0.755": 0.4898148148148148,
+            "brier": 0.20349075839648775,
+            "positive_rate": 0.7297297297297297,
+            "pr_auc": 0.7433395016753552,
+            "roc_auc": 0.48865740740740743
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.755": 0.5289855072463768,
+            "balanced_accuracy_at_0.755": 0.5626384055678583,
+            "brier": 0.16697584425503478,
+            "positive_rate": 0.7898550724637681,
+            "pr_auc": 0.8343441541085364,
+            "roc_auc": 0.5507750711800065
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.755": 0.4742268041237113,
+            "balanced_accuracy_at_0.755": 0.5045934457699164,
+            "brier": 0.19349628175228073,
+            "positive_rate": 0.7371134020618557,
+            "pr_auc": 0.7666250197790355,
+            "roc_auc": 0.5400383929795695
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": 0.5089502870276874,
+      "metrics": {
+        "accuracy_at_0.755": 0.5,
+        "balanced_accuracy_at_0.755": 0.5142842002768744,
+        "brier": 0.18652505338613057,
+        "positive_rate": 0.7522222222222222,
+        "pr_auc": 0.7799131906220826,
+        "roc_auc": 0.533450132806963
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_R12",
+      "threshold": 0.7549999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.1600154336734694,
+            "positive_rate": 0.8,
+            "pr_auc": 0.8,
+            "roc_auc": 0.5
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7985074626865671,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.16089922898263784,
+            "positive_rate": 0.7985074626865671,
+            "pr_auc": 0.7985074626865671,
+            "roc_auc": 0.5
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7407407407407407,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.19510538076341644,
+            "positive_rate": 0.7407407407407407,
+            "pr_auc": 0.7407407407407407,
+            "roc_auc": 0.5
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.500": 0.7837837837837838,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.169617750275786,
+            "positive_rate": 0.7837837837837838,
+            "pr_auc": 0.7837837837837838,
+            "roc_auc": 0.5
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.500": 0.782608695652174,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.17031357031943212,
+            "positive_rate": 0.782608695652174,
+            "pr_auc": 0.782608695652174,
+            "roc_auc": 0.5
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.500": 0.8041237113402062,
+            "balanced_accuracy_at_0.500": 0.5,
+            "brier": 0.15757360745844728,
+            "positive_rate": 0.8041237113402062,
+            "pr_auc": 0.8041237113402062,
+            "roc_auc": 0.5
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "accuracy_at_0.500": 0.79,
+        "balanced_accuracy_at_0.500": 0.5,
+        "brier": 0.16593686224489793,
+        "positive_rate": 0.79,
+        "pr_auc": 0.79,
+        "roc_auc": 0.5
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.5,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.795": 0.37073170731707317,
+            "balanced_accuracy_at_0.795": 0.5060975609756098,
+            "brier": 0.16021412576701735,
+            "positive_rate": 0.8,
+            "pr_auc": 0.8196203558466961,
+            "roc_auc": 0.5014872099940512
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.795": 0.5447761194029851,
+            "balanced_accuracy_at_0.795": 0.6180339217722395,
+            "brier": 0.15672732572829323,
+            "positive_rate": 0.7985074626865671,
+            "pr_auc": 0.8885020461494659,
+            "roc_auc": 0.6339563862928348
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.795": 0.4567901234567901,
+            "balanced_accuracy_at_0.795": 0.525,
+            "brier": 0.19116521085562851,
+            "positive_rate": 0.7407407407407407,
+            "pr_auc": 0.758843309502034,
+            "roc_auc": 0.5527777777777778
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.795": 0.38513513513513514,
+            "balanced_accuracy_at_0.795": 0.4832974137931034,
+            "brier": 0.16613285097921482,
+            "positive_rate": 0.7837837837837838,
+            "pr_auc": 0.846955899829741,
+            "roc_auc": 0.6161099137931034
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.795": 0.4927536231884058,
+            "balanced_accuracy_at_0.795": 0.5675925925925925,
+            "brier": 0.16554525822622262,
+            "positive_rate": 0.782608695652174,
+            "pr_auc": 0.8567323525214249,
+            "roc_auc": 0.6226851851851851
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.795": 0.6701030927835051,
+            "balanced_accuracy_at_0.795": 0.6256747638326585,
+            "brier": 0.15438006924237024,
+            "positive_rate": 0.8041237113402062,
+            "pr_auc": 0.8726809620504905,
+            "roc_auc": 0.6422908232118758
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": 0.5471465336444483,
+      "metrics": {
+        "accuracy_at_0.795": 0.49,
+        "balanced_accuracy_at_0.795": 0.5567945884401581,
+        "brier": 0.16301375613588678,
+        "positive_rate": 0.79,
+        "pr_auc": 0.8455169363527975,
+        "roc_auc": 0.5974222162689111
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.7949999999999999,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "accuracy_at_0.815": 0.3463414634146341,
+            "balanced_accuracy_at_0.815": 0.5091463414634146,
+            "brier": 0.16206884360939963,
+            "positive_rate": 0.8,
+            "pr_auc": 0.8239203717683543,
+            "roc_auc": 0.5087001784651992
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "accuracy_at_0.815": 0.4701492537313433,
+            "balanced_accuracy_at_0.815": 0.6128418137763932,
+            "brier": 0.15540377681103476,
+            "positive_rate": 0.7985074626865671,
+            "pr_auc": 0.8864074810707954,
+            "roc_auc": 0.6574939425406715
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "accuracy_at_0.815": 0.4074074074074074,
+            "balanced_accuracy_at_0.815": 0.49166666666666664,
+            "brier": 0.1916594551789538,
+            "positive_rate": 0.7407407407407407,
+            "pr_auc": 0.7913828355468726,
+            "roc_auc": 0.5682539682539682
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "accuracy_at_0.815": 0.40540540540540543,
+            "balanced_accuracy_at_0.815": 0.5641163793103449,
+            "brier": 0.16657804301848955,
+            "positive_rate": 0.7837837837837838,
+            "pr_auc": 0.833050686085588,
+            "roc_auc": 0.5933459051724137
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "accuracy_at_0.815": 0.4492753623188406,
+            "balanced_accuracy_at_0.815": 0.587962962962963,
+            "brier": 0.16694081665856325,
+            "positive_rate": 0.782608695652174,
+            "pr_auc": 0.8387829578119071,
+            "roc_auc": 0.6021604938271604
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "accuracy_at_0.815": 0.5927835051546392,
+            "balanced_accuracy_at_0.815": 0.6074561403508771,
+            "brier": 0.1546440024128535,
+            "positive_rate": 0.8041237113402062,
+            "pr_auc": 0.854571008496487,
+            "roc_auc": 0.6237348178137653
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": 0.5486434407014606,
+      "metrics": {
+        "accuracy_at_0.815": 0.4488888888888889,
+        "balanced_accuracy_at_0.815": 0.5657357176344519,
+        "brier": 0.16362772715090285,
+        "positive_rate": 0.79,
+        "pr_auc": 0.8402818129156169,
+        "roc_auc": 0.5958520304511865
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_A",
+      "threshold": 0.815,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.21359689091396405,
+            "r2": -7.613434777709038e-05,
+            "within_0_10": 0.25365853658536586
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.2691542288557214,
+            "r2": -0.7622233057182282,
+            "within_0_10": 0.16417910447761194
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.2251322751322751,
+            "r2": -0.09160040891581422,
+            "within_0_10": 0.32098765432098764
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.25582479030754895,
+            "r2": -0.059505213800908674,
+            "within_0_10": 0.20270270270270271
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.21940993788819876,
+            "r2": -0.00020154279667239372,
+            "within_0_10": 0.2826086956521739
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.2202476408661976,
+            "r2": -0.00450605403849047,
+            "within_0_10": 0.29381443298969073
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.23217602923541622,
+        "r2": -0.010853702254687514,
+        "within_0_10": 0.2511111111111111
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.2161372830724746,
+            "r2": -0.016086132170120226,
+            "within_0_10": 0.24390243902439024
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.20002780604901788,
+            "r2": -0.012464143581367715,
+            "within_0_10": 0.29850746268656714
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.21859570097276143,
+            "r2": 0.006524825985400162,
+            "within_0_10": 0.30864197530864196
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.23630934686655977,
+            "r2": -0.004901022917416009,
+            "within_0_10": 0.25
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.21660125249323697,
+            "r2": 0.007762113942215376,
+            "within_0_10": 0.32608695652173914
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.22427324699843001,
+            "r2": -0.0005109493599011472,
+            "within_0_10": 0.25257731958762886
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.2191020965747026,
+        "r2": 0.08560449429803962,
+        "within_0_10": 0.2733333333333333
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.21683760081212236,
+            "r2": -0.016858718867880595,
+            "within_0_10": 0.22926829268292684
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.19867527239239874,
+            "r2": -0.005434624762676643,
+            "within_0_10": 0.3208955223880597
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.2163963328668254,
+            "r2": 0.007374425572281518,
+            "within_0_10": 0.345679012345679
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.238054328149894,
+            "r2": -0.02847247449799406,
+            "within_0_10": 0.27702702702702703
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.21909604134137503,
+            "r2": -0.009316683690792305,
+            "within_0_10": 0.32608695652173914
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.2254431129243584,
+            "r2": -0.010898252332536051,
+            "within_0_10": 0.24742268041237114
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.21978395089766553,
+        "r2": 0.07746406705650499,
+        "within_0_10": 0.28
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_V",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.17776500475734702,
+            "r2": -0.02622392424265696,
+            "within_0_10": 0.33170731707317075
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.15965426561709398,
+            "r2": -0.02715219129912061,
+            "within_0_10": 0.30597014925373134
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.16473003545867798,
+            "r2": -0.07731898233673373,
+            "within_0_10": 0.4074074074074074
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.18001393978863703,
+            "r2": -0.03860083903680134,
+            "within_0_10": 0.2972972972972973
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.17394178328649662,
+            "r2": -0.002959646075374911,
+            "within_0_10": 0.32608695652173914
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.1559513471905748,
+            "r2": -0.02001556729218379,
+            "within_0_10": 0.4020618556701031
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.16897691219702887,
+        "r2": -0.02457774174270244,
+        "within_0_10": 0.3433333333333333
+      },
+      "model": "dummy",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.17686408878341836,
+            "r2": 0.02426613631144059,
+            "within_0_10": 0.3170731707317073
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.16329251541426346,
+            "r2": 0.02685311860973294,
+            "within_0_10": 0.29850746268656714
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.1575407124885204,
+            "r2": 0.053268110660560586,
+            "within_0_10": 0.43209876543209874
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.17849927595504278,
+            "r2": 0.030909243548683185,
+            "within_0_10": 0.27702702702702703
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.1747409202815801,
+            "r2": 0.06373771350223123,
+            "within_0_10": 0.2753623188405797
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.15581302308002348,
+            "r2": 0.020630940854580615,
+            "within_0_10": 0.3865979381443299
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.1685099992171235,
+        "r2": 0.037096809466066305,
+        "within_0_10": 0.32666666666666666
+      },
+      "model": "linear",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    },
+    {
+      "by_vacancy_role": {
+        "equipment_selection": {
+          "metrics": {
+            "mae": 0.17670524240571542,
+            "r2": 0.034185530786745355,
+            "within_0_10": 0.3121951219512195
+          },
+          "n": 205
+        },
+        "installation": {
+          "metrics": {
+            "mae": 0.15821766615671348,
+            "r2": 0.0347013504037651,
+            "within_0_10": 0.3283582089552239
+          },
+          "n": 134
+        },
+        "service_commissioning": {
+          "metrics": {
+            "mae": 0.15599799960151697,
+            "r2": 0.08669188457284838,
+            "within_0_10": 0.4074074074074074
+          },
+          "n": 81
+        },
+        "system_design": {
+          "metrics": {
+            "mae": 0.17921461955844764,
+            "r2": 0.0202074044709023,
+            "within_0_10": 0.32432432432432434
+          },
+          "n": 148
+        },
+        "technical_procurement": {
+          "metrics": {
+            "mae": 0.17571038266052943,
+            "r2": 0.07588902019435873,
+            "within_0_10": 0.26811594202898553
+          },
+          "n": 138
+        },
+        "technical_sales": {
+          "metrics": {
+            "mae": 0.15662091377613296,
+            "r2": 0.03086341403822057,
+            "within_0_10": 0.38144329896907214
+          },
+          "n": 194
+        }
+      },
+      "calibration_balanced_accuracy": null,
+      "metrics": {
+        "mae": 0.16801981522251916,
+        "r2": 0.04556130760639199,
+        "within_0_10": 0.3333333333333333
+      },
+      "model": "tabular",
+      "release": "synthetic-v1-reference",
+      "seed": 20261226,
+      "stage": "match",
+      "target": "potential_Q",
+      "threshold": null,
+      "train_n": 8400,
+      "validation_n": 900
+    }
+  ]
+}

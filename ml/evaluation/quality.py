@@ -88,11 +88,17 @@ def normalize_ramp_up(days: int, kpi: Mapping[str, float | str]) -> float:
 
 
 def aggregate_quality(
-    performance, retention_12m, adaptation, ramp_up_speed, *, weight_set=None
+    performance,
+    retention_12m,
+    adaptation,
+    ramp_up_speed,
+    *,
+    weight_set=None,
+    definitions=None,
 ) -> Quality:
-    config = quality_definitions()
+    config = definitions or quality_definitions()
     weights = (
-        config["quality_weights_v1"]
+        config[f"quality_weights_{config['version'].rsplit('_', 1)[-1]}"]
         if weight_set is None
         else config["sensitivity_weights"][weight_set]
     )
@@ -116,8 +122,10 @@ def potential_quality(
     passed_probation: bool,
     days_to_attainment: int | None,
     weight_set: str | None = None,
+    definitions=None,
 ) -> Quality:
-    kpi = quality_definitions()["role_kpis"][role_family]
+    config = definitions or quality_definitions()
+    kpi = config["role_kpis"][role_family]
     ramp = (
         0.0
         if days_to_attainment is None
@@ -129,6 +137,7 @@ def potential_quality(
         passed_probation,
         ramp,
         weight_set=weight_set,
+        definitions=config,
     )
 
 
@@ -171,12 +180,13 @@ def observed_quality(
     *,
     timezone: str | None = None,
     weight_set: str | None = None,
+    definitions=None,
 ) -> EmploymentLabels:
     utc(cutoff)
     start = visible(employment.start, cutoff)
     if start is None:
         return EmploymentLabels(Quality(None, None, None, None, None), None)
-    config = quality_definitions()
+    config = definitions or quality_definitions()
     zone = ZoneInfo(timezone or config["time_zone"])
     start_day = local_date(start, zone)
     exit_day = _day(employment.exit, cutoff, zone, start)
@@ -234,6 +244,13 @@ def observed_quality(
                 ramp = 0.0
 
     return EmploymentLabels(
-        aggregate_quality(performance, retained, adapted, ramp, weight_set=weight_set),
+        aggregate_quality(
+            performance,
+            retained,
+            adapted,
+            ramp,
+            weight_set=weight_set,
+            definitions=config,
+        ),
         survival,
     )

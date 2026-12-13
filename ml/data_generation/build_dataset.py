@@ -12,14 +12,14 @@ from pathlib import Path
 import pyarrow
 import pyarrow.parquet as pq
 
-from ml.data_generation.analytical_contract import LABELS, METRICS, check_contract
+from ml.data_generation.analytical_contract import METRICS, check_contract
 from ml.data_generation.analytical_schema import (
     from_records,
     load_schema,
     validate_release,
     validate_table,
 )
-from ml.data_generation.engineering_profiles import ROOT
+from ml.data_generation.engineering_profiles import ROOT, read_yaml
 from ml.data_generation.generator_evidence import REPORT, digest, encode, write_json
 from ml.data_generation.source_catalog import load_source_catalog
 from ml.data_generation.synthetic_outcomes import outcomes
@@ -30,7 +30,9 @@ from ml.data_generation.synthetic_people import (
     vacancies,
 )
 from ml.data_generation.synthetic_population import (
+    CONFIG,
     RECEIPT,
+    V2_CONFIG,
     SyntheticSplit,
     freeze_population,
     load_generator,
@@ -44,9 +46,14 @@ from ml.data_generation.synthetic_process import (
 )
 from ml.data_generation.synthetic_text import VARIANT_COUNT, resume_text
 from ml.data_generation.synthetic_validation import audit_fairness, audit_partition
-from ml.evaluation.definitions import Fact
+from ml.evaluation.definitions import Fact, quality_definitions
 
-OUTPUTS = {"acceptance": ".local/c3/acceptance-v1", "release": "data/synthetic/v1"}
+OUTPUTS = {
+    "acceptance": ".local/c3/acceptance-v1",
+    "release": "data/synthetic/v1",
+    "synthetic-v2": "data/synthetic/v2",
+}
+CONFIGS = {"acceptance": CONFIG, "release": CONFIG, "synthetic-v2": V2_CONFIG}
 
 
 def fairness_rows(config, population):
@@ -164,6 +171,7 @@ def generate_partition(config, schema, pop, split, start_quantiles):
             cutoff,
             config.settings,
             seeded(config, profile, aid + ":employment"),
+            quality_config=quality_definitions(config.quality_path),
         )
         out["training_labels"].append(labels)
         out["employment_outcomes"].append(observed)
@@ -235,10 +243,11 @@ def _code_commit() -> str:
     return f"git:{revision}"
 
 
-def _generator_fingerprints():
+def _generator_fingerprints(config):
     paths = [
         Path(__file__),
-        LABELS,
+        config.config_path,
+        config.quality_path,
         METRICS,
         *(
             Path(__file__).with_name(file + ".py")
@@ -261,8 +270,8 @@ def _generator_fingerprints():
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in paths}
 
 
-def _membership_digest(profile: str, quota: dict) -> str:
-    if profile == "release":
+def _membership_digest(config, profile: str, quota: dict) -> str:
+    if config.version == "synthetic-v1" and profile == "release":
         if quota != json.loads(RECEIPT.read_text(encoding="utf-8")):
             raise ValueError(
                 "Release assignments differ from the frozen population manifest."
@@ -273,13 +282,19 @@ def _membership_digest(profile: str, quota: dict) -> str:
 
 def build(config, profile: str, destination: Path) -> dict:
     """Write a new release atomically and retain incomplete runs for diagnosis."""
+    destination = destination.resolve()
+    expected_version = {"release": "synthetic-v1", "synthetic-v2": "synthetic-v2"}.get(
+        profile
+    )
+    if expected_version and config.version != expected_version:
+        raise ValueError(f"Profile {profile} requires {expected_version} generator inputs.")
     if destination.exists():
         raise FileExistsError(f"A release already exists at {destination}.")
-    contract = check_contract()
+    contract = check_contract(config.quality_path)
     schema = load_schema()
     population = freeze_population(config, profile)
     quota = verify_population(config, population)
-    membership_digest = _membership_digest(profile, quota)
+    membership_digest = _membership_digest(config, profile, quota)
     destination.parent.mkdir(parents=True, exist_ok=True)
     staged = Path(
         tempfile.mkdtemp(prefix=destination.name + ".partial-", dir=destination.parent)
@@ -290,6 +305,7 @@ def build(config, profile: str, destination: Path) -> dict:
     output_files, checks = {}, {}
     _, cutoff = generation_window(config)
     for split in population.splits:
+        print(f"Generating {split.name}: {len(split.assignments):,} applications", flush=True)
         rows, support = generate_partition(
             config, schema, population, split, start_quantiles
         )
@@ -307,6 +323,7 @@ def build(config, profile: str, destination: Path) -> dict:
             for table, value in tables.items()
             if table != "fairness_pairs"
         }
+        print(f"Validated and wrote {split.name}", flush=True)
         del rows, tables
     audit = list(fairness_rows(config, population))
     checks["fairness"] = audit_fairness(audit, len(population.fairness_pair_ids))
@@ -320,12 +337,14 @@ def build(config, profile: str, destination: Path) -> dict:
     manifest = {
         "dataset_version": config.version,
         "population_profile": profile,
+        "generator_config": config.config_path.relative_to(ROOT).as_posix(),
+        "quality_labels_config": config.quality_path.relative_to(ROOT).as_posix(),
         "data_origin": "synthetic_recruitment_timeline",
         "label_origin": "scenario_dag_and_configured_potential_and_censored_observed_outcomes",
         "sources": _source_metadata(),
         "seed": config.seed,
         "code_commit": _code_commit(),
-        "working_tree_generator_sources": _generator_fingerprints(),
+        "working_tree_generator_sources": _generator_fingerprints(config),
         "toolchain": {"pyarrow": pyarrow.__version__, "parquet_compression": "snappy"},
         "configuration": config.fingerprints,
         "settings": config.settings,
@@ -335,7 +354,29 @@ def build(config, profile: str, destination: Path) -> dict:
         "split_membership_sha256": membership_digest,
         "files": output_files,
         "checks": checks,
-        "reproduce_command": f"./.venv/bin/python -m ml.data_generation.build_dataset --profile {profile}",
+        "reproduce_command": (
+            "caffeinate -i ./.venv/bin/python -m ml build "
+            f"--profile {profile}"
+            + (
+                f" --generator-config {config.config_path.relative_to(ROOT).as_posix()}"
+                if config.config_path != CONFIGS[profile]
+                else ""
+            )
+            + (
+                f" --seed {config.seed}"
+                if config.seed
+                != read_yaml(config.config_path)
+                .get("overrides", {})
+                .get("population.release", {})
+                .get("seed", 20261030)
+                else ""
+            )
+            + (
+                f" --output {destination.relative_to(ROOT).as_posix()}"
+                if destination != ROOT / OUTPUTS[profile]
+                else ""
+            )
+        ),
     }
     write_json(staged / "manifest.json", manifest)
     if destination.exists():
@@ -386,12 +427,23 @@ def check(destination: Path) -> dict:
     destination = destination.resolve()
     manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
     schema = load_schema()
-    config = load_generator()
+    config_path = (ROOT / manifest.get("generator_config", "data/config/generator.yml")).resolve()
+    config = load_generator(config_path, seed_override=manifest["seed"])
+    if "generator_config" in manifest and (
+        manifest["dataset_version"] != config.version
+        or manifest["quality_labels_config"]
+        != config.quality_path.relative_to(ROOT).as_posix()
+        or manifest["configuration"] != config.fingerprints
+        or manifest["working_tree_generator_sources"]
+        != _generator_fingerprints(config)
+    ):
+        raise ValueError("The dataset's versioned generator inputs have changed.")
+    check_contract(config.quality_path)
     population = freeze_population(config, manifest["population_profile"])
     quota = verify_population(config, population)
     if (
         quota != manifest["population"]
-        or _membership_digest(population.profile, quota)
+        or _membership_digest(config, population.profile, quota)
         != manifest["split_membership_sha256"]
     ):
         raise ValueError("Population manifest differs from the frozen assignments.")
@@ -458,6 +510,8 @@ def main() -> None:
     parser.add_argument("--profile", choices=OUTPUTS, default="acceptance")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--generator-config", type=Path)
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     destination = (args.output or ROOT / OUTPUTS[args.profile]).resolve()
     if not destination.is_relative_to(ROOT) or destination == ROOT:
@@ -470,10 +524,13 @@ def main() -> None:
         raise SystemExit(
             "Write acceptance data under .local, separately from releases."
         )
+    config = load_generator(
+        args.generator_config or CONFIGS[args.profile], seed_override=args.seed
+    )
     manifest = (
         check(destination)
         if args.check
-        else build(load_generator(), args.profile, destination)
+        else build(config, args.profile, destination)
     )
     if not args.check and args.profile == "release":
         from ml.data_generation.report_synthetic_release import publish
