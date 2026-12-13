@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from ml.features.stages import stage_contract
+
 API_VERSION = "1.0.0"
 DATABASE_REVISION = "0008"
 FEATURE_SCHEMA_VERSION = "features-v1"
@@ -71,7 +73,9 @@ def inspect_profile(database: Path | None) -> Readiness:
         return Readiness(status="ready", database_revision=revision)
     model_version = artifact[0]
     model_status = (
-        "unverified" if model_version == FEATURE_SCHEMA_VERSION else "incompatible"
+        "unverified"
+        if model_version in {FEATURE_SCHEMA_VERSION, stage_contract()["version"]}
+        else "incompatible"
     )
     return Readiness(
         status="ready",

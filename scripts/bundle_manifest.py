@@ -6,6 +6,8 @@ import subprocess
 from hashlib import file_digest
 from pathlib import Path
 
+from ml.artifact_io import digest
+from ml.inference.bundle import load_manifest
 from services.api.readiness import DATABASE_REVISION, FEATURE_SCHEMA_VERSION
 
 
@@ -55,13 +57,30 @@ def main() -> None:
     encoder = json.loads(
         (resources / ".local/d3/e5/acquisition.json").read_text(encoding="utf-8")
     )
+    model_path = resources / "ml/artifacts/approved"
+    model = load_manifest(model_path, approved=True) if model_path.is_dir() else None
+    prediction_model = None
+    if model:
+        source = Path("ml/artifacts/approved/manifest.json")
+        embedded = model_path / "manifest.json"
+        if digest(source) != digest(embedded):
+            raise ValueError(
+                "The packaged model manifest differs from the active approved artifact."
+            )
+        prediction_model = {
+            "version": model["version"],
+            "dataset": model["dataset"],
+            "feature_schema": model["feature_schema"],
+            "manifest_sha256": digest(embedded),
+            "evaluated_bundle_sha256": model["evaluated_bundle_sha256"],
+        }
     value = {
-        "variant": "independent_acceptance",
+        "variant": "local_release" if model else "independent_acceptance",
         "architecture": "arm64",
         "source_head": head,
         "database_revision": DATABASE_REVISION,
         "feature_schema_version": FEATURE_SCHEMA_VERSION,
-        "prediction_model": None,
+        "prediction_model": prediction_model,
         "text_encoder_revision": encoder["revision"],
         "files": files,
     }

@@ -1121,3 +1121,14 @@
 - Evidence — `.local/logs/h1-full-check-20261213.log`, [fixture inventory](../reports/acceptance/independent-v1.json), and the focused analytics and forecast checks.
 - Follow-up — Complete the independent native checks. Preserve the open live-provider checks under H2.
 - Related entries — R096, R101, R102, R103.
+
+### R105 — Signed arm64 app built with the approved model
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I1, § 13, full release packaging and immutable resource inventory
+- Kind — Final
+- Outcome — `bash scripts/build_macos.sh --release prism-v1-local` produced the arm64 native shell and the frozen API with the approved model, its five stage graphs, local tokenizer and encoder, and OCR packs. The local ad hoc signature verified. The resource manifest inventories 7,788 files, includes the checked model and evaluated bundle hashes, and includes no local credentials, SQLite profile, or training tables. The active app link resolves to the versioned release.
+- Native checkpoint — The first launched frozen service produced real offline forecasts and explanations at matching and interview. Its verification script reached chart downloads, where the CSV check rejected the intentional UTF-8 BOM. The verification now accepts that marker and a clean-profile rerun is in progress. The package was not changed to work around a test expectation.
+- Evidence — `dist/releases/prism-v1-local/manifest.json`, `dist/PRISM-AI.app` and `.local/logs/model-native-v1-service.log`.
+- Follow-up — Record the independent native restart, migration and recovery checks under I2–I4. Live hh.ru and Cloudflare remain separate from local checks.
+- Related entries — 091, R100, R104.

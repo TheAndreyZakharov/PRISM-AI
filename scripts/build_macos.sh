@@ -3,15 +3,13 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/project_env.sh"
 cd "$PRISM_ROOT"
 
-if [[ "${1:-}" != --acceptance ]]; then
-    echo "The complete release requires the approved model bundle from D6 and the verified stage-specific inference service." >&2
-    echo "Expected model manifest: ml/artifacts/approved/manifest.json" >&2
-    echo "Independent acceptance build: bash scripts/build_macos.sh --acceptance RUN_ID" >&2
-    exit 2
-fi
+prism_mode="${1:---release}"
 prism_build_id="${2:-}"
-if [[ $# != 2 || ! "$prism_build_id" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,55}$ ]]; then
-    echo "Supply a new acceptance run ID containing only ASCII letters, digits, hyphens or underscores." >&2
+if [[ $# -eq 0 ]]; then
+    prism_build_id="local-$(git rev-parse --short HEAD)"
+fi
+if [[ $# -eq 1 || $# -gt 2 || ! "$prism_mode" =~ ^--(acceptance|release)$ || ! "$prism_build_id" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,55}$ ]]; then
+    echo "Usage: scripts/build_macos.sh [--release RUN_ID | --acceptance RUN_ID]" >&2
     exit 2
 fi
 scripts/check_env.sh
@@ -21,12 +19,23 @@ if [[ ! -x .venv/bin/pyinstaller ]]; then
     exit 2
 fi
 
-prism_destination="$PRISM_ROOT/dist/acceptance/$prism_build_id"
+prism_kind="acceptance"
+if [[ "$prism_mode" == --release ]]; then
+    prism_kind="releases"
+    .venv/bin/python -m ml replay-model ml/artifacts/approved
+    .venv/bin/python - <<'PY_VERIFY'
+from pathlib import Path
+from ml.inference.bundle import load_manifest
+
+load_manifest(Path("ml/artifacts/approved"), approved=True)
+PY_VERIFY
+fi
+prism_destination="$PRISM_ROOT/dist/$prism_kind/$prism_build_id"
 if [[ -e "$prism_destination" || -L "$prism_destination" ]]; then
     echo "That acceptance run already exists. Choose a new run ID to retain both builds." >&2
     exit 2
 fi
-mkdir -p "$PRISM_ROOT/.local/build" "$PRISM_ROOT/dist/acceptance"
+mkdir -p "$PRISM_ROOT/.local/build" "$PRISM_ROOT/dist/$prism_kind"
 prism_work="$(mktemp -d "$PRISM_ROOT/.local/build/macos.$prism_build_id.XXXXXX")"
 prism_ocr="$PRISM_ROOT/downloads/native/tesseract/tessdata-fast-4.1.0"
 prism_encoder="$(.venv/bin/python - <<'PY'
@@ -75,9 +84,16 @@ prism_freeze_args=(
     --exclude-module sklearn --exclude-module pandas --exclude-module pyarrow
     --exclude-module lightgbm --exclude-module catboost --exclude-module xgboost
 )
+if [[ "$prism_mode" == --release ]]; then
+    prism_freeze_args+=(
+        --add-data "$PRISM_ROOT/data/config/neural_architecture_v1.yml:data/config"
+        --hidden-import torch._export.serde.serialize
+        --hidden-import torch._export.serde.schema
+    )
+fi
 env -u PYTHONPATH .venv/bin/pyinstaller "${prism_freeze_args[@]}" "$PRISM_ROOT/services/api/standalone.py"
 
-prism_staged="$prism_work/acceptance"
+prism_staged="$prism_work/staged"
 mkdir "$prism_staged"
 prism_app="$prism_staged/PRISM-AI.app"
 /usr/bin/ditto "$PRISM_ROOT/target/release/bundle/macos/PRISM-AI.app" "$prism_app"
@@ -97,8 +113,38 @@ receipt = json.loads(Path(".local/d3/e5/acquisition.json").read_text())
 for name in receipt["files"]:
     subprocess.run(["/bin/cp", "-c", source / name, destination / name], check=True)
 PY
+if [[ "$prism_mode" == --release ]]; then
+    prism_installed="$prism_runtime/_internal/ml/artifacts/approved"
+    mkdir -p "$(dirname "$prism_installed")"
+    /usr/bin/ditto "$PRISM_ROOT/ml/artifacts/approved/" "$prism_installed"
+    .venv/bin/python - "$prism_installed" <<'PY_VERIFY'
+import sys
+from pathlib import Path
+
+from ml.inference.bundle import load_manifest
+
+load_manifest(Path(sys.argv[1]), approved=True)
+PY_VERIFY
+fi
 /usr/bin/codesign --force --deep --sign - --timestamp=none "$prism_app"
 /usr/bin/codesign --verify --deep --strict "$prism_app"
 .venv/bin/python -m scripts.bundle_manifest "$prism_app" "$prism_staged/manifest.json"
 mv "$prism_staged" "$prism_destination"
+if [[ "$prism_mode" == --release ]]; then
+    .venv/bin/python - "$prism_build_id" <<'PY_ACTIVATE'
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+root = Path("dist")
+link = root / "PRISM-AI.app"
+if link.exists() and not link.is_symlink():
+    raise SystemExit("Keep the existing app. The new version is saved under dist/releases.")
+with tempfile.TemporaryDirectory(dir=root, prefix="activate-") as staging:
+    candidate = Path(staging) / link.name
+    candidate.symlink_to(f"releases/{sys.argv[1]}/PRISM-AI.app", target_is_directory=True)
+    os.replace(candidate, link)
+PY_ACTIVATE
+fi
 printf '%s\n' "$prism_destination/PRISM-AI.app"

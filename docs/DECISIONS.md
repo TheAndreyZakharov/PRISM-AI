@@ -886,3 +886,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A successful synthetic API call proves connectivity but does not by itself certify dashboard privacy settings. The selected prediction and its numerical values must remain unchanged when an explanation is sent or receives a fallback.
 - Consequences — The native command obtains the saved token from Keychain. The local service validates the saved prediction, bounds waiting time, and deduplicates explanation requests with a short database transaction outside the network call. Unverified settings leave the local explanation available. No gateway administration token is embedded.
 - Related results — R097, R102.
+
+### 091 — Preserve local macOS builds as immutable versions
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I1 and I4, § 13, packaging, inventory and rollback
+- Decision — Keep each release bundle under `dist/releases/<version>/` and use the project-local `dist/PRISM-AI.app` link for the active build. Embed the approved model and local encoder in the frozen service, verify their recorded checksums, and sign the bundle with the existing local ad hoc workflow.
+- Rationale — A self-contained app can use the validated graph and matching encoder on an empty cache. Keeping distinct version directories preserves earlier builds while profiles remain independent of app resources.
+- Alternatives — The existing independent acceptance mode remains available for checks that do not use an approved model. It does not serve as the everyday build with inference.
+- Consequences — The bundle manifest includes the exact checked model manifest hash and the final evaluation bundle hash. Activation changes only the app link and retains the prior version directory.
+- Related results — R105.
