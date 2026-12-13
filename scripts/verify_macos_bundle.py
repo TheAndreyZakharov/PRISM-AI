@@ -1,6 +1,7 @@
 """Exercise the frozen API with synthetic inputs and a new project-local profile."""
 
 import argparse
+import csv
 import json
 import os
 import select
@@ -305,6 +306,7 @@ def exercise(
     check_cache=False,
     check_match_cohort=False,
     check_report_provenance=False,
+    check_observation_export=False,
 ):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
@@ -643,6 +645,33 @@ def exercise(
             assert b"vacancy_responses" not in selected.content
         else:
             assert selected.content.startswith(marker), kind
+    if check_observation_export:
+        observations = {
+            "query": json.dumps(
+                report_query | {"metric": "stage_duration", "vacancy_id": role["id"]}
+            ),
+            "chart_group": "Отдельные заявки",
+            "title": "Длительность по заявкам",
+        }
+        for kind, marker in (("csv", b"metric"), ("pdf", b"%PDF"), ("png", b"\x89PNG")):
+            chart = client.get(
+                "/v1/analytics/export", params=observations | {"format": kind}
+            )
+            content = chart.content.removeprefix(b"\xef\xbb\xbf")
+            assert chart.status_code == 200 and content.startswith(marker), (
+                kind,
+                chart.status_code,
+            )
+            if kind == "csv":
+                rows = list(csv.DictReader(content.decode("utf-8").splitlines()[2:]))
+                assert rows and {row["application_id"] for row in rows} == {
+                    application_id
+                }
+                assert {row["stage"] for row in rows} == {"new"}
+        print(
+            "Verified packaged per-application duration exports in CSV, PDF and PNG.",
+            flush=True,
+        )
     report = request(
         client,
         "POST",
@@ -843,6 +872,7 @@ def main():
     parser.add_argument("--check-cache", action="store_true")
     parser.add_argument("--check-match-cohort", action="store_true")
     parser.add_argument("--check-report-provenance", action="store_true")
+    parser.add_argument("--check-observation-export", action="store_true")
     args = parser.parse_args()
     app = args.application.resolve(strict=True)
     if (
@@ -866,6 +896,7 @@ def main():
             check_cache=args.check_cache,
             check_match_cohort=args.check_match_cohort,
             check_report_provenance=args.check_report_provenance,
+            check_observation_export=args.check_observation_export,
         )
         if args.evidence_cases is not None:
             exercise_evidence_cases(client, args.evidence_cases, identity)

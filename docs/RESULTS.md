@@ -1502,3 +1502,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Matched the 203,041,354-byte FairCVdb archive to its publisher LFS checksum. Extracted nine professional columns and separate synthetic audit grouping keys for 19,200 training profiles and 4,800 publisher test profiles without loading the pickle. Verified CSV schemas, fold counts and output hashes, and recorded aggregate differences by group. Excluded names, text, photos, embeddings and score outcomes. The prior frozen source registry and release provenance still validate.
 - Evidence — [Publisher](https://github.com/BiDAlab/FairCVtest), [Official pointer](https://raw.githubusercontent.com/BiDAlab/FairCVtest/master/data/FairCVdb.npy), [Structured receipt](../reports/evaluation/faircv-structured-v1.json) and `./.venv/bin/python -m ml.data_generation.faircv_structured --check`.
 - Related entries — R121, R134, R138 and decision 120.
+
+### R145 — Signed observation export verified and J3 evidence reconciled
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2, I4 and J3, §§ 12–16
+- Kind — Final for the observation export release, intermediate for J3
+- Outcome — The signed application exported an individual duration cohort in CSV, PDF and PNG on the synthetic profile. Verified report provenance, matching, local forecasts, OCR, cache retention, encrypted backup, restore, migration and native child lifetime. Activated the candidate only after verification. Indexed the evidence for the § 15 criteria and the external datasets used by source-level metrics. Full native accessibility and the remaining chart variants still require acceptance.
+- Evidence — [Active release receipt](../reports/acceptance/prism-v1-observation-export.json), [J3 evidence audit](RELEASE_ACCEPTANCE.md), [Metric cohort definitions](METRICS_AND_LABELS.md) and `.local/logs/prism-v1-observation-export-verified.log`.
+- Related entries — R139, R142–R144.

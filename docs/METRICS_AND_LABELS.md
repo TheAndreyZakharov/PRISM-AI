@@ -19,3 +19,22 @@ P отражает результативность, R12 — удержание 
 | Локальная аналитика | Записи выбранного профиля в указанном периоде и на дату среза | Для записей профиля используется их собственное происхождение | Воронка, затраты, сроки и наблюдаемые исходы по определению выбранного отчёта |
 
 [Карточки моделей по этапам и целям](MODEL_CARDS.md) · [Исходные наборы и их цели](../reports/index.md#b4--b4-v4) · [Проверка происхождения в PDF](../reports/acceptance/prism-v1-report-provenance.json)
+
+## Цели независимых исходных наборов
+
+В таблице ниже test — отложенная часть конкретного исходного набора. Все четыре объёма приведены в порядке train, validation_select, validation_calibration, test. Генератор PRISM-AI здесь неприменим. Полный идентификатор исходной версии доступен в манифесте каждого профиля.
+
+| Набор и таблица | Версия | Целевая переменная | Train / отбор / калибровка / test |
+| --- | --- | --- | ---: |
+| [ai-fair-recruitment / fair-selection](../reports/models/source-diagnostic/b4-v4-fair-selection/evaluation.json) | `v1` | `Hiring_Decision` | 84840 / 9090 / 9090 / 18180 |
+| [ai-recruitment-pipeline / pipeline](../reports/models/source-diagnostic/b4-v4-pipeline/evaluation.json) | `v1` | `decision` | 7122 / 763 / 763 / 1526 |
+| [attrition-leadership / attrition](../reports/models/source-diagnostic/b4-v4-attrition/evaluation.json) | `v1` | `EmploymentStatus` | 35000 / 3750 / 3750 / 7500 |
+| [hrmd-recruitment / hrmd](../reports/models/source-diagnostic/b4-v4-hrmd/evaluation.json) | `cdf938000a8f` | `Recruitment Cost` | 350 / 38 / 37 / 75 |
+| [huebner-v13 / huebner](../reports/models/source-diagnostic/b4-v4-huebner/evaluation.json) | `71f24acc8c48` | `Termd` | 218 / 23 / 23 / 46 |
+| [resume-ranking / ranking](../reports/models/source-diagnostic/b4-v4-ranking/evaluation.json) | `v1` | `matched_score` | 6817 / 682 / 681 / 1364 |
+| [resume-screening-200k / screening-200k](../reports/models/source-diagnostic/b4-v4-screening-200k/evaluation.json) | `v1` | `hired` | 140000 / 15000 / 15000 / 30000 |
+| [skillspan / skillspan](../reports/models/source-diagnostic/b4-v4-skillspan/evaluation.json) | `4fa40df6be23` | `source_skill_token_label` | 14066 / 3727 / 3612 / 42786 |
+| [synthetic-employee-records / employees](../reports/models/source-diagnostic/b4-v4-employees/evaluation.json) | `v2` | `Performance Score` | 2100 / 225 / 225 / 450 |
+| [synthetic-employee-records / surveys](../reports/models/source-diagnostic/b4-v4-surveys/evaluation.json) | `v2` | `Engagement Score` | 2100 / 225 / 225 / 450 |
+| [synthetic-employee-records / training](../reports/models/source-diagnostic/b4-v4-training/evaluation.json) | `v2` | `Training Outcome` | 2100 / 225 / 225 / 450 |
+| [synthetic-employee-records / employee-source-applicants](../reports/models/source-diagnostic/b4-v4-employee-source-applicants/evaluation.json) | `v2` | `Status` | 2100 / 225 / 225 / 450 |

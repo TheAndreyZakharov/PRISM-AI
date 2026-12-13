@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "release_id": "prism-v1-observation-export",
+  "architecture": "arm64",
+  "source_head": "commit:84419ee1b2541f8e709f253d35549dde3a7d570d",
+  "bundle_manifest_sha256": "sha256:1068a6d6f38ab482fc01c5932caa0baf36c902248a7b0936d91e0648e7181f66",
+  "inventoried_paths": 7796,
+  "active_path": "dist/PRISM-AI.app",
+  "frozen_inference": "candidate-v2 and synthetic-v1",
+  "logs": {
+    "repository": ".local/logs/observation-export-final-check.log",
+    "build": ".local/logs/prism-v1-observation-export-build.log",
+    "packaged": ".local/logs/prism-v1-observation-export-verified.log",
+    "retention": ".local/logs/prism-v1-observation-export-retention.log"
+  },
+  "checks": [
+    "individual stage durations exported in CSV, PDF and PNG",
+    "model-report provenance and synthetic test fold",
+    "reviewed resumes, OCR, match cohorts and forecasts",
+    "chart comparisons, exports and cache cleanup",
+    "signed resource inventory, backup, restore, migration and child lifetime"
+  ]
+}
