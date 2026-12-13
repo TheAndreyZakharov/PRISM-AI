@@ -853,7 +853,7 @@ paths:
         - { name: query, in: query, required: true, schema: { type: string }, description: Serialized AnalyticsQuery from the applied report }
         - { name: title, in: query, schema: { type: string, maxLength: 120 } }
         - { name: page, in: query, schema: { type: integer, minimum: 0 } }
-        - { name: chart_group, in: query, schema: { type: string, maxLength: 80 }, description: Export only the selected vacancy comparison metric and its current ten-vacancy page }
+        - { name: chart_group, in: query, schema: { type: string, maxLength: 80 }, description: Export a selected analytics chart or observation group. Vacancy comparisons use the selected ten-vacancy page. }
       responses:
         '200':
           description: Report attachment computed from the same query and cutoff

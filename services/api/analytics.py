@@ -1312,6 +1312,25 @@ def export_report(
         result = aggregate(db, body)
     if chart_group is not None:
         rows = [row for row in result["series"] if row.get("group") == chart_group]
+        if chart_group == "Динамика по датам" and body.metric == "volume":
+            rows = [
+                row
+                for row in result["series"]
+                if row["group"] in {"Отклики", "Закрытия вакансий"}
+            ]
+        elif (
+            chart_group == "Распределение соответствия"
+            and body.metric == "match_distribution"
+        ):
+            rows = [row for row in result["series"] if not row.get("application_id")]
+        elif chart_group == "Медианы этапов" and body.metric == "stage_duration":
+            rows = [row for row in result["series"] if row["key"] == "median"]
+        aggregate_chart = chart_group == {
+            "funnel": "Достигли этапа",
+            "volume": "Динамика по датам",
+            "match_distribution": "Распределение соответствия",
+            "stage_duration": "Медианы этапов",
+        }.get(body.metric)
         small_cohort_groups = {
             "funnel": FUNNEL_OBSERVATIONS,
             "volume": VOLUME_OBSERVATIONS,
@@ -1334,6 +1353,8 @@ def export_report(
                 "records": len(selected),
                 "series": [row for row in rows if row["vacancy_id"] in selected],
             }
+        elif rows and page == 0 and aggregate_chart:
+            result = result | {"series": rows}
         elif (
             rows
             and page == 0
@@ -1365,6 +1386,7 @@ def export_report(
             format,
             0 if chart_group else page,
             whole_png=chart_group is not None,
+            volume_trend=body.metric == "volume" and chart_group == "Динамика по датам",
         )
     )
     return Response(

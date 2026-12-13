@@ -347,6 +347,87 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                     assert row["value"] == sum(
                         item["key"] == row["key"] for item in closings
                     )
+            match_distribution = await send(
+                "POST", "analytics", query | {"metric": "match_distribution"}
+            )
+            for metric, group, expected in (
+                (
+                    "funnel",
+                    "Достигли этапа",
+                    [
+                        row
+                        for row in funnel["series"]
+                        if row["group"] == "Достигли этапа"
+                    ],
+                ),
+                (
+                    "volume",
+                    "Динамика по датам",
+                    [
+                        row
+                        for row in volume["series"]
+                        if row["group"] in {"Отклики", "Закрытия вакансий"}
+                    ],
+                ),
+                (
+                    "match_distribution",
+                    "Распределение соответствия",
+                    [
+                        row
+                        for row in match_distribution["series"]
+                        if not row.get("application_id")
+                    ],
+                ),
+                (
+                    "stage_duration",
+                    "Медианы этапов",
+                    [row for row in durations["series"] if row["key"] == "median"],
+                ),
+            ):
+                chart = {
+                    "query": json.dumps(query | {"metric": metric}),
+                    "chart_group": group,
+                }
+                response = await api.get(
+                    "/v1/analytics/export", params=chart | {"format": "csv"}
+                )
+                assert response.status_code == 200, response.text
+                rows = csv.DictReader(
+                    response.content.decode("utf-8-sig").splitlines()[2:]
+                )
+                assert [
+                    (
+                        row["group"],
+                        row["key"],
+                        float(row["value"]) if row["value"] else None,
+                    )
+                    for row in rows
+                ] == [
+                    (row.get("group") or "", row["key"], row["value"])
+                    for row in expected
+                ]
+                if metric == "volume":
+                    for format, signature in (("png", b"\x89PNG"), ("pdf", b"%PDF")):
+                        rendered = await api.get(
+                            "/v1/analytics/export", params=chart | {"format": format}
+                        )
+                        assert rendered.status_code == 200
+                        assert rendered.content.startswith(signature)
+                        if format == "pdf":
+                            with pymupdf.open(stream=rendered.content) as pdf:
+                                assert len(pdf) == 1
+                                assert {
+                                    "Отклики",
+                                    "Закрытия вакансий",
+                                    "Записей",
+                                } <= set(pdf[0].get_text().splitlines())
+                                assert (
+                                    sum(
+                                        drawing["width"] == 2
+                                        for drawing in pdf[0].get_drawings()
+                                    )
+                                    == 4
+                                )
             observations = {
                 "query": json.dumps(query | {"metric": "stage_duration"}),
                 "chart_group": "Отдельные заявки",

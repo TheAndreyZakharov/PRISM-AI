@@ -96,8 +96,68 @@ def _display(value, unit):
     return f"{value:,.2f}".rstrip("0").rstrip(".").replace(",", " ") + suffix
 
 
-def _chart_page(pdf, title, result, rows, page_number, page_count, application_numbers):
-    page = pdf.new_page(width=842, height=max(595, 138 + len(rows) * 18.4))
+def _draw_volume_trend(page, rows):
+    dates = list(dict.fromkeys(row["key"] for row in rows))
+    values = {(row["group"], row["key"]): row["value"] for row in rows}
+    maximum = max(1, max(values.values()))
+    left, right, top, bottom = 64, 792, 160, 495
+    ink = (0.10, 0.19, 0.16)
+    for value in sorted({0, maximum // 2, maximum}):
+        y = bottom - value / maximum * (bottom - top)
+        page.draw_line((left, y), (right, y), color=(0.81, 0.85, 0.83))
+        page.insert_text(
+            (32, y + 3), str(value), fontname="PrismFont", fontsize=9, color=ink
+        )
+    page.insert_text(
+        (32, top - 15), "Записей", fontname="PrismFont", fontsize=9, color=ink
+    )
+    steps = max(1, len(dates) - 1)
+    for index in sorted({0, steps // 4, steps // 2, steps * 3 // 4, len(dates) - 1}):
+        x = left + index / steps * (right - left)
+        page.insert_text(
+            (x - 20, bottom + 20),
+            dates[index],
+            fontname="PrismFont",
+            fontsize=9,
+            color=ink,
+        )
+    for index, (group, color) in enumerate(
+        (
+            ("Отклики", (0.16, 0.44, 0.35)),
+            ("Закрытия вакансий", (0.55, 0.29, 0.13)),
+        )
+    ):
+        points = [
+            (
+                left + step / steps * (right - left),
+                bottom - values[group, day] / maximum * (bottom - top),
+            )
+            for step, day in enumerate(dates)
+        ]
+        if len(points) > 1:
+            page.draw_polyline(points, color=color, width=2)
+        else:
+            page.draw_circle(points[0], 3, color=color, fill=color)
+        x = left + index * 160
+        page.draw_line((x, 549), (x + 18, 549), color=color, width=2)
+        page.insert_text(
+            (x + 24, 553), group, fontname="PrismFont", fontsize=11, color=ink
+        )
+
+
+def _chart_page(
+    pdf,
+    title,
+    result,
+    rows,
+    page_number,
+    page_count,
+    application_numbers,
+    *,
+    volume_trend=False,
+):
+    height = 595 if volume_trend else max(595, 138 + len(rows) * 18.4)
+    page = pdf.new_page(width=842, height=height)
     page.insert_font(fontname="PrismFont", fontbuffer=pymupdf.Font("cjk").buffer)
     ink, muted, accent = (0.10, 0.19, 0.16), (0.33, 0.42, 0.37), (0.20, 0.42, 0.33)
     scales = {}
@@ -151,6 +211,9 @@ def _chart_page(pdf, title, result, rows, page_number, page_count, application_n
             fontname="PrismFont",
             color=ink,
         )
+    if volume_trend:
+        _draw_volume_trend(page, rows)
+        return page
     for index, row in enumerate(rows):
         y = 118 + index * 18.4
         application_id = row.get("application_id")
@@ -185,7 +248,13 @@ def _chart_page(pdf, title, result, rows, page_number, page_count, application_n
 
 
 def image_report(
-    result, name: str, kind: str, page_index: int, *, whole_png=False
+    result,
+    name: str,
+    kind: str,
+    page_index: int,
+    *,
+    whole_png=False,
+    volume_trend=False,
 ) -> bytes:
     rows = result["series"]
     applications = dict.fromkeys(
@@ -195,6 +264,15 @@ def image_report(
     limit = max(ROW_LIMIT, len(rows)) if whole_png and kind == "png" else ROW_LIMIT
     count = max(1, (len(rows) + limit - 1) // limit)
     with pymupdf.open() as pdf:
+        if volume_trend:
+            page = _chart_page(
+                pdf, name, result, rows, 1, 1, application_numbers, volume_trend=True
+            )
+            if kind == "png":
+                return page.get_pixmap(
+                    matrix=pymupdf.Matrix(2, 2), alpha=False
+                ).tobytes("png")
+            return pdf.tobytes(garbage=4, deflate=True)
         if kind == "png":
             index = min(page_index, count - 1)
             page = _chart_page(

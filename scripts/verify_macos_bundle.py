@@ -598,8 +598,27 @@ def exercise(
         assert sum(
             row["value"] for row in volume["series"] if row["group"] == "Отклики"
         ) == len(applications)
+        chart = {
+            "query": json.dumps(report_query | {"metric": "volume"}),
+            "chart_group": "Динамика по датам",
+        }
+        exported = client.get("/v1/analytics/export", params=chart | {"format": "csv"})
+        assert exported.status_code == 200
+        points = list(
+            csv.DictReader(exported.content.decode("utf-8-sig").splitlines()[2:])
+        )
+        assert {row["group"] for row in points} == {"Отклики", "Закрытия вакансий"}
+        assert all(not row["application_id"] for row in points)
+        assert sum(
+            int(row["value"]) for row in points if row["group"] == "Отклики"
+        ) == len(applications)
+        exported = client.get("/v1/analytics/export", params=chart | {"format": "pdf"})
+        assert exported.status_code == 200
+        with pymupdf.open(stream=exported.content) as pdf:
+            assert len(pdf) == 1
+            assert "Закрытия вакансий" in pdf[0].get_text()
         print(
-            "Verified individual funnel and response records in the packaged small cohort.",
+            "Verified individual activity and scoped trend exports in the packaged small cohort.",
             flush=True,
         )
     if check_match_cohort:

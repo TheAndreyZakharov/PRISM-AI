@@ -1161,3 +1161,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The application and installed model can change after a prediction is saved. Reading each prediction's own links preserves the source of its values.
 - Consequences — The contract returns identifying metadata only. Raw input values, source text and the checkpoint token remain private to the service.
 - Related entries — R139 and R149.
+
+### 124 — Export the selected vacancy chart independently
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, § 9.4
+- Decision — Use the existing chart selector to scope exports to funnel stages, the activity trend, match distribution, or median stage durations.
+- Rationale — A vacancy report contains both summaries and individual observations. The export needs the same rows as the chosen chart to make its values reproducible.
+- Consequences — The existing report export remains available. The trend is rendered with separate response and closing lines in PNG and PDF; CSV keeps the same dates, groups and counts.
+- Related entries — Decisions 121–122 and R151.

@@ -3733,7 +3733,7 @@ export interface operations {
                 query: string;
                 title?: string;
                 page?: number;
-                /** @description Export only the selected vacancy comparison metric and its current ten-vacancy page */
+                /** @description Export a selected analytics chart or observation group. Vacancy comparisons use the selected ten-vacancy page. */
                 chart_group?: string;
             };
             header?: never;

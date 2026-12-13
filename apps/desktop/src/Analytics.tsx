@@ -692,26 +692,39 @@ function ObservationExport({
   return (
     <>
       {groups.map((group) => (
-        <div
-          className="editor-actions"
-          role="group"
-          aria-label={`Экспорт · ${group}`}
-          key={group}
-        >
-          {exportFormats.map((format) => (
-            <button
-              key={format}
-              type="button"
-              className="quiet-button"
-              disabled={busy}
-              onClick={() => save(format, group)}
-            >
-              {group} {format.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <ChartExport key={group} group={group} busy={busy} save={save} />
       ))}
     </>
+  );
+}
+
+function ChartExport({
+  group,
+  busy,
+  save,
+}: {
+  group: string;
+  busy: boolean;
+  save: (format: ExportFormat, group: string) => void;
+}) {
+  return (
+    <div
+      className="editor-actions"
+      role="group"
+      aria-label={`Экспорт · ${group}`}
+    >
+      {exportFormats.map((format) => (
+        <button
+          key={format}
+          type="button"
+          className="quiet-button"
+          disabled={busy}
+          onClick={() => save(format, group)}
+        >
+          {group} {format.toUpperCase()}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -784,6 +797,13 @@ const vacancyMetrics = {
   stage_duration: "Длительность этапов",
 } as const;
 
+const vacancyChartGroups = {
+  funnel: "Достигли этапа",
+  volume: "Динамика по датам",
+  match_distribution: "Распределение соответствия",
+  stage_duration: "Медианы этапов",
+} as const;
+
 export function VacancyCharts({
   vacancyId,
   openApplication,
@@ -799,7 +819,7 @@ export function VacancyCharts({
   const [exporting, setExporting] = useState(false);
   const [exportMessage, setExportMessage] = useState("");
 
-  async function saveObservations(format: ExportFormat, group: string) {
+  async function saveChart(format: ExportFormat, group: string) {
     if (!report) return;
     setExporting(true);
     setExportMessage("");
@@ -811,9 +831,9 @@ export function VacancyCharts({
         page: 0,
         chartGroup: group,
       });
-      if (written) setExportMessage("Наблюдения сохранены.");
+      if (written) setExportMessage("График сохранён.");
     } catch {
-      setExportMessage("Не удалось выгрузить наблюдения.");
+      setExportMessage("Не удалось сохранить график.");
     } finally {
       setExporting(false);
     }
@@ -926,10 +946,13 @@ export function VacancyCharts({
       )}
       {report && <SmallVacancyClosings report={report} />}
       {report && (
-        <ObservationExport
-          report={report}
+        <ObservationExport report={report} busy={exporting} save={saveChart} />
+      )}
+      {report && !!rows.length && (
+        <ChartExport
+          group={vacancyChartGroups[metric]}
           busy={exporting}
-          save={saveObservations}
+          save={saveChart}
         />
       )}
       {exportMessage && <p role="status">{exportMessage}</p>}
@@ -1288,7 +1311,14 @@ export default function Analytics({
             )}
           </section>
           {result.query.metric === "volume" && !!result.series.length && (
-            <VolumeTrend rows={result.series} />
+            <>
+              <VolumeTrend rows={result.series} />
+              <ChartExport
+                group={vacancyChartGroups.volume}
+                busy={exporting}
+                save={(format, group) => void save(format, { group, page: 0 })}
+              />
+            </>
           )}
           {result.query.metric === "match_distribution" && (
             <SmallMatchCohort

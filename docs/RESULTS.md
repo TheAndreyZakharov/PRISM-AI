@@ -1556,3 +1556,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The packaged verifier matched the dataset to forecast history and the feature schema to the signed bundle, the forecast manifest hash to the embedded model, and the matching snapshot identifier to the saved matching snapshot. Match and interview history carried the same model hash. The full repository check passed all 135 Python tests, and the checked app was activated.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-4918a97.json).
 - Related entries — R148, R149 and decision 123.
+
+### R151 — Scoped vacancy chart exports checked against their aggregates
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, § 9.4
+- Kind — Final for the four scoped chart exports in source
+- Outcome — Added separate exports for the vacancy funnel, activity trend, match distribution and median stage durations. The general analytics trend uses the same selector. The regression compares CSV rows with the displayed aggregate selection and checks the PDF trend's axis, legend and two plotted series.
+- Evidence — [Analytics regression](../tests/test_local_analytics.py) and `.local/logs/scoped-vacancy-charts-check.log`.
+- Related entries — R143, R147 and decision 124.
