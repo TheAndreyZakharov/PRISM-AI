@@ -1673,3 +1673,21 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added a short synthetic-v2 build command with a live terminal view of generated and validated application counts, split, percentage, elapsed time and estimated finish. It writes `build.log`, `progress.json` and a completion summary under `.local/dataset-builds/` and refuses to replace an existing release. Added `--dataset` selection to the full model-training command; synthetic-v2 will get separate project-local preprocessing statistics, stage matrices and text vectors, with dataset version and manifest/checksum recorded in the run receipt. The existing synthetic-v1 training artifacts remain on their original paths. The v1 preflight verified the existing inputs through to the host's Apple Metal availability check; this environment does not expose MPS, so it could not complete that final device check. No full v2 release or training run was launched.
 - Evidence — [Build dashboard](../ml/data_generation/build_dashboard.py) · [Dataset-aware training queue](../ml/training/full_run.py) · [Stage input preparation](../ml/modeling/stage_data.py) · `ruff check`, `bash -n`, CLI help and `git diff --check` passed.
 - Related entries — Decision 130, K2 and K4.
+
+### R164 — Dataset build progress quota lookup corrected
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K2
+- Step and plan reference — K2 build command and progress reporting
+- Kind — Intermediate verification; full synthetic-v2 release not started
+- Outcome — The first build attempt exposed that the frozen population receipt stores application counts under each partition rather than at the top level. The progress total now sums those partition counts. A complete acceptance-profile build succeeded and reported 2,400/2,400 generated and validated applications across all four partitions. The failed v2 attempt stopped before publishing a release; no `data/synthetic/v2/manifest.json` exists.
+- Evidence — `.local/k1/build-smoke-20261214/manifest.json` (local acceptance output; not tracked).
+- Related entries — R163, Decision 130 and K2.
+
+### R165 — Synthetic-v2 training path reviewed
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K4 preparation
+- Step and plan reference — K4 dataset-aware training orchestration
+- Kind — Static path review; no model fitting started
+- Outcome — Confirmed `scripts/train.sh --dataset synthetic-v2 --run-id synthetic-v2-full` selects the v2 release, validates its manifest and file hashes, and prepares separate v2 preprocessors, stage matrices and train/validation E5 vectors before scheduling the model comparisons. The aggregate report now labels its validation cohort using the selected release version instead of always saying synthetic v1. End-to-end preflight remains pending until K2 publishes the v2 release; fitting and probability calibration were not run.
+- Evidence — [Training queue](../ml/training/full_run.py) · [Report generator](../ml/modeling/development_report.py) · [Launcher](../scripts/train.sh).
+- Related entries — R163–R164, Decision 130 and K4.

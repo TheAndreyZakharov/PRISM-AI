@@ -347,11 +347,12 @@ def _index(
     rows: list[dict],
     pending: dict,
     comparison_links: list[str],
+    dataset_version: str,
 ) -> None:
     lines = [
         "# Recruitment model development comparison",
         "",
-        "Cohort — synthetic v1 `validation_select`.",
+        f"Cohort — {dataset_version} `validation_select`.",
         "Binary scores are pre-calibration probabilities. The 0.50 confusion cutoff is diagnostic.",
         "Potential and observed outcomes have separate target definitions and denominators.",
         "Actual-versus-predicted panels show logarithmic binned counts.",
@@ -542,7 +543,7 @@ def run(
             comparison_links.append(
                 f"  - {stage} · [potential quality](efficiency/{stage}-potential.svg) · [observed quality](efficiency/{stage}-observed.svg)"
             )
-    _index(output, rows, pending, comparison_links)
+    _index(output, rows, pending, comparison_links, release["dataset_version"])
     write_json(
         output / "manifest.json",
         {

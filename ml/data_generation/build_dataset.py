@@ -307,7 +307,10 @@ def build(config, profile: str, destination: Path, progress=None) -> dict:
     start_quantiles = source["hrmd_hire_to_join"]["stats"][source_key]["quantiles"]
     output_files, checks = {}, {}
     _, cutoff = generation_window(config)
-    application_total = quota["applications"]
+    application_total = sum(
+        partition["counts"]["applications"]
+        for partition in quota["partitions"].values()
+    )
     generated_rows = 0
     validated_rows = 0
 
