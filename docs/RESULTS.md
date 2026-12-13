@@ -1565,3 +1565,11 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added separate exports for the vacancy funnel, activity trend, match distribution and median stage durations. The general analytics trend uses the same selector. The regression compares CSV rows with the displayed aggregate selection and checks the PDF trend's axis, legend and two plotted series.
 - Evidence — [Analytics regression](../tests/test_local_analytics.py) and `.local/logs/scoped-vacancy-charts-check.log`.
 - Related entries — R143, R147 and decision 124.
+
+### R152 — Chart export selectors passed desktop type checking
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, § 9.4
+- Kind — Final for the desktop build fix
+- Outcome — Corrected a duplicate selector name reported by TypeScript. The vacancy overview and the comparison dashboard now reference their respective selector definitions.
+- Related entries — R151.

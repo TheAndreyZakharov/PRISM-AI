@@ -797,7 +797,7 @@ const vacancyMetrics = {
   stage_duration: "Длительность этапов",
 } as const;
 
-const vacancyChartGroups = {
+const vacancyOverviewChartGroups = {
   funnel: "Достигли этапа",
   volume: "Динамика по датам",
   match_distribution: "Распределение соответствия",
@@ -950,7 +950,7 @@ export function VacancyCharts({
       )}
       {report && !!rows.length && (
         <ChartExport
-          group={vacancyChartGroups[metric]}
+          group={vacancyOverviewChartGroups[metric]}
           busy={exporting}
           save={saveChart}
         />
@@ -1314,7 +1314,7 @@ export default function Analytics({
             <>
               <VolumeTrend rows={result.series} />
               <ChartExport
-                group={vacancyChartGroups.volume}
+                group={vacancyOverviewChartGroups.volume}
                 busy={exporting}
                 save={(format, group) => void save(format, { group, page: 0 })}
               />
