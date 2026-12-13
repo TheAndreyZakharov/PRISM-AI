@@ -475,6 +475,10 @@ def main() -> None:
         if args.check
         else build(load_generator(), args.profile, destination)
     )
+    if not args.check and args.profile == "release":
+        from ml.data_generation.report_synthetic_release import publish
+
+        print(f"Dataset report: {publish(destination).relative_to(ROOT)}")
     counts = {
         split: tables["applications"]["rows"]
         for split, tables in manifest["files"].items()

@@ -1039,3 +1039,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Keep the match histogram and display individual match values when the active cohort contains fewer than 30 applications. Label the model report with its evaluation fold read from the approved evaluation.
 - Rationale — The histogram can hide the difference between a measured zero and a missing match. A signed evaluation supplies the actual experimental fold.
 - Consequences — Match charts preserve missing scores and retain local drill-down. Report labels and stored report data use the same cohort.
+
+### 109 — Publish each generated release profile under its manifest digest
+
+- Date and phase — 2026-12-13, phases C and J
+- Step and plan reference — C6 and J3, §§ 5.1 and 7.5
+- Decision — Generate and index the aggregate realism report after a release build. A separate command can publish from an existing validated dataset.
+- Rationale — The report must stay associated with the exact immutable release, including on repeated use.
+- Consequences — Validation remains read-only. Repeating publication for the same digest reuses the report and adds no duplicate links.

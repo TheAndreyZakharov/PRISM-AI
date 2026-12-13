@@ -1,11 +1,14 @@
 """Render synthetic release charts using only the saved aggregate profile."""
 
 import argparse
+import fcntl
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from ml.artifact_io import atomic_json, digest, write_json
 from ml.data_generation.engineering_profiles import ROOT
 from ml.data_generation.profile_charts import ACCENT, DARK, plt, save
 
@@ -165,11 +168,67 @@ def render(profile: Path, directory: Path) -> None:
     )
 
 
+def publish(release: Path) -> Path:
+    """Render and index a new immutable report for a release manifest."""
+    from ml.data_generation.profile_synthetic_release import profile
+
+    checksum = digest(release / "manifest.json")
+    run = checksum.split(":", 1)[1][:16]
+    root = ROOT / "reports"
+    runs = root / "synthetic" / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    destination = runs / run
+    index = root / "index.md"
+    target = (destination / "realism.html").relative_to(root).as_posix()
+    lock = ROOT / ".local" / "synthetic-report-index.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as guard:
+        fcntl.flock(guard, fcntl.LOCK_EX)
+        if not destination.exists():
+            with TemporaryDirectory(dir=runs, prefix=".render-") as staging:
+                temporary = Path(staging) / run
+                temporary.mkdir()
+                write_json(temporary / "profile.json", profile(release))
+                render(temporary / "profile.json", temporary)
+                atomic_json(
+                    temporary / "manifest.json",
+                    {
+                        "dataset_manifest_sha256": checksum,
+                        "dataset": release.relative_to(ROOT).as_posix(),
+                    },
+                )
+                temporary.rename(destination)
+        metadata = json.loads((destination / "manifest.json").read_text())
+        if metadata["dataset_manifest_sha256"] != checksum:
+            raise ValueError("Report run ID collision.")
+        contents = index.read_text(encoding="utf-8")
+        if f"]({target})" not in contents:
+            marker = "\n## D1 —"
+            entry = f"\n- [Выпуск {run}]({target}) · [Профиль](synthetic/runs/{run}/profile.json)\n"
+            if marker not in contents:
+                raise ValueError("The report index is missing the D1 heading.")
+            updated = contents.replace(marker, entry + marker, 1)
+            with TemporaryDirectory(dir=root, prefix=".index-") as staging:
+                temporary = Path(staging) / "index.md"
+                temporary.write_text(updated, encoding="utf-8")
+                temporary.replace(index)
+    return destination
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--release", type=Path)
     args = parser.parse_args()
+    if args.release and not (args.profile or args.output):
+        release = args.release.resolve()
+        if not release.is_relative_to(ROOT):
+            parser.error("Use a dataset inside the repository.")
+        print(publish(release))
+        return
+    if args.release or not (args.profile and args.output):
+        parser.error("Specify --release or the pair --profile and --output.")
     profile, directory = args.profile.resolve(), args.output.resolve()
     if not profile.is_relative_to(ROOT) or not directory.is_relative_to(ROOT):
         raise SystemExit("Keep synthetic release reports within the repository.")

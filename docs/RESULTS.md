@@ -1367,3 +1367,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Changed the source and desktop builds to expose individual match observations, keeping missing scores distinct from measured scores. The model-quality report gives the dataset, evaluation fold, generator release and target. The full repository check passed 135 Python tests together with desktop, Rust and contract checks. The active signed app previously verified in R128 predates this source change.
 - Evidence — [Analytics regression](../tests/test_local_analytics.py), [Forecast regression](../tests/test_local_forecast.py) and `.local/logs/match-cohort-full-check-final.log`.
 - Related entries — R124, R128 and decision 108.
+
+### R130 — Dataset report publication and documentation links verified
+
+- Date and phase — 2026-12-13, phases C and J
+- Step and plan reference — C6 and J3, §§ 5.1, 7.5 and 16
+- Kind — Final for dataset report publication, intermediate for final acceptance
+- Outcome — Published the aggregate profile, plot files and standalone HTML from the existing synthetic-v1 release. Repeating publication reused the same digest and index entry. Checked local links in the new guides and changelog. The plan now references the verified group diagnostics and the standard-window, enlarged-window and long-title checks.
+- Evidence — [Dataset report](../reports/synthetic/runs/a75d9b9a3463aa75/realism.html), [Index](../reports/index.md) and `.local/logs/j-dataset-report-retry.log`.
+- Related entries — R124, R127 and decision 109.
