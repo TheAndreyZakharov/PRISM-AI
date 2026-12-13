@@ -1664,3 +1664,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Evidence — [Pilot report and role slices](../reports/synthetic/v2/pilot/pilot-v2.md) · [Detailed metrics and observed-outcome coverage](../reports/synthetic/v2/pilot/pilot-v2.json) · v1 reference metrics in the same report.
 - Reproduction — `./.venv/bin/python -m ml.data_generation.synthetic_v2_pilot`
 - Related entries — Decision 129 and K1.
+
+### R163 — Dataset build dashboard and training dataset selector implemented
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K2/K4 preparation
+- Step and plan reference — K2 and K4, § 17
+- Kind — Implementation complete; full dataset build and v2 model training intentionally not started
+- Outcome — Added a short synthetic-v2 build command with a live terminal view of generated and validated application counts, split, percentage, elapsed time and estimated finish. It writes `build.log`, `progress.json` and a completion summary under `.local/dataset-builds/` and refuses to replace an existing release. Added `--dataset` selection to the full model-training command; synthetic-v2 will get separate project-local preprocessing statistics, stage matrices and text vectors, with dataset version and manifest/checksum recorded in the run receipt. The existing synthetic-v1 training artifacts remain on their original paths. The v1 preflight verified the existing inputs through to the host's Apple Metal availability check; this environment does not expose MPS, so it could not complete that final device check. No full v2 release or training run was launched.
+- Evidence — [Build dashboard](../ml/data_generation/build_dashboard.py) · [Dataset-aware training queue](../ml/training/full_run.py) · [Stage input preparation](../ml/modeling/stage_data.py) · `ruff check`, `bash -n`, CLI help and `git diff --check` passed.
+- Related entries — Decision 130, K2 and K4.

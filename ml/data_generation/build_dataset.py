@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import tempfile
 from collections import Counter, defaultdict
@@ -118,7 +119,7 @@ def _posting_cost(config, vacancy, partition, rng):
     )
 
 
-def generate_partition(config, schema, pop, split, start_quantiles):
+def generate_partition(config, schema, pop, split, start_quantiles, progress=None):
     _, cutoff = generation_window(config)
     profile = pop.profile
     people = candidates(
@@ -134,7 +135,7 @@ def generate_partition(config, schema, pop, split, start_quantiles):
         seeded(config, profile, split.name + ":vacancies"),
     )
     apps, queues = application_progress(
-        config, schema, split, people, openings, cutoff, profile
+        config, schema, split, people, openings, cutoff, profile, progress=progress
     )
     by_vacancy = defaultdict(list)
     for app in apps.values():
@@ -280,14 +281,16 @@ def _membership_digest(config, profile: str, quota: dict) -> str:
     return "sha256:" + sha256(encode(quota).encode("utf-8")).hexdigest()
 
 
-def build(config, profile: str, destination: Path) -> dict:
+def build(config, profile: str, destination: Path, progress=None) -> dict:
     """Write a new release atomically and retain incomplete runs for diagnosis."""
     destination = destination.resolve()
     expected_version = {"release": "synthetic-v1", "synthetic-v2": "synthetic-v2"}.get(
         profile
     )
     if expected_version and config.version != expected_version:
-        raise ValueError(f"Profile {profile} requires {expected_version} generator inputs.")
+        raise ValueError(
+            f"Profile {profile} requires {expected_version} generator inputs."
+        )
     if destination.exists():
         raise FileExistsError(f"A release already exists at {destination}.")
     contract = check_contract(config.quality_path)
@@ -304,11 +307,47 @@ def build(config, profile: str, destination: Path) -> dict:
     start_quantiles = source["hrmd_hire_to_join"]["stats"][source_key]["quantiles"]
     output_files, checks = {}, {}
     _, cutoff = generation_window(config)
-    for split in population.splits:
-        print(f"Generating {split.name}: {len(split.assignments):,} applications", flush=True)
-        rows, support = generate_partition(
-            config, schema, population, split, start_quantiles
+    application_total = quota["applications"]
+    generated_rows = 0
+    validated_rows = 0
+
+    def emit(phase, split=None, split_index=None, split_rows=0):
+        if progress is not None:
+            progress(
+                {
+                    "phase": phase,
+                    "split": split,
+                    "split_index": split_index,
+                    "split_total": len(population.splits),
+                    "split_rows": split_rows,
+                    "applications_generated": generated_rows,
+                    "applications_validated": validated_rows,
+                    "applications_total": application_total,
+                }
+            )
+
+    emit("population")
+    for split_index, split in enumerate(population.splits, start=1):
+        print(
+            f"Generating {split.name}: {len(split.assignments):,} applications",
+            flush=True,
         )
+        emit("preparing_split", split.name, split_index)
+
+        def on_application_progress(done, total):
+            nonlocal generated_rows
+            generated_rows = validated_rows + done
+            emit("generating_applications", split.name, split_index, done)
+
+        rows, support = generate_partition(
+            config,
+            schema,
+            population,
+            split,
+            start_quantiles,
+            progress=on_application_progress,
+        )
+        emit("validating_split", split.name, split_index, len(split.assignments))
         checks[split.name] = dict(
             audit_partition(rows, cutoff), empirical_support=support
         )
@@ -324,7 +363,11 @@ def build(config, profile: str, destination: Path) -> dict:
             if table != "fairness_pairs"
         }
         print(f"Validated and wrote {split.name}", flush=True)
+        validated_rows += len(split.assignments)
+        generated_rows = validated_rows
+        emit("split_complete", split.name, split_index, len(split.assignments))
         del rows, tables
+    emit("building_audit")
     audit = list(fairness_rows(config, population))
     checks["fairness"] = audit_fairness(audit, len(population.fairness_pair_ids))
     output_files["audit"] = {
@@ -384,6 +427,7 @@ def build(config, profile: str, destination: Path) -> dict:
             f"Another build published {destination}. Staged files remain at {staged}."
         )
     staged.rename(destination)
+    emit("complete")
     return manifest
 
 
@@ -427,15 +471,16 @@ def check(destination: Path) -> dict:
     destination = destination.resolve()
     manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
     schema = load_schema()
-    config_path = (ROOT / manifest.get("generator_config", "data/config/generator.yml")).resolve()
+    config_path = (
+        ROOT / manifest.get("generator_config", "data/config/generator.yml")
+    ).resolve()
     config = load_generator(config_path, seed_override=manifest["seed"])
     if "generator_config" in manifest and (
         manifest["dataset_version"] != config.version
         or manifest["quality_labels_config"]
         != config.quality_path.relative_to(ROOT).as_posix()
         or manifest["configuration"] != config.fingerprints
-        or manifest["working_tree_generator_sources"]
-        != _generator_fingerprints(config)
+        or manifest["working_tree_generator_sources"] != _generator_fingerprints(config)
     ):
         raise ValueError("The dataset's versioned generator inputs have changed.")
     check_contract(config.quality_path)
@@ -527,11 +572,16 @@ def main() -> None:
     config = load_generator(
         args.generator_config or CONFIGS[args.profile], seed_override=args.seed
     )
-    manifest = (
-        check(destination)
-        if args.check
-        else build(config, args.profile, destination)
-    )
+    if args.check:
+        manifest = check(destination)
+    else:
+        callback = None
+        if os.environ.get("PRISM_BUILD_EVENTS") == "1":
+
+            def callback(event):
+                print("PRISM_BUILD_EVENT=" + json.dumps(event), flush=True)
+
+        manifest = build(config, args.profile, destination, progress=callback)
     if not args.check and args.profile == "release":
         from ml.data_generation.report_synthetic_release import publish
 

@@ -223,14 +223,12 @@ def _person_applies(config, assignment, candidate, vacancy, split, cutoff, rng):
         }
         weight_sum = sum(weights[name] for name in available)
         if weight_sum:
-            evidence_mean = sum(
-                weights[name] * available[name] for name in available
-            ) / weight_sum
+            evidence_mean = (
+                sum(weights[name] * available[name] for name in available) / weight_sum
+            )
         else:
             evidence_mean = signal["fallback_score"]
-        normalized_evidence = (
-            evidence_mean - signal["center"]
-        ) / signal["half_range"]
+        normalized_evidence = (evidence_mean - signal["center"]) / signal["half_range"]
         fit = (
             signal["observed_evidence_loading"] * normalized_evidence
             + signal["latent_ability_loading"] * candidate.ability
@@ -419,11 +417,18 @@ def _interview(app, config, schema, assessment, score) -> OfferReady | None:
 
 
 def application_progress(
-    config, schema, split: SyntheticSplit, people, vacancies, cutoff, profile
+    config,
+    schema,
+    split: SyntheticSplit,
+    people,
+    vacancies,
+    cutoff,
+    profile,
+    progress=None,
 ):
     apps = {}
     queues = {vacancy_id: [] for vacancy_id in vacancies}
-    for item in split.assignments:
+    for index, item in enumerate(split.assignments, start=1):
         rng = seeded(config, profile, item.identity + ":application")
         app = _person_applies(
             config,
@@ -442,6 +447,10 @@ def application_progress(
                 ready = _interview(app, config, schema, assessment, score)
                 if ready is not None:
                     queues[item.vacancy_id].append(ready)
+        if progress is not None and (
+            index % 500 == 0 or index == len(split.assignments)
+        ):
+            progress(index, len(split.assignments))
     return apps, queues
 
 

@@ -17,7 +17,6 @@ from ml.features.stages import stage_snapshots
 from ml.text.cache import text_key
 
 PROTOCOL_FILE = ROOT / "data/config/model_protocol_v1.yml"
-PREPROCESSOR_RECEIPT = ROOT / "reports/models/preprocessing/v1/manifest.json"
 PARTITIONS = ("train", "validation_select")
 
 
@@ -134,15 +133,16 @@ def _write_stage(path: Path, values: dict, state: dict, targets: list[str]) -> d
 
 def prepare(output: Path, preprocessors: Path) -> dict:
     release_path = DEFAULT_RELEASE / "manifest.json"
-    release, expected = _read(release_path), _read(PREPROCESSOR_RECEIPT)
+    release = _read(release_path)
     protocol, states = read_yaml(PROTOCOL_FILE), _read(preprocessors)
+    preprocessing_manifest = _read(preprocessors.parent / "manifest.json")
     if (
-        digest(preprocessors) != expected["preprocessors_sha256"]
-        or digest(release_path) != expected["release_manifest_sha256"]
-        or release["dataset_version"] != protocol["release"]
+        digest(preprocessors) != preprocessing_manifest["preprocessors_sha256"]
+        or digest(release_path) != preprocessing_manifest["release_manifest_sha256"]
+        or preprocessing_manifest["source_release"] != release["dataset_version"]
     ):
         raise ValueError(
-            "Full model input preparation expects the verified C6 and D1 artifacts."
+            "Stage inputs and preprocessors must use the selected verified release."
         )
     output.mkdir(parents=True, exist_ok=False)
     cutoff = datetime.fromisoformat(release["operation_as_of"])
@@ -165,9 +165,10 @@ def prepare(output: Path, preprocessors: Path) -> dict:
             flush=True,
         )
     receipt = {
-        "release_sha256": expected["release_manifest_sha256"],
-        "feature_contract_sha256": expected["feature_contract_sha256"],
-        "preprocessors_sha256": expected["preprocessors_sha256"],
+        "dataset_version": release["dataset_version"],
+        "release_sha256": digest(release_path),
+        "feature_contract_sha256": preprocessing_manifest["feature_contract_sha256"],
+        "preprocessors_sha256": digest(preprocessors),
         "protocol_sha256": digest(PROTOCOL_FILE),
         "code_sha256": digest(Path(__file__)),
         "files": files,

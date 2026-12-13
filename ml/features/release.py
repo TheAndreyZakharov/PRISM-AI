@@ -1,5 +1,6 @@
 """Read verified development snapshots from the immutable synthetic release."""
 
+import os
 from collections import defaultdict
 from collections.abc import Iterator
 from datetime import datetime
@@ -11,7 +12,9 @@ from ml.data_generation.build_dataset import check
 from ml.data_generation.engineering_profiles import ROOT
 from ml.features.stages import ApplicationEvidence, Row, StageSnapshot, stage_snapshots
 
-DEFAULT_RELEASE = ROOT / "data/synthetic/v1"
+DEFAULT_RELEASE = Path(
+    os.environ.get("PRISM_DATASET_PATH", ROOT / "data/synthetic/v1")
+).resolve()
 DEVELOPMENT = ("train", "validation_select", "validation_calibration")
 
 
@@ -34,11 +37,14 @@ def _group(rows, key):
 
 def verify_release(release: Path = DEFAULT_RELEASE) -> dict:
     manifest = check(release.resolve())
-    if (
-        manifest["population_profile"] != "release"
-        or manifest["dataset_version"] != "synthetic-v1"
-    ):
-        raise ValueError("Training requires the approved synthetic-v1 release.")
+    if manifest["dataset_version"] not in {"synthetic-v1", "synthetic-v2"}:
+        raise ValueError("Training requires a supported synthetic release.")
+    expected_profile = {
+        "synthetic-v1": "release",
+        "synthetic-v2": "synthetic-v2",
+    }[manifest["dataset_version"]]
+    if manifest["population_profile"] != expected_profile:
+        raise ValueError("The release profile does not match its dataset version.")
     return manifest
 
 

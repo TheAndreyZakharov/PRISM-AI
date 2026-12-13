@@ -111,6 +111,8 @@ class Progress:
         )
         self.path = run / "progress.json"
         previous = json.loads(self.path.read_text()) if self.path.exists() else {}
+        inputs = json.loads((run / "inputs.json").read_text())
+        self.dataset = inputs.get("dataset_version", "synthetic-v1")
         self.started_at = previous.get("started_at") or now().isoformat()
         self.prior_seconds = previous.get("active_seconds", 0.0)
         self.seconds = previous.get("task_seconds", {})
@@ -238,6 +240,7 @@ class Progress:
             seconds[active] = self.current_seconds + time.monotonic() - self.step_clock
         return {
             "run_id": self.run.name,
+            "dataset": self.dataset,
             "status": status,
             "started_at": self.started_at,
             "updated_at": timestamp.isoformat(),
@@ -399,7 +402,10 @@ class Progress:
             if self.console.height >= 27
         ]
         return Group(
-            Panel(headline, title=f"PRISM-AI · D3 · {self.run.name}"),
+            Panel(
+                headline,
+                title=f"PRISM-AI · D3 · {self.dataset} · {self.run.name}",
+            ),
             activity,
             table,
             extra_line,
@@ -497,7 +503,7 @@ class Progress:
         )
         summary = self.run / "summary.md"
         lines = [
-            f"# PRISM-AI · D3 · {self.run.name}",
+            f"# PRISM-AI · D3 · {self.dataset} · {self.run.name}",
             "",
             f"- Начало — {state['started_at']}",
             f"- Завершение — {state['updated_at']}",

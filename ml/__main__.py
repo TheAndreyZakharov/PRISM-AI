@@ -9,7 +9,7 @@ def main() -> None:
             "Usage: python -m ml profile --run-id RUN_ID [--source SOURCE_ID]\n"
             "       python -m ml engineering-corpus [--check] [--output PATH]\n"
             "       python -m ml generator-evidence [--check] [--output PATH]\n"
-            "       python -m ml build [--profile acceptance|release] [--output PATH]\n"
+            "       python -m ml build [--profile acceptance|release|synthetic-v2] [--output PATH]\n"
             "       python -m ml validate [--profile acceptance|release] [--output PATH]\n"
             "       python -m ml train --run-id ID --preprocessors PATH [--resume] [--stop-after COUNT]\n"
             "       python -m ml train classical --help\n"
