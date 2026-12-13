@@ -487,6 +487,7 @@ const observationGroups = {
   funnel: "Этапы отдельных заявок",
   volume: "Отдельные отклики",
   match_distribution: "Наблюдения по заявкам",
+  skill_coverage: "Навыки отдельных заявок",
   stage_duration: "Отдельные заявки",
   outcomes: "Наблюдения по заявкам",
   time_to_fill: "Закрытые вакансии",
@@ -1318,9 +1319,13 @@ export default function Analytics({
             busy={exporting}
             save={(format, group) => void save(format, { group, page: 0 })}
           />
-          {result.query.metric === "skill_coverage" && !!rows.length && (
-            <SkillsHeatmap rows={rows} openRecord={openRecord} />
-          )}
+          {result.query.metric === "skill_coverage" &&
+            rows.some((row) => !row.application_id) && (
+              <SkillsHeatmap
+                rows={rows.filter((row) => !row.application_id)}
+                openRecord={openRecord}
+              />
+            )}
           {result.query.metric === "vacancy_comparison" && (
             <VacancyReportCharts
               key={result.query.cutoff_at}

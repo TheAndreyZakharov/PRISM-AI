@@ -95,7 +95,14 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                                     "mandatory": True,
                                     "weight": 1,
                                     "minimum_months": 36,
-                                }
+                                },
+                                {
+                                    "key": "commissioning",
+                                    "label": "Пусконаладка",
+                                    "kind": "skill",
+                                    "mandatory": False,
+                                    "weight": 1,
+                                },
                             ],
                             "applicable_stages": [],
                             "reason": "fixture",
@@ -266,6 +273,34 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                     for row in durations["series"]
                 )
             funnel = await send("POST", "analytics", query | {"metric": "funnel"})
+            skills = await send(
+                "POST", "analytics", query | {"metric": "skill_coverage"}
+            )
+            observations = [
+                row for row in skills["series"] if row.get("application_id")
+            ]
+            assert {row["application_id"] for row in observations} == set(hired)
+            skill_export = await api.get(
+                "/v1/analytics/export",
+                params={
+                    "format": "csv",
+                    "query": json.dumps(query | {"metric": "skill_coverage"}),
+                    "chart_group": "Навыки отдельных заявок",
+                },
+            )
+            assert skill_export.status_code == 200
+            exported_skills = csv.DictReader(
+                skill_export.content.decode("utf-8-sig").splitlines()[2:]
+            )
+            assert {row["application_id"] for row in exported_skills} == set(hired)
+            assert all(
+                row["key"] == "Пусконаладка · Нужно проверить" for row in observations
+            )
+            for row in skills["series"]:
+                if row["group"] == "unknown":
+                    assert row["value"] == sum(
+                        item["vacancy_id"] == row["vacancy_id"] for item in observations
+                    )
             individual = [row for row in funnel["series"] if row.get("application_id")]
             assert (
                 len({row["application_id"] for row in individual})

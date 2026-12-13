@@ -1143,3 +1143,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Keep funnel and period totals while exposing the individual applications, attained stages and separate closure events for small cohorts. Open the linked local record from the detail table and reuse scoped exports.
 - Rationale — Small aggregates need a traceable denominator and can be driven by a single record. Closing events can have a different denominator from applications.
 - Consequences — Activity rows use the same date and stage filters as the aggregate. The existing summary remains available at all sizes. Matching displays the saved requirements and encoder alongside separate staff evidence and its originating document.
+
+### 122 — Expose the evidence behind small skill-coverage cohorts
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.3–9.4
+- Decision — Include application-level skill statuses for cohorts with fewer than 30 active applications and make those observations available through the existing scoped export.
+- Rationale — Each total reflects a requirement version assigned to an application. Displaying the underlying status and linking the application makes the total traceable.
+- Consequences — Missing evidence remains unknown. The heatmap keeps its aggregate inputs, and the detailed rows use the same filters, cutoff, and requirement versions.
+- Related entries — Decision 121 and R147.

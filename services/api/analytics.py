@@ -809,14 +809,33 @@ def _skills(db, data):
             row["status"],
         )
     counts = defaultdict(Counter)
-    for key in data.cohort & data.active:
+    active = data.cohort & data.active
+    observations = []
+    status_labels = {
+        "confirmed": "Подтверждено",
+        "partial": "Частично",
+        "unmet": "Не выполнено",
+        "unknown": "Нужно проверить",
+    }
+    for key in sorted(active):
         role = data.apps[key]["vacancy_id"]
         version = data.events[key][-1]["requirements_version"]
         for criterion in by_version.get((role, version), ()):
             if criterion["kind"] == "skill":
-                counts[(role, criterion["label"])][
-                    evidence.get((key, version, criterion["key"]), "unknown")
-                ] += 1
+                status = evidence.get((key, version, criterion["key"]), "unknown")
+                counts[(role, criterion["label"])][status] += 1
+                if len(active) < 30:
+                    observations.append(
+                        _series(
+                            f"{criterion['label']} · {status_labels[status]}",
+                            1,
+                            1,
+                            group="Навыки отдельных заявок",
+                            application_id=key,
+                            vacancy_id=role,
+                            vacancy_title=data.roles[role]["title"],
+                        )
+                    )
     return [
         _series(
             label,
@@ -828,7 +847,7 @@ def _skills(db, data):
         )
         for (role, label), values in sorted(counts.items())
         for status in ("confirmed", "partial", "unmet", "unknown")
-    ]
+    ] + observations
 
 
 def _observed(data, starts, reports):
@@ -1298,6 +1317,7 @@ def export_report(
             "volume": VOLUME_OBSERVATIONS,
             "stage_duration": "Отдельные заявки",
             "match_distribution": "Наблюдения по заявкам",
+            "skill_coverage": "Навыки отдельных заявок",
             "outcomes": "Наблюдения по заявкам",
             "time_to_fill": "Закрытые вакансии",
             "time_to_hire": "Заявки",
@@ -1322,7 +1342,14 @@ def export_report(
                 or (body.metric == "volume" and chart_group == VOLUME_CLOSINGS)
             )
             and (
-                body.metric in {"match_distribution", "outcomes", "funnel", "volume"}
+                body.metric
+                in {
+                    "match_distribution",
+                    "skill_coverage",
+                    "outcomes",
+                    "funnel",
+                    "volume",
+                }
                 or result["records"] < 30
             )
         ):

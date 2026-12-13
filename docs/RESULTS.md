@@ -1520,3 +1520,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added individual funnel stages, response dates, vacancy closings, operational cost and duration drill-down in small cohorts. Regression checks reconcile every exposed funnel and date-bucket count and the selected CSV cohort with the source rows. Also exposed separate calculation inputs, specialist confirmations and linked source documents in the application match view. Neither the trained models nor the dataset changed.
 - Evidence — [Analytics regression](../tests/test_local_analytics.py), [Matching provenance](../apps/desktop/src/Matching.tsx) and `.local/logs/cohort-and-provenance-check.log`.
 - Related entries — R134, R140, R143 and decision 121.
+
+### R147 — Skill-coverage observations verified on a small cohort
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.3–9.4
+- Kind — Final for application-level skill coverage, intermediate for chart acceptance
+- Outcome — The regression verifies application identifiers in the report and selected CSV, preserves the unknown evidence status, and reconciles observations with the vacancy-level counts.
+- Evidence — [Analytics regression](../tests/test_local_analytics.py) and `.local/logs/skill-observations-check.log`.
+- Related entries — R146 and decision 122.
