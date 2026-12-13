@@ -992,7 +992,7 @@ paths:
               required: [snapshot_id, provider_id]
               properties:
                 snapshot_id: { $ref: '#/components/schemas/Id' }
-                provider_id: { type: string, pattern: '^[0-9]{1,20}$' }
+                provider_id: { type: string, pattern: '^(?:[0-9]{1,20}|[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})$' }
       responses:
         '202': { $ref: '#/components/responses/Job' }
         default: { $ref: '#/components/responses/Error' }
@@ -2227,6 +2227,7 @@ components:
       additionalProperties: false
       required: [query]
       properties:
+        provider: { enum: [trudvsem, hh_ru] }
         query: { type: string, minLength: 1, maxLength: 200 }
         area: { type: [string, 'null'] }
         professional_role: { type: [string, 'null'] }
@@ -2236,6 +2237,7 @@ components:
         schedule: { type: [string, 'null'] }
         work_format: { type: [string, 'null'] }
         synonyms: { type: array, maxItems: 5, items: { type: string, minLength: 1, maxLength: 70 } }
+        result_limit: { type: [integer, 'null'], minimum: 1, maximum: 100 }
     MarketSchedule:
       type: object
       required: [filters, interval_minutes]
@@ -2250,7 +2252,7 @@ components:
       required: [id, provider, query_key, query, captured_at, limit_reached, listings, stale, found]
       properties:
         id: { $ref: '#/components/schemas/Id' }
-        provider: { const: hh_ru }
+        provider: { enum: [trudvsem, hh_ru] }
         query_key: { type: string }
         query: { $ref: '#/components/schemas/MarketQuery' }
         captured_at: { $ref: '#/components/schemas/Instant' }
@@ -2278,18 +2280,20 @@ components:
               salary_gross: { type: boolean }
     MarketComparison:
       type: object
-      required: [title, records, salary_n, salary, local_salary_min_minor, local_salary_max_minor, local_salary_currency, leading_skills, local_skills]
+      required: [title, records, salary_n, salary, advertised_salary_n, advertised_salary, local_salary_min_minor, local_salary_max_minor, local_salary_currency, leading_skills, local_skills]
       properties:
         title: { type: string }
         records: { type: integer }
         salary_n: { type: integer }
-        salary:
+        salary: &market_salary_summary
           type: [object, 'null']
           required: [median_min_minor, median_max_minor, currency]
           properties:
             median_min_minor: { type: number }
             median_max_minor: { type: number }
             currency: { const: RUB }
+        advertised_salary_n: { type: integer }
+        advertised_salary: *market_salary_summary
         local_salary_min_minor: { type: [integer, 'null'] }
         local_salary_max_minor: { type: [integer, 'null'] }
         local_salary_currency: { type: [string, 'null'] }

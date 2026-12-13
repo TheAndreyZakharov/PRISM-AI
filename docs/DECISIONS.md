@@ -896,3 +896,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — The existing independent acceptance mode remains available for checks that do not use an approved model. It does not serve as the everyday build with inference.
 - Consequences — The bundle manifest includes the exact checked model manifest hash and the final evaluation bundle hash. Activation changes only the app link and retains the prior version directory.
 - Related results — R105.
+
+### 092 — Use the Trudvsem public vacancy API for market snapshots
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F2, §§ 10.1–10.2, source selection and comparison
+- Decision — Use the Trudvsem open-data API as the desktop market source. Accept a title or specialty, a region and a bounded result count. Keep public vacancy detail, dated snapshots and local comparison. Scope the integration to vacancy cards.
+- Rationale — The official API documents anonymous text and regional vacancy search and direct card lookup. Live HTTPS tests confirmed those operations without credentials. The previously configured hh.ru search returned HTTP 403 under R112.
+- Consequences — Existing hh.ru snapshots remain readable and their scheduled refreshes are paused. Keep unknown-tax advertised wage ranges in a clearly labeled group and require 30 complete ruble ranges before calculating its medians. Match local criteria against structured skills and explicit mentions in vacancy descriptions. Use provider links for attribution. The already approved training dataset and models retain their versions.
+- Related results — R114.

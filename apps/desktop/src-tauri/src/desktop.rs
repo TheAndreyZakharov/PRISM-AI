@@ -431,25 +431,46 @@ async fn local_api_request(
     Ok(serde_json::json!({"status": status, "body": body}))
 }
 
-fn hh_vacancy_url(value: &str) -> Option<reqwest::Url> {
+fn market_uuid(value: &str) -> bool {
+    value.len() == 36
+        && value.bytes().enumerate().all(|(index, byte)| {
+            if matches!(index, 8 | 13 | 18 | 23) {
+                byte == b'-'
+            } else {
+                byte.is_ascii_hexdigit()
+            }
+        })
+}
+
+fn market_numeric_id(value: &str) -> bool {
+    (1..=20).contains(&value.len()) && value.bytes().all(|byte| byte.is_ascii_digit())
+}
+
+fn market_vacancy_url(value: &str) -> Option<reqwest::Url> {
     let url = reqwest::Url::parse(value).ok()?;
     let host = url.host_str()?;
-    let id = url.path().strip_prefix("/vacancy/")?;
-    (url.scheme() == "https"
-        && (host == "hh.ru" || host.ends_with(".hh.ru"))
-        && url.port().is_none()
-        && url.username().is_empty()
-        && url.password().is_none()
-        && url.query().is_none()
-        && url.fragment().is_none()
-        && (1..=20).contains(&id.len())
-        && id.bytes().all(|byte| byte.is_ascii_digit()))
-    .then_some(url)
+    if url.scheme() != "https"
+        || url.port().is_some()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return None;
+    }
+    let valid = if matches!(host, "trudvsem.ru" | "www.trudvsem.ru") {
+        let (company, identity) = url.path().strip_prefix("/vacancy/card/")?.split_once('/')?;
+        (market_numeric_id(company) || market_uuid(company)) && market_uuid(identity)
+    } else {
+        (host == "hh.ru" || host.ends_with(".hh.ru"))
+            && market_numeric_id(url.path().strip_prefix("/vacancy/")?)
+    };
+    valid.then_some(url)
 }
 
 #[tauri::command]
-async fn open_hh_vacancy(url: String) -> Result<(), &'static str> {
-    let url = hh_vacancy_url(&url).ok_or("market_invalid_link")?;
+async fn open_market_vacancy(url: String) -> Result<(), &'static str> {
+    let url = market_vacancy_url(&url).ok_or("market_invalid_link")?;
     let status = tauri::async_runtime::spawn_blocking(move || {
         std::process::Command::new("/usr/bin/open")
             .arg(url.as_str())
@@ -477,7 +498,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_readiness,
             local_api_request,
-            open_hh_vacancy,
+            open_market_vacancy,
             credentials::integration_secret_status,
             credentials::store_integration_secret,
             credentials::remove_integration_secret,
@@ -505,11 +526,17 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
-    use super::{api_path_allowed, hh_vacancy_url};
+    use super::{api_path_allowed, market_vacancy_url};
 
     #[test]
     fn opens_only_https_public_vacancy_links() {
-        assert!(hh_vacancy_url("https://spb.hh.ru/vacancy/123").is_some());
+        assert!(market_vacancy_url("https://spb.hh.ru/vacancy/123").is_some());
+        assert!(
+            market_vacancy_url(
+                "https://trudvsem.ru/vacancy/card/123/12345678-1234-4234-8234-123456789abc"
+            )
+            .is_some()
+        );
         for value in [
             "http://hh.ru/vacancy/123",
             "https://hh.ru.example.test/vacancy/123",
@@ -517,8 +544,11 @@ mod tests {
             "https://hh.ru:9443/vacancy/123",
             "https://hh.ru/vacancy/123?next=value",
             "https://hh.ru/resume/123",
+            "https://trudvsem.ru.example.test/vacancy/card/123/12345678-1234-4234-8234-123456789abc",
+            "https://trudvsem.ru/vacancy/card/123/12345678-1234-4234-8234-123456789abc/path",
+            "https://trudvsem.ru/vacancy/card/company/invalid",
         ] {
-            assert!(hh_vacancy_url(value).is_none());
+            assert!(market_vacancy_url(value).is_none());
         }
     }
 

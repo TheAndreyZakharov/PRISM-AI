@@ -30,7 +30,14 @@ class JsonReply:
 
 
 def request_json(
-    url: str, *, query=None, headers=None, method="GET", body=None, limit=2_000_000
+    url: str,
+    *,
+    query=None,
+    headers=None,
+    method="GET",
+    body=None,
+    limit=2_000_000,
+    timeout=8,
 ):
     if query:
         url += "?" + urlencode(query, doseq=True)
@@ -56,7 +63,7 @@ def request_json(
     context = ssl.create_default_context(cafile=certifi.where())
     opener = build_opener(ProxyHandler({}), NoRedirect(), HTTPSHandler(context=context))
     try:
-        response = opener.open(request, timeout=8)
+        response = opener.open(request, timeout=timeout)
     except HTTPError as error:
         response = error
     except (OSError, URLError, TimeoutError):

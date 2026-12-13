@@ -1772,6 +1772,8 @@ export interface components {
             };
         } | unknown | unknown;
         MarketQuery: {
+            /** @enum {unknown} */
+            provider?: "trudvsem" | "hh_ru";
             query: string;
             area?: string | null;
             professional_role?: string | null;
@@ -1781,6 +1783,7 @@ export interface components {
             schedule?: string | null;
             work_format?: string | null;
             synonyms?: string[];
+            result_limit?: number | null;
         };
         MarketSchedule: {
             filters: components["schemas"]["MarketQuery"];
@@ -1791,8 +1794,8 @@ export interface components {
         };
         MarketSnapshot: {
             id: components["schemas"]["Id"];
-            /** @constant */
-            provider: "hh_ru";
+            /** @enum {unknown} */
+            provider: "trudvsem" | "hh_ru";
             query_key: string;
             query: components["schemas"]["MarketQuery"];
             captured_at: components["schemas"]["Instant"];
@@ -1821,6 +1824,13 @@ export interface components {
             records: number;
             salary_n: number;
             salary: {
+                median_min_minor: number;
+                median_max_minor: number;
+                /** @constant */
+                currency: "RUB";
+            } | null;
+            advertised_salary_n: number;
+            advertised_salary: {
                 median_min_minor: number;
                 median_max_minor: number;
                 /** @constant */

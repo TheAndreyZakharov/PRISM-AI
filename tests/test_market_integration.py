@@ -1,7 +1,7 @@
 import asyncio
 import json
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import httpx
 
@@ -59,6 +59,7 @@ def test_market_pagination_cached_failure_comparison_and_review(tmp_path, monkey
                 return response.json()
 
             filters = {
+                "provider": "hh_ru",
                 "query": "инженер",
                 "synonyms": ["проектировщик"],
                 "area": "2",
@@ -112,12 +113,12 @@ def test_market_pagination_cached_failure_comparison_and_review(tmp_path, monkey
             market_url = snapshot["listings"][0]["url"]
             assert market_url.startswith("https://spb.hh.ru/vacancy/")
 
-            active = await send(
+            await send(
                 "POST",
                 "market/schedules",
                 {"filters": snapshot["query"], "interval_minutes": 15},
+                422,
             )
-            assert active[snapshot["query_key"]]["interval_minutes"] == 15
             await send("PATCH", "settings", {"market_contact": None})
             assert (
                 await send(
@@ -181,5 +182,190 @@ def test_market_pagination_cached_failure_comparison_and_review(tmp_path, monkey
             assert preview["items"][0]["fields"]["title"] == "Инженер по водоснабжению"
             assert market_url in preview["items"][0]["fields"]["description"]
             assert len((await send("GET", "vacancies"))["items"]) == 1
+
+    asyncio.run(run())
+
+
+def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
+    app = create_app(prepare_database(tmp_path, ROOT / "alembic.ini"), "market-session")
+    calls = []
+    failure = None
+
+    def listing(index):
+        identity = str(UUID(int=index + 1))
+        return {
+            "vacancy": {
+                "id": identity,
+                "job-name": "Инженер ВК",
+                "vac_url": f"http://trudvsem.ru/vacancy/card/1234567890123/{identity}?track=discard",
+                "company": {"name": "Тестовая организация"},
+                "region": {"name": "Санкт-Петербург"},
+                "creation-date": "2026-12-13",
+                "category": {"specialisation": "Строительство"},
+                "currency": "«руб.»",
+                "salary_min": 90000 + index * 1000,
+                "salary_max": 120000 + index * 1000,
+                "duty": "Монтаж и обслуживание оборудования",
+                "requirement": {
+                    "qualification": "<p>Опыт AutoCAD</p><script>Discarded</script>"
+                },
+                "requirements": "Допуск для работ",
+                "skills": ["Ремонт", "Ремонт"],
+                "contact_list": [{"value": "private-fixture@example.test"}],
+            }
+        }
+
+    def public_get(url, *, query, timeout):
+        assert url.startswith(market.TRUDVSEM_API)
+        assert timeout == 15
+        calls.append((url, query))
+        if failure is not None:
+            return JsonReply(failure, None)
+        if query is None:
+            assert url.endswith(f"/vacancy/1234567890123/{UUID(int=1)}")
+            total, items = "1", [listing(0)]
+        else:
+            assert url.endswith("/region/7800000000000")
+            assert query["limit"] == 20
+            if query["text"] == "нет результатов":
+                total, items = 0, []
+            else:
+                assert query["text"] == "инженер"
+                total, items = (
+                    40,
+                    [
+                        listing(index)
+                        for index in range(
+                            20 * query["offset"], 20 * (query["offset"] + 1)
+                        )
+                    ],
+                )
+        return JsonReply(
+            200,
+            {
+                "status": "200",
+                "meta": {"total": total},
+                "results": {"vacancies": items} if items else {},
+            },
+        )
+
+    monkeypatch.setattr(market, "request_json", public_get)
+    monkeypatch.setattr(market, "sleep", lambda _delay: None)
+
+    async def run():
+        nonlocal failure
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://127.0.0.1",
+            headers={"Authorization": "Bearer market-session"},
+        ) as api:
+
+            async def send(method, path, body=None, status=200):
+                response = await api.request(
+                    method,
+                    f"/v1/{path}",
+                    json=body,
+                    headers={"Idempotency-Key": str(uuid4())},
+                )
+                assert response.status_code == status, response.text
+                return response.json()
+
+            async def capture(path, body):
+                job = await send("POST", path, body, 202)
+                assert app.state.jobs.process_one()
+                return await send("GET", f"jobs/{job['id']}")
+
+            async def snapshot(job):
+                assert job["state"] == "completed", job
+                return await send(
+                    "GET", f"market/snapshots/{job['result']['resource_id']}"
+                )
+
+            filters = {"query": "инженер", "area": "7800000000000", "result_limit": 30}
+            await send("POST", "market/snapshots", filters | {"area": "2"}, 422)
+            await send(
+                "POST", "market/snapshots", filters | {"synonyms": ["монтажник"]}, 422
+            )
+            saved = await snapshot(await capture("market/snapshots", filters))
+            assert [query["offset"] for _, query in calls] == [0, 1]
+            assert saved["provider"] == "trudvsem" and saved["found"] == 40
+            assert saved["limit_reached"] and len(saved["listings"]) == 30
+            item = saved["listings"][0]
+            assert (
+                item["salary_min_minor"] == 9_000_000
+                and item["salary_currency"] == "RUB"
+            )
+            assert "salary_gross" not in item and "contact_list" not in item
+            assert item["description"].endswith("Опыт AutoCAD\n\nДопуск для работ")
+            assert item["skills"] == ["Ремонт"] and item["url"].startswith(
+                "https://trudvsem.ru/"
+            )
+
+            role = await send(
+                "POST",
+                "vacancies",
+                {
+                    "title": "Инженер ВК",
+                    "role_family": "water_systems",
+                    "requirements": {
+                        "criteria": [
+                            {
+                                "key": "cad",
+                                "label": "САПР",
+                                "kind": "skill",
+                                "weight": 0.5,
+                                "mandatory": False,
+                                "synonyms": ["AutoCAD"],
+                            }
+                        ],
+                        "applicable_stages": [],
+                        "reason": "fixture",
+                    },
+                },
+                201,
+            )
+            comparison = await send(
+                "GET", f"market/snapshots/{saved['id']}/compare/{role['id']}"
+            )
+            assert comparison["local_skills"] == [["САПР", 30]]
+            assert comparison["leading_skills"] == [["Ремонт", 30]]
+            assert comparison["salary"] is None and comparison["salary_n"] == 0
+            assert comparison["advertised_salary_n"] == 30
+            assert comparison["advertised_salary"]["median_min_minor"] == 10_450_000
+
+            schedules = await send(
+                "POST",
+                "market/schedules",
+                {"filters": saved["query"], "interval_minutes": 15},
+            )
+            assert schedules[saved["query_key"]]["filters"]["provider"] == "trudvsem"
+            await send(
+                "POST",
+                "market/links",
+                {"url": item["url"].replace("trudvsem.ru", "trudvsem.ru.example.test")},
+                422,
+            )
+            detail = await snapshot(await capture("market/links", {"url": item["url"]}))
+            assert detail["listings"] == [item]
+            preview = await capture(
+                "market/import",
+                {"snapshot_id": saved["id"], "provider_id": item["provider_id"]},
+            )
+            preview = await send("GET", f"imports/{preview['id']}/preview")
+            assert item["url"] in preview["items"][0]["fields"]["description"]
+            empty = await snapshot(
+                await capture(
+                    "market/snapshots", filters | {"query": "нет результатов"}
+                )
+            )
+            assert empty["listings"] == [] and empty["found"] == 0
+
+            failure = 429
+            failed = await capture("market/snapshots", filters)
+            assert failed["error"]["code"] == "market_rate_limit"
+            failure = 0
+            failed = await capture("market/snapshots", filters)
+            assert failed["error"]["code"] == "market_unavailable"
+            assert await send("GET", f"market/snapshots/{saved['id']}") == saved
 
     asyncio.run(run())

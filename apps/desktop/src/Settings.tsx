@@ -685,7 +685,6 @@ export default function Settings() {
               {
                 display_name: formValue(form, "organization"),
                 timezone: formValue(form, "timezone"),
-                market_contact: formValue(form, "marketContact") || null,
                 horilla_base_url: formValue(form, "horillaUrl") || null,
                 cloudflare_account_id:
                   formValue(form, "cloudflareAccount") || null,
@@ -729,14 +728,6 @@ export default function Settings() {
           <fieldset className="plain-fieldset">
             <legend>Внешние сервисы</legend>
             <div className="form-grid">
-              <label>
-                Контакт для hh.ru
-                <input
-                  type="email"
-                  name="marketContact"
-                  defaultValue={config.market_contact ?? ""}
-                />
-              </label>
               <label>
                 Адрес Horilla
                 <input

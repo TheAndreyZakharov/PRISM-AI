@@ -6,7 +6,7 @@ fn main() {
     let manifest = tauri_build::AppManifest::new().commands(&[
         "get_readiness",
         "local_api_request",
-        "open_hh_vacancy",
+        "open_market_vacancy",
         "integration_secret_status",
         "store_integration_secret",
         "remove_integration_secret",

@@ -8,13 +8,7 @@ import { dateTime, formValue, useLocalWrite, useResource } from "./workspace";
 type S = components["schemas"];
 type Snapshot = S["MarketSnapshot"];
 
-const directoryFields = [
-  ["area", "Код региона (Санкт-Петербург — 2)"],
-  ["professional_role", "Код профессиональной роли"],
-  ["employment", "Код занятости"],
-  ["schedule", "Код графика"],
-  ["work_format", "Код формата работы"],
-] as const;
+const sourceNames = { trudvsem: "Работа России", hh_ru: "hh.ru" };
 
 function amount(value: number | null | undefined, currency?: string | null) {
   return value == null
@@ -25,7 +19,7 @@ function amount(value: number | null | undefined, currency?: string | null) {
 export default function Market({
   open,
 }: {
-  open: (section: "imports" | "settings", id?: string) => void;
+  open: (section: "imports", id?: string) => void;
 }) {
   const [jobId, setJobId] = useState<string>();
   const [picked, setPicked] = useState<string>();
@@ -92,63 +86,47 @@ export default function Market({
         <h1>Рынок вакансий</h1>
       </header>
       <section className="workspace-card editor">
-        <h2>Поиск на hh.ru</h2>
+        <h2>Поиск на портале «Работа России»</h2>
         <form
           onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
-            const salary = formValue(data, "salary");
             capture("snapshots", {
+              provider: "trudvsem",
               query: formValue(data, "query"),
-              synonyms: formValue(data, "synonyms")
-                .split(",")
-                .map((item) => item.trim())
-                .filter(Boolean),
-              ...Object.fromEntries(
-                directoryFields.map(([key]) => [
-                  key,
-                  formValue(data, key) || undefined,
-                ]),
-              ),
-              salary_minor: salary
-                ? Math.round(Number(salary) * 100)
-                : undefined,
-              currency: formValue(data, "currency") || undefined,
+              area: formValue(data, "area") || undefined,
+              result_limit: Number(formValue(data, "resultLimit")),
             });
           }}
         >
           <div className="editor-grid">
             <label>
-              Запрос
-              <input name="query" autoComplete="off" maxLength={200} required />
-            </label>
-            <label>
-              До пяти синонимов через запятую
-              <input name="synonyms" maxLength={354} />
-            </label>
-            {directoryFields.map(([name, label]) => (
-              <label key={name}>
-                {label}
-                <input name={name} maxLength={80} pattern="[a-zA-Z0-9_]+" />
-              </label>
-            ))}
-            <label>
-              Зарплата от
+              Должность или специальность
               <input
-                name="salary"
-                type="number"
-                min={0}
-                max={100000000}
-                step={1}
+                name="query"
+                autoComplete="off"
+                maxLength={200}
+                placeholder="Инженер по водоснабжению"
+                required
               />
             </label>
             <label>
-              Код валюты
+              Регион
+              <select name="area" defaultValue="7800000000000">
+                <option value="7800000000000">Санкт-Петербург</option>
+                <option value="">Вся Россия</option>
+              </select>
+            </label>
+            <label>
+              Максимум вакансий в снимке
               <input
-                name="currency"
-                maxLength={3}
-                pattern="[A-Z]{3}"
-                placeholder="RUB"
+                name="resultLimit"
+                type="number"
+                min={1}
+                max={100}
+                step={1}
+                defaultValue={60}
+                required
               />
             </label>
           </div>
@@ -166,20 +144,13 @@ export default function Market({
           }}
         >
           <label>
-            Ссылка на публичную вакансию
+            Ссылка на вакансию на портале «Работа России»
             <input name="url" type="url" maxLength={500} required />
           </label>
           <button disabled={searching || operation.busy}>
             Получить по ссылке
           </button>
         </form>
-        <button
-          type="button"
-          className="quiet-button"
-          onClick={() => open("settings")}
-        >
-          Настроить контакт для hh.ru
-        </button>
         {searching && (
           <p role="status">Загружаем снимок. Сохранённые вакансии доступны.</p>
         )}
@@ -209,7 +180,8 @@ export default function Market({
               )}
             {history.data?.items.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.query.query} · {dateTime(item.captured_at)}
+                {item.query.query} · {sourceNames[item.provider]} ·{" "}
+                {dateTime(item.captured_at)}
               </option>
             ))}
           </select>
@@ -255,7 +227,7 @@ export default function Market({
         <section className="workspace-card editor">
           <h2>{snapshot.query.query}</h2>
           <p>
-            Последняя синхронизация этого снимка ·{" "}
+            {sourceNames[snapshot.provider]} ·{" "}
             <time dateTime={snapshot.captured_at}>
               {dateTime(snapshot.captured_at)}
             </time>
@@ -271,53 +243,57 @@ export default function Market({
               ? " Сузьте запрос для более полного покрытия."
               : ""}
           </p>
-          {!/^hh\.ru\/\d+$/.test(snapshot.query.query) && (
-            <div className="editor">
-              <button
-                type="button"
-                onClick={() => {
-                  capture("snapshots", snapshot.query);
-                }}
-                disabled={searching || operation.busy}
-              >
-                Обновить снимок по этому запросу
-              </button>
-              <form
-                className="field-actions"
-                key={snapshot.query_key}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  schedule(
-                    snapshot.query,
-                    Number(
-                      formValue(new FormData(event.currentTarget), "interval"),
-                    ),
-                  );
-                }}
-              >
-                <label>
-                  Интервал, минут
-                  <input
-                    name="interval"
-                    type="number"
-                    min={15}
-                    max={1440}
-                    required
-                    defaultValue={
-                      schedules.data?.[snapshot.query_key]?.interval_minutes ??
-                      60
-                    }
-                  />
-                </label>
-                <button disabled={operation.busy}>
-                  Включить плановое обновление
+          {snapshot.provider === "trudvsem" &&
+            !snapshot.query.query.startsWith("trudvsem.ru/vacancy/card/") && (
+              <div className="editor">
+                <button
+                  type="button"
+                  onClick={() => {
+                    capture("snapshots", snapshot.query);
+                  }}
+                  disabled={searching || operation.busy}
+                >
+                  Обновить снимок по этому запросу
                 </button>
-              </form>
-              <p>
-                Обновления по расписанию выполняются, пока приложение открыто.
-              </p>
-            </div>
-          )}
+                <form
+                  className="field-actions"
+                  key={snapshot.query_key}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    schedule(
+                      snapshot.query,
+                      Number(
+                        formValue(
+                          new FormData(event.currentTarget),
+                          "interval",
+                        ),
+                      ),
+                    );
+                  }}
+                >
+                  <label>
+                    Интервал, минут
+                    <input
+                      name="interval"
+                      type="number"
+                      min={15}
+                      max={1440}
+                      required
+                      defaultValue={
+                        schedules.data?.[snapshot.query_key]
+                          ?.interval_minutes ?? 60
+                      }
+                    />
+                  </label>
+                  <button disabled={operation.busy}>
+                    Включить плановое обновление
+                  </button>
+                </form>
+                <p>
+                  Обновления по расписанию выполняются, пока приложение открыто.
+                </p>
+              </div>
+            )}
           <EntityPicker
             kind="vacancies"
             label="Внутренняя вакансия для сравнения"
@@ -344,12 +320,21 @@ export default function Market({
                   comparison.data.local_salary_currency,
                 )}
               </p>
-              <p>
-                {comparison.data.salary
-                  ? `Медианные границы зарплаты до налогов · ${amount(comparison.data.salary.median_min_minor, "RUB")} – ${amount(comparison.data.salary.median_max_minor, "RUB")}`
-                  : "Для агрегированной вилки нужно 30 сопоставимых зарплат до налогов в рублях."}{" "}
-                Сопоставимых записей · {comparison.data.salary_n}.
-              </p>
+              {snapshot.provider === "trudvsem" ? (
+                <p>
+                  {comparison.data.advertised_salary
+                    ? `Медиана опубликованных границ · ${amount(comparison.data.advertised_salary.median_min_minor, "RUB")} – ${amount(comparison.data.advertised_salary.median_max_minor, "RUB")}. Налоговый статус не указан.`
+                    : "Для расчёта медианы нужно 30 опубликованных вилок с обеими границами в рублях."}{" "}
+                  Вилок в снимке · {comparison.data.advertised_salary_n}.
+                </p>
+              ) : (
+                <p>
+                  {comparison.data.salary
+                    ? `Медианные границы зарплаты до налогов · ${amount(comparison.data.salary.median_min_minor, "RUB")} – ${amount(comparison.data.salary.median_max_minor, "RUB")}`
+                    : "Для агрегированной вилки нужно 30 сопоставимых зарплат до налогов в рублях."}{" "}
+                  Сопоставимых записей · {comparison.data.salary_n}.
+                </p>
+              )}
               <p>
                 Востребованные навыки рынка ·{" "}
                 {comparison.data.leading_skills
@@ -358,7 +343,7 @@ export default function Market({
               </p>
               {!!comparison.data.local_skills.length && (
                 <p>
-                  Навыки внутренней вакансии в рыночных карточках ·{" "}
+                  Упоминания навыков внутренней вакансии в рыночных карточках ·{" "}
                   {comparison.data.local_skills
                     .map(
                       ([skill, count]) =>
@@ -402,7 +387,7 @@ export default function Market({
                         ? " до налогов"
                         : item.salary_gross === false
                           ? " после налогов"
-                          : ""}
+                          : " · налоговый статус не указан"}
                     </p>
                   )}
                   <p className="preserved-text">{item.description}</p>
@@ -415,13 +400,16 @@ export default function Market({
                       className="quiet-button"
                       onClick={() => {
                         setOpenError("");
-                        void invoke("open_hh_vacancy", { url: item.url }).catch(
-                          () =>
-                            setOpenError("Не удалось открыть ссылку на hh.ru."),
+                        void invoke("open_market_vacancy", {
+                          url: item.url,
+                        }).catch(() =>
+                          setOpenError(
+                            "Не удалось открыть ссылку на вакансию.",
+                          ),
                         );
                       }}
                     >
-                      Открыть на hh.ru
+                      Открыть на {sourceNames[snapshot.provider]}
                     </button>
                     <button
                       type="button"
@@ -449,12 +437,15 @@ export default function Market({
       )}
       {!!Object.keys(schedules.data ?? {}).length && (
         <section className="workspace-card">
-          <h2>Активные расписания</h2>
+          <h2>Расписания</h2>
           <ul className="job-list">
             {Object.entries(schedules.data ?? {}).map(([key, rule]) => (
               <li className="job-row" key={key}>
                 <span>
-                  {rule.filters.query} · каждые {rule.interval_minutes} мин.
+                  {rule.filters.query} ·{" "}
+                  {rule.filters.provider === "trudvsem"
+                    ? `каждые ${rule.interval_minutes} мин.`
+                    : "hh.ru · приостановлено"}
                 </span>
                 <button
                   type="button"

@@ -1210,3 +1210,12 @@
 - Outcome — The configured gateway returned logging disabled and cache TTL zero. The packaged API on a copy of the verified synthetic acceptance profile accepted the connection and privacy confirmation, rejected an explanation request without preview confirmation, and returned and stored a validated live Cloudflare explanation tied to the saved forecast. Repeating the same request key returned the same answer. The local numerical forecast was unchanged. The owner's matching local profile now has verified Cloudflare explanations enabled. No real applicant information was sent.
 - Evidence — `.local/logs/cloudflare-live-packaged-service.log`, active build `prism-v1-cloudflare-format`, and the confirmed production API responses from the synthetic profile. Keychain replacement for the owner profile was independently verified.
 - Related entries — R102, R110, R111.
+
+### R114 — Trudvsem search and market comparison verified
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F2, §§ 10.1–10.2, source replacement and live acceptance
+- Kind — Final
+- Outcome — Anonymous HTTPS search for «инженер» in Saint Petersburg returned 766 matches. The local API collected 30 distinct listings, stored a dated snapshot, compared it with a synthetic local vacancy and retrieved the same public listing through the single-card endpoint. The comparison had 28 complete advertised RUB ranges, below the 30-record reporting threshold. A separate live query confirmed that zero results arrive as an empty results object, which the adapter now handles as a successful empty snapshot. Synthetic tests covered pagination, salary medians and tax status, skill mentions, scheduling, importing a selected vacancy, throttling, timeouts and retention of prior snapshots.
+- Evidence — [Provider contract](https://web-mbl-dev01.k8s.trudvsem.ru/opendata/api), [market integration tests](../tests/test_market_integration.py), `.local/logs/trudvsem-live-f2.log`, `.local/logs/trudvsem-live-empty.log` and `.local/logs/trudvsem-full-check.log`.
+- Related entries — R112, decision 092.
