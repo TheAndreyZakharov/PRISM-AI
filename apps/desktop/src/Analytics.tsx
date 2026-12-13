@@ -149,11 +149,13 @@ const vacancyChartGroups: Record<string, string[]> = {
 function VacancyReportCharts({
   report,
   onRow,
+  onApplication,
   onExport,
   exporting,
 }: {
   report: Report;
   onRow: (id: string) => void;
+  onApplication: (id: string) => void;
   onExport: (
     format: ExportFormat,
     chart: { group: string; page: number },
@@ -172,8 +174,16 @@ function VacancyReportCharts({
   }
   const limit = 10;
   const from = page * limit;
+  const visibleVacancies = Array.from(byVacancy).slice(from, from + limit);
+  const visibleIds = new Set(visibleVacancies.map(([id]) => id));
+  const observations = report.series.filter(
+    (row) =>
+      row.group === "Заявки по вакансиям" &&
+      row.vacancy_id &&
+      visibleIds.has(row.vacancy_id),
+  );
   const units = new Map<string, ComparisonRow[]>();
-  for (const [id, rows] of Array.from(byVacancy).slice(from, from + limit)) {
+  for (const [id, rows] of visibleVacancies) {
     const unit = rows[0].unit ?? "count";
     const chartRows = units.get(unit) ?? [];
     chartRows.push({
@@ -256,6 +266,53 @@ function VacancyReportCharts({
           }
         />
       ))}
+      {observations.length > 0 && (
+        <details>
+          <summary>Малые выборки · заявки по вакансиям</summary>
+          <p>Показаны вакансии с 1–29 откликами в текущем срезе.</p>
+          <ChartExport
+            group="Заявки по вакансиям"
+            busy={exporting}
+            save={(format, group) => onExport(format, { group, page })}
+          />
+          <div
+            className="table-scroll"
+            role="region"
+            aria-label="Заявки по вакансиям"
+            tabIndex={0}
+          >
+            <table className="workspace-table">
+              <caption>Малая выборка · {observations.length} заявок</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Заявка</th>
+                  <th scope="col">Дата отклика</th>
+                  <th scope="col">Текущий этап</th>
+                  <th scope="col">Соответствие</th>
+                </tr>
+              </thead>
+              <tbody>
+                {observations.map((row, index) => (
+                  <tr key={row.application_id}>
+                    <th scope="row">
+                      <button
+                        type="button"
+                        className="quiet-button"
+                        onClick={() => onApplication(row.application_id!)}
+                      >
+                        Заявка {index + 1} · {row.vacancy_title}
+                      </button>
+                    </th>
+                    <td>{row.key}</td>
+                    <td>{row.stage ? label(row.stage) : "Архив"}</td>
+                    <td>{valueLabel(row.value, "share")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
       {byVacancy.size === 0 && (
         <p className="empty-state">В этом срезе нет вакансий.</p>
       )}
@@ -1361,6 +1418,7 @@ export default function Analytics({
               key={result.query.cutoff_at}
               report={result}
               onRow={(id) => openRecord("vacancies", id)}
+              onApplication={(id) => openRecord("applications", id)}
               onExport={(format, chart) => void save(format, chart)}
               exporting={exporting}
             />

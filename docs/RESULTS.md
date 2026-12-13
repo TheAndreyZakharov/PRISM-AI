@@ -1627,3 +1627,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — In the signed window at 150%, the model metrics rows were separated and their wider columns were available in a named scrolling region. Tab moved to that region and its focus outline remained visible. The initial 100% preference was restored. The frozen verification and all repository checks passed. The release reuses the previous verified resources, with only the rebuilt native shell differing in the signed inventory.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-8ca4b4f.json).
 - Related entries — R155–R157 and decision 126.
+
+### R159 — Small vacancy comparison cohorts expose their application rows
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, § 9.4
+- Kind — Final for the implemented application details
+- Outcome — The vacancy comparison lists each response date, active stage and stored score for small cohorts on the selected page. The rows link to the application and use a separate scoped export. The regression reconciles the detail rows with the comparison totals and checks that the exported identifiers are the same.
+- Evidence — [Analytics regression](../tests/test_local_analytics.py) and `.local/logs/vacancy-comparison-observations-check.log`.
+- Related entries — R147, R153 and decision 127.

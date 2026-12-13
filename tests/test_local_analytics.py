@@ -244,6 +244,27 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                 "Вакансия 2",
                 "Вакансия 1",
             ]
+            observed_apps = [
+                row for row in compare["series"] if row.get("application_id")
+            ]
+            assert {row["application_id"] for row in observed_apps} == set(hired)
+            for row in responses:
+                assert row["value"] == sum(
+                    item["vacancy_id"] == row["vacancy_id"] for item in observed_apps
+                )
+            detail_export = await api.get(
+                "/v1/analytics/export",
+                params={
+                    "format": "csv",
+                    "query": json.dumps(query | {"metric": "vacancy_comparison"}),
+                    "chart_group": "Заявки по вакансиям",
+                },
+            )
+            assert detail_export.status_code == 200
+            details = csv.DictReader(
+                detail_export.content.decode("utf-8-sig").splitlines()[2:]
+            )
+            assert {row["application_id"] for row in details} == set(hired)
             values = {
                 row["key"]: row["value"]
                 for row in compare["series"]

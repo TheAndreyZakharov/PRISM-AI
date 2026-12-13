@@ -1188,3 +1188,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The app needs a discoverable keyboard-operable text control. Chart labels use pixel dimensions in the renderer and would otherwise keep their original size.
 - Consequences — The setting takes effect immediately and requires no storage schema change. Narrow navigation can wrap at larger sizes.
 - Related entries — R142, R155 and R156.
+
+### 127 — Link small vacancy comparison cohorts to their applications
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, § 9.4
+- Decision — Show the individual applications for vacancies with fewer than 30 responses in the selected period, and scope their export to the comparison page.
+- Rationale — A small response count and a median match value can be driven by one application. The underlying rows carry the date, stage and stored score needed to verify the summary.
+- Consequences — The response total includes archived applications, while stage and match aggregates retain the active-record rule. Missing scores stay empty.
+- Related entries — R146, R153 and R159.

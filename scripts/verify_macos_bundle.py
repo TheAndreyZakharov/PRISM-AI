@@ -654,6 +654,17 @@ def exercise(
         (role["id"], 2),
         (second_role["id"], 1),
     ]
+    if check_application_activity:
+        observations = {
+            row["application_id"]: row["vacancy_id"]
+            for row in staffing["series"]
+            if row["group"] == "Заявки по вакансиям"
+        }
+        assert observations == {
+            application_id: role["id"],
+            comparison_application["id"]: role["id"],
+            second_application["id"]: second_role["id"],
+        }
     assert (
         next(
             row

@@ -652,7 +652,7 @@ def _matching(db, data):
 
 
 def _vacancy_comparison(db, data, timing, activities):
-    counts = Counter(data.apps[key]["vacancy_id"] for key in data.cohort)
+    applications = _group((data.apps[key] for key in data.cohort), "vacancy_id")
     active_stages = _group(
         (
             {"vacancy_id": data.apps[key]["vacancy_id"], "stage": data.stages[key]}
@@ -660,8 +660,9 @@ def _vacancy_comparison(db, data, timing, activities):
         ),
         "vacancy_id",
     )
+    scores = _match_scores(db, data)
     matches = defaultdict(list)
-    for key, score in _match_scores(db, data).items():
+    for key, score in scores.items():
         matches[data.apps[key]["vacancy_id"]].append(score)
     requirements = _latest(
         db.execute(
@@ -678,7 +679,7 @@ def _vacancy_comparison(db, data, timing, activities):
     roles = sorted(
         _vacancies(db, data, timing, activities),
         key=lambda role: (
-            -counts[role.vacancy_id],
+            -len(applications[role.vacancy_id]),
             data.roles[role.vacancy_id]["title"].casefold(),
             role.vacancy_id,
         ),
@@ -701,7 +702,13 @@ def _vacancy_comparison(db, data, timing, activities):
         salary_factor = 10 ** minor_digits(salary_currency) if salary_currency else 1
         steps = Counter(item["stage"] for item in active_stages[key])
         metrics = [
-            ("vacancy_responses", counts[key], counts[key], "count", "Отклики"),
+            (
+                "vacancy_responses",
+                len(applications[key]),
+                len(applications[key]),
+                "count",
+                "Отклики",
+            ),
             *[
                 (stage, steps[stage], sum(steps.values()), "count", "Текущие этапы")
                 for stage in STAGES
@@ -780,6 +787,29 @@ def _vacancy_comparison(db, data, timing, activities):
                 vacancy_title=role["title"],
             )
             for metric, value, n, unit, group in metrics
+        )
+    for vacancy_data in roles:
+        key = vacancy_data.vacancy_id
+        cohort = applications[key]
+        if len(cohort) >= 30:
+            continue
+        rows.extend(
+            _series(
+                data.day(app["applied_at"]).isoformat(),
+                scores.get(app["id"]),
+                1,
+                group="Заявки по вакансиям",
+                unit="share",
+                vacancy_id=key,
+                vacancy_title=data.roles[key]["title"],
+                application_id=app["id"],
+                **(
+                    {"stage": data.stages[app["id"]]}
+                    if app["id"] in data.active
+                    else {}
+                ),
+            )
+            for app in sorted(cohort, key=lambda row: (row["applied_at"], row["id"]))
         )
     return rows
 
@@ -1343,15 +1373,25 @@ def export_report(
             "cost_per_hire": "Закрытые вакансии",
         }
         if body.metric == "vacancy_comparison":
-            ids = list(dict.fromkeys(row["vacancy_id"] for row in rows))
+            pagination_rows = (
+                (row for row in result["series"] if row["key"] == "vacancy_responses")
+                if chart_group == "Заявки по вакансиям"
+                else rows
+            )
+            ids = list(dict.fromkeys(row["vacancy_id"] for row in pagination_rows))
             selected = set(ids[page * 10 : (page + 1) * 10])
-            if not selected:
+            selected_rows = [row for row in rows if row["vacancy_id"] in selected]
+            if not selected_rows:
                 raise ApiError(
                     422, "invalid_report", "Эта страница сравнения недоступна."
                 )
             result = result | {
-                "records": len(selected),
-                "series": [row for row in rows if row["vacancy_id"] in selected],
+                "records": (
+                    len(selected_rows)
+                    if chart_group == "Заявки по вакансиям"
+                    else len(selected)
+                ),
+                "series": selected_rows,
             }
         elif rows and page == 0 and aggregate_chart:
             result = result | {"series": rows}
