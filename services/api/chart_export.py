@@ -64,6 +64,7 @@ def csv_report(result) -> bytes:
             "denominator",
             "vacancy_id",
             "application_id",
+            "stage",
         )
     )
     for row in result["series"]:
@@ -79,6 +80,7 @@ def csv_report(result) -> bytes:
                     row.get("denominator", result["denominator"]),
                     row.get("vacancy_id"),
                     row.get("application_id"),
+                    row.get("stage"),
                 )
             ]
         )
@@ -94,7 +96,7 @@ def _display(value, unit):
     return f"{value:,.2f}".rstrip("0").rstrip(".").replace(",", " ") + suffix
 
 
-def _chart_page(pdf, title, result, rows, page_number, page_count):
+def _chart_page(pdf, title, result, rows, page_number, page_count, application_numbers):
     page = pdf.new_page(width=842, height=max(595, 138 + len(rows) * 18.4))
     page.insert_font(fontname="PrismFont", fontbuffer=pymupdf.Font("cjk").buffer)
     ink, muted, accent = (0.10, 0.19, 0.16), (0.33, 0.42, 0.37), (0.20, 0.42, 0.33)
@@ -151,11 +153,20 @@ def _chart_page(pdf, title, result, rows, page_number, page_count):
         )
     for index, row in enumerate(rows):
         y = 118 + index * 18.4
+        application_id = row.get("application_id")
+        number = application_numbers.get(application_id)
         key = STAGE_LABELS.get(row["key"], row["key"])
-        if row.get("application_id") == key:
-            key = f"Заявка {index + 1}"
+        if application_id and application_id == row["key"]:
+            key = STAGE_LABELS.get(row.get("stage"), row.get("stage"))
         text = " · ".join(
-            filter(None, (row.get("vacancy_title"), row.get("group"), key))
+            filter(
+                None,
+                (
+                    row.get("vacancy_title"),
+                    f"Заявка {number}" if number else row.get("group"),
+                    key,
+                ),
+            )
         )
         page.insert_text(
             (40, y), text[:60], fontsize=9, fontname="PrismFont", color=ink
@@ -177,6 +188,10 @@ def image_report(
     result, name: str, kind: str, page_index: int, *, whole_png=False
 ) -> bytes:
     rows = result["series"]
+    applications = dict.fromkeys(
+        row["application_id"] for row in rows if row.get("application_id")
+    )
+    application_numbers = {key: number for number, key in enumerate(applications, 1)}
     limit = max(ROW_LIMIT, len(rows)) if whole_png and kind == "png" else ROW_LIMIT
     count = max(1, (len(rows) + limit - 1) // limit)
     with pymupdf.open() as pdf:
@@ -189,6 +204,7 @@ def image_report(
                 rows[index * limit : (index + 1) * limit],
                 index + 1,
                 count,
+                application_numbers,
             )
             return page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False).tobytes(
                 "png"
@@ -201,5 +217,6 @@ def image_report(
                 rows[index * ROW_LIMIT : (index + 1) * ROW_LIMIT],
                 index + 1,
                 count,
+                application_numbers,
             )
         return pdf.tobytes(garbage=4, deflate=True)

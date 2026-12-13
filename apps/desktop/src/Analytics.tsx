@@ -482,6 +482,53 @@ function scenarioValues(form: FormData, prefix: string): S["ScenarioValues"] {
   };
 }
 
+const observationGroups = {
+  match_distribution: "Наблюдения по заявкам",
+  stage_duration: "Отдельные заявки",
+  outcomes: "Наблюдения по заявкам",
+} as const;
+
+function observationGroup(report: Report): string | undefined {
+  const metric = report.query.metric as keyof typeof observationGroups;
+  const group = observationGroups[metric];
+  if (!group || (metric === "stage_duration" && report.records >= 30)) return;
+  return report.series.some((row) => row.group === group && row.application_id)
+    ? group
+    : undefined;
+}
+
+function ObservationExport({
+  report,
+  busy,
+  save,
+}: {
+  report: Report;
+  busy: boolean;
+  save: (format: ExportFormat, group: string) => void;
+}) {
+  const group = observationGroup(report);
+  if (!group) return null;
+  return (
+    <div
+      className="editor-actions"
+      role="group"
+      aria-label="Экспорт отдельных наблюдений"
+    >
+      {exportFormats.map((format) => (
+        <button
+          key={format}
+          type="button"
+          className="quiet-button"
+          disabled={busy}
+          onClick={() => save(format, group)}
+        >
+          Наблюдения {format.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function SmallMatchCohort({
   report,
   onRow,
@@ -563,6 +610,29 @@ export function VacancyCharts({
   const [revision, setRevision] = useState(0);
   const [report, setReport] = useState<Report>();
   const [error, setError] = useState("");
+  const [exporting, setExporting] = useState(false);
+  const [exportMessage, setExportMessage] = useState("");
+
+  async function saveObservations(format: ExportFormat, group: string) {
+    if (!report) return;
+    setExporting(true);
+    setExportMessage("");
+    try {
+      const written = await invoke<boolean>("save_analytics_report", {
+        format,
+        query: report.query,
+        title: group,
+        page: 0,
+        chartGroup: group,
+      });
+      if (written) setExportMessage("Наблюдения сохранены.");
+    } catch {
+      setExportMessage("Не удалось выгрузить наблюдения.");
+    } finally {
+      setExporting(false);
+    }
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     const query: Query = {
@@ -665,6 +735,14 @@ export function VacancyCharts({
       {report && metric === "stage_duration" && (
         <SmallStageDuration report={report} onRow={openApplication} />
       )}
+      {report && (
+        <ObservationExport
+          report={report}
+          busy={exporting}
+          save={saveObservations}
+        />
+      )}
+      {exportMessage && <p role="status">{exportMessage}</p>}
       {report && metric !== "volume" && (
         <ComparisonChart
           title={vacancyMetrics[metric]}
@@ -1037,6 +1115,11 @@ export default function Analytics({
           {result.query.metric === "outcomes" && (
             <SmallOutcomeCohort report={result} openRecord={openRecord} />
           )}
+          <ObservationExport
+            report={result}
+            busy={exporting}
+            save={(format, group) => void save(format, { group, page: 0 })}
+          />
           {result.query.metric === "skill_coverage" && !!rows.length && (
             <SkillsHeatmap rows={rows} openRecord={openRecord} />
           )}

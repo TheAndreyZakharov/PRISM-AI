@@ -1119,3 +1119,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Provide a keyboard-visible skip action for the main workspace and move focus there after application navigation. Enable the same application drill-down in vacancy charts as in shared analytics.
 - Rationale — Keyboard users need a direct path past repeated navigation and a stable focus target after opening a linked record.
 - Consequences — The section name is exposed as the main landmark label. Chart rows remain native buttons in the exact-value table.
+
+### 119 — Export individual observations with their original report cohort
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.4 and 12.1
+- Decision — Use the existing filtered report export for the individual-row charts. Include the stage and stable per-report application number for duration rows.
+- Rationale — A user examining a small sample needs an export of the displayed cohort that preserves both the record and the measured interval.
+- Consequences — CSV, PDF and PNG can export the chosen observation group. Vacancy comparisons keep their current per-page selection.

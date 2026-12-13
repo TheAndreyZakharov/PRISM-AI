@@ -1,4 +1,5 @@
 import asyncio
+import csv
 import itertools
 import json
 from datetime import UTC, datetime, timedelta
@@ -264,6 +265,35 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                     and row["records"] == count
                     for row in durations["series"]
                 )
+            observations = {
+                "query": json.dumps(query | {"metric": "stage_duration"}),
+                "chart_group": "Отдельные заявки",
+                "title": "Длительность по заявкам",
+            }
+            for format in ("csv", "pdf", "png"):
+                response = await api.get(
+                    "/v1/analytics/export", params=observations | {"format": format}
+                )
+                assert response.status_code == 200, response.text
+                if format == "csv":
+                    exported = list(
+                        csv.DictReader(
+                            response.content.decode("utf-8-sig").splitlines()[2:]
+                        )
+                    )
+                    assert [
+                        (row["application_id"], row["stage"], float(row["value"]))
+                        for row in exported
+                    ] == [
+                        (row["application_id"], row["stage"], row["value"])
+                        for row in intervals
+                    ]
+                elif format == "pdf":
+                    with pymupdf.open(stream=response.content) as pdf:
+                        assert "Заявка 1" in pdf[0].get_text()
+                        assert "Медиана" not in pdf[0].get_text()
+                else:
+                    assert response.content.startswith(b"\x89PNG\r\n\x1a\n")
             opened = await send(
                 "POST",
                 "analytics",

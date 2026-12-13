@@ -1238,16 +1238,31 @@ def export_report(
         result = aggregate(db, body)
     if chart_group is not None:
         rows = [row for row in result["series"] if row.get("group") == chart_group]
-        if body.metric != "vacancy_comparison" or not rows:
-            raise ApiError(422, "invalid_report", "Выберите график сравнения вакансий.")
-        ids = list(dict.fromkeys(row["vacancy_id"] for row in rows))
-        selected = set(ids[page * 10 : (page + 1) * 10])
-        if not selected:
-            raise ApiError(422, "invalid_report", "Эта страница сравнения недоступна.")
-        result = result | {
-            "records": len(selected),
-            "series": [row for row in rows if row["vacancy_id"] in selected],
+        small_cohort_groups = {
+            "stage_duration": "Отдельные заявки",
+            "match_distribution": "Наблюдения по заявкам",
+            "outcomes": "Наблюдения по заявкам",
         }
+        if body.metric == "vacancy_comparison":
+            ids = list(dict.fromkeys(row["vacancy_id"] for row in rows))
+            selected = set(ids[page * 10 : (page + 1) * 10])
+            if not selected:
+                raise ApiError(
+                    422, "invalid_report", "Эта страница сравнения недоступна."
+                )
+            result = result | {
+                "records": len(selected),
+                "series": [row for row in rows if row["vacancy_id"] in selected],
+            }
+        elif (
+            rows
+            and page == 0
+            and chart_group == small_cohort_groups.get(body.metric)
+            and (body.metric != "stage_duration" or result["records"] < 30)
+        ):
+            result = result | {"series": rows}
+        else:
+            raise ApiError(422, "invalid_report", "Выбранный график недоступен.")
     data = (
         csv_report(result)
         if format == "csv"

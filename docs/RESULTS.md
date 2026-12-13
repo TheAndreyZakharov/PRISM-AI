@@ -1484,3 +1484,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Built the updated Tauri shell and compared all 7,796 paths with the prior release. Only the shell executable changed. In an isolated native window, Tab revealed the skip action and its focus outline. Space activated it and the next Tab reached the first overview action. In Vacancies, the next Tab focused the create button and Space opened its form. The packaged verifier passed from a separate profile, including OCR, forecasts, comparison exports, encrypted backup and restore. Activated the checked app and retained one generated release bundle.
 - Evidence — [Active release receipt](../reports/acceptance/prism-v1-keyboard.json), `.local/logs/prism-v1-keyboard-verified.log` and `.local/logs/prism-v1-keyboard-retention.log`.
 - Related entries — R139–R141.
+
+### R143 — Individual chart observations export in CSV, PDF and PNG
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.4 and 12.1
+- Kind — Final for the observation export feature, intermediate for full chart acceptance
+- Outcome — Added individual observation export controls for match, stage duration and observed outcomes. Tested stage-duration CSV against every corresponding API row and confirmed the PDF and PNG exclude the summary selection. Chart labels retain stage and application identity across pages without exposing raw application IDs in PDF and PNG. The full repository check passed 135 Python tests and the contract, desktop and Rust checks.
+- Evidence — [Export regression](../tests/test_local_analytics.py), [Workspace export controls](../apps/desktop/src/Analytics.tsx), `.local/logs/observation-export-final-check.log`.
+- Related entries — R140 and decision 119.
