@@ -1394,3 +1394,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The comparison table remains available with all scores missing. The rendering check confirmed that each retained record can be opened with a keyboard-accessible button, and a truly empty cohort has no table. The production desktop build succeeded. The deployed model supplement records separate per-stage test metrics, assessment counts and scope for both installed bundles. Validation estimates point to the separate model-selection manifest.
 - Evidence — [Model cards](MODEL_CARDS.md), [comparison component](../apps/desktop/src/ComparisonChart.tsx) and `.local/logs/chart-unmeasured-rows-verified.log`.
 - Related entries — R122, R129 and decision 111.
+
+### R133 — Active application retention preview verified
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I1 and I4, § 13
+- Kind — Intermediate for storage recovery
+- Outcome — Verified the active bundle signature and previewed removal of 19 superseded generated app bundles. The isolated fixture selected only recorded build directories and retained active and unrecorded paths.
+- Evidence — [Cleanup command](../scripts/prune_macos_apps.py) and `.local/logs/prune-macos-preview.log`.
+- Related entries — R128 and decision 112.

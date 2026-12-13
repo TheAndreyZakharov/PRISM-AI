@@ -1063,3 +1063,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Render the comparison table whenever the report contains records. Show the empty chart state when all their values are unavailable.
 - Rationale — An application without a score still has a stored record. The keyboard-accessible table gives the operator a way to inspect it.
 - Consequences — Missing observations have no plotted value. A cohort with no records displays only the empty state.
+
+### 112 — Retain one active macOS bundle and keep release receipts
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I1 and I4, §§ 1.3 and 13
+- Decision — Retain the active verified macOS app and preserve prior manifests and acceptance receipts. Remove generated superseded app bundles with an explicit cleanup command.
+- Rationale — Local builds take significant space. Git, frozen model and dataset references, and the recorded build inventory support reconstruction.
+- Consequences — Cleanup verifies the active signature and requires a separate apply invocation. Profiles and research artifacts remain outside the cleanup scope.

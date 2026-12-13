@@ -14,3 +14,7 @@
 - Выполните `./scripts/build_macos.sh --help` и соберите локально подписанный пакет по параметрам команды. Проверьте подпись через `codesign --verify --deep --strict dist/PRISM-AI.app`.
 - Создайте новые тестовые файлы командой `./.venv/bin/python scripts/acceptance_inputs.py local-review`. Проверьте пакет командой `./.venv/bin/python scripts/verify_macos_bundle.py dist/PRISM-AI.app local-review .local/acceptance/local-review/inputs/resume-confirmed-scan.pdf --check-cache`. Выбирайте новый ID для каждого прогона. Сверьте импорт, прогноз, резервную копию и восстановление.
 - Сверьте отчёт приёмки с активной сборкой. [Последний протокол](../reports/acceptance/prism-v1-recruiter-ui.json)
+
+## Хранение сборок
+
+Держите одну рабочую `.app` по пути `dist/PRISM-AI.app`. После проверки нового выпуска запустите `./.venv/bin/python -m scripts.prune_macos_apps` для просмотра списка старых сгенерированных пакетов. Добавьте `--apply` для их удаления. Команда сначала проверяет подпись активной сборки, а манифесты, результаты приёмки и профили остаются доступны. Для восстановления старой версии пересоберите нужный коммит с артефактами, перечисленными в манифесте.
