@@ -1072,3 +1072,13 @@
 - Evidence — `.local/d5/candidate-v2/test-opening.json`, `final-evaluation.json` (SHA-256 `f7ef9074e66a067ea2ef42a063cc1d000a774ff2ba8995c18b688f782403a9eb`), `bundle/replay.json` and `charts/` within the same run.
 - Follow-up — Register the approved local model and connect it to the application. Preserve the frozen test report.
 - Related entries — R094, R095, R098.
+
+### R100 — Approved model registered and replayed locally
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D6, § 7.5, local registry, manifest, model card and inference
+- Kind — Final
+- Outcome — Registered `candidate-v2` and activated the local release link. Checked the required model, preprocessing, evaluation and model card digests. An independent replay passed for every stage. A separate local smoke produced valid numerical predictions and reconstructing explanations from synthetic confirmed checkpoints at all five stages.
+- Evidence — [Model card](../ml/artifacts/candidate-v2/MODEL_CARD.md), [manifest](../ml/artifacts/candidate-v2/manifest.json) (SHA-256 `36725cb182634996f95686f6f16066df560a3ef3b019a6d5394a37ecc331dc31`), `python -m ml replay-model ml/artifacts/approved`.
+- Follow-up — Connect the registered model to the local application checks under E4.
+- Related entries — R098, R099.
