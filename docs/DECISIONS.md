@@ -1023,3 +1023,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Keep the original source registry, inventory and profiles pinned. Publish a separate replay of the source period, units, missingness, duplicates and group support for the two shapes transferred into synthetic-v1. Reference the separate censoring audit for retention.
 - Rationale — Source distribution shape uses a specific cohort and field definition. A file's existence or total row count does not establish the validity of a transfer.
 - Consequences — The review describes the evidence for the frozen release without changing its calibration, dataset or model weights. The report records unavailable dates explicitly and leaves row-level records in the local source folders.
+
+### 107 — Document the verified release and replay tabular attribution
+
+- Date and phase — 2026-12-13, phases D and J
+- Step and plan reference — D5 and J1, §§ 7.3 and 16
+- Decision — Document the installed workflows and published artifacts in short linked guides. Replay grouped permutation and tree SHAP using the existing CatBoost quality comparators on the frozen validation-selection matrix.
+- Rationale — Operators need the actual startup commands and workflow boundaries. Replaying verified comparators explains model behavior while preserving the selected release.
+- Consequences — The audit publishes aggregate feature statistics, dependence bins and plots. The data release and fitted artifacts are unchanged.

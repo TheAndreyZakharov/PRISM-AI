@@ -76,3 +76,4 @@
 - [Сопоставление полных резюме и вакансий](models/training/v1/matching-documents.json) · [Кривые NDCG](models/training/v1/matching-documents-ranking.svg)
 - [Достаточность событий для оценки времени до ухода](evaluation/survival-support-v1.json)
 - [Аудит прокси и калибровки по группам внешнего источника](evaluation/source-fairness-v1.json) · [Графики](evaluation/source-fairness-v1.svg)
+- [Объяснимость CatBoost по пяти этапам](evaluation/tabular-attribution-v1.json) · [Графики](evaluation/tabular-attribution-v1.svg)

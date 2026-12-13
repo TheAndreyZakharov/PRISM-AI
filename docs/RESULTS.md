@@ -1340,3 +1340,21 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Transfer support — The undated screening training partition provided 140,000 experience observations with zero missing values or duplicate complete rows. The three bands contain 102,004, 33,000 and 4,951 records, and 45 remain outside the bands. The HRMD training fold provided 350 complete hire-to-join date pairs from February 2018 through March 2023. The observed interval is 1–15 calendar days, with no reversed dates or duplicate complete rows. Both shapes remain limited to the documented scenario transfers. All three dated external retention sources lack a verified observation cutoff for continued employment.
 - Evidence — [Source inventory](../data/sources/inventory.json), [Transfer support](../reports/evaluation/source-transfer-support-v1.json), `.local/logs/source-profile-artifact-audit.log` and `.local/logs/source-transfer-support-check.log`.
 - Related entries — R121 and decision 106.
+
+### R127 — Product guides and tabular diagnostics published
+
+- Date and phase — 2026-12-13, phases D and J
+- Step and plan reference — D5 and J1, §§ 7.3 and 16
+- Kind — Final for the named guides and the tabular replay
+- Outcome — Added the setup, recruiter, architecture, dictionary, metrics, security, integration and model references. The full repository check passed 134 Python tests, and release validation matched 200,000 applications and 1,200 fairness pairs. In each of the five stage studies, verified artifact digests, matched earlier validation predictions and checked SHAP additivity. Published grouped permutation, SHAP summary quantiles and binned dependence on at most 768 validation records per stage.
+- Evidence — [Guides](README.md), [Attribution data](../reports/evaluation/tabular-attribution-v1.json), [Attribution charts](../reports/evaluation/tabular-attribution-v1.svg) and `.local/logs/j-full-check.log`.
+- Related entries — R099, R124, R126 and decision 107.
+
+### R128 — Setup verification repeated on a clean profile
+
+- Date and phase — 2026-12-13, phase J
+- Step and plan reference — J2, §§ 13 and 16
+- Kind — Final for the packaged command and frozen data verification
+- Outcome — The documented bundle verifier passed with the active signed build and a clean synthetic profile. The run checked forecasts and history, vacancy and application comparisons, forecast export, cache cleanup, OCR, encrypted backup, restore, migration and native child lifetime. The first attempt was denied local service startup under the shell sandbox. The rerun with loopback permission passed.
+- Evidence — `.local/logs/j-release-verified-v1.log`, [active release receipt](../reports/acceptance/prism-v1-recruiter-ui.json) and [setup guide](SETUP.md).
+- Related entries — R124 and R127.
