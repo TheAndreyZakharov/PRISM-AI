@@ -1111,3 +1111,13 @@
 - Outcome — The analytics view exposes the registered model's held-out metrics by stage and by supported role family. The synthetic source and version are distinguished from profile observations. An unrelated vacancy, applicant source, seniority or model version cannot be presented as that same held-out cohort. Export metadata includes the dataset and origin. The model analytics integration and existing local analytics tests passed.
 - Evidence — `tests/test_local_forecast.py`, `tests/test_local_analytics.py`, `services/api/chart_export.py`.
 - Related entries — R068, R099, R101.
+
+### R104 — Release candidate automated checks passed
+
+- Date and phase — 2026-12-13, phase H
+- Step and plan reference — H1, § 12.1, clean synthetic fixture and all automated checks
+- Kind — Final
+- Outcome — The first whole-project check detected a missing idempotency contract on the cloud explanation request. The correction added request replay and a regression check. The updated project check passed all 130 Python tests, frontend lint and formatting, TypeScript contract generation and production build, Rust formatting and Clippy, and the repository secret scan. The fixture set includes a scanned PDF, equivalent-skill DOCX, term-only text and damaged PDF.
+- Evidence — `.local/logs/h1-full-check-20261213.log`, [fixture inventory](../reports/acceptance/independent-v1.json), and the focused analytics and forecast checks.
+- Follow-up — Complete the independent native checks. Preserve the open live-provider checks under H2.
+- Related entries — R096, R101, R102, R103.
