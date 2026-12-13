@@ -838,3 +838,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — The candidate manifest freezes the seeds, checksums, calibration and acceptance protocol. Explanations use 32 deterministic feature permutations with a neutral reference, keeping numeric values and their missing indicators together. The attribution describes predictions relative to that reference and has no causal interpretation.
 - Verification plan — Check reconstruction and calibration coverage on the dedicated fold. Replay the exported candidate independently and then measure final test performance under D5.
 - Related results — R093, R094.
+
+### 086 — Export the frozen predictor with a bounded batch and audit replay
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D5 Verify the exported model and final evaluation, §§ 7.4–7.5, portable local predictor and preregistered test
+- Decision — Export the calibrated network with PyTorch Export and a fixed batch of 32. Pad the last batch by repeating its final input and discard the extra outputs.
+- Rationale — The original attention network specializes the batch size during tracing. Fixed-size export preserves the trained forward computation and avoids modifications to the architecture. A separate process loads every stage export and compares full-batch and single-row predictions against pre-export reference values.
+- Alternatives — A TorchScript trace failed independent replay. A dynamic batch export encountered PyTorch shape constraints. Neither artifact was used to open the test fold.
+- Consequences — The same verified graph evaluates stages in batches and can serve individual applications. The test-opening receipt freezes the candidate, evaluation code, data and comparator manifests. The ranking gate compares both methods on the same applications with a known matching score.
+- Related results — R095.

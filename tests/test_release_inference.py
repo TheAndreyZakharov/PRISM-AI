@@ -1,0 +1,66 @@
+import numpy as np
+import torch
+
+from ml.inference.replay import run_export
+from ml.inference.stage_model import Features, explain, new_network, unavailable_reason
+
+
+def test_partial_matching_preserves_prediction_eligibility():
+    inputs = {
+        "categorical": {"vacancy_family": 2},
+        "missing": {
+            "match_score": True,
+            "relevant_experience_months": True,
+            "skill_score": True,
+            "qualification_score": True,
+        },
+        "text": {"resume_text": "Монтаж трубопроводов", "vacancy_text": "Монтажник"},
+    }
+    assert unavailable_reason(inputs) is None
+    inputs["text"]["resume_text"] = None
+    assert unavailable_reason(inputs) == "missing_professional_evidence"
+    inputs["missing"]["skill_score"] = False
+    assert unavailable_reason(inputs) is None
+    inputs["categorical"]["vacancy_family"] = 1
+    assert unavailable_reason(inputs) == "unsupported_role_family"
+
+
+def test_fixed_batch_export_replays_single_input_and_final_partial_batch():
+    class FixedBatch(torch.nn.Module):
+        def forward(self, value):
+            assert len(value) == 4
+            return value * 2
+
+    tensor = torch.arange(5, dtype=torch.float32).unsqueeze(1)
+    output = run_export(FixedBatch(), (tensor,), 4)
+    torch.testing.assert_close(output, tensor * 2)
+
+
+def test_grouped_shapley_reconstructs_calibrated_quality():
+    state = {
+        "numeric": {"score": {"imputed": 0.5, "center": 0.5, "scale": 1.0}},
+        "categorical": {"vacancy_family": {"role": 2}},
+    }
+    network = new_network(state, embedding_dimension=4)
+    inputs = Features(
+        torch.tensor([[0.4]]),
+        torch.tensor([[False]]),
+        torch.tensor([[2]]),
+        torch.from_numpy(np.full((1, 2, 4), 0.5, dtype=np.float32)),
+    )
+    calibration = {name: {"slope": 1.0, "intercept": 0.0} for name in ("A", "R12")}
+    weights = {
+        "performance": 0.4,
+        "retention_12m": 0.25,
+        "adaptation": 0.2,
+        "ramp_up_speed": 0.15,
+    }
+    result = explain(
+        network, inputs, state, calibration, weights, seed=10, permutations=4
+    )
+    error = (
+        sum(result["contributions"].values())
+        + result["reference_q"]
+        - result["prediction_q"]
+    )
+    assert abs(error) < 1e-6

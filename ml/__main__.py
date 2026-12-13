@@ -15,7 +15,10 @@ def main() -> None:
             "       python -m ml train classical --help\n"
             "       python -m ml train neural --help\n"
             "       python -m ml evaluate --run-id ID [--partial]\n"
-            "       python -m ml calibrate [--version VERSION]"
+            "       python -m ml calibrate [--version VERSION]\n"
+            "       python -m ml export [--version VERSION]\n"
+            "       python -m ml evaluate-final [--version VERSION]\n"
+            "       python -m ml replay-model BUNDLE"
         )
         return
     command = sys.argv.pop(1)
@@ -63,6 +66,18 @@ def main() -> None:
             from ml.modeling.calibrate_release import main as calibrate
 
             calibrate()
+        case "export":
+            from ml.modeling.export_release import main as export
+
+            export()
+        case "evaluate-final":
+            from ml.modeling.evaluate_release import main as evaluate_final
+
+            evaluate_final()
+        case "replay-model":
+            from ml.inference.replay import main as replay_model
+
+            replay_model()
         case _:
             raise SystemExit(f"Unknown command {command!r}.")
 

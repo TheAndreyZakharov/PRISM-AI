@@ -45,6 +45,10 @@ def verify_release(release: Path = DEFAULT_RELEASE) -> dict:
 def development_applications(folder: Path, partition: str) -> Iterator[Row]:
     if partition not in DEVELOPMENT:
         raise ValueError("Use a development fold for preprocessing.")
+    return _application_rows(folder, partition)
+
+
+def _application_rows(folder: Path, partition: str) -> Iterator[Row]:
     return _rows(
         folder / partition,
         "applications",
@@ -53,7 +57,19 @@ def development_applications(folder: Path, partition: str) -> Iterator[Row]:
 
 
 def development_evidence(folder: Path, partition: str) -> Iterator[ApplicationEvidence]:
-    applications = development_applications(folder, partition)
+    if partition not in DEVELOPMENT:
+        raise ValueError("Use a development fold for preprocessing.")
+    return _evidence(folder, partition)
+
+
+def final_evidence(folder: Path, partition: str) -> Iterator[ApplicationEvidence]:
+    if partition != "test":
+        raise ValueError("Final evaluation requires the held-out test fold.")
+    return _evidence(folder, partition)
+
+
+def _evidence(folder: Path, partition: str) -> Iterator[ApplicationEvidence]:
+    applications = _application_rows(folder, partition)
     scope = folder / partition
     candidates = _index(
         _rows(

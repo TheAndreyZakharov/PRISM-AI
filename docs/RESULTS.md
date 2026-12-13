@@ -1021,3 +1021,13 @@
 - Evidence — `python -m ml calibrate --version candidate-v2`, `.local/d4/candidate-v2/manifest.json` (SHA-256 `4faecec02135e7fd8378e4c55c95d27cd39d3568a0994df6423520bbe38778ec`), `.local/d4/candidate-v2-charts/`. Inference regression tests cover partial evidence, missing professional facts, unknown roles and explanation reconstruction.
 - Follow-up — Complete export parity and run the sealed final evaluation once for this candidate on D5.
 - Related entries — R092, R093, 085.
+
+### R095 — Frozen model exports replayed in a separate process
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D5, §§ 7.4–7.5, export and replay before opening test
+- Kind — Intermediate
+- Outcome — The exploratory variable-batch TorchScript trace failed replay, and PyTorch rejected a later dynamic export. Fixed batches of 32 worked for all five stages. Replayed the original D3 outputs and separately checked one-row and 32-row exported predictions. The largest separate-process absolute difference was 1.1921e-7 against a 1e-5 tolerance. The existing Python test suite passed 123 tests and the three new inference regression tests passed independently.
+- Evidence — `.local/d5/candidate-v2/bundle/replay.json`, `.local/d5/candidate-v2/bundle/manifest.json` (SHA-256 `46106733a84e38ae21b0dfe4a1a6fe0c42c5d6afdadb6dd005aeede30ad9f8d8`), `python -m ml replay-model .local/d5/candidate-v2/bundle`.
+- Follow-up — Open the final evaluation once with the frozen candidate and release thresholds.
+- Related entries — R094, 086.
