@@ -1618,3 +1618,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The signed window exposed the text-size control through Tab, displayed 125% and 150%, and restored the starting preference of 100%. At 125%, the unstyled model metrics table had overlapping headings. It now uses the workspace table styling, explicit column headers and a named, keyboard-focusable scroll region.
 - Evidence — [Model metrics table](../apps/desktop/src/Settings.tsx) and `.local/logs/text-size-table-check.log`.
 - Related entries — R156 and decision 126.
+
+### R158 — Enlarged model metrics verified in the active macOS app
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 9.5 and 12.1
+- Kind — Final for text sizing and the model metrics table, intermediate for full accessibility acceptance
+- Outcome — In the signed window at 150%, the model metrics rows were separated and their wider columns were available in a named scrolling region. Tab moved to that region and its focus outline remained visible. The initial 100% preference was restored. The frozen verification and all repository checks passed. The release reuses the previous verified resources, with only the rebuilt native shell differing in the signed inventory.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-8ca4b4f.json).
+- Related entries — R155–R157 and decision 126.
