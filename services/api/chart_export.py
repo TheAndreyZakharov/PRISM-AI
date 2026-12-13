@@ -35,6 +35,9 @@ def csv_report(result) -> bytes:
             "period_until",
             "cutoff_at",
             "timezone",
+            "data_origin",
+            "dataset_version",
+            "note",
         )
     )
     query = result["query"]
@@ -46,6 +49,9 @@ def csv_report(result) -> bytes:
             query["until"],
             query["cutoff_at"],
             result["timezone"],
+            result["data_origin"],
+            result["dataset_version"],
+            _csv_cell(result.get("reason")),
         )
     )
     writer.writerow(
@@ -114,6 +120,14 @@ def _chart_page(pdf, title, result, rows, page_number, page_count):
         fontname="PrismFont",
         color=muted,
     )
+    if result["dataset_version"]:
+        page.insert_text(
+            (40, 104),
+            f"Данные {result['dataset_version']} · итоговая тестовая выборка",
+            fontsize=9,
+            fontname="PrismFont",
+            color=muted,
+        )
     if not rows:
         page.insert_text(
             (40, 130),

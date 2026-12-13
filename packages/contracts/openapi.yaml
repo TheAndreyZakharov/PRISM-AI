@@ -996,9 +996,38 @@ paths:
       responses:
         '202': { $ref: '#/components/responses/Job' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/cloudflare/explain:
+    post:
+      operationId: explainSavedForecast
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [application_id, forecast_id, confirm_preview]
+              properties:
+                application_id: { $ref: '#/components/schemas/Id' }
+                forecast_id: { $ref: '#/components/schemas/Id' }
+                confirm_preview: { const: true }
+      responses:
+        '200':
+          description: Cloudflare explanation or local fallback
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CloudflareExplanation' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/integrations/cloudflare/check:
     post:
       operationId: checkCloudflareConnection
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                confirm_gateway_privacy: { type: boolean, default: false }
       responses:
         '200':
           description: Cloudflare accepted a diagnostic containing only synthetic text
@@ -1837,6 +1866,16 @@ components:
               interval_coverage: { $ref: '#/components/schemas/Probability' }
               r12_calibration_error: { $ref: '#/components/schemas/Probability' }
               a_calibration_error: { $ref: '#/components/schemas/Probability' }
+    CloudflareExplanation:
+      type: object
+      required: [source, model, forecast_id, generated_at, fallback_reason, explanation]
+      properties:
+        source: { type: string, enum: [local, cloudflare] }
+        model: { type: string }
+        forecast_id: { $ref: '#/components/schemas/Id' }
+        generated_at: { $ref: '#/components/schemas/Instant' }
+        fallback_reason: { type: [string, 'null'] }
+        explanation: { $ref: '#/components/schemas/ForecastExplanation' }
     ForecastStage:
       type: string
       enum: [match, screening, assessment, interview, offer]
@@ -1881,14 +1920,16 @@ components:
                 prediction_q: { $ref: '#/components/schemas/Probability' }
                 contributions: { type: object, additionalProperties: { type: number } }
             preview: { type: object, additionalProperties: true }
+            cloudflare: { $ref: '#/components/schemas/CloudflareExplanation' }
     ForecastStatus:
       type: object
-      required: [model_version, stage, cutoff, checkpoint_token, unavailable, latest]
+      required: [model_version, stage, cutoff, checkpoint_token, unavailable, latest, cloudflare_available]
       properties:
         model_version: { type: [string, 'null'] }
         stage: { oneOf: [{ $ref: '#/components/schemas/ForecastStage' }, { type: 'null' }] }
         cutoff: { type: [string, 'null'], format: date-time }
         checkpoint_token: { type: [string, 'null'] }
+        cloudflare_available: { type: boolean }
         unavailable: { type: [string, 'null'] }
         latest: { oneOf: [{ $ref: '#/components/schemas/Forecast' }, { type: 'null' }] }
     MatchCriterion:

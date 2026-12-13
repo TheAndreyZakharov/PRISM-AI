@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 import { useJob } from "./Imports";
+import ForecastCloud from "./ForecastCloud";
 import { dateTime, useLocalWrite, useResource } from "./workspace";
 
 type S = components["schemas"];
@@ -143,6 +144,12 @@ export default function Forecast({
             </ul>
             <p>{forecast.explanation.local.caveat}</p>
           </details>
+          <ForecastCloud
+            key={forecast.id}
+            forecast={forecast}
+            applicationId={application.id}
+            enabled={state.data?.cloudflare_available ?? false}
+          />
           <p>
             Оценка проверена на синтетических данных. Решение о найме принимает
             специалист.

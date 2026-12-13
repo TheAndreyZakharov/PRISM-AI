@@ -779,6 +779,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/integrations/cloudflare/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["explainSavedForecast"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/integrations/cloudflare/check": {
         parameters: {
             query?: never;
@@ -1465,6 +1481,15 @@ export interface components {
                 };
             };
         };
+        CloudflareExplanation: {
+            /** @enum {string} */
+            source: "local" | "cloudflare";
+            model: string;
+            forecast_id: components["schemas"]["Id"];
+            generated_at: components["schemas"]["Instant"];
+            fallback_reason: string | null;
+            explanation: components["schemas"]["ForecastExplanation"];
+        };
         /** @enum {string} */
         ForecastStage: "match" | "screening" | "assessment" | "interview" | "offer";
         ForecastEvidence: {
@@ -1502,6 +1527,7 @@ export interface components {
                 preview: {
                     [key: string]: unknown;
                 };
+                cloudflare?: components["schemas"]["CloudflareExplanation"];
             };
         };
         ForecastStatus: {
@@ -1510,6 +1536,7 @@ export interface components {
             /** Format: date-time */
             cutoff: string | null;
             checkpoint_token: string | null;
+            cloudflare_available: boolean;
             unavailable: string | null;
             latest: components["schemas"]["Forecast"] | null;
         };
@@ -3826,6 +3853,39 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    explainSavedForecast: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    application_id: components["schemas"]["Id"];
+                    forecast_id: components["schemas"]["Id"];
+                    /** @constant */
+                    confirm_preview: true;
+                };
+            };
+        };
+        responses: {
+            /** @description Cloudflare explanation or local fallback */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CloudflareExplanation"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
     checkCloudflareConnection: {
         parameters: {
             query?: never;
@@ -3833,7 +3893,14 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @default false */
+                    confirm_gateway_privacy?: boolean;
+                };
+            };
+        };
         responses: {
             /** @description Cloudflare accepted a diagnostic containing only synthetic text */
             200: {

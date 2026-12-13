@@ -2,6 +2,7 @@ use security_framework::passwords::{
     PasswordOptions, delete_generic_password, generic_password, set_generic_password,
 };
 use serde_json::{Value, json};
+use std::time::Duration;
 
 use crate::desktop::{api_port, local_client};
 use crate::runtime;
@@ -135,6 +136,7 @@ async fn request(
     authorization.set_sensitive(true);
     let mut query = local_client()?
         .post(format!("http://127.0.0.1:{port}{path}"))
+        .timeout(Duration::from_secs(25))
         .bearer_auth(session)
         .header("X-PRISM-Integration-Authorization", authorization)
         .header("X-PRISM-Integration-Target", target);
@@ -151,13 +153,37 @@ async fn request(
 }
 
 #[tauri::command]
-pub async fn check_integration_connection(provider: String) -> Result<Value, &'static str> {
+pub async fn check_integration_connection(
+    provider: String,
+    confirm_gateway_privacy: Option<bool>,
+) -> Result<Value, &'static str> {
     let path = match provider.as_str() {
         "cloudflare" => "/v1/integrations/cloudflare/check",
         "horilla" => "/v1/integrations/horilla/check",
         _ => return Err("integration_unknown"),
     };
-    request(&provider, path, None, None).await
+    let body = (provider == "cloudflare")
+        .then(|| json!({"confirm_gateway_privacy": confirm_gateway_privacy.unwrap_or(false)}));
+    request(&provider, path, body, None).await
+}
+
+#[tauri::command]
+pub async fn explain_cloudflare_forecast(
+    application_id: String,
+    forecast_id: String,
+    idempotency_key: String,
+) -> Result<Value, &'static str> {
+    request(
+        "cloudflare",
+        "/v1/integrations/cloudflare/explain",
+        Some(json!({
+            "application_id": application_id,
+            "forecast_id": forecast_id,
+            "confirm_preview": true,
+        })),
+        Some(&idempotency_key),
+    )
+    .await
 }
 
 #[tauri::command]

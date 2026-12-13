@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -13,6 +14,21 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from services.api.integrations.http import request_json
 from services.api.settings import CloudflareModel
+
+NETWORK = ThreadPoolExecutor(max_workers=2, thread_name_prefix="prism-explanation")
+REQUEST_BUDGET_SECONDS = 20
+
+
+def _request_until(deadline, url, headers, body):
+    future = NETWORK.submit(
+        request_json, url, method="POST", headers=headers, body=body, limit=24_000
+    )
+    try:
+        return future.result(timeout=max(0.0, deadline - monotonic()))
+    except TimeoutError:
+        future.cancel()
+        return None
+
 
 SYSTEM_PROMPT = (
     "Объясни уже вычисленные значения нейросети простым русским языком. "
@@ -203,24 +219,16 @@ class CloudflareExplanation:
                 {"role": "user", "content": json.dumps(packet, ensure_ascii=False)},
             ],
         }
-        started = monotonic()
-        reply = request_json(
-            self.url, method="POST", headers=self.headers, body=body, limit=24_000
-        )
-        if reply.status in {0, 429} or 500 <= reply.status <= 599:
+        deadline = monotonic() + REQUEST_BUDGET_SECONDS
+        reply = _request_until(deadline, self.url, self.headers, body)
+        if reply and (reply.status in {0, 429} or 500 <= reply.status <= 599):
             delay = _retry_after(reply.retry_after)
-            if monotonic() - started + delay + 8 <= 20:
+            if delay + 8 <= deadline - monotonic():
                 sleep(delay)
-                reply = request_json(
-                    self.url,
-                    method="POST",
-                    headers=self.headers,
-                    body=body,
-                    limit=24_000,
-                )
-        if reply.status in {401, 403}:
+                reply = _request_until(deadline, self.url, self.headers, body)
+        if reply and reply.status in {401, 403}:
             return ExplanationResult("local", local, "credential_rejected")
-        if monotonic() - started > 20 or reply.status != 200:
+        if reply is None or reply.status != 200:
             return ExplanationResult("local", local, "gateway_unavailable")
         if (reply.cache_status or "").strip().upper() == "HIT":
             return ExplanationResult("local", local, "gateway_cache_hit")

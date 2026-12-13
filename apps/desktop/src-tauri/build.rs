@@ -11,6 +11,7 @@ fn main() {
         "store_integration_secret",
         "remove_integration_secret",
         "check_integration_connection",
+        "explain_cloudflare_forecast",
         "horilla_directory",
         "confirm_horilla_export",
         "open_cloudflare_page",

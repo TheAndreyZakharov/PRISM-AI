@@ -46,6 +46,7 @@ from services.api.db.schema import (
     vacancy_requirements,
     vacancy_timing,
 )
+from services.api.forecasts import active_model, evaluation_report
 from services.api.local_store import LocalModel, engine_for, micros
 from services.api.operations import ApiError, now_micros
 from services.api.outcomes import _datetime, measured_quality
@@ -855,6 +856,66 @@ def _scenarios(query: AnalyticsQuery):
     ]
 
 
+def _model_quality(query):
+    directory, checksum, model, unavailable = active_model()
+    if unavailable:
+        return [], None, "Утверждённая оценка модели недоступна."
+    if query.model_version and query.model_version != model["version"]:
+        return [], model["dataset"], "Для выбранной версии нет утверждённой оценки."
+    if query.vacancy_id or query.source or query.seniority:
+        return (
+            [],
+            model["dataset"],
+            "Итоговая оценка не содержит локальных вакансий и таких срезов.",
+        )
+    report = evaluation_report(directory, checksum)
+    labels = {
+        "match": "Сопоставление",
+        "screening": "Первичный отбор",
+        "assessment": "Тестирование",
+        "interview": "Интервью",
+        "offer": "Оффер",
+    }
+    selected_stage = "match" if query.stage == "new" else query.stage
+    series = []
+    for stage, label in labels.items():
+        if selected_stage and selected_stage != stage:
+            continue
+        record = report["stages"][stage]
+        if query.role_family:
+            metrics = record["by_role_family"].get(query.role_family, {})
+        else:
+            metrics = {
+                name: target["metrics"] for name, target in record["targets"].items()
+            }
+        for target, statistic, title in (
+            ("P", "mae", "MAE результативности P"),
+            ("V", "mae", "MAE скорости выхода на KPI V"),
+            ("Q", "mae", "MAE качества Q"),
+            ("Q", "interval_coverage", "Охват диапазона Q"),
+            ("A", "brier", "Brier адаптации A"),
+            ("A", "calibration_error", "ECE адаптации A"),
+            ("R12", "brier", "Brier удержания R12"),
+            ("R12", "calibration_error", "ECE удержания R12"),
+        ):
+            row = metrics.get(target)
+            if row and row.get(statistic) is not None:
+                series.append(
+                    _series(
+                        title,
+                        row[statistic],
+                        row["evaluated_n"],
+                        group=label,
+                        unit="share",
+                    )
+                )
+    note = (
+        f"Модель {model['version']} · синтетический итоговый test · генератор {model['dataset']}. "
+        "Период локального профиля не меняет состав тестовой выборки."
+    )
+    return series, model["dataset"], note
+
+
 def aggregate(db, query):
     if query.until <= query.from_day or (query.until - query.from_day).days > 3660:
         raise ApiError(
@@ -868,7 +929,7 @@ def aggregate(db, query):
     timing = _load_timing(db, data)
     unit, denominator, records = "count", None, len(data.cohort)
     reason = None
-    origin = "local"
+    origin, dataset_version = "local", None
     if query.metric == "funnel":
         series, denominator = _funnel(db, data), records
     elif query.metric == "volume":
@@ -880,10 +941,9 @@ def aggregate(db, query):
     elif query.metric == "skill_coverage":
         series = _skills(db, data)
     elif query.metric == "model_quality":
-        series, reason = (
-            [],
-            "Метрики будут доступны после утверждённой оценки обученных моделей.",
-        )
+        series, dataset_version, reason = _model_quality(query)
+        unit, origin = "share", "synthetic"
+        records = max((entry["records"] for entry in series), default=0)
     elif query.metric == "scenario_effect":
         origin, unit = "scenario", "mixed"
         if query.scenario:
@@ -936,7 +996,7 @@ def aggregate(db, query):
         "denominator": denominator,
         "records": records,
         "data_origin": origin,
-        "dataset_version": None,
+        "dataset_version": dataset_version,
         "series": series,
         "timezone": data.zone.key,
         "reason": reason,

@@ -9,7 +9,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request
 from pydantic import Field
-from sqlalchemy import insert, select
+from sqlalchemy import insert, select, update
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from ml.artifact_io import digest
@@ -17,12 +17,28 @@ from ml.evaluation.definitions import CONFIG
 from ml.features.preprocessing import transform
 from ml.features.stages import stage_contract
 from ml.inference.bundle import load_manifest
-from services.api.db.schema import application, model_artifact, prediction
+from services.api.db.schema import (
+    application,
+    model_artifact,
+    operation_receipt,
+    prediction,
+)
 from services.api.forecast_inputs import latest_checkpoint
-from services.api.integrations.explanations import allowed_packet, local_explanation
+from services.api.integrations.connections import (
+    cloudflare_reviewed,
+    credential,
+    preferences,
+)
+from services.api.integrations.explanations import (
+    CloudflareExplanation,
+    Explanation,
+    allowed_packet,
+    local_explanation,
+)
 from services.api.jobs import JobExecution, _queue
 from services.api.local_store import LocalModel, engine_for, micros, row_by_id
 from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
+from services.api.settings import cloudflare_model
 
 router = APIRouter(prefix="/v1")
 APPLICATION_FORECAST = "/applications/{application_id}/forecast"
@@ -74,8 +90,13 @@ def _preprocessors(path: Path, checksum: str):
 
 
 @lru_cache(maxsize=4)
+def evaluation_report(path: Path, checksum: str):
+    return json.loads((path / "final-evaluation.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=4)
 def _validated_metrics(path: Path, checksum: str):
-    report = json.loads((path / "final-evaluation.json").read_text(encoding="utf-8"))
+    report = evaluation_report(path, checksum)
     return {
         stage: {
             "q_mae": record["targets"]["Q"]["metrics"]["mae"],
@@ -183,6 +204,7 @@ def forecast_status(request: Request, application_id: UUID):
         else None,
         "unavailable": ERRORS.get(reason) if reason else None,
         "latest": latest,
+        "cloudflare_available": cloudflare_reviewed(preferences(request)),
     }
 
 
@@ -335,3 +357,112 @@ def run_forecast(execution: JobExecution, args: dict):
 
     execution.finish({}, save)
     return {}
+
+
+class ExplainForecastRequest(LocalModel):
+    application_id: UUID
+    forecast_id: UUID
+    confirm_preview: Annotated[bool, Field(strict=True)]
+
+
+@router.post("/integrations/cloudflare/explain")
+def explain_forecast(
+    request: Request, body: ExplainForecastRequest, idempotency_key: IdempotencyKey
+):
+    if body.confirm_preview is not True:
+        raise ApiError(
+            422, "forecast_preview_required", "Сначала подтвердите отправляемые поля."
+        )
+    config = preferences(request)
+    if not cloudflare_reviewed(config):
+        raise ApiError(
+            409,
+            "gateway_privacy_not_verified",
+            "Подтвердите настройки конфиденциальности Cloudflare.",
+        )
+    account, gateway = config["cloudflare_account_id"], config["cloudflare_gateway_id"]
+    auth = credential(request, f"{account}/{gateway}")
+    forecast_id, app_id = str(body.forecast_id), str(body.application_id)
+    engine = engine_for(request)
+
+    def query():
+        return select(prediction).where(
+            prediction.c.id == forecast_id, prediction.c.application_id == app_id
+        )
+
+    fingerprint = sha256(
+        f"cloudflare:{app_id}:{forecast_id}:{cloudflare_model(config)}".encode()
+    ).hexdigest()
+    pending = {"application_id": app_id, "forecast_id": forecast_id}
+    with engine.begin() as db:
+        saved = db.execute(query()).mappings().one_or_none()
+        if not saved:
+            raise ApiError(404, "forecast_missing", "Прогноз не найден.")
+        details = saved["explanation"]
+        admitted = db.execute(
+            sqlite_insert(operation_receipt)
+            .values(
+                idempotency_key=idempotency_key,
+                fingerprint=fingerprint,
+                created_at=now_micros(),
+                response=pending,
+            )
+            .on_conflict_do_nothing(
+                index_elements=[operation_receipt.c.idempotency_key]
+            )
+        ).rowcount
+        if not admitted:
+            old = (
+                db.execute(
+                    select(operation_receipt).where(
+                        operation_receipt.c.idempotency_key == idempotency_key
+                    )
+                )
+                .mappings()
+                .one()
+            )
+            if old["fingerprint"] != fingerprint:
+                raise ApiError(
+                    409,
+                    "idempotency_conflict",
+                    "Ключ уже использован для другого запроса.",
+                )
+            if answer := (old["response"] or {}).get("answer"):
+                return answer
+            raise ApiError(
+                409,
+                "explanation_pending",
+                "Запрос уже был отправлен. Для повтора подтвердите отправку заново.",
+            )
+    local = Explanation.model_validate(details["local"])
+    model = cloudflare_model(config)
+    generated = CloudflareExplanation(account, gateway, auth, model).explain(
+        details["preview"], local
+    )
+    answer = {
+        "source": generated.source,
+        "model": model,
+        "forecast_id": forecast_id,
+        "generated_at": instant(now_micros()),
+        "fallback_reason": generated.fallback_reason,
+        "explanation": generated.explanation.model_dump(mode="json"),
+    }
+    with engine.begin() as db:
+        current = db.execute(query()).mappings().one_or_none()
+        if not current:
+            raise ApiError(404, "forecast_missing", "Прогноз больше не доступен.")
+        if generated.source == "cloudflare":
+            db.execute(
+                update(prediction)
+                .where(
+                    prediction.c.id == forecast_id,
+                    prediction.c.application_id == app_id,
+                )
+                .values(explanation=current["explanation"] | {"cloudflare": answer})
+            )
+        db.execute(
+            update(operation_receipt)
+            .where(operation_receipt.c.idempotency_key == idempotency_key)
+            .values(response=pending | {"answer": answer})
+        )
+    return answer

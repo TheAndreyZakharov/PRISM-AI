@@ -30,6 +30,7 @@ const metrics: Partial<Record<Metric, string>> = {
   skill_coverage: "Покрытие навыков",
   outcomes: "Наблюдаемые результаты после выхода",
   efficiency: "Эффективность заполнения",
+  model_quality: "Итоговая оценка модели",
   scenario_effect: "Сравнение заданных сценариев",
 };
 const rowLabels: Record<string, string> = {

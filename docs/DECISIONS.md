@@ -877,3 +877,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — Reusing the current application's latest fields at prediction time would be simpler but cannot provide time-correct replay. Treating a skipped stage as an observed checkpoint would create misleading comparisons.
 - Consequences — Current applications with only pre-upgrade snapshots need a new confirmed snapshot to begin forecasting. Optional missing features retain the trained mask. The saved prediction stores scalar features and document fingerprints, while candidate text stays linked to its confirmed local document.
 - Related results — R101.
+
+### 090 — Confirm external explanation disclosure separately from local inference
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F3, § 7.6, native confirmation and gateway configuration
+- Decision — Require a synthetic gateway probe plus the owner's confirmation of disabled payload logging and caching for the exact account, gateway and model. Show the allowlisted forecast packet before each explicit request.
+- Rationale — A successful synthetic API call proves connectivity but does not by itself certify dashboard privacy settings. The selected prediction and its numerical values must remain unchanged when an explanation is sent or receives a fallback.
+- Consequences — The native command obtains the saved token from Keychain. The local service validates the saved prediction, bounds waiting time, and deduplicates explanation requests with a short database transaction outside the network call. Unverified settings leave the local explanation available. No gateway administration token is embedded.
+- Related results — R097, R102.

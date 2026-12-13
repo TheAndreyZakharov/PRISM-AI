@@ -1092,3 +1092,22 @@
 - Evidence — `tests/test_local_forecast.py`, `services/api/forecast_inputs.py`, `apps/desktop/src/Forecast.tsx`.
 - Follow-up — Run native acceptance and complete the separately approved Cloudflare explanation workflow. Forecasts remain synthetic-model estimates and do not take hiring actions.
 - Related entries — R067, R099, R100, 089.
+
+### R102 — Explicit Cloudflare preview and native confirmation wired to stored forecasts
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F3, § 7.6, verified gateway preference, preview, explicit confirmation and local fallback
+- Kind — Intermediate
+- Outcome — The API and desktop use a saved, reduced packet scoped to an immutable forecast. Integration tests rejected an unverified gateway and declined preview without sending a request, verified the synthetic privacy acknowledgment and successful explanation, and replayed a duplicate confirmation without a second provider request. Invalid evidence references were rejected. The native command uses Keychain and does not change forecast values.
+- Remaining live check — The standard local configuration does not contain a populated Account ID and API token pair. No live forecast was sent. Final gateway settings and live explanation verification remain open under F3.
+- Evidence — `tests/test_local_forecast.py`, `tests/test_cloudflare_explanation.py`, `apps/desktop/src/ForecastCloud.tsx`.
+- Related entries — 087, 090, R097, R101.
+
+### R103 — Approved test metrics available in analytics and exports
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E5, §§ 6 and 9.4–9.5, synthetic evaluation filters and chart exports
+- Kind — Final
+- Outcome — The analytics view exposes the registered model's held-out metrics by stage and by supported role family. The synthetic source and version are distinguished from profile observations. An unrelated vacancy, applicant source, seniority or model version cannot be presented as that same held-out cohort. Export metadata includes the dataset and origin. The model analytics integration and existing local analytics tests passed.
+- Evidence — `tests/test_local_forecast.py`, `tests/test_local_analytics.py`, `services/api/chart_export.py`.
+- Related entries — R068, R099, R101.

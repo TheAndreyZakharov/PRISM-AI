@@ -7,6 +7,8 @@ from fastapi.testclient import TestClient
 
 from services.api import forecasts
 from services.api.db.profile import prepare_database
+from services.api.integrations import connections, explanations
+from services.api.integrations.http import JsonReply
 from services.api.main import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,11 +172,117 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
         )
     else:
         assert prediction["outputs"]["Q"] == pytest.approx(0.68)
+    if use_real_bundle:
+        analytics = send(
+            api,
+            "POST",
+            "analytics",
+            {
+                "metric": "model_quality",
+                "from": "2026-01-01",
+                "until": "2026-12-31",
+                "cutoff_at": datetime.now(UTC).isoformat(),
+                "stage": "new",
+                "model_version": version,
+            },
+        )
+        assert analytics["data_origin"] == "synthetic"
+        assert analytics["dataset_version"] == "synthetic-v1"
+        assert all(item["group"] == "Сопоставление" for item in analytics["series"])
+        quality = next(
+            item for item in analytics["series"] if item["key"] == "MAE качества Q"
+        )
+        assert quality["records"] > 1000 and 0 < quality["value"] < 0.2
     assert prediction["explanation"]["local"]["summary"]
     reopened = TestClient(
         create_app(database, "forecast-session"), base_url="http://127.0.0.1"
     )
     assert send(reopened, "GET", route)["latest"] == prediction
+
+    if not use_real_bundle:
+        calls = []
+        token = "Bearer fixture-token"
+        headers = {
+            "Authorization": "Bearer forecast-session",
+            "X-PRISM-Integration-Authorization": token,
+            "X-PRISM-Integration-Target": "fixture-account/fixture-gateway",
+            "Idempotency-Key": str(uuid4()),
+        }
+        send(
+            api,
+            "PATCH",
+            "settings",
+            {
+                "cloudflare_enabled": True,
+                "cloudflare_account_id": "fixture-account",
+                "cloudflare_gateway_id": "fixture-gateway",
+            },
+        )
+        monkeypatch.setattr(
+            connections,
+            "request_json",
+            lambda *args, **kwargs: JsonReply(
+                200, {"choices": [{"message": {"content": '{"status":"ok"}'}}]}
+            ),
+        )
+
+        def fake_cloud(url, **kwargs):
+            assert kwargs["headers"]["Authorization"] == token
+            calls.append(kwargs["body"])
+            return JsonReply(
+                200,
+                {
+                    "choices": [
+                        {
+                            "message": {
+                                "content": (
+                                    '{"summary":"Пояснение","positive_evidence":[{"text":"Навыки",'
+                                    '"evidence_ids":["f1"]}],"concerns":[],"missing_information":[],'
+                                    '"caveat":"Решение принимает специалист"}'
+                                )
+                            }
+                        }
+                    ]
+                },
+            )
+
+        monkeypatch.setattr(explanations, "request_json", fake_cloud)
+        assert not send(api, "GET", route)["cloudflare_available"]
+        confirm = {
+            "application_id": record["id"],
+            "forecast_id": prediction["id"],
+            "confirm_preview": True,
+        }
+        endpoint = "/v1/integrations/cloudflare/explain"
+        assert api.post(endpoint, json=confirm, headers=headers).status_code == 409
+        assert (
+            api.post(
+                "/v1/integrations/cloudflare/check",
+                json={"confirm_gateway_privacy": True},
+                headers=headers,
+            ).status_code
+            == 200
+        )
+        assert send(api, "GET", route)["cloudflare_available"]
+        assert (
+            api.post(
+                endpoint, json=confirm | {"confirm_preview": False}, headers=headers
+            ).status_code
+            == 422
+        )
+        assert calls == []
+        explained = api.post(endpoint, json=confirm, headers=headers)
+        assert explained.status_code == 200, explained.text
+        assert (
+            api.post(endpoint, json=confirm, headers=headers).json() == explained.json()
+        )
+        assert explained.json()["source"] == "cloudflare"
+        assert explained.json()["forecast_id"] == prediction["id"]
+        assert len(calls) == 1
+        assert (
+            send(api, "GET", route)["latest"]["explanation"]["cloudflare"]
+            == explained.json()
+        )
 
     send(
         api,

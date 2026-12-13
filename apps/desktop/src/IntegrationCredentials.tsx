@@ -28,6 +28,7 @@ export default function IntegrationCredentials({
   const stored = status?.target === target ? status?.stored : undefined;
   const checking = !!target && stored === undefined;
   const [busy, setBusy] = useState(false);
+  const [confirmPrivacy, setConfirmPrivacy] = useState(false);
   const [message, setMessage] = useState("");
   const [problem, setProblem] = useState("");
   const title = provider === "cloudflare" ? "Cloudflare" : "Horilla";
@@ -115,6 +116,18 @@ export default function IntegrationCredentials({
           Сохранить в Keychain
         </button>
       </form>
+      {provider === "cloudflare" && (
+        <label>
+          <input
+            type="checkbox"
+            checked={confirmPrivacy}
+            disabled={!target || busy}
+            onChange={(event) => setConfirmPrivacy(event.currentTarget.checked)}
+          />
+          В настройках этого AI Gateway отключены запись тел запросов и ответов
+          и кэш. Подтвердить при проверке соединения.
+        </label>
+      )}
       <div className="field-actions">
         <button
           type="button"
@@ -124,12 +137,16 @@ export default function IntegrationCredentials({
               const result = await invoke<{
                 status: number;
                 body: S["IntegrationConnection"] | S["Error"];
-              }>("check_integration_connection", { provider });
+              }>("check_integration_connection", {
+                provider,
+                confirmGatewayPrivacy:
+                  provider === "cloudflare" && confirmPrivacy,
+              });
               if ("message" in result.body)
                 throw new Error(result.body.message);
               setMessage(
                 result.body.model
-                  ? `Соединение с моделью ${result.body.model} проверено.`
+                  ? `Соединение с моделью ${result.body.model} проверено.${confirmPrivacy ? " Настройки конфиденциальности подтверждены." : ""}`
                   : "Соединение проверено.",
               );
             })

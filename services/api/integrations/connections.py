@@ -2,11 +2,14 @@
 
 import json
 import re
+from hashlib import sha256
 
 from fastapi import APIRouter, Request
+from sqlalchemy import update
 
+from services.api.db.schema import company_profile
 from services.api.integrations.http import request_json
-from services.api.local_store import engine_for
+from services.api.local_store import LocalModel, engine_for
 from services.api.operations import ApiError
 from services.api.settings import (
     CloudflareModel,
@@ -61,8 +64,28 @@ def checked(reply, expected=200):
     return reply.data
 
 
+class CloudflareProbe(LocalModel):
+    confirm_gateway_privacy: bool = False
+
+
+def gateway_fingerprint(config: dict) -> str:
+    fields = (
+        config.get("cloudflare_account_id"),
+        config.get("cloudflare_gateway_id"),
+        cloudflare_model(config),
+    )
+    return sha256(json.dumps(fields).encode("utf-8")).hexdigest()
+
+
+def cloudflare_reviewed(config: dict) -> bool:
+    return bool(
+        config.get("cloudflare_enabled")
+        and config.get("cloudflare_privacy_verification") == gateway_fingerprint(config)
+    )
+
+
 @router.post("/cloudflare/check")
-def check_cloudflare(request: Request):
+def check_cloudflare(request: Request, body: CloudflareProbe | None = None):
     config = preferences(request)
     account = config.get("cloudflare_account_id")
     gateway = config.get("cloudflare_gateway_id")
@@ -124,6 +147,24 @@ def check_cloudflare(request: Request):
             "integration_invalid_response",
             "Cloudflare не вернул ожидаемый JSON для проверочного запроса.",
         )
+    if body and body.confirm_gateway_privacy:
+        with engine_for(request).begin() as db:
+            profile = _profile(db)
+            latest = profile["settings"] if profile else {}
+            if gateway_fingerprint(config) != gateway_fingerprint(latest):
+                raise ApiError(
+                    409,
+                    "integration_target_changed",
+                    "Настройки изменились. Повторите проверку.",
+                )
+            db.execute(
+                update(company_profile)
+                .where(company_profile.c.id == profile["id"])
+                .values(
+                    settings=latest
+                    | {"cloudflare_privacy_verification": gateway_fingerprint(config)}
+                )
+            )
     return {"provider": "cloudflare", "status": "connected", "model": model}
 
 
