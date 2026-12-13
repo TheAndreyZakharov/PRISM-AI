@@ -442,7 +442,7 @@ def exercise(
         model = request(client, "GET", "model")
         assert model["version"] == expected_model["version"], model
         assert model["dataset"] == expected_model["dataset"], model
-        request(
+        saved_match = request(
             client,
             "POST",
             f"applications/{application_id}/match",
@@ -524,6 +524,14 @@ def exercise(
         latest_entry = history["items"][0]
         assert latest_entry["stage"] == "interview"
         assert latest_entry["outputs"] == forecast["outputs"]
+        assert latest_entry["provenance"] == forecast["provenance"]
+        provenance = forecast["provenance"]
+        assert provenance["dataset"] == latest_entry["dataset"]
+        assert provenance["feature_schema"] == expected_model["feature_schema"]
+        assert provenance["match_snapshot_id"] == saved_match["id"]
+        assert provenance["manifest_sha256"] == expected_model[
+            "manifest_sha256"
+        ].removeprefix("sha256:")
         assert latest_entry["staffing_estimate"] == forecast["staffing_estimate"]
         assert latest_entry["key_factors"]
         history_response = client.get(
@@ -534,6 +542,10 @@ def exercise(
         previous = history_response.json()
         assert len(previous["items"]) == 1 and previous["next_cursor"] is None
         assert previous["items"][0]["stage"] == "match"
+        assert (
+            previous["items"][0]["provenance"]["manifest_sha256"]
+            == provenance["manifest_sha256"]
+        )
         assert (
             request(
                 client,

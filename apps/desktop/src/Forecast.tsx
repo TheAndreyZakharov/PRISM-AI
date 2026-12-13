@@ -100,6 +100,38 @@ function StaffingProjection({
   );
 }
 
+function ForecastProvenance({
+  provenance,
+}: {
+  provenance: S["ForecastProvenance"];
+}) {
+  return (
+    <details>
+      <summary>Происхождение расчёта</summary>
+      <dl>
+        <div>
+          <dt>Версия набора данных</dt>
+          <dd>{provenance.dataset}</dd>
+        </div>
+        <div>
+          <dt>Версия схемы признаков</dt>
+          <dd>{provenance.feature_schema}</dd>
+        </div>
+        <div>
+          <dt>Снимок сопоставления</dt>
+          <dd>{provenance.match_snapshot_id ?? "Не указан"}</dd>
+        </div>
+        <div>
+          <dt>Контрольная сумма манифеста модели</dt>
+          <dd style={{ overflowWrap: "anywhere" }}>
+            {provenance.manifest_sha256}
+          </dd>
+        </div>
+      </dl>
+    </details>
+  );
+}
+
 function ForecastHistory({
   applicationId,
   revision,
@@ -181,33 +213,28 @@ function ForecastHistory({
             />
           )}
           <ul className="record-list">
-            {rows
-              .filter(
-                (item) =>
-                  item.staffing_estimate ||
-                  Object.keys(item.key_factors ?? {}).length,
-              )
-              .map((item) => (
-                <li key={item.id}>
-                  <details>
-                    <summary>
-                      {stageLabels[item.stage]} · {dateTime(item.cutoff)}
-                    </summary>
+            {rows.map((item) => (
+              <li key={item.id}>
+                <details>
+                  <summary>
+                    {stageLabels[item.stage]} · {dateTime(item.cutoff)}
+                  </summary>
+                  <p>
+                    Модель {item.version} · {item.dataset}
+                  </p>
+                  {Object.keys(item.key_factors ?? {}).length > 0 && (
                     <p>
-                      Модель {item.version} · {item.dataset}
+                      Ключевые факторы ·{" "}
+                      {Object.keys(item.key_factors ?? {})
+                        .map((key) => factors[key] ?? key)
+                        .join(", ")}
                     </p>
-                    {Object.keys(item.key_factors ?? {}).length > 0 && (
-                      <p>
-                        Ключевые факторы ·{" "}
-                        {Object.keys(item.key_factors ?? {})
-                          .map((key) => factors[key] ?? key)
-                          .join(", ")}
-                      </p>
-                    )}
-                    <StaffingProjection estimate={item.staffing_estimate} />
-                  </details>
-                </li>
-              ))}
+                  )}
+                  <StaffingProjection estimate={item.staffing_estimate} />
+                  <ForecastProvenance provenance={item.provenance} />
+                </details>
+              </li>
+            ))}
           </ul>
           {(cursor || history.data.next_cursor) && (
             <div className="editor-actions">
@@ -379,6 +406,7 @@ export default function Forecast({
             ))}
           </dl>
           <StaffingProjection estimate={forecast.staffing_estimate} />
+          <ForecastProvenance provenance={forecast.provenance} />
           <details>
             <summary>Пояснение рассчитано по вкладам признаков</summary>
             <p>{forecast.explanation.local.summary}</p>

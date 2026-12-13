@@ -167,6 +167,15 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
     assert send(api, "GET", f"jobs/{job['id']}")["state"] == "completed"
     prediction = send(api, "GET", route)["latest"]
     assert prediction["version"] == version
+    _, active_checksum, active_manifest, _ = forecasts.active_model()
+    assert prediction["provenance"] == {
+        "dataset": active_manifest["dataset"],
+        "feature_schema": active_manifest["feature_schema"],
+        "manifest_sha256": active_checksum.removeprefix("sha256:"),
+        "match_snapshot_id": match["id"],
+    }
+    history = send(api, "GET", f"{route}/history")["items"]
+    assert history[0]["provenance"] == prediction["provenance"]
     if use_real_bundle:
         assert (
             0

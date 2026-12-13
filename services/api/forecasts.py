@@ -170,10 +170,29 @@ def _signature(snapshot, match_id, checksum):
     ).hexdigest()
 
 
+_PROVENANCE_COLUMNS = (
+    model_artifact.c.data_version,
+    model_artifact.c.feature_schema_version,
+    model_artifact.c.manifest_sha256,
+    prediction.c.input_snapshot["match_snapshot_id"]
+    .as_string()
+    .label("match_snapshot_id"),
+)
+
+
+def _forecast_provenance(row):
+    return {
+        "dataset": row["data_version"],
+        "feature_schema": row["feature_schema_version"],
+        "manifest_sha256": row["manifest_sha256"],
+        "match_snapshot_id": row["match_snapshot_id"],
+    }
+
+
 def _latest_prediction(db, app_id):
     row = (
         db.execute(
-            select(prediction, model_artifact.c.version)
+            select(prediction, model_artifact.c.version, *_PROVENANCE_COLUMNS)
             .join(model_artifact, prediction.c.model_artifact_id == model_artifact.c.id)
             .where(prediction.c.application_id == app_id)
             .order_by(prediction.c.cutoff_at.desc(), prediction.c.created_at.desc())
@@ -188,6 +207,7 @@ def _latest_prediction(db, app_id):
         "id": row["id"],
         "stage": STAGES[row["checkpoint"] - 1],
         "version": row["version"],
+        "provenance": _forecast_provenance(row),
         "cutoff": instant(row["cutoff_at"]),
         "created_at": instant(row["created_at"]),
         "outputs": {
@@ -240,7 +260,7 @@ def forecast_history(
             prediction.c.explanation,
             prediction.c.requirements_version,
             model_artifact.c.version,
-            model_artifact.c.data_version,
+            *_PROVENANCE_COLUMNS,
         )
         .join(model_artifact, prediction.c.model_artifact_id == model_artifact.c.id)
         .where(prediction.c.application_id == app_id)
@@ -255,6 +275,7 @@ def forecast_history(
             "stage": STAGES[row["checkpoint"] - 1],
             "version": row["version"],
             "dataset": row["data_version"],
+            "provenance": _forecast_provenance(row),
             "cutoff": instant(row["cutoff_at"]),
             "created_at": instant(row["created_at"]),
             "outputs": {

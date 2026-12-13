@@ -1551,7 +1551,14 @@ export interface components {
             missing_information: string[];
             caveat: string;
         };
+        ForecastProvenance: {
+            dataset: string;
+            feature_schema: string;
+            manifest_sha256: string;
+            match_snapshot_id: components["schemas"]["Id"] | null;
+        };
         Forecast: {
+            provenance: components["schemas"]["ForecastProvenance"];
             id: components["schemas"]["Id"];
             stage: components["schemas"]["ForecastStage"];
             version: string;
@@ -1580,6 +1587,7 @@ export interface components {
             };
         };
         ForecastHistoryItem: {
+            provenance: components["schemas"]["ForecastProvenance"];
             id: components["schemas"]["Id"];
             stage: components["schemas"]["ForecastStage"];
             version: string;

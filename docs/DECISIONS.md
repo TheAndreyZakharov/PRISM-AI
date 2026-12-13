@@ -1152,3 +1152,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Each total reflects a requirement version assigned to an application. Displaying the underlying status and linking the application makes the total traceable.
 - Consequences — Missing evidence remains unknown. The heatmap keeps its aggregate inputs, and the detailed rows use the same filters, cutoff, and requirement versions.
 - Related entries — Decision 121 and R147.
+
+### 123 — Link forecasts to their recorded model and matching inputs
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E4 and J3, §§ 0.1–0.2, 9.3 and 12.2
+- Decision — Present the dataset version, feature schema, model manifest hash and matching snapshot identifier for the current forecast and each historical forecast.
+- Rationale — The application and installed model can change after a prediction is saved. Reading each prediction's own links preserves the source of its values.
+- Consequences — The contract returns identifying metadata only. Raw input values, source text and the checkpoint token remain private to the service.
+- Related entries — R139 and R149.

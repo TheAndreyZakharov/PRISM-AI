@@ -1966,10 +1966,19 @@ components:
         concerns: { type: array, items: { $ref: '#/components/schemas/ForecastEvidence' } }
         missing_information: { type: array, items: { type: string } }
         caveat: { type: string }
+    ForecastProvenance:
+      type: object
+      required: [dataset, feature_schema, manifest_sha256, match_snapshot_id]
+      properties:
+        dataset: { type: string }
+        feature_schema: { type: string }
+        manifest_sha256: { type: string }
+        match_snapshot_id: { oneOf: [{ $ref: '#/components/schemas/Id' }, { type: 'null' }] }
     Forecast:
       type: object
-      required: [id, stage, version, cutoff, created_at, requirements_version, outputs, explanation]
+      required: [id, stage, version, cutoff, created_at, requirements_version, outputs, explanation, provenance]
       properties:
+        provenance: { $ref: '#/components/schemas/ForecastProvenance' }
         id: { $ref: '#/components/schemas/Id' }
         stage: { $ref: '#/components/schemas/ForecastStage' }
         version: { type: string }
@@ -1996,8 +2005,9 @@ components:
             cloudflare: { $ref: '#/components/schemas/CloudflareExplanation' }
     ForecastHistoryItem:
       type: object
-      required: [id, stage, version, dataset, cutoff, created_at, requirements_version, outputs]
+      required: [id, stage, version, dataset, cutoff, created_at, requirements_version, outputs, provenance]
       properties:
+        provenance: { $ref: '#/components/schemas/ForecastProvenance' }
         id: { $ref: '#/components/schemas/Id' }
         stage: { $ref: '#/components/schemas/ForecastStage' }
         version: { type: string }

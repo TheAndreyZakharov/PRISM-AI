@@ -1538,3 +1538,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The clean profile run verified individual funnel and response records, frozen inference and model provenance, scoped observations exports, reviewed resume evidence, encrypted recovery, profile migration and the native child lifetime. The verified release became the active local app. Two superseded bundles were removed and their manifests retained.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-bcb5805.json) and `.local/logs/prism-v1-bcb5805-verify.log`.
 - Related entries — R142, R143, R146 and R147.
+
+### R149 — Forecasts expose their original model and matching references
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E4 and J3, §§ 0.1–0.2, 9.3 and 12.2
+- Kind — Final for forecast provenance in source, intermediate for release acceptance
+- Outcome — Forecast cards and paginated history show the dataset, feature schema, manifest checksum and matching snapshot stored for the prediction. Local integration tests verify exact values against the model manifest and saved matching record using both stubbed and approved predictors, cross-check the current response against history, and verify the response after reopening the profile.
+- Evidence — [Forecast regression](../tests/test_local_forecast.py) and [Packaged acceptance assertions](../scripts/verify_macos_bundle.py).
+- Related entries — R139, R148 and decision 123.
