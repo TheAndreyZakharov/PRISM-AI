@@ -17,6 +17,8 @@ from services.api.applications import router as applications_router
 from services.api.candidates import router as candidates_router
 from services.api.costs import router as costs_router
 from services.api.db.engine import sqlite_engine
+from services.api.forecasts import router as forecasts_router
+from services.api.forecasts import run_forecast
 from services.api.importing.confirmation import publish_review
 from services.api.importing.review import build_review
 from services.api.importing.routes import document_router
@@ -68,6 +70,7 @@ def create_app(
             "import_preview": partial(build_review, storage=documents),
             "import_commit": partial(publish_review, storage=documents),
             "market_capture": capture_market,
+            "prediction": run_forecast,
         }
         if documents
         else {}
@@ -133,6 +136,7 @@ def create_app(
     app.include_router(importing_router)
     app.include_router(document_router)
     app.include_router(matching_router)
+    app.include_router(forecasts_router)
     app.include_router(costs_router)
     app.include_router(outcomes_router)
     app.include_router(analytics_router)

@@ -467,6 +467,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/applications/{application_id}/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getApplicationForecast"];
+        put?: never;
+        post: operations["calculateApplicationForecast"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/model": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getApprovedModel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/vacancies/{vacancy_id}/compare": {
         parameters: {
             query?: never;
@@ -1419,6 +1451,67 @@ export interface components {
             };
             criteria: components["schemas"]["MatchCriterion"][];
             missing_reason: string | null;
+        };
+        ApprovedModel: {
+            version: string | null;
+            dataset: string | null;
+            unavailable: string | null;
+            metrics: {
+                [key: string]: {
+                    q_mae: components["schemas"]["Probability"];
+                    interval_coverage: components["schemas"]["Probability"];
+                    r12_calibration_error: components["schemas"]["Probability"];
+                    a_calibration_error: components["schemas"]["Probability"];
+                };
+            };
+        };
+        /** @enum {string} */
+        ForecastStage: "match" | "screening" | "assessment" | "interview" | "offer";
+        ForecastEvidence: {
+            text: string;
+            evidence_ids: string[];
+        };
+        ForecastExplanation: {
+            summary: string;
+            positive_evidence: components["schemas"]["ForecastEvidence"][];
+            concerns: components["schemas"]["ForecastEvidence"][];
+            missing_information: string[];
+            caveat: string;
+        };
+        Forecast: {
+            id: components["schemas"]["Id"];
+            stage: components["schemas"]["ForecastStage"];
+            version: string;
+            /** Format: date-time */
+            cutoff: string;
+            /** Format: date-time */
+            created_at: string;
+            requirements_version: components["schemas"]["Revision"];
+            outputs: {
+                [key: string]: components["schemas"]["Probability"];
+            };
+            explanation: {
+                local: components["schemas"]["ForecastExplanation"];
+                attribution: {
+                    reference_q: components["schemas"]["Probability"];
+                    prediction_q: components["schemas"]["Probability"];
+                    contributions: {
+                        [key: string]: number;
+                    };
+                };
+                preview: {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        ForecastStatus: {
+            model_version: string | null;
+            stage: components["schemas"]["ForecastStage"] | null;
+            /** Format: date-time */
+            cutoff: string | null;
+            checkpoint_token: string | null;
+            unavailable: string | null;
+            latest: components["schemas"]["Forecast"] | null;
         };
         MatchCriterion: {
             criterion_key: string;
@@ -3095,6 +3188,82 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MatchEvidence"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getApplicationForecast: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Local model status and most recent stored forecast */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForecastStatus"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    calculateApplicationForecast: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unique per user action. Replay of the same operation and input returns the original result. A changed input returns 409. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                application_id: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    checkpoint_token: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Local forecast task */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getApprovedModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Installed approved model and aggregate test metrics */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovedModel"];
                 };
             };
             default: components["responses"]["Error"];

@@ -293,6 +293,31 @@ def _criterion_state(criterion, entry):
     return status, months, score
 
 
+def _public_match(result):
+    return {key: value for key, value in result.items() if key != "forecast_context"}
+
+
+def _forecast_context(row, role, criteria, vacancy_text):
+    states = {item["status"] for item in criteria if item["mandatory"]}
+    priority = ("unmet", "unknown", "partial", "confirmed")
+    mandatory = next(
+        (STATES[name].value for name in priority if name in states), "not_applicable"
+    )
+    months = [
+        item["confirmed_months"]
+        for item in criteria
+        if item["kind"] == "experience" and item["confirmed_months"] is not None
+    ]
+    return {
+        "role_family": role["role_family"],
+        "seniority": role["seniority"],
+        "channel": row["source"],
+        "vacancy_text": vacancy_text,
+        "mandatory_evidence": mandatory,
+        "relevant_experience_months": max(months, default=None),
+    }
+
+
 def _evaluate(db, row, role, requirements):
     matched = _proofs(db, row)
     company = row_by_id(db, company_profile, role["company_id"])
@@ -351,6 +376,7 @@ def _evaluate(db, row, role, requirements):
         weights=weights,
         weights_version=weight_version,
     )
+    forecast_context = _forecast_context(row, role, criteria, vacancy_text)
     provenance = {
         "application_revision": row["revision"],
         "requirements_version": row["requirements_version"],
@@ -372,7 +398,10 @@ def _evaluate(db, row, role, requirements):
         "missing_reason": result.index.reason,
         "weights": weights,
         "weights_version": result.weights_version,
-        "input_version": _fingerprint(provenance),
+        "input_version": _fingerprint(
+            {"matching": provenance, "forecast_context": forecast_context}
+        ),
+        "forecast_context": forecast_context,
         "encoder_version": encoder_version,
         "inputs": provenance,
     }
@@ -381,7 +410,7 @@ def _evaluate(db, row, role, requirements):
 @router.get("/applications/{application_id}/match")
 def get_match(request: Request, application_id: UUID):
     with engine_for(request).connect() as db:
-        return _evaluate(db, *_pair(db, str(application_id)))
+        return _public_match(_evaluate(db, *_pair(db, str(application_id))))
 
 
 @router.post("/applications/{application_id}/match/evidence", status_code=201)
@@ -483,7 +512,7 @@ def list_match_snapshots(request: Request, application_id: UUID):
                 "id": row["id"],
                 "created_at": instant(row["created_at"]),
                 "reason": row["reason"],
-                "match": row["result"],
+                "match": _public_match(row["result"]),
             }
             for row in rows
         ]
@@ -517,6 +546,8 @@ def snapshot_match(
             or row["archived_at"]
             or matched_ids != result_ids
             or version != result["weights_version"]
+            or _forecast_context(row, role, result["criteria"], vacancy_text)
+            != result["forecast_context"]
             or document_id != result["inputs"]["text_document_id"]
             or (_fingerprint(vacancy_text) if vacancy_text else None)
             != result["inputs"]["vacancy_text_digest"]
@@ -554,7 +585,7 @@ def snapshot_match(
             "id": saved["id"],
             "created_at": instant(saved["created_at"]),
             "reason": saved["reason"],
-            "match": saved["result"],
+            "match": _public_match(saved["result"]),
         }
 
     return mutation(request, idempotency_key, body, write)
@@ -587,7 +618,7 @@ def compare_matches(
             results.append(
                 {
                     "candidate_name": person["display_name"],
-                    "match": _evaluate(db, *pair),
+                    "match": _public_match(_evaluate(db, *pair)),
                 }
             )
         return results

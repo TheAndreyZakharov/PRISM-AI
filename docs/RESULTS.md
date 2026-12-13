@@ -1082,3 +1082,13 @@
 - Evidence — [Model card](../ml/artifacts/candidate-v2/MODEL_CARD.md), [manifest](../ml/artifacts/candidate-v2/manifest.json) (SHA-256 `36725cb182634996f95686f6f16066df560a3ef3b019a6d5394a37ecc331dc31`), `python -m ml replay-model ml/artifacts/approved`.
 - Follow-up — Connect the registered model to the local application checks under E4.
 - Related entries — R098, R099.
+
+### R101 — Registered model connected to local application forecasts
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E4, §§ 7–9, local background forecast, uncertainty, attribution and versioned replay
+- Kind — Final
+- Outcome — The desktop card starts an asynchronous local prediction and displays its stage, model version, Q range, component probabilities and local contributions. The settings page exposes the installed bundle and aggregate test metrics. The API validates the saved checkpoint token, preserves forecasts after reopening the profile, and distinguishes missing evidence from an unsupported role or unavailable model. Two end-to-end API variants passed, including one using the actual approved model and local text encoder. The tests verified confirmation, persistence, stale tokens, a skipped assessment checkpoint, interview evidence and the offer checkpoint. The TypeScript and production build checks passed.
+- Evidence — `tests/test_local_forecast.py`, `services/api/forecast_inputs.py`, `apps/desktop/src/Forecast.tsx`.
+- Follow-up — Run native acceptance and complete the separately approved Cloudflare explanation workflow. Forecasts remain synthetic-model estimates and do not take hiring actions.
+- Related entries — R067, R099, R100, 089.

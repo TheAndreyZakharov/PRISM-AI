@@ -324,8 +324,10 @@ function WeightEditor({
 
 export function ApplicationMatching({
   application,
+  onSnapshot,
 }: {
   application: Application;
+  onSnapshot?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -494,6 +496,7 @@ export function ApplicationMatching({
                   () => {
                     setHistoryOpen(true);
                     history.refresh();
+                    onSnapshot?.();
                   },
                 );
               }}

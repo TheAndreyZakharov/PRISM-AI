@@ -3,6 +3,7 @@ import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
 import ListActions from "./ListActions";
 import { ApplicationMatching, MatchComparison } from "./Matching";
+import Forecast from "./Forecast";
 import { PostHire } from "./RecruitmentObservations";
 import {
   applicationDates,
@@ -564,7 +565,12 @@ export function ApplicationDetail({
             Отклик {dateTime(application.applied_at)} · {application.source} ·
             Требования версии {application.requirements_version}
           </p>
-          <ApplicationMatching application={application} />
+          <ApplicationMatching application={application} onSnapshot={saved} />
+          <Forecast
+            key={application.id}
+            application={application}
+            revision={`${revision}:${application.revision}`}
+          />
           {application.stage === "hired" && (
             <PostHire application={application} />
           )}

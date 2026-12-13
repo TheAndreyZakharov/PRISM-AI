@@ -636,6 +636,48 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/MatchEvidence' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/applications/{application_id}/forecast:
+    get:
+      operationId: getApplicationForecast
+      parameters: [{ $ref: '#/components/parameters/ApplicationId' }]
+      responses:
+        '200':
+          description: Local model status and most recent stored forecast
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ForecastStatus' }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: calculateApplicationForecast
+      parameters:
+        - { $ref: '#/components/parameters/ApplicationId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [checkpoint_token]
+              properties:
+                checkpoint_token: { type: string, pattern: '^[a-f0-9]{64}$' }
+      responses:
+        '202':
+          description: Local forecast task
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/model:
+    get:
+      operationId: getApprovedModel
+      responses:
+        '200':
+          description: Installed approved model and aggregate test metrics
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApprovedModel' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/vacancies/{vacancy_id}/compare:
     get:
       operationId: compareApplicationMatches
@@ -1778,6 +1820,77 @@ components:
           items:
             $ref: '#/components/schemas/MatchCriterion'
         missing_reason: { type: [string, 'null'] }
+    ApprovedModel:
+      type: object
+      required: [version, dataset, metrics, unavailable]
+      properties:
+        version: { type: [string, 'null'] }
+        dataset: { type: [string, 'null'] }
+        unavailable: { type: [string, 'null'] }
+        metrics:
+          type: object
+          additionalProperties:
+            type: object
+            required: [q_mae, interval_coverage, r12_calibration_error, a_calibration_error]
+            properties:
+              q_mae: { $ref: '#/components/schemas/Probability' }
+              interval_coverage: { $ref: '#/components/schemas/Probability' }
+              r12_calibration_error: { $ref: '#/components/schemas/Probability' }
+              a_calibration_error: { $ref: '#/components/schemas/Probability' }
+    ForecastStage:
+      type: string
+      enum: [match, screening, assessment, interview, offer]
+    ForecastEvidence:
+      type: object
+      required: [text, evidence_ids]
+      properties:
+        text: { type: string }
+        evidence_ids: { type: array, items: { type: string } }
+    ForecastExplanation:
+      type: object
+      required: [summary, positive_evidence, concerns, missing_information, caveat]
+      properties:
+        summary: { type: string }
+        positive_evidence: { type: array, items: { $ref: '#/components/schemas/ForecastEvidence' } }
+        concerns: { type: array, items: { $ref: '#/components/schemas/ForecastEvidence' } }
+        missing_information: { type: array, items: { type: string } }
+        caveat: { type: string }
+    Forecast:
+      type: object
+      required: [id, stage, version, cutoff, created_at, requirements_version, outputs, explanation]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        stage: { $ref: '#/components/schemas/ForecastStage' }
+        version: { type: string }
+        cutoff: { type: string, format: date-time }
+        created_at: { type: string, format: date-time }
+        requirements_version: { $ref: '#/components/schemas/Revision' }
+        outputs:
+          type: object
+          additionalProperties: { $ref: '#/components/schemas/Probability' }
+        explanation:
+          type: object
+          required: [local, attribution, preview]
+          properties:
+            local: { $ref: '#/components/schemas/ForecastExplanation' }
+            attribution:
+              type: object
+              required: [reference_q, prediction_q, contributions]
+              properties:
+                reference_q: { $ref: '#/components/schemas/Probability' }
+                prediction_q: { $ref: '#/components/schemas/Probability' }
+                contributions: { type: object, additionalProperties: { type: number } }
+            preview: { type: object, additionalProperties: true }
+    ForecastStatus:
+      type: object
+      required: [model_version, stage, cutoff, checkpoint_token, unavailable, latest]
+      properties:
+        model_version: { type: [string, 'null'] }
+        stage: { oneOf: [{ $ref: '#/components/schemas/ForecastStage' }, { type: 'null' }] }
+        cutoff: { type: [string, 'null'], format: date-time }
+        checkpoint_token: { type: [string, 'null'] }
+        unavailable: { type: [string, 'null'] }
+        latest: { oneOf: [{ $ref: '#/components/schemas/Forecast' }, { type: 'null' }] }
     MatchCriterion:
       type: object
       required: [criterion_key, status, evidence_ids]

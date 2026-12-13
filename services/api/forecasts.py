@@ -1,0 +1,337 @@
+"""Asynchronous prediction over model-approved and time-bounded local facts."""
+
+import json
+from functools import lru_cache
+from hashlib import sha256
+from pathlib import Path
+from typing import Annotated
+from uuid import UUID
+
+from fastapi import APIRouter, Request
+from pydantic import Field
+from sqlalchemy import insert, select
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+
+from ml.artifact_io import digest
+from ml.evaluation.definitions import CONFIG
+from ml.features.preprocessing import transform
+from ml.features.stages import stage_contract
+from ml.inference.bundle import load_manifest
+from services.api.db.schema import application, model_artifact, prediction
+from services.api.forecast_inputs import latest_checkpoint
+from services.api.integrations.explanations import allowed_packet, local_explanation
+from services.api.jobs import JobExecution, _queue
+from services.api.local_store import LocalModel, engine_for, micros, row_by_id
+from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
+
+router = APIRouter(prefix="/v1")
+APPLICATION_FORECAST = "/applications/{application_id}/forecast"
+REGISTRY = CONFIG.parents[1] / "ml/artifacts"
+STAGES = tuple(stage_contract()["checkpoints"])
+ERRORS = {
+    "model_not_installed": "Утверждённая локальная модель недоступна.",
+    "model_incompatible": "Комплект модели повреждён или несовместим.",
+    "checkpoint_unavailable": "Сохраните подтверждённый снимок сопоставления для заявки.",
+    "checkpoint_changed": "Данные этапа изменились. Обновите карточку и повторите расчёт.",
+    "unsupported_role_family": "Для этой группы вакансий прогноз не проверен.",
+    "missing_professional_evidence": "Недостаточно подтверждённых профессиональных данных.",
+}
+
+
+class ForecastRequest(LocalModel):
+    checkpoint_token: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+@lru_cache(maxsize=4)
+def _verified(path: Path, checksum: str):
+    return load_manifest(path, approved=True)
+
+
+@lru_cache(maxsize=2)
+def _predictor(path: Path, checksum: str):
+    from ml.inference.predictor import LocalPredictor
+
+    return LocalPredictor(path)
+
+
+def active_model():
+    path = (REGISTRY / "approved").resolve()
+    if (
+        not path.is_relative_to(REGISTRY.resolve())
+        or not (path / "manifest.json").is_file()
+    ):
+        return None, None, None, "model_not_installed"
+    try:
+        checksum = digest(path / "manifest.json")
+        return path, checksum, _verified(path, checksum), None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, None, None, "model_incompatible"
+
+
+@lru_cache(maxsize=4)
+def _preprocessors(path: Path, checksum: str):
+    return json.loads((path / "preprocessors.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=4)
+def _validated_metrics(path: Path, checksum: str):
+    report = json.loads((path / "final-evaluation.json").read_text(encoding="utf-8"))
+    return {
+        stage: {
+            "q_mae": record["targets"]["Q"]["metrics"]["mae"],
+            "interval_coverage": record["targets"]["Q"]["metrics"]["interval_coverage"],
+            "r12_calibration_error": record["targets"]["R12"]["metrics"][
+                "calibration_error"
+            ],
+            "a_calibration_error": record["targets"]["A"]["metrics"][
+                "calibration_error"
+            ],
+        }
+        for stage, record in report["stages"].items()
+    }
+
+
+@router.get("/model")
+def model_status():
+    path, checksum, manifest, reason = active_model()
+    return {
+        "version": manifest["version"] if manifest else None,
+        "dataset": manifest["dataset"] if manifest else None,
+        "metrics": _validated_metrics(path, checksum) if manifest else {},
+        "unavailable": ERRORS[reason] if reason else None,
+    }
+
+
+def _domain_reason(path, checksum, snapshot):
+    if snapshot is None:
+        return "checkpoint_unavailable"
+    state = _preprocessors(path, checksum)[snapshot.stage]
+    values = transform(snapshot, state)
+    if values["categorical"]["vacancy_family"] < 2:
+        return "unsupported_role_family"
+    if not values["text"]["resume_text"] and all(
+        values["missing"][field]
+        for field in (
+            "relevant_experience_months",
+            "skill_score",
+            "qualification_score",
+        )
+    ):
+        return "missing_professional_evidence"
+    return None
+
+
+def _signature(snapshot, match_id, checksum):
+    return sha256(
+        json.dumps(
+            {
+                "features": snapshot.features,
+                "cutoff": snapshot.cutoff.isoformat(),
+                "stage": snapshot.stage,
+                "match": match_id,
+                "model": checksum,
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        ).encode("utf-8")
+    ).hexdigest()
+
+
+def _latest_prediction(db, app_id):
+    row = (
+        db.execute(
+            select(prediction, model_artifact.c.version)
+            .join(model_artifact, prediction.c.model_artifact_id == model_artifact.c.id)
+            .where(prediction.c.application_id == app_id)
+            .order_by(prediction.c.cutoff_at.desc(), prediction.c.created_at.desc())
+            .limit(1)
+        )
+        .mappings()
+        .one_or_none()
+    )
+    if row is None:
+        return None
+    return {
+        "id": row["id"],
+        "stage": STAGES[row["checkpoint"] - 1],
+        "version": row["version"],
+        "cutoff": instant(row["cutoff_at"]),
+        "created_at": instant(row["created_at"]),
+        "outputs": row["outputs"],
+        "explanation": row["explanation"],
+        "requirements_version": row["requirements_version"],
+    }
+
+
+@router.get(APPLICATION_FORECAST)
+def forecast_status(request: Request, application_id: UUID):
+    app_id = str(application_id)
+    path, checksum, manifest, error = active_model()
+    with engine_for(request).connect() as db:
+        row = row_by_id(db, application, app_id)
+        latest = _latest_prediction(db, app_id)
+        snapshot, match_id = (
+            latest_checkpoint(db, row, now_micros()) if not error else (None, None)
+        )
+    reason = error or _domain_reason(path, checksum, snapshot)
+    return {
+        "model_version": manifest["version"] if manifest else None,
+        "stage": snapshot.stage if snapshot else None,
+        "cutoff": snapshot.cutoff.isoformat() if snapshot else None,
+        "checkpoint_token": _signature(snapshot, match_id, checksum)
+        if snapshot
+        else None,
+        "unavailable": ERRORS.get(reason) if reason else None,
+        "latest": latest,
+    }
+
+
+@router.post(APPLICATION_FORECAST, status_code=202)
+def calculate_forecast(
+    request: Request,
+    application_id: UUID,
+    body: ForecastRequest,
+    idempotency_key: IdempotencyKey,
+):
+    app_id = str(application_id)
+    path, checksum, manifest, reason = active_model()
+    if reason:
+        raise ApiError(409, reason, ERRORS[reason])
+    with engine_for(request).connect() as db:
+        row = row_by_id(db, application, app_id)
+        snapshot, match_id = latest_checkpoint(db, row, now_micros())
+        if snapshot is None or row["archived_at"] is not None:
+            raise ApiError(
+                409, "checkpoint_unavailable", ERRORS["checkpoint_unavailable"]
+            )
+    if reason := _domain_reason(path, checksum, snapshot):
+        raise ApiError(422, reason, ERRORS[reason])
+    token = _signature(snapshot, match_id, checksum)
+    if token != body.checkpoint_token:
+        raise ApiError(409, "checkpoint_changed", ERRORS["checkpoint_changed"])
+    return _queue(request).enqueue(
+        "prediction",
+        idempotency_key,
+        {
+            "application_id": app_id,
+            "cutoff": micros(snapshot.cutoff),
+            "stage": snapshot.stage,
+            "token": token,
+            "match_id": match_id,
+            "requirements_version": row["requirements_version"],
+            "model_version": manifest["version"],
+            "manifest_sha256": checksum,
+        },
+    )
+
+
+def _guarded_snapshot(db, args, checksum):
+    row = row_by_id(db, application, args["application_id"])
+    snapshot, match_id = latest_checkpoint(db, row, args["cutoff"])
+    if (
+        not snapshot
+        or row["archived_at"] is not None
+        or args["requirements_version"] != row["requirements_version"]
+        or _signature(snapshot, match_id, checksum) != args["token"]
+    ):
+        raise ApiError(409, "checkpoint_changed", ERRORS["checkpoint_changed"])
+    return row, snapshot
+
+
+def run_forecast(execution: JobExecution, args: dict):
+    path, checksum, manifest, error = active_model()
+    if error or checksum != args["manifest_sha256"]:
+        raise ApiError(409, "model_incompatible", ERRORS["model_incompatible"])
+    with execution.engine.connect() as db:
+        row, snapshot = _guarded_snapshot(db, args, checksum)
+    if not execution.progress(0, 1):
+        return {}
+    result = _predictor(path, checksum).predict(snapshot)
+    if result["status"] != "available":
+        reason = result["reason"]
+        raise ApiError(422, reason, ERRORS[reason])
+    outputs = result["prediction"]
+    attribution = result["attribution"]
+    packet = allowed_packet(
+        snapshot.stage,
+        snapshot.features["vacancy_family"],
+        snapshot.features,
+        outputs,
+        attribution["contributions"],
+    )
+    explanation = local_explanation(packet).model_dump(mode="json")
+    inputs = {
+        "schema": manifest["feature_schema"],
+        "manifest_sha256": checksum,
+        "match_snapshot_id": args["match_id"],
+        "token": args["token"],
+        "scalars": {
+            key: value
+            for key, value in snapshot.features.items()
+            if not key.endswith("_text")
+        },
+        "text_sha256": {
+            key: sha256(value.encode("utf-8")).hexdigest()
+            for key, value in snapshot.features.items()
+            if key.endswith("_text") and value
+        },
+    }
+
+    def save(db):
+        _guarded_snapshot(db, args, checksum)
+        values = {
+            "name": "prism-recruitment",
+            "version": manifest["version"],
+            "feature_schema_version": manifest["feature_schema"],
+            "data_version": manifest["dataset"],
+            "manifest_sha256": checksum.removeprefix("sha256:"),
+            "manifest_key": "ml/artifacts/" + manifest["version"] + "/manifest.json",
+            "registered_at": now_micros(),
+        }
+        db.execute(
+            sqlite_insert(model_artifact)
+            .values(**values)
+            .on_conflict_do_nothing(
+                index_elements=[model_artifact.c.name, model_artifact.c.version]
+            )
+        )
+        model = (
+            db.execute(
+                select(model_artifact).where(
+                    model_artifact.c.name == values["name"],
+                    model_artifact.c.version == values["version"],
+                )
+            )
+            .mappings()
+            .one()
+        )
+        if model["manifest_sha256"] != values["manifest_sha256"]:
+            raise ApiError(409, "model_incompatible", ERRORS["model_incompatible"])
+        identity = db.execute(
+            insert(prediction)
+            .values(
+                application_id=row["id"],
+                vacancy_id=row["vacancy_id"],
+                requirements_version=row["requirements_version"],
+                model_artifact_id=model["id"],
+                checkpoint=STAGES.index(snapshot.stage) + 1,
+                cutoff_at=micros(snapshot.cutoff),
+                created_at=now_micros(),
+                input_snapshot=inputs,
+                outputs=outputs,
+                uncertainty={
+                    "Q_lower": outputs["Q_lower"],
+                    "Q_upper": outputs["Q_upper"],
+                },
+                explanation={
+                    "local": explanation,
+                    "attribution": attribution,
+                    "preview": packet,
+                },
+            )
+            .returning(prediction.c.id)
+        ).scalar_one()
+        return {"resource_id": identity, "succeeded": 1}
+
+    execution.finish({}, save)
+    return {}

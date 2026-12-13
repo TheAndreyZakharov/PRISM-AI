@@ -41,6 +41,10 @@ JobHandler = Callable[["JobExecution", dict[str, Any]], dict[str, Any]]
 JOB_ERRORS = {
     "process_interrupted": "Задание прервано. Его можно повторить.",
     "job_failed": "Не удалось завершить задание.",
+    "checkpoint_changed": "Данные этапа изменились. Обновите заявку и повторите прогноз.",
+    "model_incompatible": "Комплект модели повреждён или несовместим.",
+    "unsupported_role_family": "Для этой группы вакансий прогноз не проверен.",
+    "missing_professional_evidence": "Недостаточно подтверждённых профессиональных данных.",
     "stale_preview": "Предпросмотр изменился. Откройте его снова.",
     "preview_unavailable": "Предпросмотр ещё не готов.",
     "backup_password_expired": "Введите пароль заново на странице хранилища.",

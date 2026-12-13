@@ -867,3 +867,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A calibrated or executable candidate may still fail a release gate. Checking required file digests and the report prevents the CLI from publishing a failed candidate as an approved bundle.
 - Consequences — The local predictor loads approved versions only. Before release, the model card and final metrics are attached to the version. The active link permits rollback without changing stored weights. PyTorch Export binaries are covered by Git LFS.
 - Related results — R098.
+
+### 089 — Bind local prediction jobs to confirmed checkpoint evidence
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E4, §§ 7.1–7.5 and 9.3, prediction input scope, persistence and historical display
+- Decision — Freeze vacancy and professional matching context at confirmation. Build later model checkpoints from confirmed application events and scores up to their actual availability time. Bind the job to a feature fingerprint, requirements version and approved model digest.
+- Rationale — Reading the current vacancy or later assessments to reconstruct an earlier forecast would allow future facts into that stage. The persisted prediction and its local explanation must continue to identify the stage and model after an application changes.
+- Alternatives — Reusing the current application's latest fields at prediction time would be simpler but cannot provide time-correct replay. Treating a skipped stage as an observed checkpoint would create misleading comparisons.
+- Consequences — Current applications with only pre-upgrade snapshots need a new confirmed snapshot to begin forecasting. Optional missing features retain the trained mask. The saved prediction stores scalar features and document fingerprints, while candidate text stays linked to its confirmed local document.
+- Related results — R101.

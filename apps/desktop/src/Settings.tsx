@@ -576,6 +576,7 @@ function BackupControls() {
 
 export default function Settings() {
   const settings = useResource<S["Settings"]>("/v1/settings");
+  const model = useResource<S["ApprovedModel"]>("/v1/model");
   const storage = useResource<Storage>("/v1/storage/status");
   const write = useLocalWrite();
   const [message, setMessage] = useState("");
@@ -605,6 +606,72 @@ export default function Settings() {
         >
           Повторить загрузку настроек
         </button>
+      )}
+      {model.data && (
+        <section className="workspace-card editor">
+          <h3>Локальная модель</h3>
+          {model.data.unavailable && <p>{model.data.unavailable}</p>}
+          {model.data.version && (
+            <>
+              <p>
+                Версия {model.data.version} · Данные {model.data.dataset}
+              </p>
+              <table>
+                <caption>Результаты на синтетической тестовой выборке</caption>
+                <thead>
+                  <tr>
+                    <th>Этап</th>
+                    <th>Ошибка Q (MAE)</th>
+                    <th>Охват диапазона</th>
+                    <th>ECE удержания</th>
+                    <th>ECE адаптации</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries({
+                    match: "Сопоставление",
+                    screening: "Первичный отбор",
+                    assessment: "Тестирование",
+                    interview: "Интервью",
+                    offer: "Оффер",
+                  }).map(([stage, label]) => {
+                    const metrics = model.data?.metrics[stage];
+                    return (
+                      metrics && (
+                        <tr key={stage}>
+                          <th scope="row">{label}</th>
+                          <td>
+                            {metrics.q_mae.toLocaleString("ru-RU", {
+                              maximumFractionDigits: 3,
+                            })}
+                          </td>
+                          <td>
+                            {metrics.interval_coverage.toLocaleString("ru-RU", {
+                              style: "percent",
+                              maximumFractionDigits: 1,
+                            })}
+                          </td>
+                          <td>
+                            {metrics.r12_calibration_error.toLocaleString(
+                              "ru-RU",
+                              { maximumFractionDigits: 3 },
+                            )}
+                          </td>
+                          <td>
+                            {metrics.a_calibration_error.toLocaleString(
+                              "ru-RU",
+                              { maximumFractionDigits: 3 },
+                            )}
+                          </td>
+                        </tr>
+                      )
+                    );
+                  })}
+                </tbody>
+              </table>
+            </>
+          )}
+        </section>
       )}
       {config && (
         <form
