@@ -111,6 +111,189 @@ def finished(client, job, timeout=30):
     raise RuntimeError(f"Timed out waiting for job: {job['kind']}")
 
 
+def exercise_evidence_cases(client, inputs, imported_document):
+    role = request(
+        client,
+        "POST",
+        "vacancies",
+        {
+            "title": "Инженер по внутренним системам водоснабжения",
+            "role_family": "system_design",
+            "requirements": {
+                "criteria": [
+                    {
+                        "key": "water_design",
+                        "label": "Проектирование ВК",
+                        "kind": "skill",
+                        "mandatory": True,
+                        "weight": 1,
+                        "synonyms": ["Разработка внутренних систем водоснабжения"],
+                    }
+                ],
+                "applicable_stages": ["screening", "assessment", "interview"],
+                "reason": "Synthetic engineering evidence review",
+            },
+        },
+        status=201,
+    )
+    request(client, "PATCH", f"vacancies/{role['id']}", {"status": "open"})
+    cases = (
+        (
+            "resume-confirmed-scan.pdf",
+            "application/pdf",
+            "Инженер Тестов",
+            "confirmed",
+            "Профильный проект описан в подтверждённом резюме.",
+        ),
+        (
+            "resume-equivalent.docx",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "Анна Синтетическая",
+            "confirmed",
+            "Подтверждён практический эквивалент из справочника требований.",
+        ),
+        (
+            "resume-term-only.txt",
+            "text/plain",
+            "Павел Макетов",
+            "unmet",
+            "В резюме описан просмотр презентации без практики проектирования.",
+        ),
+    )
+    uploaded = client.post(
+        "/v1/imports",
+        data={"kind": "resume", "vacancy_id": role["id"]},
+        files=[
+            ("files", (name, (inputs / name).read_bytes(), content_type))
+            for name, content_type, *_ in cases
+        ],
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert uploaded.status_code == 202, uploaded.status_code
+    job = uploaded.json()
+    finished(client, job)
+    draft = request(client, "GET", f"imports/{job['id']}/preview")
+    by_name = {item["source_name"]: item for item in draft["items"]}
+    selections = []
+    for name, _, corrected_name, *_ in cases:
+        item = by_name[name]
+        assert item["action"] != "error", name
+        selected = {
+            "item_id": item["item_id"],
+            "corrected_fields": {"display_name": corrected_name},
+        }
+        if name == "resume-confirmed-scan.pdf":
+            existing = next(
+                match for match in item["matches"] if match["reason"] == "sha256"
+            )
+            selected["existing_id"] = existing["id"]
+        selections.append(selected)
+    saved = request(
+        client,
+        "POST",
+        f"imports/{job['id']}/confirm",
+        {"expected_revision": draft["revision"], "selected_items": selections},
+        status=202,
+    )
+    applications = finished(client, saved)["items"]
+    assert len(applications) == len(cases) and all(
+        item.get("application_id") for item in applications
+    ), applications
+    primary, equivalent, missing = applications
+    assert primary["document_id"] == imported_document
+    markers = ("autocad", "разработка внутренних систем", "просмотр презентации")
+    for item, (name, _, _, status, basis), marker in zip(
+        applications, cases, markers, strict=True
+    ):
+        excerpt = next(
+            line.strip()
+            for line in by_name[name]["text"].splitlines()
+            if marker in line.casefold()
+        )
+        path = f"applications/{item['application_id']}/match"
+        request(
+            client,
+            "POST",
+            path + "/evidence",
+            {
+                "expected_revision": 1,
+                "criterion_key": "water_design",
+                "status": status,
+                "author": "Synthetic acceptance reviewer",
+                "source": "Reviewed fixture document",
+                "basis": basis,
+                "periods": [],
+                "document_id": item["document_id"],
+                "excerpt": excerpt,
+            },
+            status=201,
+        )
+    identities = ",".join(
+        item["application_id"] for item in (primary, equivalent, missing)
+    )
+    compared = client.get(
+        f"/v1/vacancies/{role['id']}/compare", params={"ids": identities}
+    )
+    assert compared.status_code == 200
+    assert [item["match"]["criteria"][0]["status"] for item in compared.json()] == [
+        "confirmed",
+        "confirmed",
+        "unmet",
+    ]
+    path = f"applications/{primary['application_id']}"
+    for revision, stage in enumerate(("screening", "assessment", "interview"), 1):
+        request(
+            client,
+            "POST",
+            path + "/events",
+            {
+                "expected_revision": revision,
+                "action": "transition",
+                "to_stage": stage,
+                "occurred_at": datetime.now(UTC).isoformat(),
+                "reason": "Accepted synthetic review outcome",
+            },
+            status=201,
+        )
+        request(
+            client,
+            "POST",
+            path + "/assessments",
+            {
+                "stage": stage,
+                "score_basis_points": 8000,
+                "occurred_at": datetime.now(UTC).isoformat(),
+                "source": "Acceptance",
+                "author": "Synthetic reviewer",
+            },
+            status=201,
+        )
+    missing_path = f"applications/{missing['application_id']}"
+    request(
+        client,
+        "POST",
+        missing_path + "/events",
+        {
+            "expected_revision": 1,
+            "action": "transition",
+            "to_stage": "rejected",
+            "occurred_at": datetime.now(UTC).isoformat(),
+            "reason": "Synthetic reviewer decision after the documented experience check",
+        },
+        status=201,
+    )
+    assert request(client, "GET", path)["stage"] == "interview"
+    assert request(client, "GET", missing_path)["stage"] == "rejected"
+    assert (
+        request(client, "GET", f"applications/{equivalent['application_id']}")["stage"]
+        == "new"
+    )
+    print(
+        "Reviewed three resume formats and verified confirmed skill, accepted equivalence, insufficient evidence and independent human decisions.",
+        flush=True,
+    )
+
+
 def exercise(client, scan, expected_model):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
@@ -544,6 +727,7 @@ def main():
     parser.add_argument("application", type=Path)
     parser.add_argument("run_id")
     parser.add_argument("scan", type=Path)
+    parser.add_argument("--evidence-cases", type=Path)
     args = parser.parse_args()
     app = args.application.resolve(strict=True)
     if (
@@ -563,6 +747,8 @@ def main():
         identity, original, restored_id, application_id, forecast, peer_id = exercise(
             client, args.scan, manifest.get("prediction_model")
         )
+        if args.evidence_cases is not None:
+            exercise_evidence_cases(client, args.evidence_cases, identity)
     with connection(binary, profile_root, log) as (client, reopened):
         assert profile != reopened and reopened == profile_root / restored_id
         loaded = client.get(f"/v1/documents/{identity}/content")

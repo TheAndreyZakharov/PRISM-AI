@@ -1,0 +1,211 @@
+{
+  "active_link": "dist/PRISM-AI.app",
+  "bundle_manifest": "dist/releases/prism-v1-comparisons-ui/manifest.json",
+  "bundle_manifest_sha256": "sha256:960c5cd2f43d35132bfc1273bcf2628109b415e6a75b3900b616a48379646fc3",
+  "checks": {
+    "dataset_release": {
+      "log": ".local/logs/final-dataset-check.log",
+      "status": "passed"
+    },
+    "full_project": {
+      "log": ".local/logs/comparison-full-check-final.log",
+      "status": "passed"
+    },
+    "horilla_synthetic_export": {
+      "log": ".local/logs/comparison-horilla-live.log",
+      "status": "passed"
+    },
+    "macos_frozen_offline": {
+      "log": ".local/logs/comparison-final-packaged-offline.log",
+      "status": "passed"
+    },
+    "resume_evidence_walkthrough": {
+      "log": ".local/logs/engineering-walkthrough-release.log",
+      "status": "passed"
+    },
+    "source_inventory": {
+      "log": ".local/logs/final-source-inventory-check.log",
+      "status": "passed"
+    },
+    "trudvsem_and_cloudflare": {
+      "log": ".local/logs/comparison-integrations-live.log",
+      "status": "passed"
+    }
+  },
+  "dataset": {
+    "applications": 200000,
+    "manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+    "version": "synthetic-v1"
+  },
+  "final_model_evaluation_sha256": "sha256:f7ef9074e66a067ea2ef42a063cc1d000a774ff2ba8995c18b688f782403a9eb",
+  "model": {
+    "dataset": "synthetic-v1",
+    "evaluated_bundle_sha256": "sha256:46106733a84e38ae21b0dfe4a1a6fe0c42c5d6afdadb6dd005aeede30ad9f8d8",
+    "feature_schema": "stage_features_v1",
+    "manifest_sha256": "sha256:36725cb182634996f95686f6f16066df560a3ef3b019a6d5394a37ecc331dc31",
+    "version": "candidate-v2"
+  },
+  "native_ui_acceptance": {
+    "profile": ".local/profiles/acceptance-comparisons-ui-v2/",
+    "result": "R118",
+    "status": "passed"
+  },
+  "profile_schema": "0009",
+  "readiness_matrix": [
+    {
+      "action": "Import, review, advance and reject selected applications",
+      "criterion": "recruitment",
+      "expected": "Independent stages, evidence and history",
+      "inputs": "Synthetic vacancies and applicants",
+      "method": "test_local_applications.py and engineering walkthrough",
+      "phase": "E2, H2",
+      "result": "R119"
+    },
+    {
+      "action": "Extract and correct suggestions, confirm and inspect original",
+      "criterion": "resume",
+      "expected": "Reviewed records and byte-identical original",
+      "inputs": "The confirmed scan, equivalent DOCX and term-only TXT",
+      "method": "verify_macos_bundle --evidence-cases",
+      "phase": "E3, H2, I2",
+      "result": "R119"
+    },
+    {
+      "action": "Create forecasts at both stages in isolated loopback profile",
+      "criterion": "forecast",
+      "expected": "Stage-specific values, local explanations and intervals",
+      "inputs": "Approved model and confirmed match/interview snapshots",
+      "method": "verify_macos_bundle",
+      "phase": "D6, E4, H2, I2",
+      "result": "R119"
+    },
+    {
+      "action": "Open CRM sections, populate cases and repeat after startup",
+      "criterion": "local_workflow",
+      "expected": "Authenticated local workspace without external dependencies",
+      "inputs": "Fresh synthetic operator profile",
+      "method": "verify_macos_bundle and native acceptance",
+      "phase": "A2, E2, I2",
+      "result": "R119"
+    },
+    {
+      "action": "Compare responses, pay, criteria and market records",
+      "criterion": "charts",
+      "expected": "Distinct chart scales and equivalent accessible values",
+      "inputs": "Two synthetic vacancies and candidate expectations",
+      "method": "test_local_analytics.py, native chart workflow",
+      "phase": "E5, H2, I2",
+      "result": "R118"
+    },
+    {
+      "action": "Check declared sources and primary report index",
+      "criterion": "research_reports",
+      "expected": "Versioned notebooks, aggregate plots and compatible use",
+      "inputs": "Frozen source inventory and published artifacts",
+      "method": "source_inventory --check and report links",
+      "phase": "B4, C6, D5",
+      "result": "R119"
+    },
+    {
+      "action": "Validate all files against the release configuration and manifest",
+      "criterion": "dataset",
+      "expected": "200000 applications, sealed partitions and fairness fixtures",
+      "inputs": "Synthetic v1 release",
+      "method": "python -m ml validate --profile release --output data/synthetic/v1",
+      "phase": "C6",
+      "result": "R119"
+    },
+    {
+      "action": "Compare stage results on a paired, sealed test and verify hashes",
+      "criterion": "model_comparison",
+      "expected": "Versioned model with reported calibration and stage cutoffs",
+      "inputs": "Frozen stage contract and final model evaluation",
+      "method": "final-evaluation.json and final release manifest",
+      "phase": "D5, D6",
+      "result": "R099"
+    },
+    {
+      "action": "Navigate to vacancy, candidate, analytics, market and settings",
+      "criterion": "desktop",
+      "expected": "Controls and chart rendering work after native launch",
+      "inputs": "Ad hoc signed arm64 release on isolated test profile",
+      "method": "Cocoa accessibility and signed verifier",
+      "phase": "H2, I2",
+      "result": "R118"
+    },
+    {
+      "action": "Search six public listings and explain a saved synthetic forecast",
+      "criterion": "external",
+      "expected": "Market comparison and unchanged local numeric forecast",
+      "inputs": "Live public vacancy API and test explanation gateway",
+      "method": "comparison-integrations-live.log and native walkthrough",
+      "phase": "F2, F3, I2",
+      "result": "R118"
+    },
+    {
+      "action": "Restore and compare the stored original, stage and prediction",
+      "criterion": "backup",
+      "expected": "Recoverable profile and preserved source on failure",
+      "inputs": "Encrypted profile snapshot and isolated database copies",
+      "method": "verify_macos_bundle and test_storage_workflows.py",
+      "phase": "E6, G3, I3",
+      "result": "R119"
+    },
+    {
+      "action": "Export a file independently and repeat live Horilla export",
+      "criterion": "export",
+      "expected": "Verified file and stable remote identity on retry",
+      "inputs": "Selected synthetic vacancy and applications",
+      "method": "test_horilla_export.py with PRISM_HORILLA_LIVE=1",
+      "phase": "E6, F4",
+      "result": "R118"
+    },
+    {
+      "action": "Verify local signature, manifest and loopback-only workflows",
+      "criterion": "bundle",
+      "expected": "Approved model loading, restored profile and child shutdown",
+      "inputs": "Active arm64 bundle",
+      "method": "codesign and verify_macos_bundle",
+      "phase": "I1–I4",
+      "result": "R119"
+    },
+    {
+      "action": "Record pinned model, dataset and bundle manifest checksums",
+      "criterion": "model_and_release_metadata",
+      "expected": "Release traceable to source, verification and fallback version",
+      "inputs": "Final evaluation and active release files",
+      "method": "bundle_manifest and release receipt",
+      "phase": "D6, H3, I4",
+      "result": "R119"
+    },
+    {
+      "action": "Check phase and reason for each accepted change",
+      "criterion": "decisions",
+      "expected": "Numbered English decisions remain with the project",
+      "inputs": "Decision journal",
+      "method": "docs/DECISIONS.md",
+      "phase": "A–I",
+      "result": "R119"
+    },
+    {
+      "action": "Review phase closures and checked artifact links",
+      "criterion": "results",
+      "expected": "Numbered English intermediate and final results",
+      "inputs": "Result journal",
+      "method": "docs/RESULTS.md",
+      "phase": "A–I",
+      "result": "R119"
+    },
+    {
+      "action": "Verify author and committer, publish and confirm remote hash",
+      "criterion": "publishing",
+      "expected": "Verified owner attribution and published commits",
+      "inputs": "Configured local Git identity and remote main",
+      "method": "git log and git ls-remote origin refs/heads/main",
+      "phase": "A–I",
+      "result": "R119"
+    }
+  ],
+  "release": "prism-v1-comparisons-ui",
+  "source_commit": "git:f199488bf20853544a19d7d850a4d5df130611b1"
+}

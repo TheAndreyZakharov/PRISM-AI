@@ -934,3 +934,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A candidate can have different expectations for different roles. An explicit operator observation preserves that context. A separate record also leaves the current stage, matching and forecast input versions independent of changes in pay expectations.
 - Consequences — Older profiles have an empty observation after the 0009 migration. The comparison keeps currencies separate and shows missing observations as missing.
 - Related results — R117.
+
+### 096 — Reference the existing reproducible experiment layout in the plan
+
+- Date and phase — 2026-12-13, phases A, B and D
+- Step and plan reference — A2, B4, D3 and H2, §§ 1.1–1.3 and 12.1, release reconciliation
+- Decision — Use the checked-in configuration in `data/config/`, project-local run directories under `.local/`, the model versions under `ml/artifacts/` and the evidence in `reports/`. Use the existing project scripts as the task entry points.
+- Rationale — The frozen training, calibration and packaging steps already refer to these locations. Referencing them in the plan makes the workflow executable without changing verified input hashes or creating duplicate source files.
+- Related results — R119.
