@@ -1152,3 +1152,14 @@
 - Evidence — `.local/acceptance/model-finder-v1/verification.json`, `.local/profiles/acceptance-model-native-v2-upgrade/`, `.local/profiles/acceptance-model-native-v2-rollback/`.
 - Follow-up — Retain the local app for use. The final network-integrated I2 check remains open.
 - Related entries — R083, R105, R106.
+
+### R108 — Verified local release recorded with live checks open
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I4, § 13, version, manifest, repeatable assembly and rollback
+- Kind — Final
+- Outcome — Recorded the locally verified `prism-v1-local` app, its resource manifest, source revision and approved model checksums. The installed predictor matches the candidate evaluated on the sealed test. The final project check passed 130 Python tests, frontend and Rust checks, contract generation, and the repository secret scan.
+- Build and rollback — Build a new named version with `bash scripts/build_macos.sh --release RUN_ID`. Each build keeps its own bundle and manifest in `dist/releases/RUN_ID/`. After verifying the prior bundle's manifest and local signature, a rollback can repoint `dist/PRISM-AI.app` to that retained version. The separate local profile is preserved, and the verified pre-migration backup is available if a profile migration must be reversed.
+- Evidence — [Local release receipt](../reports/acceptance/prism-v1-local.json), `dist/releases/prism-v1-local/manifest.json`, `.local/logs/release-full-check-20261213.log`.
+- Open — F2, F3 and the dependent full acceptance items still require external verification. No final J documentation was created.
+- Related entries — R099, R104, R105, R106, R107.

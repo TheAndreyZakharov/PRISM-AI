@@ -1,0 +1,50 @@
+{
+  "active_link": "dist/PRISM-AI.app",
+  "architecture": "arm64",
+  "bundle": "dist/releases/prism-v1-local/PRISM-AI.app",
+  "bundle_files": 7788,
+  "bundle_manifest": "dist/releases/prism-v1-local/manifest.json",
+  "bundle_manifest_sha256": "sha256:c9bbc2c2c7042e71afa91e6aea1e0231fa6042aff716276eb9917e6a619c6099",
+  "final_evaluation_sha256": "sha256:f7ef9074e66a067ea2ef42a063cc1d000a774ff2ba8995c18b688f782403a9eb",
+  "host_checks": {
+    "automated": {
+      "log": ".local/logs/release-full-check-20261213.log",
+      "python_tests": 130,
+      "status": "passed"
+    },
+    "cloudflare_live": {
+      "reason": "No populated standard local credential pair and live gateway verification.",
+      "status": "open"
+    },
+    "hh_ru_live": {
+      "reason": "Public search returned HTTP 403 forbidden.",
+      "status": "open"
+    },
+    "launchservices_and_profile_retained_on_relocation": {
+      "receipt": ".local/acceptance/model-finder-v1/verification.json",
+      "status": "passed"
+    },
+    "native_clean_profile": {
+      "fixture": ".local/acceptance/h1-independent-v1/inputs/manifest.json",
+      "log": ".local/logs/model-native-v2-service.log",
+      "status": "passed"
+    },
+    "previous_schema_upgrade_and_known_good_recovery": {
+      "profile": ".local/profiles/acceptance-model-native-v2-rollback/",
+      "status": "passed"
+    }
+  },
+  "model": {
+    "dataset": "synthetic-v1",
+    "evaluated_bundle_sha256": "sha256:46106733a84e38ae21b0dfe4a1a6fe0c42c5d6afdadb6dd005aeede30ad9f8d8",
+    "feature_schema": "stage_features_v1",
+    "manifest_sha256": "sha256:36725cb182634996f95686f6f16066df560a3ef3b019a6d5394a37ecc331dc31",
+    "version": "candidate-v2"
+  },
+  "model_manifest_sha256": "sha256:36725cb182634996f95686f6f16066df560a3ef3b019a6d5394a37ecc331dc31",
+  "packaging_commit": "git:5ad651963fb1ce93b8d870d56e5a808b5e6e2768",
+  "release": "prism-v1-local",
+  "scope": "Local build and independent local acceptance. Full live integration acceptance remains open.",
+  "signing": "macOS local ad hoc",
+  "source_commit": "git:150a6b15fb64374a230c6e741faf5e63c7471879"
+}
