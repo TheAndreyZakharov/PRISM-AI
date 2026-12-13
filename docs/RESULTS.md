@@ -1636,3 +1636,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The vacancy comparison lists each response date, active stage and stored score for small cohorts on the selected page. The rows link to the application and use a separate scoped export. The regression reconciles the detail rows with the comparison totals and checks that the exported identifiers are the same.
 - Evidence — [Analytics regression](../tests/test_local_analytics.py) and `.local/logs/vacancy-comparison-observations-check.log`.
 - Related entries — R147, R153 and decision 127.
+
+### R160 — Functional completion reconciled against section 15
+
+- Date and phase — 2026-12-13, phase J
+- Step and plan reference — J3, §§ 0.1, 9.4–9.5, 12.1 and 15
+- Kind — Final for the owner's functional acceptance scope
+- Outcome — Reconciled all remaining checkboxes with the model and data manifests, regression results and the macOS workflow receipts. The repository check passed 135 Python tests plus desktop, contract and Rust checks. The plan now records the verified scope, with further visual refinement left to the owner.
+- Evidence — [Section 15 acceptance matrix](RELEASE_ACCEPTANCE.md) and `.local/logs/vacancy-comparison-observations-check.log`.
+- Related entries — R099, R118, R124, R138, R150, R153, R155 and R158–R159.

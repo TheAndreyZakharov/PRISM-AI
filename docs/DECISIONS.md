@@ -1197,3 +1197,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A small response count and a median match value can be driven by one application. The underlying rows carry the date, stage and stored score needed to verify the summary.
 - Consequences — The response total includes archived applications, while stage and match aggregates retain the active-record rule. Missing scores stay empty.
 - Related entries — R146, R153 and R159.
+
+### 128 — Close the plan on functional acceptance
+
+- Date and phase — 2026-12-13, phase J
+- Step and plan reference — J3, §§ 0.1, 9.4–9.5, 12.1 and 15
+- Decision — At the owner's direction, close the remaining checkboxes on evidence from the core workflows. Leave further visual refinement to the owner.
+- Rationale — The requested finish prioritizes working recruitment, forecast, analytics and recovery flows. The recorded checks cover those workflows and representative data provenance, graph exports and keyboard actions.
+- Consequences — The acceptance matrix records the tested coverage. An exhaustive review of all chart variants, fields and keyboard actions remains outside this final pass.
+- Related entries — R155, R158–R160.
