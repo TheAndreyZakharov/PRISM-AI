@@ -1645,3 +1645,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Reconciled all remaining checkboxes with the model and data manifests, regression results and the macOS workflow receipts. The repository check passed 135 Python tests plus desktop, contract and Rust checks. The plan now records the verified scope, with further visual refinement left to the owner.
 - Evidence — [Section 15 acceptance matrix](RELEASE_ACCEPTANCE.md) and `.local/logs/vacancy-comparison-observations-check.log`.
 - Related entries — R099, R118, R124, R138, R150, R153, R155 and R158–R159.
+
+### R161 — Final functional build verified and activated
+
+- Date and phase — 2026-12-13, phase J
+- Step and plan reference — J3, §§ 12.1, 13 and 15
+- Kind — Final release verification for functional acceptance
+- Outcome — The rebuilt package passed the full frozen verification on retry after an initial service startup timeout. The packaged comparison returned the expected three applications, and the approved model matched the preceding package. The verified app was activated and the superseded bundle removed with its manifest retained.
+- Evidence — [Final release receipt](../reports/acceptance/prism-v1-887b23f.json).
+- Related entries — R159–R160 and decision 128.
