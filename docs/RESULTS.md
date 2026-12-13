@@ -1182,3 +1182,13 @@
 - Outcome — The public hh.ru search returned HTTP 403 even with the configured developer contact. The test Workers AI token could generate replies but the Gateway configuration read returned HTTP 403 with Cloudflare code 10000. The first full synthetic explanation used a string for missing_information, which correctly triggered local fallback. After the prompt specified array field types and the meaning of Q, a repeated request returned HTTP 200 and passed the production explanation validator. A separate transient failure also preserved the local fallback. Three targeted integration tests passed.
 - Follow-up — Verify Gateway privacy settings with dashboard access or a token with AI Gateway Read, then complete the native forecast-card acceptance. The hh.ru search still requires a successful public response.
 - Related entries — R102, R109.
+
+### R111 — Updated Mac build verified after the live explanation fix
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I1–I4, § 13, rebuilding and retesting after the Cloudflare prompt correction
+- Kind — Intermediate for I2
+- Outcome — The full project check passed, including 130 Python tests. The new ad hoc signed arm64 build passed the packaged verifier on a fresh synthetic profile with external networking denied, including OCR, local inference and explanations, exports, backup, restoration, migration and resource integrity. The active local app link now selects the new build. The previous build was retained.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-cloudflare-format.json), `.local/logs/cloudflare-format-full-check.log`, and `.local/logs/model-cloudflare-format-service.log`.
+- Follow-up — F2, F3 and the dependent final acceptance items remain open for the live checks in R110.
+- Related entries — R109, R110.
