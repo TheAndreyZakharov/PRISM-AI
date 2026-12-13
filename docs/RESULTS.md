@@ -1173,3 +1173,12 @@
 - External state — A new public hh.ru search still returned HTTP 403. The standard configured Cloudflare credential pair remains incomplete. I2 remains open for the live integration checks.
 - Evidence — `.local/profiles/acceptance-model-loopback-v1/`, `.local/logs/model-loopback-v1-service.log`, and `.local/logs/f2-public-audit-20261213.json`.
 - Related entries — R106, R107, R108.
+
+### R110 — Live explanation response validated after clarifying the prompt
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F2 and F3, §§ 7.6 and 10.2, live provider checks on synthetic inputs
+- Kind — Intermediate
+- Outcome — The public hh.ru search returned HTTP 403 even with the configured developer contact. The test Workers AI token could generate replies but the Gateway configuration read returned HTTP 403 with Cloudflare code 10000. The first full synthetic explanation used a string for missing_information, which correctly triggered local fallback. After the prompt specified array field types and the meaning of Q, a repeated request returned HTTP 200 and passed the production explanation validator. A separate transient failure also preserved the local fallback. Three targeted integration tests passed.
+- Follow-up — Verify Gateway privacy settings with dashboard access or a token with AI Gateway Read, then complete the native forecast-card acceptance. The hh.ru search still requires a successful public response.
+- Related entries — R102, R109.

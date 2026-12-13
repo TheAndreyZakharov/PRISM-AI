@@ -37,7 +37,10 @@ SYSTEM_PROMPT = (
     "свойствах. Не рекомендуй нанимать или отказывать. При нехватке данных прямо "
     "укажи это. Не пересчитывай прогноз. Верни JSON с полями summary, "
     "positive_evidence, concerns, missing_information, caveat. Для positive_evidence "
-    "и concerns указывай объекты с полями text и evidence_ids."
+    "и concerns передавай массивы объектов с полями text (строка) и "
+    "evidence_ids (массив строк из facts). missing_information — массив строк, "
+    "даже если пункт один. Если пунктов нет, используй []. summary и caveat — строки. "
+    "Q — прогноз качества найма, а соответствие требованиям объясняется отдельными фактами."
 )
 FIELD_LABELS = {
     "skill_score": "Подтверждённое соответствие по навыкам",

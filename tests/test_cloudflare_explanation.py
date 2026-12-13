@@ -70,6 +70,9 @@ def test_cloudflare_sends_only_allowed_facts_and_rejects_untraceable_evidence(
     assert request["headers"]["cf-aig-skip-cache"] == "true"
     assert request["body"]["response_format"] == {"type": "json_object"}
     assert request["body"]["max_completion_tokens"] == 600
+    prompt = request["body"]["messages"][0]["content"]
+    assert "missing_information — массив строк" in prompt
+    assert "Q — прогноз качества найма" in prompt
     sent = json.loads(request["body"]["messages"][1]["content"])
     assert sent == packet
     assert sent["facts"] == [
