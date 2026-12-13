@@ -1192,3 +1192,12 @@
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-cloudflare-format.json), `.local/logs/cloudflare-format-full-check.log`, and `.local/logs/model-cloudflare-format-service.log`.
 - Follow-up — F2, F3 and the dependent final acceptance items remain open for the live checks in R110.
 - Related entries — R109, R110.
+
+### R112 — Confirmed the hh.ru refusal is specific to public vacancy search
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F2, § 10.2, controlled live comparison of public endpoints
+- Kind — Intermediate
+- Outcome — A minimal vacancy search with only per_page and the configured developer contact in both user-agent headers returned HTTP 403 with error type forbidden. The public dictionaries endpoint returned HTTP 200 using the same host, transport and developer contact. The comparisons rule out an unreachable host and the optional search filters as explanations for the observed refusal. They do not establish which provider-side condition governs access to vacancy search.
+- Follow-up — Obtain an explanation or approved access path from hh.ru before repeating the live vacancy snapshot acceptance.
+- Related entries — R109, R110.
