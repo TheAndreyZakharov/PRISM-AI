@@ -1031,3 +1031,23 @@
 - Evidence — `.local/d5/candidate-v2/bundle/replay.json`, `.local/d5/candidate-v2/bundle/manifest.json` (SHA-256 `46106733a84e38ae21b0dfe4a1a6fe0c42c5d6afdadb6dd005aeede30ad9f8d8`), `python -m ml replay-model .local/d5/candidate-v2/bundle`.
 - Follow-up — Open the final evaluation once with the frozen candidate and release thresholds.
 - Related entries — R094, 086.
+
+### R096 — Desktop checks and public market endpoint rechecked
+
+- Date and phase — 2026-12-13, phases F and H
+- Step and plan reference — F2, §§ 10.1–10.2, live public search; H1, § 12.1, independent build and static checks
+- Kind — Intermediate
+- Outcome — The four existing market, connection and integration HTTP tests passed. A bounded request to the documented hh.ru public vacancy search returned HTTP 403 with the provider error type `forbidden`. A live successful search, detail and comparison remain open under F2. The full project check passed 126 Python tests, desktop lint and formatting, OpenAPI type consistency, the Vite production build, Cargo formatting and Clippy, and the repository secret scan.
+- Evidence — `bash scripts/check.sh`, `.local/logs/f2-public-probe-20261213.json`.
+- Follow-up — Run full system acceptance with the approved model once it is available.
+- Related entries — R072, R083.
+
+### R097 — Cloudflare explanation packet and local fallback verified on a fixture
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F3, § 7.6, typed JSON explanation, evidence references and privacy-minimized request
+- Kind — Intermediate
+- Outcome — The synthetic fixture verified rounding and field selection, JSON Mode, non-streaming, payload logging and cache request controls, and fallback to local text when the response cited an unknown fact. The synthetic private fields were excluded from the request. The test made no external call.
+- Evidence — `tests/test_cloudflare_explanation.py`, `services/api/integrations/explanations.py`, official Cloudflare Workers AI JSON Mode and AI Gateway REST references in § 7.6.
+- Follow-up — Connect the provider to confirmed predictions after the user preview and verify the configured gateway in the native application. The F3 checklist remains open.
+- Related entries — 087, R073.

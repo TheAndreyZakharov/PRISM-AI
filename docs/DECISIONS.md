@@ -848,3 +848,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — A TorchScript trace failed independent replay. A dynamic batch export encountered PyTorch shape constraints. Neither artifact was used to open the test fold.
 - Consequences — The same verified graph evaluates stages in batches and can serve individual applications. The test-opening receipt freezes the candidate, evaluation code, data and comparator manifests. The ranking gate compares both methods on the same applications with a known matching score.
 - Related results — R095.
+
+### 087 — Limit Cloudflare explanation input to approved prediction facts
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F3 Cloudflare explanations, § 7.6, payload and provider response
+- Decision — Build the cloud request from fixed checkpoint, role and score fields, plus at most five rounded feature contributions linked to synthetic fact IDs. Use the same fact IDs for the local fallback.
+- Rationale — Source documents, identifying fields and the original application notes are unnecessary for explaining the already computed scores. The provider can only return a text explanation and may cite only facts included in the request.
+- Alternatives — Sending the feature snapshot would expose text and other data outside the agreed list.
+- Consequences — This isolates the provider logic from application input and storage. The live gateway verification, user preview and explicit submission still need to be connected to a saved prediction.
+- Related results — R097.
