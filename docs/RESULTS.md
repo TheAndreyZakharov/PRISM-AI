@@ -1061,3 +1061,14 @@
 - Evidence — `python -m ml register-model --help`, `ml/inference/predictor.py`, `tests/test_release_inference.py`.
 - Follow-up — Register only after D5 passes. The D6 checklist remains open.
 - Related entries — 088, R095.
+
+### R099 — Sealed final evaluation passed all numerical release gates
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D5, §§ 7.4–7.5, one frozen final test run
+- Kind — Final
+- Outcome — The exported candidate passed application error and baseline tolerances, binary calibration, coverage, ranking, and vacancy cost and time gates at all five checkpoints. Q MAE was 0.1428–0.1659. Prediction coverage exceeded 99.9% and observed Q interval coverage was 89.7–90.3%. A and R12 ECE stayed below 0.019. All 1,200 controlled age pairs produced an identical professional text projection and all stage counterfactual checks passed. Paired stage estimates and bootstrap intervals were recorded for all five outcomes.
+- Limitations — The calibrated outcomes and reported intervals apply to the synthetic data protocol. The control changes an explicit age line only. It does not substantiate parity by other characteristics, by proxy, or on real hires. The open [FairJob benchmark](https://huggingface.co/datasets/criteo/FairJob) measures advertising behavior without the longitudinal component labels and five confirmed checkpoints used here. It was not substituted as a matched final evaluation. The public pipeline edge cases remain part of product acceptance.
+- Evidence — `.local/d5/candidate-v2/test-opening.json`, `final-evaluation.json` (SHA-256 `f7ef9074e66a067ea2ef42a063cc1d000a774ff2ba8995c18b688f782403a9eb`), `bundle/replay.json` and `charts/` within the same run.
+- Follow-up — Register the approved local model and connect it to the application. Preserve the frozen test report.
+- Related entries — R094, R095, R098.
