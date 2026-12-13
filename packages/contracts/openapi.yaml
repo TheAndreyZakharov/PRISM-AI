@@ -1970,6 +1970,7 @@ components:
         outputs:
           type: object
           additionalProperties: { $ref: '#/components/schemas/Probability' }
+        staffing_estimate: { oneOf: [{ $ref: '#/components/schemas/StaffingEstimate' }, { type: 'null' }] }
         explanation:
           type: object
           required: [local, attribution, preview]
@@ -1998,6 +1999,23 @@ components:
         outputs:
           type: object
           additionalProperties: { $ref: '#/components/schemas/Probability' }
+        staffing_estimate: { oneOf: [{ $ref: '#/components/schemas/StaffingEstimate' }, { type: 'null' }] }
+        key_factors: { type: object, additionalProperties: { type: number } }
+    StaffingEstimate:
+      type: object
+      required: [cost_rub, days, score, reference]
+      properties:
+        cost_rub: { type: number, minimum: 0 }
+        days: { type: number, minimum: 0 }
+        score: { oneOf: [{ $ref: '#/components/schemas/Probability' }, { type: 'null' }] }
+        reference:
+          type: [object, 'null']
+          required: [cost_rub, days, level, records]
+          properties:
+            cost_rub: { type: number, minimum: 0 }
+            days: { type: number, minimum: 0 }
+            level: { type: string, enum: [family_level, family, overall] }
+            records: { type: integer, minimum: 30 }
     ForecastStatus:
       type: object
       required: [model_version, stage, cutoff, checkpoint_token, unavailable, latest, cloudflare_available]

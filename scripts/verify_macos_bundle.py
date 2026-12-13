@@ -498,6 +498,10 @@ def exercise(client, scan, expected_model):
         finished(client, job, timeout=90)
         forecast = request(client, "GET", route)["latest"]
         assert forecast["stage"] == "interview"
+        if expected_model.get("vacancy_projection_sha256"):
+            staffing = forecast["staffing_estimate"]
+            assert staffing["cost_rub"] > 0 and staffing["days"] > 0
+            assert staffing["score"] is None and staffing["reference"] is None
         history_route = f"{route}/history"
         history_response = client.get(f"/v1/{history_route}", params={"limit": 1})
         assert history_response.status_code == 200, history_response.text
@@ -506,6 +510,8 @@ def exercise(client, scan, expected_model):
         latest_entry = history["items"][0]
         assert latest_entry["stage"] == "interview"
         assert latest_entry["outputs"] == forecast["outputs"]
+        assert latest_entry["staffing_estimate"] == forecast["staffing_estimate"]
+        assert latest_entry["key_factors"]
         history_response = client.get(
             f"/v1/{history_route}",
             params={"limit": 1, "cursor": history["next_cursor"]},

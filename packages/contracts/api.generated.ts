@@ -1563,6 +1563,7 @@ export interface components {
             outputs: {
                 [key: string]: components["schemas"]["Probability"];
             };
+            staffing_estimate?: components["schemas"]["StaffingEstimate"] | null;
             explanation: {
                 local: components["schemas"]["ForecastExplanation"];
                 attribution: {
@@ -1589,6 +1590,22 @@ export interface components {
             outputs: {
                 [key: string]: components["schemas"]["Probability"];
             };
+            staffing_estimate?: components["schemas"]["StaffingEstimate"] | null;
+            key_factors?: {
+                [key: string]: number;
+            };
+        };
+        StaffingEstimate: {
+            cost_rub: number;
+            days: number;
+            score: components["schemas"]["Probability"] | null;
+            reference: {
+                cost_rub: number;
+                days: number;
+                /** @enum {string} */
+                level: "family_level" | "family" | "overall";
+                records: number;
+            } | null;
         };
         ForecastStatus: {
             model_version: string | null;

@@ -87,6 +87,7 @@ prism_freeze_args=(
 if [[ "$prism_mode" == --release ]]; then
     prism_freeze_args+=(
         --add-data "$PRISM_ROOT/data/config/neural_architecture_v1.yml:data/config"
+        --add-data "$PRISM_ROOT/ml/artifacts/vacancy-cost-time-v1:ml/artifacts/vacancy-cost-time-v1"
         --hidden-import torch._export.serde.serialize
         --hidden-import torch._export.serde.schema
     )

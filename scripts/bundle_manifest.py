@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ml.artifact_io import digest
 from ml.inference.bundle import load_manifest
+from ml.inference.vacancy_projection import ARTIFACT, load_projections
 from services.api.readiness import DATABASE_REVISION, FEATURE_SCHEMA_VERSION
 
 
@@ -67,12 +68,16 @@ def main() -> None:
             raise ValueError(
                 "The packaged model manifest differs from the active approved artifact."
             )
+        load_projections(model_path, model["files"]["final-evaluation.json"])
         prediction_model = {
             "version": model["version"],
             "dataset": model["dataset"],
             "feature_schema": model["feature_schema"],
             "manifest_sha256": digest(embedded),
             "evaluated_bundle_sha256": model["evaluated_bundle_sha256"],
+            "vacancy_projection_sha256": digest(
+                model_path.parent / ARTIFACT / "manifest.json"
+            ),
         }
     value = {
         "variant": "local_release" if model else "independent_acceptance",

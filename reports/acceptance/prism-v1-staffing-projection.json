@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "release_id": "prism-v1-staffing-projection",
+  "architecture": "arm64",
+  "source_base": "b89a361",
+  "runtime_source_diff_sha256": "sha256:bfd3ff7d5d534b23f42838418012b426cc6df8c709bdc32c9368df8077ab023f",
+  "runtime_source_diff_command": "git diff --binary HEAD -- apps/desktop packages/contracts services/api ml/inference scripts/build_macos.sh scripts/bundle_manifest.py",
+  "bundle_manifest_sha256": "sha256:97add61fb08ea58ede0e8a75c147f38b78c2a9aadc37b2d6c12270bf3ace63a0",
+  "vacancy_projection_manifest_sha256": "sha256:70b81749ed7a995c8ca665f65488e88e91b087e3ac0a9044612cf978f9d56f83",
+  "synthetic_release": "synthetic-v1",
+  "approved_application_model": "candidate-v2",
+  "checks": {
+    "full_repository": {"passed": true, "python_tests": 132, "log": ".local/logs/staffing-projection-full-check.log"},
+    "development_runtime_replay": {"passed": true, "cases": 25, "stages": 5, "largest_absolute_difference": 0, "log": ".local/logs/staffing-projection-replay.log"},
+    "frozen_offline_workflow": {"passed": true, "log": ".local/logs/staffing-projection-packaged-offline.log", "network": "loopback only"},
+    "native_ui": {
+      "passed": true,
+      "profile": ".local/profiles/acceptance-staffing-ui-v1",
+      "scenarios": ["interview forecast with its separate cost and duration estimate", "insufficient local reference notice", "earlier match estimate and key factors in history"]
+    }
+  }
+}

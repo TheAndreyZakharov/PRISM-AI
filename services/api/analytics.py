@@ -907,22 +907,28 @@ def _operations(db, data, timing, activities):
     )
 
 
-def _efficiency(db, query, data, activities, timing):
-    if not query.vacancy_id or str(query.vacancy_id) not in data.roles:
-        return [_series("Выберите вакансию", None, 0)]
+def staffing_reference(db, query, vacancy_id, role_family, seniority):
     history = AnalyticsData(db, query, all_roles=True)
     facts = _load_timing(db, history)
     staff, _, _ = _role_activities(db, history, facts)
     pool = _vacancies(db, history, facts, staff)
+    return efficiency_reference(
+        pool,
+        role_family,
+        seniority,
+        query.cutoff_at,
+        timezone=history.zone.key,
+        exclude_vacancy_id=vacancy_id,
+    )
+
+
+def _efficiency(db, query, data, activities, timing):
+    if not query.vacancy_id or str(query.vacancy_id) not in data.roles:
+        return [_series("Выберите вакансию", None, 0)]
     (target,) = _vacancies(db, data, timing, activities)
     estimate = vacancy_measures(target, query.cutoff_at, timezone=data.zone.key)
-    reference = efficiency_reference(
-        pool,
-        target.role_family,
-        target.seniority,
-        query.cutoff_at,
-        timezone=data.zone.key,
-        exclude_vacancy_id=target.vacancy_id,
+    reference = staffing_reference(
+        db, query, target.vacancy_id, target.role_family, target.seniority
     )
     computed = efficiency(
         estimate.quality,

@@ -1,10 +1,13 @@
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
 
+from ml.evaluation.recruiting import Reference, efficiency
+from services.api import analytics as analytics_api
 from services.api import forecasts
 from services.api.db.profile import prepare_database
 from services.api.integrations import connections, explanations
@@ -170,8 +173,43 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
             <= prediction["outputs"]["Q_upper"]
             <= 1
         )
+        projection = prediction["staffing_estimate"]
+        assert projection["cost_rub"] > 0 and projection["days"] > 0
+        assert projection["score"] is None and projection["reference"] is None
+        reference = Reference(Decimal(50_000), 20, "family_level", 30)
+        measured = efficiency(
+            prediction["outputs"]["Q"],
+            Decimal(str(projection["cost_rub"])),
+            projection["days"],
+            reference,
+        )
+        with monkeypatch.context() as patch:
+            patch.setattr(analytics_api, "staffing_reference", lambda *_: reference)
+            active_path, active_hash, active_manifest, _ = forecasts.active_model()
+            with app.state.jobs.engine.connect() as db:
+                row = forecasts.row_by_id(db, forecasts.application, record["id"])
+                snapshot, _ = forecasts.latest_checkpoint(
+                    db, row, forecasts.now_micros()
+                )
+            projected = forecasts._staffing_estimate(
+                active_path,
+                active_hash,
+                active_manifest,
+                snapshot,
+                role["id"],
+                prediction["outputs"]["Q"],
+                app.state.jobs.engine,
+            )
+        assert projected["score"] == pytest.approx(measured.score)
+        assert projected["reference"] == {
+            "cost_rub": 50_000,
+            "days": 20,
+            "level": "family_level",
+            "records": 30,
+        }
     else:
         assert prediction["outputs"]["Q"] == pytest.approx(0.68)
+        assert prediction["staffing_estimate"] is None
     if use_real_bundle:
         analytics = send(
             api,

@@ -1,6 +1,8 @@
 """Asynchronous prediction over model-approved and time-bounded local facts."""
 
 import json
+from datetime import timedelta
+from decimal import Decimal
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
@@ -14,9 +16,11 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from ml.artifact_io import digest
 from ml.evaluation.definitions import CONFIG
+from ml.evaluation.recruiting import efficiency
 from ml.features.preprocessing import transform
 from ml.features.stages import stage_contract
 from ml.inference.bundle import load_manifest
+from ml.inference.vacancy_projection import ARTIFACT, load_projections, project_vacancy
 from services.api.db.schema import (
     application,
     model_artifact,
@@ -186,7 +190,12 @@ def _latest_prediction(db, app_id):
         "version": row["version"],
         "cutoff": instant(row["cutoff_at"]),
         "created_at": instant(row["created_at"]),
-        "outputs": row["outputs"],
+        "outputs": {
+            key: value
+            for key, value in row["outputs"].items()
+            if key != "staffing_estimate"
+        },
+        "staffing_estimate": row["outputs"].get("staffing_estimate"),
         "explanation": row["explanation"],
         "requirements_version": row["requirements_version"],
     }
@@ -228,6 +237,7 @@ def forecast_history(
             prediction.c.created_at,
             prediction.c.cutoff_at,
             prediction.c.outputs,
+            prediction.c.explanation,
             prediction.c.requirements_version,
             model_artifact.c.version,
             model_artifact.c.data_version,
@@ -237,6 +247,9 @@ def forecast_history(
     )
 
     def summary(row):
+        explanation = row["explanation"] or {}
+        contributions = explanation.get("attribution", {}).get("contributions", {})
+        strongest = sorted(contributions.items(), key=lambda item: -abs(item[1]))[:3]
         return {
             "id": row["id"],
             "stage": STAGES[row["checkpoint"] - 1],
@@ -244,7 +257,13 @@ def forecast_history(
             "dataset": row["data_version"],
             "cutoff": instant(row["cutoff_at"]),
             "created_at": instant(row["created_at"]),
-            "outputs": row["outputs"],
+            "outputs": {
+                key: value
+                for key, value in row["outputs"].items()
+                if key != "staffing_estimate"
+            },
+            "staffing_estimate": row["outputs"].get("staffing_estimate"),
+            "key_factors": dict(strongest),
             "requirements_version": row["requirements_version"],
         }
 
@@ -315,6 +334,51 @@ def _guarded_snapshot(db, args, checksum):
     return row, snapshot
 
 
+def _staffing_estimate(path, checksum, manifest, snapshot, vacancy_id, quality, engine):
+    if not (path.parent / ARTIFACT).is_dir():
+        return None
+    from services.api.analytics import AnalyticsQuery, staffing_reference
+
+    try:
+        models = load_projections(path, manifest["files"]["final-evaluation.json"])
+        cost, days = project_vacancy(
+            models, snapshot, _preprocessors(path, checksum)[snapshot.stage]
+        )
+        day = snapshot.cutoff.date()
+        query = AnalyticsQuery.model_validate(
+            {
+                "metric": "efficiency",
+                "from": day - timedelta(days=366),
+                "until": day + timedelta(days=1),
+                "cutoff_at": snapshot.cutoff,
+            }
+        )
+        with engine.connect() as db:
+            reference = staffing_reference(
+                db,
+                query,
+                vacancy_id,
+                snapshot.features["vacancy_family"],
+                snapshot.features["vacancy_seniority"],
+            )
+        result = efficiency(quality, Decimal(str(cost)), days, reference)
+    except (KeyError, OSError, TypeError, ValueError):
+        return None
+    return {
+        "cost_rub": cost,
+        "days": days,
+        "score": result.score,
+        "reference": {
+            "cost_rub": float(reference.cost_rub),
+            "days": reference.days,
+            "level": reference.level,
+            "records": reference.n,
+        }
+        if reference
+        else None,
+    }
+
+
 def run_forecast(execution: JobExecution, args: dict):
     path, checksum, manifest, error = active_model()
     if error or checksum != args["manifest_sha256"]:
@@ -328,6 +392,15 @@ def run_forecast(execution: JobExecution, args: dict):
         reason = result["reason"]
         raise ApiError(422, reason, ERRORS[reason])
     outputs = result["prediction"]
+    staffing = _staffing_estimate(
+        path,
+        checksum,
+        manifest,
+        snapshot,
+        row["vacancy_id"],
+        outputs["Q"],
+        execution.engine,
+    )
     attribution = result["attribution"]
     packet = allowed_packet(
         snapshot.stage,
@@ -395,7 +468,9 @@ def run_forecast(execution: JobExecution, args: dict):
                 cutoff_at=micros(snapshot.cutoff),
                 created_at=now_micros(),
                 input_snapshot=inputs,
-                outputs=outputs,
+                outputs=outputs | {"staffing_estimate": staffing}
+                if staffing
+                else outputs,
                 uncertainty={
                     "Q_lower": outputs["Q_lower"],
                     "Q_upper": outputs["Q_upper"],

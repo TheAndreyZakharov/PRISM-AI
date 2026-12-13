@@ -41,11 +41,64 @@ const factors: Record<string, string> = {
   interview_evidence: "Доступность интервью",
   offer_to_vacancy_midpoint: "Уровень суммы предложения",
 };
-const percentage = (value: number | undefined) =>
+const percentage = (value: number | null | undefined) =>
   value == null
     ? "—"
     : (value * 100).toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + "%";
-const plotValue = (value?: number) => (value == null ? null : value * 100);
+const plotValue = (value?: number | null) =>
+  value == null ? null : value * 100;
+const days = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+const rubles = new Intl.NumberFormat("ru-RU", {
+  style: "currency",
+  currency: "RUB",
+  maximumFractionDigits: 0,
+});
+
+function StaffingProjection({
+  estimate,
+}: {
+  estimate?: S["StaffingEstimate"] | null;
+}) {
+  if (!estimate) return null;
+  const referenceLabels = {
+    family_level: "то же должностное семейство и уровень",
+    family: "то же должностное семейство",
+    overall: "все должностные семейства",
+  };
+  return (
+    <div className="editor">
+      <h5>Сценарий заполнения вакансии</h5>
+      <dl>
+        <div>
+          <dt>Прогноз затрат</dt>
+          <dd>{rubles.format(estimate.cost_rub)}</dd>
+        </div>
+        <div>
+          <dt>Прогноз срока до принятия оффера</dt>
+          <dd>{days.format(estimate.days)} дн.</dd>
+        </div>
+        <div>
+          <dt>Индекс эффективности E</dt>
+          <dd>{percentage(estimate.score)}</dd>
+        </div>
+      </dl>
+      {estimate.reference ? (
+        <p>
+          Сопоставимая база за 12 месяцев ·{" "}
+          {referenceLabels[estimate.reference.level]} ·{" "}
+          {estimate.reference.records} вакансий · медианы{" "}
+          {rubles.format(estimate.reference.cost_rub)} и{" "}
+          {days.format(estimate.reference.days)} дн.
+        </p>
+      ) : (
+        <p>
+          Для расчёта E нужны полные сведения о сроках и затратах по 30
+          сопоставимым вакансиям за предыдущие 12 месяцев.
+        </p>
+      )}
+    </div>
+  );
+}
 
 function ForecastHistory({
   applicationId,
@@ -112,6 +165,50 @@ function ForecastHistory({
               note: dateTime(item.cutoff),
             }))}
           />
+          {rows.some((item) => item.staffing_estimate?.score != null) && (
+            <ComparisonChart
+              title="Ожидаемая эффективность заполнения вакансии"
+              unit="%"
+              max={100}
+              trend
+              series={[{ label: "Индекс E" }]}
+              rows={rows.map((item) => ({
+                id: item.id,
+                label: stageLabels[item.stage],
+                values: [plotValue(item.staffing_estimate?.score)],
+                note: dateTime(item.cutoff),
+              }))}
+            />
+          )}
+          <ul className="record-list">
+            {rows
+              .filter(
+                (item) =>
+                  item.staffing_estimate ||
+                  Object.keys(item.key_factors ?? {}).length,
+              )
+              .map((item) => (
+                <li key={item.id}>
+                  <details>
+                    <summary>
+                      {stageLabels[item.stage]} · {dateTime(item.cutoff)}
+                    </summary>
+                    <p>
+                      Модель {item.version} · {item.dataset}
+                    </p>
+                    {Object.keys(item.key_factors ?? {}).length > 0 && (
+                      <p>
+                        Ключевые факторы ·{" "}
+                        {Object.keys(item.key_factors ?? {})
+                          .map((key) => factors[key] ?? key)
+                          .join(", ")}
+                      </p>
+                    )}
+                    <StaffingProjection estimate={item.staffing_estimate} />
+                  </details>
+                </li>
+              ))}
+          </ul>
           {(cursor || history.data.next_cursor) && (
             <div className="editor-actions">
               {cursor && (
@@ -281,6 +378,7 @@ export default function Forecast({
               </div>
             ))}
           </dl>
+          <StaffingProjection estimate={forecast.staffing_estimate} />
           <details>
             <summary>Пояснение рассчитано по вкладам признаков</summary>
             <p>{forecast.explanation.local.summary}</p>

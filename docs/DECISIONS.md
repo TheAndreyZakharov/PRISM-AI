@@ -967,3 +967,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The screened experience distribution supplies months by seniority. HRMD supplies only the relative shape of a startup delay. The underlying sources have limited provenance and other measurements answer separate questions. Productivity varies with the assumed latent fit coefficient. Censoring requires a verified end of observation.
 - Consequences — The frozen release and installed predictor keep their recorded checksums. Survival scoring remains conditional on the required event and censoring counts. FairCV remains an optional external audit input pending a verifiable tabular export.
 - Related results — R121.
+
+### 100 — Attach the approved vacancy estimates to each forecast checkpoint
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E4 and E5, §§ 6.3 and 9.3, expected cost, time and efficiency
+- Decision — Package the exact vacancy Huber parameters evaluated with candidate-v2. Use the existing stage snapshot to calculate cost and time. Store these values with the forecast so previous checkpoints remain reproducible. Compute efficiency against the local reference cohort at the cutoff and retain its selection level and sample size.
+- Rationale — The quality forecast and the cost and time estimates have different targets and units. Their separately recorded values let a recruiter see the tradeoff. A limited local history can support a forecast of cost and time while the efficiency index awaits a sufficiently complete reference cohort.
+- Consequences — Render the E trend only for checkpoints with an available score. The historical cards retain the cutoff, model version, key contributions and any reference used. The worker can still return the quality forecast when the auxiliary model is unavailable. The approved quality forecast and external explanation packet keep their existing inputs.

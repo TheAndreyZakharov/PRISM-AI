@@ -1292,3 +1292,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - FairCV availability — The author publishes the FairCVdb input as an object-array NumPy archive. The author instructions load it via pickle. The tabular mirror search found derived implementations and unrelated datasets, so the original optional external audit remains pending a verifiable tabular export. [Author repository](https://github.com/BiDAlab/FairCVtest)
 - Evidence — [Probability profiles](../data/processed/source_probability_profiles/synthetic-v1/profiles.json), [Productivity sensitivity](../reports/evaluation/productivity-sensitivity-v1.json), [Survival support](../reports/evaluation/survival-support-v1.json) and `.local/logs/source-probability-audit-check.log`.
 - Related entries — R033, R092, R099 and decision 099.
+
+### R122 — Vacancy cost and duration estimates replayed and verified in the signed app
+
+- Date and phase — 2026-12-13, phases E, H and I
+- Step and plan reference — E4, E5, H3 and I2, §§ 6.3 and 9.3, stored estimates and stage history
+- Kind — Final for this implementation
+- Artifact checks — Verified all five cost and duration model files against the final evaluation. Replayed 25 validation-selection snapshots from five checkpoints. The packaged inference calculation agreed exactly with the development calculation for both targets. The existing candidate-v2 quality weights and dataset were reused.
+- Native checks — On a separate synthetic profile, opened an interview forecast, verified its two estimates and the message explaining why E was unavailable, and expanded the earlier match record with its own estimates, key factors, stage and dataset. The reference available and unavailable cases passed the regression tests. The frozen packaged service preserved the two estimates through backup and restore, in the loopback-only test. The complete project check passed with 132 Python tests and the desktop, contract, formatting, Rust and secret checks.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-staffing-projection.json), `.local/logs/staffing-projection-full-check.log`, `.local/logs/staffing-projection-replay.log` and `.local/logs/staffing-projection-packaged-offline.log`.
+- Related entries — R099, R120 and decision 100.
