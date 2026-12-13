@@ -1071,3 +1071,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Retain the active verified macOS app and preserve prior manifests and acceptance receipts. Remove generated superseded app bundles with an explicit cleanup command.
 - Rationale — Local builds take significant space. Git, frozen model and dataset references, and the recorded build inventory support reconstruction.
 - Consequences — Cleanup verifies the active signature and requires a separate apply invocation. Profiles and research artifacts remain outside the cleanup scope.
+
+### 113 — Stage typed source partitions with per-field lineage
+
+- Date and phase — 2026-12-13, phases B and J
+- Step and plan reference — B3, B4 and J3, §§ 3.2 and 5.1
+- Decision — Materialize typed Parquet per source table and fold from the frozen membership files. Store field purposes and source lineage in the local staging manifest.
+- Rationale — Keeping sources and folds separate preserves their distinct observation units, label definitions and downstream uses.
+- Consequences — Source files remain unchanged. The public report contains aggregate receipts. Identifiers, protected columns and raw text remain outside the typed staging output.

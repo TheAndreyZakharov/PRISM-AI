@@ -1403,3 +1403,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Verified the active bundle signature and previewed removal of 19 superseded generated app bundles. The isolated fixture selected only recorded build directories and retained active and unrecorded paths.
 - Evidence — [Cleanup command](../scripts/prune_macos_apps.py) and `.local/logs/prune-macos-preview.log`.
 - Related entries — R128 and decision 112.
+
+### R134 — Twelve source tables staged from verified folds
+
+- Date and phase — 2026-12-13, phases B and J
+- Step and plan reference — B3, B4 and J3, § 3.2
+- Kind — Final for the staging workflow
+- Outcome — Materialized 283,251 training-fold rows across 12 distinct typed Parquet tables. Verified all file digests, row counts and output columns against their staging manifests. A separate fair-selection test fold exercised partition selection. The raw source files, synthetic release and trained models were preserved.
+- Evidence — [Reproducible command](DATASETS.md#локальные-промежуточные-таблицы), [Aggregate staging receipt](../reports/evaluation/source-staging-v1.json), `.local/logs/prism-source-train-v2.log` and `.local/logs/prism-source-test-v1.log`.
+- Related entries — R126 and decision 113.

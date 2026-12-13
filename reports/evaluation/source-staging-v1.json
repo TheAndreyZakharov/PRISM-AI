@@ -1,0 +1,349 @@
+{
+  "policy_sha256": "sha256:80be9b630c139e4e8ea75781396c42cebe2d964dd3c61b9ddc737549253d53a7",
+  "schema_version": 1,
+  "source_registry_sha256": "sha256:58f834d90000837fb15540c6b5fa7f8384873c78144c61ee38cd1b9e6a4d69c4",
+  "split_manifest_sha256": "sha256:79199767d5851c0a0528f189ca2658cc151089bb62251b0cba99eeecc76d6804",
+  "split_seed": 20261030,
+  "tables": {
+    "attrition": {
+      "data_origin": "unknown",
+      "field_count": 41,
+      "file": "attrition.parquet",
+      "fold": "train",
+      "label_origin": "Publisher lists indicators, hiring and termination dates, but source and meaning of several labels are unverified.",
+      "limitations": [
+        "A risk score cannot be treated as observed retention. Use dated observation and explicitly identified currency and units for any applied profile.",
+        "Hire-date order is a sensitivity diagnostic only. Employment status describes the source snapshot."
+      ],
+      "rows": 35000,
+      "sha256": "sha256:368c4ebf012ef749b0cb425f1340d826a380e28733c51820f794fb97e928a0dc",
+      "source_id": "attrition-leadership",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/attrition-leadership/v1/hr analytics data - employees attrition and leadership impact.csv",
+          "rows": 50000,
+          "sha256": "sha256:2f915025f706ccbf3c7e85df8321748d04bc9a44bb5f66668183cdb108bea97a",
+          "table": "hr analytics data - employees attrition and leadership impact.csv",
+          "version": "v1"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/shree317/employees-attrition-and-leadership-impact-hr-data",
+      "source_version": "v1",
+      "terms": "Community Data License Agreement - Sharing - Version 1.0"
+    },
+    "employee-source-applicants": {
+      "data_origin": "synthetic",
+      "field_count": 18,
+      "file": "employee-source-applicants.parquet",
+      "fold": "train",
+      "label_origin": "Publisher-declared fictional employee, survey, training and recruitment activity tables.",
+      "limitations": [
+        "Training Cost is a development expense. Do not link employees to applicants via names or ID similarities.",
+        "Applicant IDs have their own namespace even when the numbers coincide with employee identifiers."
+      ],
+      "rows": 2100,
+      "sha256": "sha256:8a8a656325d9a64656abad2a5330db72ba33978cec3f5945f25f17b8b7517c8c",
+      "source_id": "synthetic-employee-records",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/synthetic-employee-records/v2/recruitment_data.csv",
+          "rows": 3000,
+          "sha256": "sha256:7e3989c57975f54693f0955759ee167a89d2489b2a3db5593484a4a15b55d42a",
+          "table": "recruitment_data.csv",
+          "version": "v2"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset",
+      "source_version": "v2",
+      "terms": "CC0: Public Domain"
+    },
+    "employees": {
+      "data_origin": "synthetic",
+      "field_count": 27,
+      "file": "employees.parquet",
+      "fold": "train",
+      "label_origin": "Publisher-declared fictional employee, survey, training and recruitment activity tables.",
+      "limitations": [
+        "Training Cost is a development expense. Do not link employees to applicants via names or ID similarities.",
+        "Simulation of employee history. No verified link to applicant IDs."
+      ],
+      "rows": 2100,
+      "sha256": "sha256:579269149604d8757c772b63347f3a63c11680e5124261439145f9d9090885dd",
+      "source_id": "synthetic-employee-records",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/synthetic-employee-records/v2/employee_data.csv",
+          "rows": 3000,
+          "sha256": "sha256:1a06f192e6aa3dbd1c573831d33e57cf10b74fdc2df87023093ddad0d4880385",
+          "table": "employee_data.csv",
+          "version": "v2"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset",
+      "source_version": "v2",
+      "terms": "CC0: Public Domain"
+    },
+    "fair-selection": {
+      "data_origin": "unknown",
+      "field_count": 16,
+      "file": "fair-selection.parquet",
+      "fold": "train",
+      "label_origin": "The dataset card defines Hiring_Decision as the binary hiring decision. The process that produced the decision is unverified.",
+      "limitations": [
+        "Exclude protected attributes from prediction inputs. Keep this source out of generator calibration and published row-level outputs while provenance or usage terms are unresolved.",
+        "Job role is not a unique vacancy. Assessment-profile matching cannot detect changed scores of pseudonymous candidates."
+      ],
+      "rows": 84840,
+      "sha256": "sha256:2e70992539610b257498a4886382a29a3b7ce765de800f6ffce20383a7639aad",
+      "source_id": "ai-fair-recruitment",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/ai-fair-recruitment/v1/fair_recrutment_dataset final.csv",
+          "rows": 121200,
+          "sha256": "sha256:44bbae47d025298a1dad89891d7de194f086866a3b98d91e306c93536798d616",
+          "table": "fair_recrutment_dataset final.csv",
+          "version": "v1"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/roiiith/ai-fair-recrutment-dataset",
+      "source_version": "v1",
+      "terms": "Unknown"
+    },
+    "hrmd": {
+      "data_origin": "educational",
+      "field_count": 19,
+      "file": "hrmd.parquet",
+      "fold": "train",
+      "label_origin": "The companion teaching material defines the workbook fields. Check grain, date meanings and observation window.",
+      "limitations": [
+        "The acquired workbook has no explicit shortlist or 90-day retention field. Derive dated measures only after verifying definitions, cutoff and denominators.",
+        "No vacancy ID. Date, department and title are context, not evidence that two rows belong to the same vacancy."
+      ],
+      "rows": 350,
+      "sha256": "sha256:3e310b7d3e0b36a243646ee74a2aae7678c23022aba3b0fb38578058809c6407",
+      "source_id": "hrmd-recruitment",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "downloads/hrmd-recruitment/cdf938000a8f356cc723c5bc0ecc92ce593fd7d3/7 Recruitment Data.xlsx",
+          "rows": 500,
+          "sha256": "sha256:53c0dc349d339e1248c306fed1ef816eda441ae97ba3196d790acf06eaf9d543",
+          "table": "Recruitmentdata",
+          "version": "commit:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3"
+        }
+      ],
+      "source_url": "https://hr-metrics-and-analytics.yuvijen.com/3-diversity-selection-performance-and-training-analytics/22-recruitment-and-selection-analytics.html",
+      "source_version": "commit:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3",
+      "terms": "Companion site is CC BY-NC-ND 4.0. Verify whether the pinned workbook states separate terms."
+    },
+    "huebner": {
+      "data_origin": "educational",
+      "field_count": 36,
+      "file": "huebner.parquet",
+      "fold": "train",
+      "label_origin": "Case-study records with a versioned dictionary of employment status and observed dates.",
+      "limitations": [
+        "Exclude names, geographic and protected fields from modeling. Require a defined cutoff before computing retention.",
+        "A marked termination has no fixed outcome horizon without an observation cutoff."
+      ],
+      "rows": 218,
+      "sha256": "sha256:95713b9114b5ac4ff2eaeb249336f489492089543e6431201de42f9fa64e5810",
+      "source_id": "huebner-v13",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "downloads/huebner-v13/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13.csv",
+          "rows": 310,
+          "sha256": "sha256:c8ce5739286c10d1f0feea3859864aec554db04bb96d71f1c2e8d4aaea034cc7",
+          "table": "HRDataset_v13.csv",
+          "version": "commit:71f24acc8c48ab26cd7a6277369c6b060123044e"
+        }
+      ],
+      "source_url": "https://github.com/RHuebner1972/HRDatasets",
+      "source_version": "13",
+      "terms": "Public instructional repository. Verify data-specific terms for the chosen revision."
+    },
+    "pipeline": {
+      "data_origin": "unknown",
+      "field_count": 11,
+      "file": "pipeline.parquet",
+      "fold": "train",
+      "label_origin": "The publisher lists an evaluation decision and explanatory text for a resume, vacancy and transcript. Origin of the decisions needs verification.",
+      "limitations": [
+        "Exclude the decision rationale from model inputs. Use transcript only at the interview checkpoint. The file does not establish downstream job performance or event history.",
+        "Exact text and published ID proxies. Meaning-preserving rewrites or inconsistent identifiers can evade them."
+      ],
+      "rows": 7122,
+      "sha256": "sha256:3fb270a805d1fc468a1d0585bf52aaeb715ee6e458d88de88f95f0a7c5521bad",
+      "source_id": "ai-recruitment-pipeline",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/ai-recruitment-pipeline/v1/dataset.csv",
+          "rows": 10174,
+          "sha256": "sha256:1db2e3c6178df3349e454c37cfffd0447fc5c635540762146c3f012896b1626e",
+          "table": "dataset.csv",
+          "version": "v1"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/yaswanthkumary/ai-recruitment-pipeline-dataset",
+      "source_version": "v1",
+      "terms": "MIT"
+    },
+    "ranking": {
+      "data_origin": "unknown",
+      "field_count": 41,
+      "file": "ranking.parquet",
+      "fold": "train",
+      "label_origin": "The publisher provides a match score. Verify whether it is a human, algorithmic or simulated score.",
+      "limitations": [
+        "Remove addresses, personal links, and age requirements before modeling. The score does not represent post-hire outcomes.",
+        "Source has no stable candidate or vacancy ID. Group by normalized professional profile and vacancy template."
+      ],
+      "rows": 6817,
+      "sha256": "sha256:13c591e0f2b5059f04134d00b8438dd4aa7b982d5af2ac02ab2fffb02b04b302",
+      "source_id": "resume-ranking",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/resume-ranking/v1/resume_data_for_ranking.csv",
+          "rows": 9544,
+          "sha256": "sha256:31a3b4a40bda419908be9e0702b1d87d766887606a696b8312df742f485bfefe",
+          "table": "resume_data_for_ranking.csv",
+          "version": "v1"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/thejohnwick001/resume-data-for-ranking",
+      "source_version": "v1",
+      "terms": "Apache 2.0"
+    },
+    "screening-200k": {
+      "data_origin": "synthetic",
+      "field_count": 17,
+      "file": "screening-200k.parquet",
+      "fold": "train",
+      "label_origin": "The publisher explicitly describes generated candidate records and the hired flag.",
+      "limitations": [
+        "No raw resume text. Do not use for document parsing or observe actual retention, onboarding or quality of hire.",
+        "Artificial decisions have no observed outcome. It does not contain vacancy IDs or chronological application data."
+      ],
+      "rows": 140000,
+      "sha256": "sha256:9740ecd088b369f316c9dd1607a59f0e6dd33d5a051c4f1ad7a2ee81ea18be83",
+      "source_id": "resume-screening-200k",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/resume-screening-200k/v1/resume_dataset_200k_enhanced.csv",
+          "rows": 200000,
+          "sha256": "sha256:f4093128627c0afba6e25bdb9297740b506a4645a7ffb7b25959f92fc5d0aa2b",
+          "table": "resume_dataset_200k_enhanced.csv",
+          "version": "v1"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/rhythmghai/resume-screening-dataset-200k-candidates",
+      "source_version": "v1",
+      "terms": "Apache 2.0"
+    },
+    "skillspan": {
+      "data_origin": "annotated_job_postings",
+      "field_count": 4,
+      "file": "skillspan.parquet",
+      "fold": "train",
+      "label_origin": "Annotator-labeled skills and knowledge spans in English postings.",
+      "limitations": [
+        "Do not use for Russian-specific estimates or simulate a linked hire cohort from spans.",
+        "Keep the complete published test fold. Treat repeated idx or normalized text as a group. If published validation loses its eligible groups, derive two validation partitions from the remaining development groups. This is a conservative diagnostic subset, not a reproduction of the paper benchmark."
+      ],
+      "rows": 504,
+      "sha256": "sha256:8a5e07c42c9ca3ddce8033c1ceba19fc9af72bf79e8a1378559028c9ffb52368",
+      "source_id": "skillspan",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "downloads/skillspan/4fa40df6be238454263cb625a724631aa918b5c5/train.json",
+          "rows": 4800,
+          "sha256": "sha256:5c4cf512b0069fb42cd246269a926b04dd74fe7909ac73b94fe9161b05516221",
+          "table": "train.json",
+          "version": "commit:4fa40df6be238454263cb625a724631aa918b5c5"
+        },
+        {
+          "acquired_on": "2026-12-12",
+          "file": "downloads/skillspan/4fa40df6be238454263cb625a724631aa918b5c5/dev.json",
+          "rows": 3174,
+          "sha256": "sha256:a27f3c644b7b27e8cc0300f338c0b766757b940a9f33f6c0751effc111130b64",
+          "table": "dev.json",
+          "version": "commit:4fa40df6be238454263cb625a724631aa918b5c5"
+        },
+        {
+          "acquired_on": "2026-12-12",
+          "file": "downloads/skillspan/4fa40df6be238454263cb625a724631aa918b5c5/test.json",
+          "rows": 3569,
+          "sha256": "sha256:fe2ca3282e5863043f45fb5b21b5033ac735951ee456890f5251679031b9fd50",
+          "table": "test.json",
+          "version": "commit:4fa40df6be238454263cb625a724631aa918b5c5"
+        }
+      ],
+      "source_url": "https://aclanthology.org/2022.naacl-main.366/",
+      "source_version": "commit:4fa40df6be238454263cb625a724631aa918b5c5",
+      "terms": "Dataset card CC BY 4.0. Preserve the acknowledged upstream source terms in the paper."
+    },
+    "surveys": {
+      "data_origin": "synthetic",
+      "field_count": 5,
+      "file": "surveys.parquet",
+      "fold": "train",
+      "label_origin": "Publisher-declared fictional employee, survey, training and recruitment activity tables.",
+      "limitations": [
+        "Training Cost is a development expense. Do not link employees to applicants via names or ID similarities.",
+        "Reuse the employee partition through Employee ID. Keep it as a separate survey table."
+      ],
+      "rows": 2100,
+      "sha256": "sha256:82cd828193c5eb2e09148340c08cf3dc675a3eb117d84f32009ad62468c7e050",
+      "source_id": "synthetic-employee-records",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/synthetic-employee-records/v2/employee_engagement_survey_data.csv",
+          "rows": 3000,
+          "sha256": "sha256:b2c5cd78f6a14b962e6bf74cdad90da842313e221c0e8f02e5c3d281b2c5416b",
+          "table": "employee_engagement_survey_data.csv",
+          "version": "v2"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset",
+      "source_version": "v2",
+      "terms": "CC0: Public Domain"
+    },
+    "training": {
+      "data_origin": "synthetic",
+      "field_count": 9,
+      "file": "training.parquet",
+      "fold": "train",
+      "label_origin": "Publisher-declared fictional employee, survey, training and recruitment activity tables.",
+      "limitations": [
+        "Training Cost is a development expense. Do not link employees to applicants via names or ID similarities.",
+        "Reuse the employee partition through Employee ID. Training costs are not recruitment costs."
+      ],
+      "rows": 2100,
+      "sha256": "sha256:b0933c055d3bdecbbc6b83537d9c13a184767f645f586b58bde57f9d8e69d51c",
+      "source_id": "synthetic-employee-records",
+      "source_tables": [
+        {
+          "acquired_on": "2026-12-12",
+          "file": "data/raw/synthetic-employee-records/v2/training_and_development_data.csv",
+          "rows": 3000,
+          "sha256": "sha256:2b16b25d4a49ed95b995c991422612b4abd1433499d3c3eef8ae51ae23db44e0",
+          "table": "training_and_development_data.csv",
+          "version": "v2"
+        }
+      ],
+      "source_url": "https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset",
+      "source_version": "v2",
+      "terms": "CC0: Public Domain"
+    }
+  }
+}
