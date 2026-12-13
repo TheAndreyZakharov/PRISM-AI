@@ -273,6 +273,14 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
             assert outcomes["denominator"] == 3
             assert outcomes["series"][0]["records"] == 1
             assert outcomes["series"][-1]["value"] == pytest.approx(2 / 3)
+            observed = {
+                (row["application_id"], row["key"]): row["value"]
+                for row in outcomes["series"]
+                if row.get("group") == "Наблюдения по заявкам"
+            }
+            assert len(observed) == 15
+            assert observed[hired[0], "quality"] == measured["observed"]["quality"]
+            assert observed[hired[1], "quality"] is None
             efficiency = await send(
                 "POST",
                 "analytics",

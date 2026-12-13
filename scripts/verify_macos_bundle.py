@@ -9,10 +9,12 @@ import subprocess
 import time
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
+from io import BytesIO
 from pathlib import Path
 from secrets import token_urlsafe
 from shutil import copy2, copytree
 from uuid import uuid4
+from zipfile import ZipFile
 
 import httpx
 from alembic import command
@@ -58,7 +60,7 @@ def connection(binary: Path, profile_root: Path, log: Path):
                 raise RuntimeError("The frozen API stopped during profile startup.")
             announced = json.loads(line)
             url = f"http://127.0.0.1:{announced['port']}"
-            with httpx.Client(base_url=url, trust_env=False, timeout=15) as client:
+            with httpx.Client(base_url=url, trust_env=False, timeout=60) as client:
                 deadline = time.monotonic() + 10
                 while True:
                     try:
@@ -294,7 +296,7 @@ def exercise_evidence_cases(client, inputs, imported_document):
     )
 
 
-def exercise(client, scan, expected_model):
+def exercise(client, scan, expected_model, *, check_cache=False):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
         client,
@@ -608,11 +610,34 @@ def exercise(client, scan, expected_model):
         {
             "destination": "local",
             "format": "json",
-            "selection": {"application_ids": [item["application_id"]]},
+            "selection": {
+                "application_ids": [application_id],
+                "include": ["predictions"] if forecast else [],
+            },
         },
         status=202,
     )
     assert finished(client, report)["download_available"]
+    exported = client.get(f"/v1/exports/{report['id']}/download")
+    assert exported.status_code == 200
+    if forecast:
+        with ZipFile(BytesIO(exported.content)) as archive:
+            outputs = [
+                row["outputs"] for row in json.loads(archive.read("predictions.json"))
+            ]
+            assert any(row["Q"] == forecast["outputs"]["Q"] for row in outputs)
+    if check_cache:
+        cache = request(client, "POST", "storage/cleanup", {"older_than_days": 30})
+        assert cache == {
+            "removed_exports": 0,
+            "removed_market_snapshots": 0,
+            "pending_files": 0,
+        }
+        assert client.get(f"/v1/exports/{report['id']}/download").status_code == 200
+        print(
+            "Verified local forecast export and confirmed cache cleanup preserved the fresh export.",
+            flush=True,
+        )
     phrase = token_urlsafe(27)
     handle = request(
         client, "POST", "storage/password-handles", {"password": phrase}, status=201
@@ -775,6 +800,7 @@ def main():
     parser.add_argument("run_id")
     parser.add_argument("scan", type=Path)
     parser.add_argument("--evidence-cases", type=Path)
+    parser.add_argument("--check-cache", action="store_true")
     args = parser.parse_args()
     app = args.application.resolve(strict=True)
     if (
@@ -792,7 +818,10 @@ def main():
     assert executable.is_file()
     with connection(binary, profile_root, log) as (client, profile):
         identity, original, restored_id, application_id, forecast, peer_id = exercise(
-            client, args.scan, manifest.get("prediction_model")
+            client,
+            args.scan,
+            manifest.get("prediction_model"),
+            check_cache=args.check_cache,
         )
         if args.evidence_cases is not None:
             exercise_evidence_cases(client, args.evidence_cases, identity)

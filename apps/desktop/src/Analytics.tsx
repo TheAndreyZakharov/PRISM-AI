@@ -310,6 +310,48 @@ function VolumeTrend({ rows }: { rows: Row[] }) {
   );
 }
 
+function SmallOutcomeCohort({
+  report,
+  openRecord,
+}: {
+  report: Report;
+  openRecord: Navigate;
+}) {
+  const outcomes = [
+    "quality",
+    "performance",
+    "retention_12m",
+    "adaptation",
+    "ramp_up_speed",
+  ];
+  const applications = new Map<string, Map<string, number | null>>();
+  for (const row of report.series) {
+    if (!row.application_id || row.group !== "Наблюдения по заявкам") continue;
+    const values = applications.get(row.application_id) ?? new Map();
+    values.set(row.key, row.value);
+    applications.set(row.application_id, values);
+  }
+  if (applications.size === 0) return null;
+  return (
+    <ComparisonChart
+      title="Наблюдаемые результаты по отдельным заявкам"
+      unit="%"
+      max={100}
+      note={`Малая выборка · число выходов ${report.records}. Показаны доступные наблюдения по каждой заявке.`}
+      series={outcomes.map((key) => ({ label: label(key) }))}
+      rows={Array.from(applications, ([id, values], index) => ({
+        id,
+        label: `Заявка ${index + 1}`,
+        values: outcomes.map((key) => {
+          const value = values.get(key);
+          return value == null ? null : value * 100;
+        }),
+      }))}
+      onRow={(id) => openRecord("applications", id)}
+    />
+  );
+}
+
 function ScenarioFields() {
   return (
     <fieldset className="editor inset-editor">
@@ -886,6 +928,9 @@ export default function Analytics({
           </section>
           {result.query.metric === "volume" && !!result.series.length && (
             <VolumeTrend rows={result.series} />
+          )}
+          {result.query.metric === "outcomes" && (
+            <SmallOutcomeCohort report={result} openRecord={openRecord} />
           )}
           {result.query.metric === "skill_coverage" && !!rows.length && (
             <SkillsHeatmap rows={rows} openRecord={openRecord} />

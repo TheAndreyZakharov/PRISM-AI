@@ -1311,3 +1311,22 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Activated two fixture versions and switched back to the earlier one. Rejected a version whose final test failed and an artifact whose weights failed the manifest checksum. Both failures preserved the active version. The five release inference tests passed.
 - Evidence — `.local/logs/model-registry-rollback-check.log`, [rollback regression](../tests/test_release_inference.py) and the approved [release manifest](../ml/artifacts/candidate-v2/manifest.json).
 - Related entries — R092, R099, R100 and decision 101.
+
+### R124 — Small-cohort comparisons and local recovery verified
+
+- Date and phase — 2026-12-13, phases E, G and I
+- Step and plan reference — E5, E6, G1 and I2, §§ 9.4–9.5 and 11, recruiter charts, export controls and storage recovery
+- Kind — Final for the named fixes and acceptance cases
+- Outcome — Verified the updated signed macOS bundle. Its frozen service preserved forecasts, encrypted backups and restored data with public TCP denied. Forecast inclusion stayed off until selected, and the archive contained the expected Q when included. Cleanup removed only expired artifacts and resumed a failed file removal at the next profile startup. The full repository check passed 134 Python tests, and the final layout changes passed the desktop production build and strict signature validation.
+- Native acceptance — Created a synthetic draft, opened a DOCX through the native dialog, reviewed and corrected its candidate name, and completed import. The long Russian vacancy title wrapped at the standard window width and stayed visible when enlarged. A wide table scrolled within its own container. The three-start chart showed the measured case and gaps for the other two, and the series controls reflected visibility. Saved an encrypted backup in the repository. An incorrect password was rejected. The correct password opened the verified-profile preview and an explicit confirmation switched the acceptance profile. Both profile databases passed integrity checks and retained the same three vacancies, four candidates, three applications and identical original attachment.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-recruiter-ui.json), `.local/logs/recruiter-layout-full-check.log`, `.local/logs/recruiter-ui-offline.log` and `.local/logs/recruiter-ui-restore-profile.log`.
+- Related entries — R118–R120 and decisions 102–104.
+
+### R125 — Source proxy recovery and group calibration audited
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D5, § 7.4, source fairness proxy and calibration audit
+- Kind — Final for the named independent source audit
+- Outcome — Reproduced the aggregate report on 18,180 held-out records from the frozen `ai-fair-recruitment` split. Balanced accuracy for recovery from professional tabular fields was 0.3333 for gender and 0.3373 for age band, against a three-group reference of 0.3333. Group calibration error on the source selection label ranged from 0.0111 to 0.0227 for gender and 0.0015 to 0.0022 for age bands. The text replay removed explicitly labeled age, gender, full name and address fields. A short name header and career-gap prose survived the general text projection, so implicit proxy risk remains. The prior R099 counterfactual test covers explicit age only. The approved outcome predictor and its release artifacts were reused unchanged.
+- Evidence — [Aggregate audit](../reports/evaluation/source-fairness-v1.json), [group comparison plot](../reports/evaluation/source-fairness-v1.svg) and `.local/logs/source-fairness-audit-check.log`.
+- Related entries — R099, R121 and decision 105.

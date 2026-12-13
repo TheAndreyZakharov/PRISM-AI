@@ -25,7 +25,16 @@ const groupLabels: Record<string, string> = {
   documents: "Документы",
   contacts: "История контактов",
   tasks: "Задачи",
+  predictions: "Прогнозы модели",
 };
+const optionalFileGroups = [
+  "notes",
+  "events",
+  "documents",
+  "contacts",
+  "tasks",
+  "predictions",
+] as const;
 const statusLabels: Record<string, string> = {
   not_found: "Запись недоступна",
   contacts_required: "Нужны согласие и адрес электронной почты",
@@ -95,9 +104,7 @@ export default function HorillaExport({ configured }: { configured: boolean }) {
       vacancy_ids: kind === "vacancies" ? ids : [],
       candidate_ids: kind === "candidates" ? ids : [],
       application_ids: kind === "applications" ? ids : [],
-      include: (
-        ["notes", "events", "documents", "contacts", "tasks"] as const
-      ).filter((name) => form.has(name)),
+      include: optionalFileGroups.filter((name) => form.has(name)),
     };
   }
 
@@ -346,14 +353,12 @@ export default function HorillaExport({ configured }: { configured: boolean }) {
                 <option value="json">JSON</option>
               </select>
             </label>
-            {["notes", "events", "documents", "contacts", "tasks"].map(
-              (name) => (
-                <label className="inline-check" key={name}>
-                  <input type="checkbox" name={name} />
-                  {groupLabels[name]}
-                </label>
-              ),
-            )}
+            {optionalFileGroups.map((name) => (
+              <label className="inline-check" key={name}>
+                <input type="checkbox" name={name} />
+                {groupLabels[name]}
+              </label>
+            ))}
           </div>
           <label className="inline-check">
             <input type="checkbox" name="fileConsent" />Я проверил выборку и

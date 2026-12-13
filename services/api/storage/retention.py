@@ -269,29 +269,38 @@ def delete_candidate_job(execution: JobExecution, inputs: dict, profile: Path):
     return {}
 
 
-def _finish_cleanup(engine, profile, job_id, pending):
-    if _record_artifacts(profile, pending) == 0:
-        with engine.begin() as db:
-            db.execute(
-                update(import_job)
-                .where(import_job.c.id == job_id)
-                .values(
-                    result_data={"removed": True, "file_cleanup_complete": True},
-                )
-            )
+def _finish_cleanup(engine, profile, job_id, pending, *, kind="candidate_deletion"):
+    if _record_artifacts(profile, pending):
+        return False
+    result = (
+        {"download_available": False}
+        if kind == "export"
+        else {"removed": True, "file_cleanup_complete": True}
+    )
+    with engine.begin() as db:
+        db.execute(
+            update(import_job)
+            .where(import_job.c.id == job_id)
+            .values(result_data=result)
+        )
+    return True
 
 
 def resume_cleanup(engine, profile: Path):
     with engine.connect() as db:
         records = db.execute(
-            select(import_job.c.id, import_job.c.result_data).where(
-                import_job.c.kind == "candidate_deletion",
+            select(import_job.c.id, import_job.c.kind, import_job.c.result_data).where(
+                import_job.c.kind.in_(("candidate_deletion", "export")),
                 import_job.c.state == "completed",
+                import_job.c.result_data["pending_artifacts"].as_string().is_not(None),
             )
         ).all()
-    for job_id, result in records:
-        if result and result.get("pending_artifacts"):
-            _finish_cleanup(engine, profile, job_id, result["pending_artifacts"])
+    waiting = set()
+    for job_id, kind, result in records:
+        pending = result["pending_artifacts"]
+        if not _finish_cleanup(engine, profile, job_id, pending, kind=kind):
+            waiting.update(pending.get("exports", []))
+    return waiting
 
 
 @router.delete("/candidates/{candidate_id}", status_code=202)
@@ -343,21 +352,39 @@ def cleanup_cache(
         exports = []
         for job in jobs:
             result = job["result_data"] or {}
-            if result.get("artifact_id"):
-                exports.append(result["artifact_id"])
+            if artifact_id := result.get("artifact_id"):
+                exports.append(artifact_id)
                 db.execute(
                     update(import_job)
                     .where(import_job.c.id == job["id"])
                     .values(
-                        result_data={"download_available": False},
+                        result_data={
+                            "download_available": False,
+                            "pending_artifacts": {"exports": [artifact_id]},
+                        },
                     )
                 )
-        db.execute(
+        markets = db.execute(
             delete(market_snapshot).where(market_snapshot.c.captured_at < cutoff)
+        ).rowcount
+        db.execute(
+            insert(audit_event).values(
+                action="cleanup",
+                resource_kind="cache",
+                result_code="accepted",
+                operator="local",
+                occurred_at=now_micros(),
+            )
         )
-        return {"exports": exports}
+        return {"exports": exports, "removed_market_snapshots": markets}
 
     result = mutation(request, idempotency_key, body, save)
-    errors = _record_artifacts(profile, result)
-    resume_cleanup(engine_for(request), profile)
-    return {"removed_exports": len(result["exports"]) - errors, "pending_files": errors}
+    waiting = resume_cleanup(engine_for(request), profile)
+    errors = len(waiting.intersection(result["exports"]))
+    if "removed_market_snapshots" not in result:
+        errors = _record_artifacts(profile, result)
+    return {
+        "removed_exports": len(result["exports"]) - errors,
+        "removed_market_snapshots": result.get("removed_market_snapshots", 0),
+        "pending_files": errors,
+    }

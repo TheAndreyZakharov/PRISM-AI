@@ -4,27 +4,14 @@ import {
   type BarSeriesOption,
   type LineSeriesOption,
 } from "echarts/charts";
-import {
-  GridComponent,
-  LegendComponent,
-  LegendScrollComponent,
-  TooltipComponent,
-} from "echarts/components";
+import { GridComponent, TooltipComponent } from "echarts/components";
 import { type ComposeOption, use } from "echarts/core";
 import * as echarts from "echarts/core";
 import { SVGRenderer } from "echarts/renderers";
 import ReactEChartsCore from "echarts-for-react/esm/core";
-import { Component, type ReactNode } from "react";
+import { Component, type ReactNode, useState } from "react";
 
-use([
-  BarChart,
-  LineChart,
-  GridComponent,
-  LegendComponent,
-  LegendScrollComponent,
-  TooltipComponent,
-  SVGRenderer,
-]);
+use([BarChart, LineChart, GridComponent, TooltipComponent, SVGRenderer]);
 
 class ChartBoundary extends Component<
   { children: ReactNode },
@@ -79,10 +66,18 @@ export default function ComparisonChart({
   max?: number;
   onRow?: (id: string) => void;
 }) {
+  const [hidden, setHidden] = useState<string[]>([]);
   const format = (value: number) =>
     `${number.format(value)}${unit ? ` ${unit}` : ""}`;
   const labels = new Map(rows.map((row) => [row.id, row.label]));
   const multiple = series.length > 1;
+  const entries = series.map((item, index) => ({
+    label: item.label,
+    color: item.color ?? colors[index % colors.length],
+    index,
+  }));
+  const selected = entries.filter((item) => !hidden.includes(item.label));
+  const visible = selected.length ? selected : entries;
   const numberAxis = {
     type: "value" as const,
     min: 0,
@@ -113,18 +108,13 @@ export default function ComparisonChart({
   };
   const option: ComposeOption<BarSeriesOption | LineSeriesOption> = {
     animation: false,
-    color: series.map(
-      (item, index) => item.color ?? colors[index % colors.length],
-    ),
+    color: visible.map((item) => item.color),
     grid: {
-      top: multiple ? 51 : 12,
+      top: 12,
       bottom: 44,
       left: trend ? 64 : "30%",
       right: trend ? 18 : "10%",
     },
-    legend: multiple
-      ? { type: "scroll", top: 4, left: 3, textStyle: { color: "#34463e" } }
-      : undefined,
     xAxis: trend ? categories : numberAxis,
     yAxis: trend ? numberAxis : categories,
     tooltip: {
@@ -137,18 +127,18 @@ export default function ComparisonChart({
         if (!row) return "";
         return [
           row.label,
-          ...row.values.map(
-            (value, index) =>
-              `${series[index]?.label} · ${value == null ? "—" : format(value)}`,
-          ),
+          ...visible.map(({ index, label }) => {
+            const value = row.values[index];
+            return `${label} · ${value == null ? "—" : format(value)}`;
+          }),
           row.note,
         ]
           .filter(Boolean)
           .join("\n");
       },
     },
-    series: series.map((item, index) => {
-      const data = rows.map((row) => row.values[index]);
+    series: visible.map((item) => {
+      const data = rows.map((row) => row.values[item.index]);
       if (trend)
         return {
           name: item.label,
@@ -176,6 +166,45 @@ export default function ComparisonChart({
       {note && <p className="comparison-note">{note}</p>}
       {rows.some((row) => row.values.some((value) => value != null)) ? (
         <>
+          {multiple && (
+            <div
+              className="chart-legend"
+              role="group"
+              aria-label="Ряды графика"
+            >
+              {entries.map((item) => {
+                const shown = visible.includes(item);
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    className="quiet-button"
+                    aria-pressed={shown}
+                    disabled={shown && visible.length === 1}
+                    onClick={() => {
+                      if (shown) {
+                        setHidden(
+                          selected.length
+                            ? [...hidden, item.label]
+                            : [item.label],
+                        );
+                      } else {
+                        setHidden(
+                          hidden.filter((label) => label !== item.label),
+                        );
+                      }
+                    }}
+                  >
+                    <span
+                      style={{ backgroundColor: item.color }}
+                      aria-hidden="true"
+                    />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <ChartBoundary>
             <div aria-hidden="true">
               <ReactEChartsCore
@@ -184,13 +213,14 @@ export default function ComparisonChart({
                 opts={{ renderer: "svg" }}
                 notMerge
                 style={{
+                  width: "100%",
                   height: trend
                     ? 248
                     : Math.max(
                         148,
                         rows.length *
                           (stacked ? 34 : Math.max(36, series.length * 14)) +
-                          (multiple ? 95 : 59),
+                          59,
                       ),
                 }}
                 onEvents={
@@ -207,7 +237,12 @@ export default function ComparisonChart({
           </ChartBoundary>
           <details>
             <summary>Точные значения</summary>
-            <div className="table-scroll">
+            <div
+              className="table-scroll"
+              role="region"
+              aria-label={`Таблица · ${title}`}
+              tabIndex={0}
+            >
               <table className="workspace-table">
                 <thead>
                   <tr>

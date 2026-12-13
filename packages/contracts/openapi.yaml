@@ -1303,6 +1303,15 @@ paths:
       responses:
         '200':
           description: Removed stale local exports and market snapshots
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed_exports, removed_market_snapshots, pending_files]
+                properties:
+                  removed_exports: { type: integer, minimum: 0 }
+                  removed_market_snapshots: { type: integer, minimum: 0 }
+                  pending_files: { type: integer, minimum: 0 }
         default: { $ref: '#/components/responses/Error' }
   /v1/jobs:
     get:

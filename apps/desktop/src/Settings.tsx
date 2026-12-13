@@ -1,6 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useState } from "react";
-import type { components } from "../../../packages/contracts/api.generated";
+import type {
+  components,
+  paths,
+} from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
 import HorillaExport from "./HorillaExport";
 import { useJob } from "./Imports";
@@ -17,6 +20,8 @@ import {
 
 type S = components["schemas"];
 type Job = S["Job"];
+type CacheCleanup =
+  paths["/v1/storage/cleanup"]["post"]["responses"][200]["content"]["application/json"];
 type Storage = {
   profile_path: string;
   profile_bytes: number;
@@ -32,6 +37,7 @@ const includeOptions = {
   tasks: "Задачи",
   notes: "Заметки",
   documents: "Документы и оригиналы",
+  predictions: "Прогнозы модели",
 } as const;
 const cloudflareModels: Record<S["CloudflareModel"], string> = {
   "@cf/google/gemma-4-26b-a4b-it": "Google Gemma 4 26B A4B",
@@ -867,16 +873,18 @@ export default function Settings() {
           onSubmit={(event) => {
             event.preventDefault();
             const form = new FormData(event.currentTarget);
-            void write.write<{
-              removed_exports: number;
-              pending_files: number;
-            }>(
+            void write.write<CacheCleanup>(
               "POST",
               "/v1/storage/cleanup",
               { older_than_days: Number(formValue(form, "days")) },
               (result) => {
                 storage.refresh();
-                setMessage(`Удалённых выгрузок: ${result.removed_exports}.`);
+                setMessage(
+                  `Удалено выгрузок ${result.removed_exports} и снимков рынка ${result.removed_market_snapshots}.` +
+                    (result.pending_files
+                      ? ` Ожидают повторной очистки ${result.pending_files}.`
+                      : ""),
+                );
               },
             );
           }}

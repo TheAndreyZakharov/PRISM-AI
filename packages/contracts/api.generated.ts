@@ -4494,7 +4494,13 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        removed_exports: number;
+                        removed_market_snapshots: number;
+                        pending_files: number;
+                    };
+                };
             };
             default: components["responses"]["Error"];
         };

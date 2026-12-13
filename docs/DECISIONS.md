@@ -983,3 +983,35 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Use the existing version activation command for rollback. Check the selected directory, the approved bundle hashes, checkpoint coverage and the linked final-test evaluation before atomically changing the active version.
 - Rationale — A retained artifact can be incomplete, damaged or associated with a failing evaluation. The installed selection must survive any failed activation.
 - Consequences — The test uses two checked fixture versions and a failed evaluation in an isolated registry. The local production registry continues to point to candidate-v2.
+
+### 102 — Keep interrupted export cleanup recoverable
+
+- Date and phase — 2026-12-13, phases E and G
+- Step and plan reference — E6 and G1, § 11, cleanup receipt and local retention
+- Decision — Keep each expired export's artifact reference until its file is removed. Resume pending deletions at profile start and after a new confirmed cleanup. Record the completed database action in the audit and report stale market snapshots separately from removed files.
+- Rationale — A file may remain busy after the database transaction commits. Recording the outstanding file operation prevents an orphaned file and keeps the download state consistent while retrying.
+- Consequences — Existing cache actions remain scoped to the selected cutoff. Candidate originals and backup files follow their explicit storage workflows.
+
+### 103 — Show the underlying observations for a small post-hire cohort
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E5, § 9.4, small-sample post-hire chart
+- Decision — Use the same filtered cohort for the headline statistics and the underlying application values when fewer than 30 starts are eligible. Label records generically and link to their local applications.
+- Rationale — A small average can be driven by one measured outcome. The chart gives the operator the underlying values and keeps incomplete observations distinct from measured zero.
+- Consequences — The chart and export use the same stored observations. Post-hire values are reported for actual starts and stay separate from model estimates.
+
+### 104 — Let each chart and list adapt to the available window width
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E5 and I2, §§ 9.4–9.5, wrapped graph legend, table scrolling and long vacancy names
+- Decision — Use a wrapping row of accessible series controls outside the chart and keep the SVG focused on the data and axes. Keep horizontal scrolling within the table and wrap lengthy vacancy labels inside their list rows.
+- Rationale — Native verification showed that a wide table could stretch the graph and that an overflowing embedded legend could hide the series at standard window width. Explicit layout constraints keep the plot and surrounding actions reachable while preserving all table values.
+- Consequences — Chart toggles expose the visible series state to the keyboard and accessibility tree. The stable report and table values remain available when a series is hidden.
+
+### 105 — Measure proxy recovery and calibration on a separate external audit task
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D5, § 7.4, protected attributes and proxy checks
+- Decision — Use the existing frozen source split to audit group calibration on the publisher's own synthetic selection label and measure recoverability of audit-group labels from professional fields. Replay explicit and implicit text controls independently of training.
+- Rationale — The source has suitable audit-group labels and a reproducible split. Its outcome describes a selection rule, while the approved predictor estimates synthetic longitudinal outcomes. The two experiments answer distinct questions.
+- Consequences — Keep aggregate metrics and plots only. Treat residual unsupported personal labels and career prose as risks in free text. No new training or changes to the approved predictor are required for this audit.

@@ -770,14 +770,15 @@ def _observed(data, starts, reports):
         for key, row in starts.items()
         if key in data.filtered and _period(data.day(row["occurred_at"]), data.query)
     }
-    result = []
-    for key in (
+    outcomes = (
         "quality",
         "performance",
         "retention_12m",
         "adaptation",
         "ramp_up_speed",
-    ):
+    )
+    result = []
+    for key in outcomes:
         values = [
             reports[app][key]
             for app in cohort
@@ -790,6 +791,19 @@ def _observed(data, starts, reports):
         row["records"] for row in result if row["key"] == "retention_12m"
     )
     unobserved = len(cohort) - retained_observations
+    if 0 < len(cohort) < 30:
+        for app in sorted(cohort, key=lambda key: (starts[key]["occurred_at"], key)):
+            observations = reports.get(app, {})
+            result.extend(
+                _series(
+                    key,
+                    observations.get(key),
+                    int(observations.get(key) is not None),
+                    group="Наблюдения по заявкам",
+                    application_id=app,
+                )
+                for key in outcomes
+            )
     result.append(
         _series(
             "retention_incomplete",

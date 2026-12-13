@@ -7,13 +7,111 @@ from uuid import uuid4
 from zipfile import ZipFile
 
 import httpx
+from sqlalchemy import insert, select
 
 from services.api.db.profile import prepare_database
+from services.api.db.schema import audit_event, import_job, market_snapshot
 from services.api.main import create_app
+from services.api.operations import now_micros
 from services.api.storage.activation import selected_profile
 from services.api.storage.bundle import private_directory
+from services.api.storage.exports import export_path
+from services.api.storage.retention import resume_cleanup
 
 CONFIG = Path(__file__).resolve().parents[1] / "alembic.ini"
+
+
+def test_cleanup_retries_expired_exports_and_counts_only_stale_market_data(
+    tmp_path, monkeypatch
+):
+    profile = private_directory(tmp_path / "active")
+    app = create_app(prepare_database(profile, CONFIG), "storage-session")
+    engine = app.state.jobs.engine
+    now = now_micros()
+    expired = now - 60 * 24 * 60 * 60 * 1_000_000
+    artifact_id = str(uuid4())
+    archive = export_path(profile, artifact_id)
+    archive.write_bytes(b"Synthetic cached export")
+    with engine.begin() as db:
+        export_job = db.execute(
+            insert(import_job)
+            .values(
+                kind="export",
+                idempotency_key=str(uuid4()),
+                state="completed",
+                progress_count=1,
+                total_count=1,
+                created_at=expired,
+                finished_at=expired,
+                result_data={"artifact_id": artifact_id, "download_available": True},
+            )
+            .returning(import_job.c.id)
+        ).scalar_one()
+        for captured_at in (expired, now):
+            db.execute(
+                insert(market_snapshot).values(
+                    provider="trudvsem",
+                    request_key=str(uuid4()),
+                    query_key="fixture",
+                    filters={},
+                    vacancies=[],
+                    captured_at=captured_at,
+                )
+            )
+
+    unlink = Path.unlink
+
+    def blocked_file(path, *args, **kwargs):
+        if path == archive:
+            raise OSError("Synthetic temporary failure")
+        return unlink(path, *args, **kwargs)
+
+    async def exercise():
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://127.0.0.1",
+            headers={
+                "Authorization": "Bearer storage-session",
+                "Idempotency-Key": str(uuid4()),
+            },
+        ) as api:
+            with monkeypatch.context() as patch:
+                patch.setattr(Path, "unlink", blocked_file)
+                first = await api.post(
+                    "/v1/storage/cleanup", json={"older_than_days": 30}
+                )
+            assert first.status_code == 200
+            assert first.json() == {
+                "removed_exports": 0,
+                "removed_market_snapshots": 1,
+                "pending_files": 1,
+            }
+            assert archive.is_file()
+            assert resume_cleanup(engine, profile) == set()
+            assert not archive.exists()
+            repeated = await api.post(
+                "/v1/storage/cleanup", json={"older_than_days": 30}
+            )
+            assert repeated.json() == {
+                "removed_exports": 1,
+                "removed_market_snapshots": 1,
+                "pending_files": 0,
+            }
+            with engine.connect() as db:
+                assert db.execute(
+                    select(market_snapshot.c.captured_at)
+                ).scalars().all() == [now]
+                assert db.execute(select(audit_event.c.action)).scalars().all() == [
+                    "cleanup"
+                ]
+                result = db.scalar(
+                    select(import_job.c.result_data).where(
+                        import_job.c.id == export_job
+                    )
+                )
+                assert result == {"download_available": False}
+
+    asyncio.run(exercise())
 
 
 def test_storage_jobs_export_restore_selection_and_candidate_erasure(tmp_path):

@@ -92,6 +92,7 @@ button:disabled {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+  flex-wrap: wrap;
 }
 .page-heading {
   margin-bottom: 1.4rem;
@@ -101,6 +102,7 @@ button:disabled {
 }
 .workspace-columns {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -108,6 +110,7 @@ button:disabled {
 .linked-workspace,
 .picker-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   min-width: 0;
 }
@@ -205,8 +208,29 @@ ul.record-list {
   padding-top: 0.85rem;
 }
 .table-scroll {
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.chart-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.chart-legend button[aria-pressed="false"] {
+  opacity: 0.6;
+}
+.chart-legend button span {
+  flex: 0 0 0.65rem;
+  height: 0.65rem;
+  border-radius: 0.18rem;
 }
 .workspace-table {
   width: 100%;
@@ -484,6 +508,10 @@ textarea {
 .vacancy-row.is-selected {
   background: #f1f7f2;
 }
+.vacancy-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .vacancy-row div > span {
   display: block;
   color: var(--muted);
@@ -517,11 +545,18 @@ textarea {
 .editor {
   padding: 1.15rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
 }
 .editor h2,
 .editor h3 {
   margin: 0;
+}
+.workspace h1,
+.workspace h2,
+.workspace h3,
+.workspace h4 {
+  overflow-wrap: anywhere;
 }
 .editor p {
   color: var(--muted);
@@ -547,6 +582,7 @@ textarea {
 .plain-fieldset {
   border: 0;
   margin: 0;
+  min-inline-size: 0;
   padding: 0;
 }
 .plain-fieldset legend,

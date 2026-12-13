@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-13",
+  "release_id": "prism-v1-recruiter-ui",
+  "architecture": "arm64",
+  "source_base": "c93579e",
+  "runtime_source_diff_sha256": "sha256:c1838ee89c19c3d712c1ca60d505abdae23dfe4612310a30f27c9f8068057c46",
+  "runtime_source_diff_command": "git diff --binary HEAD -- apps/desktop packages/contracts services/api",
+  "bundle_manifest_sha256": "sha256:8ef9b3ad9104f5a9f1e3052b0eaa4644aa73542ba15bdb30ca2dbf2f59323317",
+  "synthetic_release": "synthetic-v1",
+  "approved_application_model": "candidate-v2",
+  "checks": {
+    "full_repository": {
+      "passed": true,
+      "python_tests": 134,
+      "log": ".local/logs/recruiter-layout-full-check.log"
+    },
+    "final_desktop_shell": {
+      "passed": true,
+      "verified_frozen_runtime_paths": 7792,
+      "log": ".local/logs/recruiter-ui-signing.log",
+      "build_log": ".local/logs/recruiter-long-titles-shell.log"
+    },
+    "frozen_offline_workflow": {
+      "passed": true,
+      "network": "loopback only",
+      "log": ".local/logs/recruiter-ui-offline.log"
+    },
+    "native_recruiter_ui": {
+      "passed": true,
+      "profile": ".local/profiles/acceptance-recruiter-long-titles-v1",
+      "scenarios": [
+        "create a synthetic draft vacancy",
+        "select, review, correct and import a synthetic DOCX resume",
+        "wrap long Russian vacancy titles at standard width and at macOS zoom",
+        "inspect a wide comparison table and per-start post-hire values",
+        "select the optional forecast export group",
+        "save an encrypted backup, reject an incorrect password, verify the backup and explicitly activate the restored profile"
+      ],
+      "restored_profile_integrity_log": ".local/logs/recruiter-ui-restore-profile.log"
+    }
+  }
+}
