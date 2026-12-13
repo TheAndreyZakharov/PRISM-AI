@@ -97,6 +97,77 @@ def test_release_registry_refuses_export_that_failed_final_gates(tmp_path, monke
     monkeypatch.setattr(register_release, "REGISTRY", tmp_path / "registry")
     import pytest
 
-    with pytest.raises(ValueError, match="passed final evaluation"):
+    with pytest.raises(ValueError, match="passed its linked final evaluation"):
         register_release.register("candidate")
     assert not (tmp_path / "registry").exists()
+
+
+def test_rollback_requires_an_intact_approved_release(tmp_path, monkeypatch):
+    import pytest
+
+    from ml.artifact_io import digest, write_json
+    from ml.features.stages import stage_contract
+    from ml.modeling import register_release
+
+    registry = tmp_path / "registry"
+    monkeypatch.setattr(register_release, "REGISTRY", registry)
+
+    def prepared(name, *, passed=True):
+        directory = registry / name
+        directory.mkdir(parents=True)
+        schema = stage_contract()
+        stages = dict.fromkeys(
+            schema["checkpoints"],
+            {
+                "export": "export.pt2",
+                "weights": "weights.pt",
+                "reference": "reference.json",
+            },
+        )
+        for filename in (
+            "export.pt2",
+            "weights.pt",
+            "reference.json",
+            "preprocessors.json",
+            "replay.json",
+            "MODEL_CARD.md",
+        ):
+            (directory / filename).write_text(name, encoding="utf-8")
+        linked = digest(directory / "export.pt2")
+        write_json(
+            directory / "final-evaluation.json",
+            {
+                "bundle_manifest_sha256": linked,
+                "fold": "test",
+                "passed": passed,
+                "failures": [],
+                "stages": stages,
+            },
+        )
+        write_json(
+            directory / "manifest.json",
+            {
+                "version": name,
+                "status": "approved",
+                "feature_schema": schema["version"],
+                "stages": stages,
+                "evaluated_bundle_sha256": linked,
+                "files": {path.name: digest(path) for path in directory.iterdir()},
+            },
+        )
+        return directory
+
+    first = prepared("v1")
+    second = prepared("v2")
+    prepared("rejected", passed=False)
+    register_release.activate("v1")
+    register_release.activate("v2")
+    assert (registry / "approved").resolve() == second.resolve()
+    register_release.activate("v1")
+    assert (registry / "approved").resolve() == first.resolve()
+    with pytest.raises(ValueError, match="linked final evaluation"):
+        register_release.activate("rejected")
+    (second / "weights.pt").write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid model bundle file"):
+        register_release.activate("v2")
+    assert (registry / "approved").resolve() == first.resolve()

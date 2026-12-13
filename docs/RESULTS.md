@@ -1302,3 +1302,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Native checks — On a separate synthetic profile, opened an interview forecast, verified its two estimates and the message explaining why E was unavailable, and expanded the earlier match record with its own estimates, key factors, stage and dataset. The reference available and unavailable cases passed the regression tests. The frozen packaged service preserved the two estimates through backup and restore, in the loopback-only test. The complete project check passed with 132 Python tests and the desktop, contract, formatting, Rust and secret checks.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-staffing-projection.json), `.local/logs/staffing-projection-full-check.log`, `.local/logs/staffing-projection-replay.log` and `.local/logs/staffing-projection-packaged-offline.log`.
 - Related entries — R099, R120 and decision 100.
+
+### R123 — Model rollback verified in an isolated registry
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D6, § 7.5, activation and rollback
+- Kind — Final for the rollback checks
+- Outcome — Activated two fixture versions and switched back to the earlier one. Rejected a version whose final test failed and an artifact whose weights failed the manifest checksum. Both failures preserved the active version. The five release inference tests passed.
+- Evidence — `.local/logs/model-registry-rollback-check.log`, [rollback regression](../tests/test_release_inference.py) and the approved [release manifest](../ml/artifacts/candidate-v2/manifest.json).
+- Related entries — R092, R099, R100 and decision 101.

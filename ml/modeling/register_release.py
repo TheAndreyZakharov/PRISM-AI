@@ -22,23 +22,26 @@ def _version(value: str) -> str:
     return value
 
 
+def _check_evaluation(manifest: dict, report: dict, evaluated_hash: str) -> None:
+    if (
+        report["bundle_manifest_sha256"] != evaluated_hash
+        or report["fold"] != "test"
+        or report["passed"] is not True
+        or report["failures"]
+    ):
+        raise ValueError("The model must have passed its linked final evaluation.")
+    if set(manifest["stages"]) != set(report["stages"]):
+        raise ValueError("Final evaluation does not cover every model checkpoint.")
+
+
 def _approved_export(directory: Path):
     bundle = directory / "bundle"
     manifest = load_manifest(bundle)
     evaluation_path = directory / "final-evaluation.json"
     report = read(evaluation_path)
-    if (
-        manifest["status"] != "exported"
-        or report["bundle_manifest_sha256"] != digest(bundle / "manifest.json")
-        or report["fold"] != "test"
-        or report["passed"] is not True
-        or report["failures"]
-    ):
-        raise ValueError(
-            "Only an exported model that passed final evaluation can be registered."
-        )
-    if set(manifest["stages"]) != set(report["stages"]):
-        raise ValueError("Final evaluation does not cover every model checkpoint.")
+    if manifest["status"] != "exported":
+        raise ValueError("The model must be exported before registration.")
+    _check_evaluation(manifest, report, digest(bundle / "manifest.json"))
     return bundle, manifest, evaluation_path, report
 
 
@@ -74,9 +77,16 @@ def _card(manifest, report) -> str:
 def activate(version: str):
     version = _version(version)
     target = REGISTRY / version
+    if target.resolve() != REGISTRY.resolve() / version or target.is_symlink():
+        raise ValueError("The approved target must be a local version directory.")
     manifest = load_manifest(target, approved=True)
     if manifest["version"] != version:
         raise ValueError("Registry directory and version differ.")
+    _check_evaluation(
+        manifest,
+        read(target / "final-evaluation.json"),
+        manifest["evaluated_bundle_sha256"],
+    )
     with tempfile.TemporaryDirectory(dir=REGISTRY, prefix="activate-") as staging:
         marker = Path(staging) / "approved"
         marker.symlink_to(version, target_is_directory=True)

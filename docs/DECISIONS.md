@@ -975,3 +975,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Package the exact vacancy Huber parameters evaluated with candidate-v2. Use the existing stage snapshot to calculate cost and time. Store these values with the forecast so previous checkpoints remain reproducible. Compute efficiency against the local reference cohort at the cutoff and retain its selection level and sample size.
 - Rationale — The quality forecast and the cost and time estimates have different targets and units. Their separately recorded values let a recruiter see the tradeoff. A limited local history can support a forecast of cost and time while the efficiency index awaits a sufficiently complete reference cohort.
 - Consequences — Render the E trend only for checkpoints with an available score. The historical cards retain the cutoff, model version, key contributions and any reference used. The worker can still return the quality forecast when the auxiliary model is unavailable. The approved quality forecast and external explanation packet keep their existing inputs.
+
+### 101 — Verify the final evaluation before switching an approved model
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D6, § 7.5, registration and rollback
+- Decision — Use the existing version activation command for rollback. Check the selected directory, the approved bundle hashes, checkpoint coverage and the linked final-test evaluation before atomically changing the active version.
+- Rationale — A retained artifact can be incomplete, damaged or associated with a failing evaluation. The installed selection must survive any failed activation.
+- Consequences — The test uses two checked fixture versions and a failed evaluation in an isolated registry. The local production registry continues to point to candidate-v2.
