@@ -235,58 +235,60 @@ export default function ComparisonChart({
               />
             </div>
           </ChartBoundary>
-          <details>
-            <summary>Точные значения</summary>
-            <div
-              className="table-scroll"
-              role="region"
-              aria-label={`Таблица · ${title}`}
-              tabIndex={0}
-            >
-              <table className="workspace-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Запись</th>
-                    {series.map(({ label }) => (
-                      <th scope="col" key={label}>
-                        {label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={row.id}>
-                      <th scope="row">
-                        {onRow ? (
-                          <button
-                            type="button"
-                            className="quiet-button"
-                            onClick={() => onRow(row.id)}
-                          >
-                            {row.label}
-                          </button>
-                        ) : (
-                          row.label
-                        )}
-                        {row.note && <small>{row.note}</small>}
-                      </th>
-                      {series.map(({ label }, index) => (
-                        <td key={label}>
-                          {row.values[index] == null
-                            ? "—"
-                            : format(row.values[index])}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
         </>
       ) : (
         <p className="empty-state">В этом сравнении пока нет значений.</p>
+      )}
+      {rows.length > 0 && (
+        <details>
+          <summary>Точные значения</summary>
+          <div
+            className="table-scroll"
+            role="region"
+            aria-label={`Таблица · ${title}`}
+            tabIndex={0}
+          >
+            <table className="workspace-table">
+              <thead>
+                <tr>
+                  <th scope="col">Запись</th>
+                  {series.map(({ label }) => (
+                    <th scope="col" key={label}>
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id}>
+                    <th scope="row">
+                      {onRow ? (
+                        <button
+                          type="button"
+                          className="quiet-button"
+                          onClick={() => onRow(row.id)}
+                        >
+                          {row.label}
+                        </button>
+                      ) : (
+                        row.label
+                      )}
+                      {row.note && <small>{row.note}</small>}
+                    </th>
+                    {series.map(({ label }, index) => (
+                      <td key={label}>
+                        {row.values[index] == null
+                          ? "—"
+                          : format(row.values[index])}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
     </section>
   );

@@ -1385,3 +1385,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — An isolated fixture published a chart and its verified report, preserved the resumable copy, rejected an altered chart, and reused its index entry on retry. The release and prior training stayed untouched. The shell could not expose Apple Metal to the optional training preflight, so this verification exercised publication independently of fitting.
 - Evidence — [Training runner](../ml/training/full_run.py) and `.local/logs/j-report-index-fixture.log`.
 - Related entries — R130 and decision 110.
+
+### R132 — Missing comparison rows and model cards verified
+
+- Date and phase — 2026-12-13, phases D, E and J
+- Step and plan reference — D6, E5 and J3, §§ 7.5, 9.4 and 16
+- Kind — Final for the source layout and deployed model card supplement
+- Outcome — The comparison table remains available with all scores missing. The rendering check confirmed that each retained record can be opened with a keyboard-accessible button, and a truly empty cohort has no table. The production desktop build succeeded. The deployed model supplement records separate per-stage test metrics, assessment counts and scope for both installed bundles. Validation estimates point to the separate model-selection manifest.
+- Evidence — [Model cards](MODEL_CARDS.md), [comparison component](../apps/desktop/src/ComparisonChart.tsx) and `.local/logs/chart-unmeasured-rows-verified.log`.
+- Related entries — R122, R129 and decision 111.

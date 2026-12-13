@@ -1055,3 +1055,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Publish the full-run aggregate report through the standalone evaluation publisher after the final step or when resuming a completed run. Check every file against its manifest before copying the report.
 - Rationale — Training runs already save all graphs. Publishing can reuse the verified output without revisiting the training folds or weights.
 - Consequences — The run retains its local copy, and the shared report index links to the published report. An existing matching report is reused.
+
+### 111 — Keep records visible when every chart observation is unavailable
+
+- Date and phase — 2026-12-13, phase E
+- Step and plan reference — E5 and J3, §§ 9.4–9.5
+- Decision — Render the comparison table whenever the report contains records. Show the empty chart state when all their values are unavailable.
+- Rationale — An application without a score still has a stored record. The keyboard-accessible table gives the operator a way to inspect it.
+- Consequences — Missing observations have no plotted value. A cohort with no records displays only the empty state.
