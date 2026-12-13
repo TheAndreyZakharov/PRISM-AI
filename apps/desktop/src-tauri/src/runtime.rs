@@ -151,10 +151,13 @@ impl Service {
 }
 
 pub fn prepare(app: &tauri::App) -> Result<(), &'static str> {
-    let directory = app
-        .path()
-        .resource_dir()
-        .map_err(|_| "resources_unavailable")?;
+    let directory = match packaged_resources() {
+        Some(directory) => directory,
+        None => app
+            .path()
+            .resource_dir()
+            .map_err(|_| "resources_unavailable")?,
+    };
     let executable = directory.join("runtime/prism-api");
     if !executable.is_file() {
         return Ok(());
@@ -174,6 +177,20 @@ pub fn prepare(app: &tauri::App) -> Result<(), &'static str> {
     })?;
     *CHILD.lock().map_err(|_| "api_bootstrap_failed")? = Some(service);
     Ok(())
+}
+
+fn packaged_resources() -> Option<PathBuf> {
+    let executable = std::env::current_exe().ok()?.canonicalize().ok()?;
+    let binaries = executable.parent()?;
+    let contents = binaries.parent()?;
+    let bundle = contents.parent()?;
+    if binaries.file_name()? != "MacOS"
+        || contents.file_name()? != "Contents"
+        || bundle.extension()? != "app"
+    {
+        return None;
+    }
+    Some(contents.join("Resources"))
 }
 
 pub fn stop() {

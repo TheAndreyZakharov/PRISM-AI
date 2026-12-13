@@ -1582,3 +1582,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The frozen service's selected trend CSV contained only the response and closure series. Its response total matched the opening cohort and its PDF fit the two series on one page. The full packaged workflow and repository check passed, and the signed app became the active release.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-5689715.json).
 - Related entries — R151–R152 and decision 124.
+
+### R154 — macOS app symlink launch failure reproduced and addressed
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 12.1 and 13
+- Kind — Intermediate for macOS acceptance
+- Outcome — Directly executing the binary through the active app symlink reproduced a startup abort with `resources_unavailable`. The runtime now resolves the executable's real bundle path and uses its companion resources. The packaged verifier now exercises the symlink route separately. The native window inspection did not yield a usable window, so manual accessibility acceptance remains open.
+- Evidence — `.local/logs/j3-native-flows.log`, [Runtime](../apps/desktop/src-tauri/src/runtime.rs), and [Packaged verifier](../scripts/verify_macos_bundle.py).
+- Related entries — R142, R153 and decision 125.

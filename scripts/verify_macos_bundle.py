@@ -14,6 +14,7 @@ from io import BytesIO
 from pathlib import Path
 from secrets import token_urlsafe
 from shutil import copy2, copytree
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 from zipfile import ZipFile
 
@@ -981,6 +982,14 @@ def main():
             )
     check_upgrade(binary, profile, profile_root, log, identity, original)
     check_native_start(executable, profile_root, log)
+    with TemporaryDirectory(prefix="launch-link-", dir=ROOT / "dist") as directory:
+        link = Path(directory) / app.name
+        link.symlink_to(app, target_is_directory=True)
+        check_native_start(
+            link / "Contents/MacOS/prism-ai",
+            profile_root.with_name(profile_root.name + "-symlink"),
+            log,
+        )
     assert manifest["files"] == inventory(app)
     assert inspect_profile(profile / "recruitment.sqlite3").status == "ready"
     print(

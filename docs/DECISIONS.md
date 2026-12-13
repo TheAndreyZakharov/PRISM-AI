@@ -1170,3 +1170,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — A vacancy report contains both summaries and individual observations. The export needs the same rows as the chosen chart to make its values reproducible.
 - Consequences — The existing report export remains available. The trend is rendered with separate response and closing lines in PNG and PDF; CSV keeps the same dates, groups and counts.
 - Related entries — Decisions 121–122 and R151.
+
+### 125 — Resolve packaged resources from the real macOS bundle
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 12.1 and 13
+- Decision — Resolve the native executable's real path before locating the resource directory inside a macOS app bundle. Keep the Tauri resource lookup for development runs.
+- Rationale — Starting through the active app symlink failed during Tauri resource lookup. The bundle containing the resolved executable supplies the companion service.
+- Consequences — The release verifier exercises both the resolved executable and a separate app symlink. Each launch uses an isolated acceptance profile.
+- Related entries — R153 and R154.
