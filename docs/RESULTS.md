@@ -1219,3 +1219,12 @@
 - Outcome — Anonymous HTTPS search for «инженер» in Saint Petersburg returned 766 matches. The local API collected 30 distinct listings, stored a dated snapshot, compared it with a synthetic local vacancy and retrieved the same public listing through the single-card endpoint. The comparison had 28 complete advertised RUB ranges, below the 30-record reporting threshold. A separate live query confirmed that zero results arrive as an empty results object, which the adapter now handles as a successful empty snapshot. Synthetic tests covered pagination, salary medians and tax status, skill mentions, scheduling, importing a selected vacancy, throttling, timeouts and retention of prior snapshots.
 - Evidence — [Provider contract](https://web-mbl-dev01.k8s.trudvsem.ru/opendata/api), [market integration tests](../tests/test_market_integration.py), `.local/logs/trudvsem-live-f2.log`, `.local/logs/trudvsem-live-empty.log` and `.local/logs/trudvsem-full-check.log`.
 - Related entries — R112, decision 092.
+
+### R115 — Trudvsem release bundle verified
+
+- Date and phase — 2026-12-13, phases F and I
+- Step and plan reference — F2 and I4, §§ 10.2 and 13, packaged market acceptance
+- Kind — Final
+- Outcome — The full project check passed 131 Python tests, the desktop checks and the secret scan. The native vacancy URL test passed. The locally signed arm64 build `prism-v1-trudvsem` passed signature verification and the packaged workflow verifier on a fresh synthetic profile. Live checks through the frozen API confirmed anonymous search, snapshot persistence after restart, comparison, card lookup and an empty query result. The active `dist/PRISM-AI.app` link selects the new build.
+- Evidence — `.local/logs/trudvsem-full-check.log`, `.local/logs/trudvsem-native-tests.log`, `.local/logs/trudvsem-build.log`, `.local/logs/trudvsem-packaged-check-retry.log` and `.local/logs/trudvsem-packaged-live.log`.
+- Related entries — R114 and source commit `20f3efd`.
