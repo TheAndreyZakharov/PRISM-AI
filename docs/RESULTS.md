@@ -1376,3 +1376,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Published the aggregate profile, plot files and standalone HTML from the existing synthetic-v1 release. Repeating publication reused the same digest and index entry. Checked local links in the new guides and changelog. The plan now references the verified group diagnostics and the standard-window, enlarged-window and long-title checks.
 - Evidence — [Dataset report](../reports/synthetic/runs/a75d9b9a3463aa75/realism.html), [Index](../reports/index.md) and `.local/logs/j-dataset-report-retry.log`.
 - Related entries — R124, R127 and decision 109.
+
+### R131 — Completed training reports integrated into the report index
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D3 and D6, § 7.5
+- Kind — Final for the publication mechanism
+- Outcome — An isolated fixture published a chart and its verified report, preserved the resumable copy, rejected an altered chart, and reused its index entry on retry. The release and prior training stayed untouched. The shell could not expose Apple Metal to the optional training preflight, so this verification exercised publication independently of fitting.
+- Evidence — [Training runner](../ml/training/full_run.py) and `.local/logs/j-report-index-fixture.log`.
+- Related entries — R130 and decision 110.

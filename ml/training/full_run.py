@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -293,6 +294,26 @@ def execute(step: Step, progress: Progress, log, lock_fd: int) -> None:
     progress.finish()
 
 
+def publish_completed_report(run: Path) -> Path:
+    """Index the verified aggregate report while retaining the resumable run."""
+    from ml.modeling.development_report import REPORTS, _publish_report
+
+    report = run / "report"
+    manifest = json.loads((report / "manifest.json").read_text(encoding="utf-8"))
+    verify_files(report, manifest["files"].items())
+    destination = REPORTS / "models" / "training" / run.name
+    if destination.is_dir():
+        if digest(destination / "manifest.json") != digest(report / "manifest.json"):
+            raise ValueError("A different published report already uses this run ID.")
+        return destination
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".report-") as work:
+        staged = Path(work) / "report"
+        shutil.copytree(report, staged)
+        _publish_report(staged, destination, REPORTS / "index.md")
+    return destination
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", default="fresh-v1")
@@ -343,7 +364,9 @@ def main() -> None:
                 and summary.is_file()
                 and (run / "summary.json").is_file()
             ):
-                print(f"Development comparison complete: {run / 'report'}")
+                print(
+                    f"Development comparison complete: {publish_completed_report(run)}"
+                )
                 print(f"Training summary: {summary}")
                 return
             with (run / "training.log").open("a", encoding="utf-8") as log:
@@ -368,7 +391,7 @@ def main() -> None:
                         progress.refresh(force=True, status="failed")
                         raise
                     progress.refresh(force=True, status="completed")
-        print(f"Development comparison complete: {run / 'report'}")
+        print(f"Development comparison complete: {publish_completed_report(run)}")
         print(f"Training summary: {summary}")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"PRISM-AI training: {error}") from None

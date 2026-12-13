@@ -1047,3 +1047,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Generate and index the aggregate realism report after a release build. A separate command can publish from an existing validated dataset.
 - Rationale — The report must stay associated with the exact immutable release, including on repeated use.
 - Consequences — Validation remains read-only. Repeating publication for the same digest reuses the report and adds no duplicate links.
+
+### 110 — Index a completed training report without rerunning fits
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D3 and D6, § 7.5, training reports
+- Decision — Publish the full-run aggregate report through the standalone evaluation publisher after the final step or when resuming a completed run. Check every file against its manifest before copying the report.
+- Rationale — Training runs already save all graphs. Publishing can reuse the verified output without revisiting the training folds or weights.
+- Consequences — The run retains its local copy, and the shared report index links to the published report. An existing matching report is reused.
