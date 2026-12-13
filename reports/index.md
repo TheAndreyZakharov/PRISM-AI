@@ -39,6 +39,7 @@
 
 - [Результаты проверки](source-evidence/b6-v1/summary.md) · [параметры CSV](source-evidence/b6-v1/source_evidence.csv) · [решения по источникам CSV](source-evidence/b6-v1/source_uses.csv) · [измерения JSON](source-evidence/b6-v1/measurements.json) · [манифест](source-evidence/b6-v1/manifest.json)
 - [Профили вероятностей для synthetic-v1](../data/processed/source_probability_profiles/synthetic-v1/profiles.json) · [Чувствительность к силе связи с продуктивностью](evaluation/productivity-sensitivity-v1.json)
+- [Проверка объёма, периода и пропусков для двух перенесённых распределений](evaluation/source-transfer-support-v1.json)
 
 ## C2 — контрольные расчёты
 

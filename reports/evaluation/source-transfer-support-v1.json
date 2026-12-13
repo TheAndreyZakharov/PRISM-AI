@@ -1,0 +1,129 @@
+{
+  "dataset": "synthetic-v1",
+  "probability_profiles": {
+    "path": "data/processed/source_probability_profiles/synthetic-v1/profiles.json",
+    "sha256": "sha256:e9bd9b7d093c079e4cbf5d259d6d0adf354bb72d6e97902642dac0af9fb280b1"
+  },
+  "retention": {
+    "eligibility_audit": {
+      "path": "reports/evaluation/survival-support-v1.json",
+      "sha256": "sha256:38023c258e868e6f987967e624f3f98679adb75f0618fb8fec165d31640da917"
+    },
+    "source_cutoffs": {
+      "attrition-leadership": null,
+      "huebner-v13": null,
+      "synthetic-employee-records": null
+    }
+  },
+  "transfers": {
+    "candidate.experience": {
+      "duplicate_complete_rows": 0,
+      "fold": "train",
+      "invalid_nonempty": 0,
+      "missing": 0,
+      "observation": "one source candidate record",
+      "observed_outside_experience_bands": 45,
+      "period": null,
+      "profile": {
+        "path": "reports/datasets/resume-screening-200k/b4-v4/screening-200k/profile.json",
+        "sha256": "sha256:82ba6dd4530888199105865293f64b3c4c43c4bd0bd891b820ffaa4a55f8b739"
+      },
+      "rows": 140000,
+      "scope": "Synthetic experience distribution shape within declared bands. The undated source supplies no local occupation, company or applicant outcome estimates.",
+      "source": "resume-screening-200k",
+      "source_field": "experience_years",
+      "source_unit": "years",
+      "support_by_experience_band": {
+        "associate": 102004,
+        "senior": 4951,
+        "specialist": 33000
+      },
+      "transfer_unit": "whole months"
+    },
+    "funnel.start_delay": {
+      "calendar_days_histogram": [
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          58
+        ],
+        [
+          3,
+          19
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          24
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          9,
+          32
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          14,
+          31
+        ],
+        [
+          15,
+          19
+        ]
+      ],
+      "duplicate_complete_rows": 0,
+      "fields": [
+        "Hire Date",
+        "Join Date"
+      ],
+      "first_hire_date": "2018-02-13",
+      "fold": "train",
+      "last_join_date": "2023-03-24",
+      "missing_hire_dates": 0,
+      "missing_join_dates": 0,
+      "observation": "one workbook row with both recorded dates, within a selected successful cohort",
+      "profile": {
+        "path": "reports/datasets/hrmd-recruitment/b4-v4/hrmd/profile.json",
+        "sha256": "sha256:8a82c98065be8490a56d22e032148b42de0737ff9bd920ec809bda52d0f75af1"
+      },
+      "reverse_date_pairs": 0,
+      "rows": 350,
+      "scope": "Shape of the recorded hire-to-join interval. The generator supplies its own time scale, and the selection has no complete stage, cost or local role denominator.",
+      "source": "hrmd-recruitment",
+      "unit": "calendar days",
+      "usable_date_pairs": 350
+    }
+  }
+}

@@ -1330,3 +1330,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Reproduced the aggregate report on 18,180 held-out records from the frozen `ai-fair-recruitment` split. Balanced accuracy for recovery from professional tabular fields was 0.3333 for gender and 0.3373 for age band, against a three-group reference of 0.3333. Group calibration error on the source selection label ranged from 0.0111 to 0.0227 for gender and 0.0015 to 0.0022 for age bands. The text replay removed explicitly labeled age, gender, full name and address fields. A short name header and career-gap prose survived the general text projection, so implicit proxy risk remains. The prior R099 counterfactual test covers explicit age only. The approved outcome predictor and its release artifacts were reused unchanged.
 - Evidence — [Aggregate audit](../reports/evaluation/source-fairness-v1.json), [group comparison plot](../reports/evaluation/source-fairness-v1.svg) and `.local/logs/source-fairness-audit-check.log`.
 - Related entries — R099, R121 and decision 105.
+
+### R126 — Source transfer support and profile plots replayed
+
+- Date and phase — 2026-12-13, phases B and C
+- Step and plan reference — B4 and B6, §§ 3.2 and 5.1, acquired sources, dataset profile graphs and transfer scope
+- Kind — Final for the named checks
+- Outcome — Revalidated 21 acquired artifacts from 11 sources against the inventory. Checked 11 profile manifests and 149 chart sets with PNG, SVG and underlying data. Applicable sources have histogram and density panels, boxplots, categorical shares with counts, missingness, association heatmaps and conditional plots.
+- Transfer support — The undated screening training partition provided 140,000 experience observations with zero missing values or duplicate complete rows. The three bands contain 102,004, 33,000 and 4,951 records, and 45 remain outside the bands. The HRMD training fold provided 350 complete hire-to-join date pairs from February 2018 through March 2023. The observed interval is 1–15 calendar days, with no reversed dates or duplicate complete rows. Both shapes remain limited to the documented scenario transfers. All three dated external retention sources lack a verified observation cutoff for continued employment.
+- Evidence — [Source inventory](../data/sources/inventory.json), [Transfer support](../reports/evaluation/source-transfer-support-v1.json), `.local/logs/source-profile-artifact-audit.log` and `.local/logs/source-transfer-support-check.log`.
+- Related entries — R121 and decision 106.

@@ -1012,6 +1012,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 
 - Date and phase — 2026-12-13, phase D
 - Step and plan reference — D5, § 7.4, protected attributes and proxy checks
-- Decision — Use the existing frozen source split to audit group calibration on the publisher's own synthetic selection label and measure recoverability of audit-group labels from professional fields. Replay explicit and implicit text controls independently of training.
+- Decision — Use the existing frozen source split to audit group calibration on the publisher's recorded selection label and measure recoverability of audit-group labels from professional fields. Replay explicit and implicit text controls independently of training.
 - Rationale — The source has suitable audit-group labels and a reproducible split. Its outcome describes a selection rule, while the approved predictor estimates synthetic longitudinal outcomes. The two experiments answer distinct questions.
 - Consequences — Keep aggregate metrics and plots only. Treat residual unsupported personal labels and career prose as risks in free text. No new training or changes to the approved predictor are required for this audit.
+
+### 106 — Publish the support for each transferred source distribution
+
+- Date and phase — 2026-12-13, phases B and C
+- Step and plan reference — B4 and B6, §§ 3.2 and 5.1, source inventory, plot coverage and transfer eligibility
+- Decision — Keep the original source registry, inventory and profiles pinned. Publish a separate replay of the source period, units, missingness, duplicates and group support for the two shapes transferred into synthetic-v1. Reference the separate censoring audit for retention.
+- Rationale — Source distribution shape uses a specific cohort and field definition. A file's existence or total row count does not establish the validity of a transfer.
+- Consequences — The review describes the evidence for the frozen release without changing its calibration, dataset or model weights. The report records unavailable dates explicitly and leaves row-level records in the local source folders.
