@@ -2422,6 +2422,7 @@ components:
         timezone: { type: string, description: IANA timezone identifier }
         base_currency: { $ref: '#/components/schemas/Currency' }
         market_contact: { type: [string, 'null'], format: email }
+        trudvsem_api_url: { type: [string, 'null'], format: uri, maxLength: 400, description: HTTPS vacancy endpoint on trudvsem.ru or a subdomain. Null restores the built-in endpoint. }
         cloudflare_enabled: { type: boolean }
         cloudflare_account_id: { type: [string, 'null'] }
         cloudflare_gateway_id: { type: [string, 'null'] }
@@ -2432,12 +2433,13 @@ components:
         horilla_base_url: { type: [string, 'null'], format: uri }
     Settings:
       type: object
-      required: [display_name, timezone, base_currency, cloudflare_enabled, cloudflare_model]
+      required: [display_name, timezone, base_currency, cloudflare_enabled, cloudflare_model, trudvsem_api_url]
       properties:
         display_name: { $ref: '#/components/schemas/Text' }
         timezone: { type: string }
         base_currency: { $ref: '#/components/schemas/Currency' }
         market_contact: { type: [string, 'null'], format: email }
+        trudvsem_api_url: { type: string, format: uri, description: Effective public Trudvsem vacancy endpoint. }
         cloudflare_enabled: { type: boolean }
         cloudflare_account_id: { type: [string, 'null'] }
         cloudflare_gateway_id: { type: [string, 'null'] }

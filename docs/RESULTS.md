@@ -1,3 +1,5 @@
+The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-market-comparison-verified). Earlier provider probes are retained as dated results.
+
 ### R001 — Development tools and repository baseline
 
 - Date and phase — 2026-12-12, phase A
@@ -1228,3 +1230,12 @@
 - Outcome — The full project check passed 131 Python tests, the desktop checks and the secret scan. The native vacancy URL test passed. The locally signed arm64 build `prism-v1-trudvsem` passed signature verification and the packaged workflow verifier on a fresh synthetic profile. Live checks through the frozen API confirmed anonymous search, snapshot persistence after restart, comparison, card lookup and an empty query result. The active `dist/PRISM-AI.app` link selects the new build.
 - Evidence — `.local/logs/trudvsem-full-check.log`, `.local/logs/trudvsem-native-tests.log`, `.local/logs/trudvsem-build.log`, `.local/logs/trudvsem-packaged-check-retry.log` and `.local/logs/trudvsem-packaged-live.log`.
 - Related entries — R114 and source commit `20f3efd`.
+
+### R116 — Built-in Trudvsem endpoint and profile override verified
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F2, § 10.2, endpoint configuration and packaged verification
+- Kind — Final
+- Outcome — Updated the current plan, documentation index, dataset guidance and dissertation reminder to name Trudvsem. Integration tests confirmed the default, normalization of a compatible URL, rejection of invalid URLs, use of the override for search and vacancy detail, and reset without losing existing schedules or snapshots. All 131 Python tests and the full repository check passed. The signed `prism-v1-trudvsem-settings` build passed the packaged verifier. On a fresh profile it reported the built-in address and completed an anonymous live search. An edited address persisted after restarting the packaged service, and reset restored the official address.
+- Evidence — `.local/logs/trudvsem-settings-full-check-retry.log`, `.local/logs/trudvsem-settings-build.log`, `.local/logs/trudvsem-settings-packaged-check.log` and `.local/logs/trudvsem-settings-packaged-live.log`.
+- Related entries — R114, R115 and decision 093.

@@ -1,3 +1,5 @@
+The current vacancy source is Trudvsem. [Decision 092](#092--use-the-trudvsem-public-vacancy-api-for-market-snapshots) supersedes the earlier provider choices for F2.
+
 ### 001 — Project Python installation
 
 - Date and phase — 2026-12-12, phase A
@@ -905,3 +907,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The official API documents anonymous text and regional vacancy search and direct card lookup. Live HTTPS tests confirmed those operations without credentials. The previously configured hh.ru search returned HTTP 403 under R112.
 - Consequences — Existing hh.ru snapshots remain readable and their scheduled refreshes are paused. Keep unknown-tax advertised wage ranges in a clearly labeled group and require 30 complete ruble ranges before calculating its medians. Match local criteria against structured skills and explicit mentions in vacancy descriptions. Use provider links for attribution. The already approved training dataset and models retain their versions.
 - Related results — R114.
+
+### 093 — Ship the public Trudvsem endpoint with a profile-local override
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F2, § 10.2, default market endpoint and settings
+- Decision — Bundle the official HTTPS vacancy endpoint. Let the user replace it in the current profile with a compatible HTTPS endpoint on `trudvsem.ru` or its subdomains. Let a cleared value restore the built-in endpoint.
+- Rationale — The official vacancy API accepts anonymous requests, so a fresh installation can search immediately. The profile override supports a compatible official host without requiring a build. Restricting the URL to the public vacancy API keeps market jobs within the selected provider's published contract.
+- Consequences — Search, detail lookup, and scheduled refresh all read the same effective endpoint when a job starts. Previously saved snapshots keep their origin links. The endpoint setting has no credential field.
+- Related results — R116.

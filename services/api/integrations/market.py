@@ -36,11 +36,11 @@ from services.api.local_store import (
 )
 from services.api.operations import ApiError, IdempotencyKey, instant, now_micros
 from services.api.settings import DEFAULTS as PROFILE_DEFAULTS
+from services.api.settings import TRUDVSEM_API, trudvsem_api_url
 from services.api.vacancies import Currency, Money
 
 router = APIRouter(prefix="/v1/market")
 API = "https://api.hh.ru"
-TRUDVSEM_API = "https://opendata.trudvsem.ru/api/v1/vacancies"
 MAX_SEARCH_ITEMS = 2_000
 PAGE_SIZE = 20
 MAX_CAPTURE = 60
@@ -422,8 +422,11 @@ def _trudvsem_listing(entry):
 class TrudvsemProvider:
     """Read only the public open-data vacancy API, without credentials."""
 
+    def __init__(self, api_url=TRUDVSEM_API):
+        self.api_url = api_url
+
     def _get(self, path="", params=None):
-        url = f"{TRUDVSEM_API}{path}"
+        url = f"{self.api_url}{path}"
         reply = request_json(url, query=params, timeout=15)
         if reply.status in {0, 500, 502, 503, 504}:
             sleep(0.35)
@@ -525,12 +528,15 @@ def _view(row):
     }
 
 
-def _market_contact(db):
-    settings = (
+def _provider_preferences(db):
+    return (
         db.execute(select(company_profile.c.settings).limit(1)).scalar_one_or_none()
         or {}
     )
-    contact = settings.get("market_contact")
+
+
+def _market_contact(db):
+    contact = _provider_preferences(db).get("market_contact")
     if not contact:
         raise ApiError(
             422, "market_contact_required", "Укажите контакт для hh.ru в настройках."
@@ -660,11 +666,12 @@ def update_schedule(
 def capture_market(execution: JobExecution, inputs: dict):
     query = _stored_query(inputs["filters"])
     query_key = _query_key(query)
-    if query.provider == "trudvsem":
-        provider = TrudvsemProvider()
-    else:
-        with execution.engine.connect() as db:
-            provider = MarketProvider(_market_contact(db))
+    with execution.engine.connect() as db:
+        provider = (
+            TrudvsemProvider(trudvsem_api_url(_provider_preferences(db)))
+            if query.provider == "trudvsem"
+            else MarketProvider(_market_contact(db))
+        )
     if identity := inputs.get("provider_id"):
         item = (
             provider.detail(inputs["company"], identity)

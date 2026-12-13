@@ -190,6 +190,7 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
     app = create_app(prepare_database(tmp_path, ROOT / "alembic.ini"), "market-session")
     calls = []
     failure = None
+    endpoint = market.TRUDVSEM_API
 
     def listing(index):
         identity = str(UUID(int=index + 1))
@@ -216,7 +217,7 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
         }
 
     def public_get(url, *, query, timeout):
-        assert url.startswith(market.TRUDVSEM_API)
+        assert url.startswith(f"{endpoint}/")
         assert timeout == 15
         calls.append((url, query))
         if failure is not None:
@@ -253,7 +254,7 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
     monkeypatch.setattr(market, "sleep", lambda _delay: None)
 
     async def run():
-        nonlocal failure
+        nonlocal endpoint, failure
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app),
             base_url="http://127.0.0.1",
@@ -282,6 +283,7 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
                 )
 
             filters = {"query": "инженер", "area": "7800000000000", "result_limit": 30}
+            assert (await send("GET", "settings"))["trudvsem_api_url"] == endpoint
             await send("POST", "market/snapshots", filters | {"area": "2"}, 422)
             await send(
                 "POST", "market/snapshots", filters | {"synonyms": ["монтажник"]}, 422
@@ -353,12 +355,35 @@ def test_trudvsem_market_without_credentials(tmp_path, monkeypatch):
             )
             preview = await send("GET", f"imports/{preview['id']}/preview")
             assert item["url"] in preview["items"][0]["fields"]["description"]
+
+            endpoint = "https://api-fixture.trudvsem.ru/api/v1/vacancies"
+            changed = await send(
+                "PATCH", "settings", {"trudvsem_api_url": endpoint + "/"}
+            )
+            assert changed["trudvsem_api_url"] == endpoint
+            for bad_url in (
+                "http://trudvsem.ru/api/v1/vacancies",
+                "https://trudvsem.ru.example.test/api/v1/vacancies",
+                "https://token@trudvsem.ru/api/v1/vacancies",
+                "https://trudvsem.ru/api/v1/vacancies?token=value",
+                "https://trudvsem.ru:8443/api/v1/vacancies",
+                "https://web-mbl-dev01.k8s.trudvsem.ru/opendata/api",
+            ):
+                await send("PATCH", "settings", {"trudvsem_api_url": bad_url}, 422)
+            assert (await send("GET", "settings"))["trudvsem_api_url"] == endpoint
             empty = await snapshot(
                 await capture(
                     "market/snapshots", filters | {"query": "нет результатов"}
                 )
             )
             assert empty["listings"] == [] and empty["found"] == 0
+            detail = await snapshot(await capture("market/links", {"url": item["url"]}))
+            assert detail["listings"] == [item]
+
+            endpoint = market.TRUDVSEM_API
+            reset = await send("PATCH", "settings", {"trudvsem_api_url": None})
+            assert reset["trudvsem_api_url"] == endpoint
+            assert (await send("GET", "market/schedules")) == schedules
 
             failure = 429
             failed = await capture("market/snapshots", filters)

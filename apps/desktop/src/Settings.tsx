@@ -575,6 +575,7 @@ function BackupControls() {
 }
 
 export default function Settings() {
+  const [marketAddress, setMarketAddress] = useState<string | null>(null);
   const settings = useResource<S["Settings"]>("/v1/settings");
   const model = useResource<S["ApprovedModel"]>("/v1/model");
   const storage = useResource<Storage>("/v1/storage/status");
@@ -685,6 +686,7 @@ export default function Settings() {
               {
                 display_name: formValue(form, "organization"),
                 timezone: formValue(form, "timezone"),
+                trudvsem_api_url: formValue(form, "trudvsemApiUrl") || null,
                 horilla_base_url: formValue(form, "horillaUrl") || null,
                 cloudflare_account_id:
                   formValue(form, "cloudflareAccount") || null,
@@ -695,6 +697,7 @@ export default function Settings() {
               },
               (saved) => {
                 setSavedSettings(saved);
+                setMarketAddress(null);
                 setMessage("Настройки сохранены.");
               },
             );
@@ -727,6 +730,35 @@ export default function Settings() {
           </div>
           <fieldset className="plain-fieldset">
             <legend>Внешние сервисы</legend>
+            <div className="editor">
+              <label>
+                Адрес API «Работы России»
+                <input
+                  type="url"
+                  name="trudvsemApiUrl"
+                  maxLength={400}
+                  spellCheck={false}
+                  autoCapitalize="none"
+                  value={marketAddress ?? config.trudvsem_api_url}
+                  onChange={(event) => setMarketAddress(event.target.value)}
+                  aria-describedby="trudvsem-api-help"
+                />
+              </label>
+              <div className="field-actions">
+                <button
+                  type="button"
+                  className="quiet-button"
+                  onClick={() => setMarketAddress("")}
+                >
+                  Вернуть стандартный адрес
+                </button>
+              </div>
+              <p id="trudvsem-api-help">
+                Для поиска вакансий нужен только HTTPS-адрес API на домене
+                trudvsem.ru. Пустое поле при сохранении возвращает стандартный
+                адрес.
+              </p>
+            </div>
             <div className="form-grid">
               <label>
                 Адрес Horilla

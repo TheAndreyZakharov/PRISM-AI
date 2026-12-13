@@ -1939,6 +1939,11 @@ export interface components {
             base_currency?: components["schemas"]["Currency"];
             /** Format: email */
             market_contact?: string | null;
+            /**
+             * Format: uri
+             * @description HTTPS vacancy endpoint on trudvsem.ru or a subdomain. Null restores the built-in endpoint.
+             */
+            trudvsem_api_url?: string | null;
             cloudflare_enabled?: boolean;
             cloudflare_account_id?: string | null;
             cloudflare_gateway_id?: string | null;
@@ -1952,6 +1957,11 @@ export interface components {
             base_currency: components["schemas"]["Currency"];
             /** Format: email */
             market_contact?: string | null;
+            /**
+             * Format: uri
+             * @description Effective public Trudvsem vacancy endpoint.
+             */
+            trudvsem_api_url: string;
             cloudflare_enabled: boolean;
             cloudflare_account_id?: string | null;
             cloudflare_gateway_id?: string | null;
