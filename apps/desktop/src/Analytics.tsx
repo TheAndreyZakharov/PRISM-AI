@@ -508,6 +508,42 @@ function SmallMatchCohort({
   );
 }
 
+function SmallStageDuration({
+  report,
+  onRow,
+}: {
+  report: Report;
+  onRow?: (applicationId: string) => void;
+}) {
+  const intervals = report.series.filter((row) => row.application_id);
+  if (intervals.length === 0 || report.records >= 30) return null;
+  const applications = new Map<string, number>();
+  const recordByRow = new Map<string, string>();
+  const rows = intervals.map((row, index) => {
+    const applicationId = row.application_id!;
+    if (!applications.has(applicationId)) {
+      applications.set(applicationId, applications.size + 1);
+    }
+    const id = `interval-${index}`;
+    recordByRow.set(id, applicationId);
+    return {
+      id,
+      label: `Заявка ${applications.get(applicationId)} · ${label(row.stage ?? row.key)}`,
+      values: [row.value],
+    };
+  });
+  return (
+    <ComparisonChart
+      title="Завершённые интервалы по заявкам"
+      unit="дн."
+      series={[{ label: "Длительность этапа" }]}
+      rows={rows}
+      onRow={onRow ? (id) => onRow(recordByRow.get(id)!) : undefined}
+      note={`Малая выборка · ${report.records} заявок в когорте · ${intervals.length} завершённых интервалов. Открытые интервалы не входят в расчёт.`}
+    />
+  );
+}
+
 const vacancyMetrics = {
   funnel: "Воронка",
   volume: "Динамика откликов",
@@ -619,6 +655,9 @@ export function VacancyCharts({ vacancyId }: { vacancyId: string }) {
         ))}
       {report && metric === "match_distribution" && (
         <SmallMatchCohort report={report} />
+      )}
+      {report && metric === "stage_duration" && (
+        <SmallStageDuration report={report} />
       )}
       {report && metric !== "volume" && (
         <ComparisonChart
@@ -979,6 +1018,12 @@ export default function Analytics({
           )}
           {result.query.metric === "match_distribution" && (
             <SmallMatchCohort
+              report={result}
+              onRow={(id) => openRecord("applications", id)}
+            />
+          )}
+          {result.query.metric === "stage_duration" && (
+            <SmallStageDuration
               report={result}
               onRow={(id) => openRecord("applications", id)}
             />

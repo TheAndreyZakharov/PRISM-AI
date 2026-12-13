@@ -1103,3 +1103,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Verify source metadata, the frozen generator configuration and model-to-dataset links in one reproducible receipt.
 - Rationale — Duplicated provenance can drift and editing an approved manifest can invalidate previously stored forecasts.
 - Consequences — Dataset and model manifests remain unchanged. The receipt links exact hashes and records origin at the appropriate source, release and artifact levels.
+
+### 117 — Show individual completed stage intervals in small cohorts
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.4 and 16
+- Decision — Keep the existing stage medians and show the recorded intervals separately when fewer than 30 applications are in the cohort.
+- Rationale — An aggregate can conceal same-day transitions and small groups with uneven coverage. The API already retains the individual completed intervals.
+- Consequences — The analytics chart links individual rows to local applications. Each row keeps its stage, including measured zero days, and open intervals stay outside the duration calculation.

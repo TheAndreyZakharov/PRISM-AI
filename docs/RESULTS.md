@@ -1457,3 +1457,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Rebuilt the arm64 application and verified the signed candidate in a separate synthetic profile. Read the generated PDF from the packaged service and confirmed the synthetic test fold, dataset and absence of the operational date range. The complete packaged verifier passed forecast, matching, export, backup, restore, migration and native child lifetime. Switched the active app and kept one generated app bundle.
 - Evidence — [Active release receipt](../reports/acceptance/prism-v1-report-provenance.json), `.local/logs/prism-v1-report-provenance-verified.log` and `.local/logs/prism-v1-report-provenance-retention.log`.
 - Related entries — R135–R138.
+
+### R140 — Individual stage durations verified for small cohorts
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.4 and 16
+- Kind — Final for the duration display and regression coverage
+- Outcome — Added individual completed intervals in vacancy charts and analytics. Checked that the API medians retain the same denominators as the interval rows. Rendered a cohort with two applications and three intervals, including a same-day transition, and verified keyboard-accessible record controls. Cohorts of 30 or more retain the summary view. Updated the metric guide to identify the local, development, calibration, release-test and external-source cohorts.
+- Evidence — [Duration charts](../apps/desktop/src/Analytics.tsx), [API regression](../tests/test_local_analytics.py), [Metrics guide](METRICS_AND_LABELS.md), `.local/logs/small-stage-duration-render.log` and `.local/logs/small-stage-duration-build.log`.
+- Related entries — R129, R139 and decision 117.

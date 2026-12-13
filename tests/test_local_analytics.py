@@ -248,6 +248,22 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
             )
             assert values["vacancy_duration"] == 3 and values["vacancy_cost"] == 12_000
             assert values["hired"] == 2 and values["vacancy_match"] is None
+            durations = await send(
+                "POST", "analytics", query | {"metric": "stage_duration"}
+            )
+            intervals = [
+                row for row in durations["series"] if row.get("application_id")
+            ]
+            assert intervals and durations["records"] == 3
+            assert all(row["records"] == 1 and row["value"] >= 0 for row in intervals)
+            for stage in {row["stage"] for row in intervals}:
+                count = sum(row["stage"] == stage for row in intervals)
+                assert any(
+                    row["key"] == "median"
+                    and row["group"] == stage
+                    and row["records"] == count
+                    for row in durations["series"]
+                )
             opened = await send(
                 "POST",
                 "analytics",
