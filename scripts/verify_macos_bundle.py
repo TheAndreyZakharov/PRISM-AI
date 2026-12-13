@@ -876,7 +876,13 @@ def check_native_start(executable, profile_root, log):
     with (
         log.open("ab") as diagnostics,
         subprocess.Popen(
-            [executable, "--acceptance-profile-root", home],
+            [
+                executable,
+                "--acceptance-profile-root",
+                home,
+                "-ApplePersistenceIgnoreState",
+                "YES",
+            ],
             stdin=subprocess.DEVNULL,
             stdout=diagnostics,
             stderr=diagnostics,
