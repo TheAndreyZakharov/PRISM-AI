@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "release_id": "prism-v1-c33f475",
+  "architecture": "arm64",
+  "source_head": "commit:c33f4754ac40d36e11f44e743a565d910e1cc51f",
+  "bundle_manifest_sha256": "sha256:ef767c60c16ffc475a0a777e346abfa72f4461390a1bde2c084418741997d997",
+  "inventoried_paths": 7796,
+  "active_path": "dist/PRISM-AI.app",
+  "logs": {
+    "repository": ".local/logs/macos-bundle-link-check.log",
+    "rust_tests": ".local/logs/macos-bundle-link-rust.log",
+    "build": ".local/logs/prism-v1-c33f475-build.log",
+    "packaged": ".local/logs/prism-v1-c33f475-isolated-verify.log",
+    "retention": ".local/logs/prism-v1-c33f475-retention.log"
+  },
+  "checks": [
+    "135 Python tests and full repository checks",
+    "Packaged readiness and local profile lock verified through the real bundle and an app symlink",
+    "Packaged OCR, forecast provenance, trend export, backup, restore, and migration",
+    "Native synthetic interview-to-offer decision saved via Tab and Return; the offer forecast and its synthetic-v1 provenance were visible",
+    "Model manifest identical to the prior release; one active app retained"
+  ]
+}

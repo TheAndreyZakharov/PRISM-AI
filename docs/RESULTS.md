@@ -1591,3 +1591,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Directly executing the binary through the active app symlink reproduced a startup abort with `resources_unavailable`. The runtime now resolves the executable's real bundle path and uses its companion resources. The packaged verifier now exercises the symlink route separately. The native window inspection did not yield a usable window, so manual accessibility acceptance remains open.
 - Evidence — `.local/logs/j3-native-flows.log`, [Runtime](../apps/desktop/src-tauri/src/runtime.rs), and [Packaged verifier](../scripts/verify_macos_bundle.py).
 - Related entries — R142, R153 and decision 125.
+
+### R155 — Native decision flow and signed symlink launch verified
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 12.1 and 13
+- Kind — Final for the named native flows and packaged launch
+- Outcome — In the signed app on an isolated synthetic profile, Tab reached the event save button from the reason field and Return moved the application from interview to offer. The decision appeared with its reason in history. A fresh offer forecast displayed its score, interval, model and synthetic-v1 provenance. The full packaged verifier then confirmed that both the direct and symlink launches created and locked their intended profiles. The harness bypasses the macOS window-restoration prompt only for the acceptance process.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-c33f475.json), `.local/logs/prism-v1-c33f475-native-isolated.log` and `.local/logs/prism-v1-c33f475-native-sample.log`.
+- Related entries — R118, R124, R142, R154 and decision 125.
