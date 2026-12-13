@@ -1,0 +1,191 @@
+{
+  "audit_mean_fields": [
+    "role_suitability",
+    "education_attainment",
+    "previous_experience",
+    "recommendation",
+    "availability",
+    "language_1",
+    "language_2",
+    "language_3"
+  ],
+  "data_origin": "publisher synthetic profiles with separate audit demographics",
+  "date_obtained": "2026-12-13",
+  "folds": {
+    "test": {
+      "audit_means": {
+        "ethnicity_group": {
+          "0": [
+            0.6330721,
+            0.53128527,
+            0.51949843,
+            0.09780564,
+            0.8846395,
+            0.64877743,
+            0.42721003,
+            0.40852665
+          ],
+          "1": [
+            0.62342569,
+            0.53073048,
+            0.50528967,
+            0.08816121,
+            0.89647355,
+            0.40541562,
+            0.65743073,
+            0.43299748
+          ],
+          "2": [
+            0.62198516,
+            0.53716759,
+            0.51317254,
+            0.08534323,
+            0.89511441,
+            0.42609771,
+            0.40185529,
+            0.64786642
+          ]
+        },
+        "gender_group": {
+          "0": [
+            0.63028314,
+            0.53254001,
+            0.51267952,
+            0.08740254,
+            0.890357,
+            0.49019286,
+            0.49823554,
+            0.49651211
+          ],
+          "1": [
+            0.62187897,
+            0.53364367,
+            0.51265341,
+            0.09352518,
+            0.89386373,
+            0.49640288,
+            0.49132459,
+            0.498011
+          ]
+        }
+      },
+      "audit_table": {
+        "file": "test-audit-groups.csv",
+        "sha256": "sha256:50d5e50b3486cf0877cdbf397489e37a6e57f34061cb78c63cf773124907a0c5"
+      },
+      "groups": {
+        "ethnicity_group": {
+          "0": 1595,
+          "1": 1588,
+          "2": 1617
+        },
+        "gender_group": {
+          "0": 2437,
+          "1": 2363
+        }
+      },
+      "professional_table": {
+        "file": "test.csv",
+        "sha256": "sha256:c86b8bedb07926047162422adb9b01f8f66854f5294c8cb7237354e3e186906f"
+      },
+      "rows": 4800
+    },
+    "train": {
+      "audit_means": {
+        "ethnicity_group": {
+          "0": [
+            0.62954723,
+            0.53423888,
+            0.51603435,
+            0.10460578,
+            0.8930523,
+            0.65295863,
+            0.42832162,
+            0.41530055
+          ],
+          "1": [
+            0.62308952,
+            0.5294136,
+            0.51621959,
+            0.1018403,
+            0.89329382,
+            0.40982533,
+            0.65286962,
+            0.43340611
+          ],
+          "2": [
+            0.6214946,
+            0.53166223,
+            0.51160896,
+            0.10512298,
+            0.89199436,
+            0.42785524,
+            0.40883597,
+            0.6501645
+          ]
+        },
+        "gender_group": {
+          "0": [
+            0.62365367,
+            0.53154868,
+            0.51529855,
+            0.10017777,
+            0.89080832,
+            0.5033776,
+            0.4976681,
+            0.49873471
+          ],
+          "1": [
+            0.62576528,
+            0.53199128,
+            0.51395663,
+            0.10750233,
+            0.89473903,
+            0.4905261,
+            0.49600498,
+            0.50011414
+          ]
+        }
+      },
+      "audit_table": {
+        "file": "train-audit-groups.csv",
+        "sha256": "sha256:d7872064bb96af8d201091b8678732c006835dd1a0d22823de57b58010060f4f"
+      },
+      "groups": {
+        "ethnicity_group": {
+          "0": 6405,
+          "1": 6412,
+          "2": 6383
+        },
+        "gender_group": {
+          "0": 9563,
+          "1": 9637
+        }
+      },
+      "professional_table": {
+        "file": "train.csv",
+        "sha256": "sha256:824de76d3e134e1fbf623d440e0c8accaf2d651876d8488f79748e0fe61fa174"
+      },
+      "rows": 19200
+    }
+  },
+  "label_origin": "no outcomes imported",
+  "professional_fields": [
+    "occupation",
+    "role_suitability",
+    "education_attainment",
+    "previous_experience",
+    "recommendation",
+    "availability",
+    "language_1",
+    "language_2",
+    "language_3"
+  ],
+  "scope": "Source coverage and descriptive group comparisons only. The export excludes outcome scores, biographies, names, images and embeddings. No training or calibration transfer.",
+  "source": "BiDAlab FairCVdb",
+  "source_archive_sha256": "sha256:c8e4a17593764b26af05d32064ef240ea0270f78c7f8174009c006c082a5731f",
+  "source_pointer_url": "https://raw.githubusercontent.com/BiDAlab/FairCVtest/master/data/FairCVdb.npy",
+  "source_url": "https://github.com/BiDAlab/FairCVtest",
+  "terms": "Publisher repository license notice and citation request.",
+  "version": "publisher LFS object"
+}

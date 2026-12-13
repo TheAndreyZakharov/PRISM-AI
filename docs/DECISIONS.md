@@ -1127,3 +1127,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Use the existing filtered report export for the individual-row charts. Include the stage and stable per-report application number for duration rows.
 - Rationale — A user examining a small sample needs an export of the displayed cohort that preserves both the record and the measured interval.
 - Consequences — CSV, PDF and PNG can export the chosen observation group. Vacancy comparisons keep their current per-page selection.
+
+### 120 — Extract a numeric FairCV appendix without deserializing the archive
+
+- Date and phase — 2026-12-13, phases B, D and J
+- Step and plan reference — B4, D5 and J3, §§ 3.2 and 7.4
+- Decision — Verify the publisher's Git LFS object and read only the inspected numeric profile blocks. Separate professional CSV and audit-only group CSV by publisher fold.
+- Rationale — The published object also contains text, identities, embeddings and outcome scores. Reading known numeric offsets provides the intended controls without executing the pickle or propagating unused modalities.
+- Consequences — The additional corpus stays local. The committed report contains aggregate checks only. No model fits, release data or calibrators change.
