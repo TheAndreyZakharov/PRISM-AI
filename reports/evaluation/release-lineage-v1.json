@@ -1,0 +1,73 @@
+{
+  "dataset": {
+    "data_origin": "synthetic_recruitment_timeline",
+    "generator_configuration": {
+      "data/config/analytical_schema_v1.yml": "sha256:cc7ba6df2fee415c6c0762a93d0dc2502cef379a4d05a181da33992ec14088bb",
+      "data/config/engineering_skills.yml": "sha256:a920183169a8ea21693b08a898a26d3e3c68330cec16fd4a279cb666948a6cd4",
+      "data/config/generator.yml": "sha256:38c99ed95df339363bf464f272a00dc6f048fd21e96bf7d1a85f78052c4bf64b",
+      "data/config/role_profiles.yml": "sha256:be4879aa23e7141fa9eddd74752443a83b4d48a1a17431876949a61a34298d2a",
+      "ml/data_generation/synthetic_population.py": "sha256:8a3c8b7c4e1c35b915a870b2c178a225ae0ee9d97876853910c22168125d3d86",
+      "reports/source-evidence/b6-v1/manifest.json": "sha256:2515611a3567cec3a0e00efa2a353e085205432a4011c29f156f15abcfe42a66"
+    },
+    "generator_seed": 20261030,
+    "label_origin": "scenario_dag_and_configured_potential_and_censored_observed_outcomes",
+    "manifest": "data/synthetic/v1/manifest.json",
+    "sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+    "sources": {
+      "engineering-market-b5": {
+        "data_origin": "public_postings_and_scenario_assumptions",
+        "date_obtained": "2026-12-12",
+        "label_origin": "The observed cards describe employers' tasks. The project defines separate synthetic evaluation annotations.",
+        "license_or_terms": "Publicly displayed vacancy details, recorded as short observations with references.",
+        "source_id": "engineering-market-b5",
+        "url": "https://finder.work/vacancies/38667999",
+        "version": "engineering-cards-v1"
+      },
+      "esco-en": {
+        "data_origin": "official_taxonomy",
+        "date_obtained": "2026-12-12",
+        "label_origin": "Curated occupation and skill taxonomy and relations.",
+        "license_or_terms": "Public classification. Capture the terms stated with the selected download.",
+        "source_id": "esco-en",
+        "url": "https://esco.ec.europa.eu/en/use-esco/download",
+        "version": "1.2.1"
+      },
+      "hrmd-recruitment": {
+        "data_origin": "educational",
+        "date_obtained": "2026-12-12",
+        "label_origin": "The companion teaching material defines the workbook fields. Check grain, date meanings and observation window.",
+        "license_or_terms": "Companion site is CC BY-NC-ND 4.0. Verify whether the pinned workbook states separate terms.",
+        "source_id": "hrmd-recruitment",
+        "url": "https://hr-metrics-and-analytics.yuvijen.com/3-diversity-selection-performance-and-training-analytics/22-recruitment-and-selection-analytics.html",
+        "version": "git:cdf938000a8f356cc723c5bc0ecc92ce593fd7d3"
+      },
+      "resume-screening-200k": {
+        "data_origin": "synthetic",
+        "date_obtained": "2026-12-12",
+        "label_origin": "The publisher explicitly describes generated candidate records and the hired flag.",
+        "license_or_terms": "Apache 2.0",
+        "source_id": "resume-screening-200k",
+        "url": "https://www.kaggle.com/datasets/rhythmghai/resume-screening-dataset-200k-candidates",
+        "version": "v1"
+      }
+    },
+    "version": "synthetic-v1"
+  },
+  "deployed_models": {
+    "candidate-v2": {
+      "dataset_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+      "manifest": "ml/artifacts/candidate-v2/manifest.json",
+      "sha256": "sha256:36725cb182634996f95686f6f16066df560a3ef3b019a6d5394a37ecc331dc31"
+    },
+    "vacancy-cost-time-v1": {
+      "dataset_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+      "manifest": "ml/artifacts/vacancy-cost-time-v1/manifest.json",
+      "sha256": "sha256:70b81749ed7a995c8ca665f65488e88e91b087e3ac0a9044612cf978f9d56f83"
+    }
+  },
+  "staging": {
+    "receipt": "reports/evaluation/source-staging-v1.json",
+    "sha256": "sha256:e6658d16ee57fd2a26d9ffb6f3474571d2606e96fbfa6afe30e715e72492b11f",
+    "tables": 12
+  }
+}

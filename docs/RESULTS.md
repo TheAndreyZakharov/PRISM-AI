@@ -1430,3 +1430,21 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The workspace distinguishes local activity, synthetic evaluation, source benchmarks and scenarios. The rendered PDF preserves the actual evaluation fold and generator release and omits the irrelevant operational date range. The focused forecast and analytics suite passed with four tests. The repository check passed 135 tests before the final PDF assertions were added.
 - Evidence — [Workspace report](../apps/desktop/src/Analytics.tsx), [Export](../services/api/chart_export.py), `.local/logs/analytics-origin-full-check.log` and `.local/logs/analytics-origin-final.log`.
 - Related entries — R129 and decision 114.
+
+### R137 — Research model cards replayed from the verified training comparison
+
+- Date and phase — 2026-12-13, phases D and J
+- Step and plan reference — D6 and J3, §§ 0.2, 7.5 and 16
+- Kind — Final for model card indexing
+- Outcome — Replayed 715 fitted comparison variants from the frozen fresh-v1 report and reproduced the published card catalog exactly. The 930 evaluated target entries retain their metric, fold, seed, label origin and sample count. Research variants are linked separately from the two deployed bundles.
+- Evidence — [Model cards](MODEL_CARDS.md), [Research catalog](../reports/models/training/v1/research-model-cards.json), `./.venv/bin/python -m ml.evaluation.research_model_cards --check`.
+- Related entries — R132 and decision 115.
+
+### R138 — Source-to-model provenance verified against frozen manifests
+
+- Date and phase — 2026-12-13, phases D and J
+- Step and plan reference — D6 and J3, §§ 0.2 and 5.2
+- Kind — Final for verification of the published lineage chain
+- Outcome — Replayed source versions, acquisition dates and terms, dataset and label origin, seed, generator configuration hashes and both deployed model links. The release receipt regenerated identically, with no changes to the dataset or approved artifacts.
+- Evidence — [Lineage receipt](../reports/evaluation/release-lineage-v1.json), `./.venv/bin/python -m ml.evaluation.release_lineage --check`.
+- Related entries — R126, R134, R137 and decision 116.

@@ -1087,3 +1087,19 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Show operational dates for local profile data, and identify the dataset or scenario for non-operational results. Reuse the verified evaluation note in PDF and PNG output.
 - Rationale — A local date filter does not define the cohort behind a frozen synthetic test metric.
 - Consequences — Reports retain their existing aggregate data and export contract. The UI and exported chart headers identify the context of the results.
+
+### 115 — Index each fitted research variant alongside the deployed model cards
+
+- Date and phase — 2026-12-13, phases D and J
+- Step and plan reference — D6 and J3, §§ 0.2, 7.5 and 16
+- Decision — Build the research card catalog from the verified per-seed D3 table. Keep the stage, target origin, feature scope, assessment denominator and run period explicit.
+- Rationale — A family name alone cannot distinguish fitted variants or indicate which cohort supports an estimate.
+- Consequences — The catalog contains aggregate measurements only. Separate matching, survival and source-specific diagnostics remain linked to their own reports.
+
+### 116 — Verify the dataset and shipped bundle provenance chain
+
+- Date and phase — 2026-12-13, phases D and J
+- Step and plan reference — D6 and J3, §§ 0.2, 5.2 and 16
+- Decision — Verify source metadata, the frozen generator configuration and model-to-dataset links in one reproducible receipt.
+- Rationale — Duplicated provenance can drift and editing an approved manifest can invalidate previously stored forecasts.
+- Consequences — Dataset and model manifests remain unchanged. The receipt links exact hashes and records origin at the appropriate source, release and artifact levels.
