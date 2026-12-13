@@ -13,6 +13,16 @@ def load_manifest(directory: Path, *, approved: bool = False) -> dict:
         raise ValueError("Incompatible model feature schema.")
     if approved and manifest["status"] != "approved":
         raise ValueError("The local model bundle has not been approved.")
+    names = {"preprocessors.json"}
+    names.update(
+        spec[key]
+        for spec in manifest["stages"].values()
+        for key in ("export", "reference", "weights")
+    )
+    if approved:
+        names.update(("replay.json", "final-evaluation.json", "MODEL_CARD.md"))
+    if not names.issubset(manifest["files"]):
+        raise ValueError("Model manifest is missing required checked files.")
     root = directory.resolve()
     for name, checksum in manifest["files"].items():
         path = (root / name).resolve()

@@ -64,3 +64,39 @@ def test_grouped_shapley_reconstructs_calibrated_quality():
         - result["prediction_q"]
     )
     assert abs(error) < 1e-6
+
+
+def test_release_registry_refuses_export_that_failed_final_gates(tmp_path, monkeypatch):
+    from ml.artifact_io import digest, write_json
+    from ml.features.stages import stage_contract
+    from ml.modeling import register_release
+
+    root = tmp_path / "evaluation"
+    candidate = root / "candidate"
+    bundle = candidate / "bundle"
+    bundle.mkdir(parents=True)
+    (bundle / "preprocessors.json").write_text("{}", encoding="utf-8")
+    manifest = {
+        "version": "candidate",
+        "status": "exported",
+        "feature_schema": stage_contract()["version"],
+        "stages": {},
+        "files": {"preprocessors.json": digest(bundle / "preprocessors.json")},
+    }
+    write_json(bundle / "manifest.json", manifest)
+    write_json(
+        candidate / "final-evaluation.json",
+        {
+            "bundle_manifest_sha256": digest(bundle / "manifest.json"),
+            "fold": "test",
+            "passed": False,
+            "failures": ["offer/Q/relative_to_baseline"],
+        },
+    )
+    monkeypatch.setattr(register_release, "D5", root)
+    monkeypatch.setattr(register_release, "REGISTRY", tmp_path / "registry")
+    import pytest
+
+    with pytest.raises(ValueError, match="passed final evaluation"):
+        register_release.register("candidate")
+    assert not (tmp_path / "registry").exists()

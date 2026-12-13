@@ -18,7 +18,8 @@ def main() -> None:
             "       python -m ml calibrate [--version VERSION]\n"
             "       python -m ml export [--version VERSION]\n"
             "       python -m ml evaluate-final [--version VERSION]\n"
-            "       python -m ml replay-model BUNDLE"
+            "       python -m ml replay-model BUNDLE\n"
+            "       python -m ml register-model VERSION [--activate]"
         )
         return
     command = sys.argv.pop(1)
@@ -78,6 +79,10 @@ def main() -> None:
             from ml.inference.replay import main as replay_model
 
             replay_model()
+        case "register-model":
+            from ml.modeling.register_release import main as register_model
+
+            register_model()
         case _:
             raise SystemExit(f"Unknown command {command!r}.")
 

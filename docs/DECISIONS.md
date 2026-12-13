@@ -858,3 +858,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Alternatives — Sending the feature snapshot would expose text and other data outside the agreed list.
 - Consequences — This isolates the provider logic from application input and storage. The live gateway verification, user preview and explicit submission still need to be connected to a saved prediction.
 - Related results — R097.
+
+### 088 — Require a verified final evaluation before activating a local model
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D6 Publish the local model bundle, § 7.5, registration and rollback
+- Decision — Register immutable model versions only when the held-out evaluation record matches the exact export manifest and all launch gates passed. Keep a local active link that switches atomically between verified versions.
+- Rationale — A calibrated or executable candidate may still fail a release gate. Checking required file digests and the report prevents the CLI from publishing a failed candidate as an approved bundle.
+- Consequences — The local predictor loads approved versions only. Before release, the model card and final metrics are attached to the version. The active link permits rollback without changing stored weights. PyTorch Export binaries are covered by Git LFS.
+- Related results — R098.

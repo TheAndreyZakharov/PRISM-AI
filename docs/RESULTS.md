@@ -1051,3 +1051,13 @@
 - Evidence — `tests/test_cloudflare_explanation.py`, `services/api/integrations/explanations.py`, official Cloudflare Workers AI JSON Mode and AI Gateway REST references in § 7.6.
 - Follow-up — Connect the provider to confirmed predictions after the user preview and verify the configured gateway in the native application. The F3 checklist remains open.
 - Related entries — 087, R073.
+
+### R098 — Model registration and runtime guard prepared
+
+- Date and phase — 2026-12-13, phase D
+- Step and plan reference — D6, § 7.5, checked local registry and release interface
+- Kind — Intermediate
+- Outcome — Added a registration command, a rollback selector and a stage predictor that accepts confirmed snapshots from the shared feature contract. Registration rejects a candidate with failed gates. The rejection regression passed and created no registry entry. Inference also checks the approved encoder and reconstructs local explanations against the exported Q. No release version was activated during this check.
+- Evidence — `python -m ml register-model --help`, `ml/inference/predictor.py`, `tests/test_release_inference.py`.
+- Follow-up — Register only after D5 passes. The D6 checklist remains open.
+- Related entries — 088, R095.
