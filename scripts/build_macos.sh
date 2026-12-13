@@ -131,7 +131,7 @@ fi
 /usr/bin/codesign --verify --deep --strict "$prism_app"
 .venv/bin/python -m scripts.bundle_manifest "$prism_app" "$prism_staged/manifest.json"
 mv "$prism_staged" "$prism_destination"
-if [[ "$prism_mode" == --release ]]; then
+if [[ "$prism_mode" == --release && "${PRISM_DEFER_ACTIVATION:-0}" != 1 ]]; then
     .venv/bin/python - "$prism_build_id" <<'PY_ACTIVATE'
 import os
 import sys

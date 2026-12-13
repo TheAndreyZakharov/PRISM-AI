@@ -13,7 +13,7 @@
 - Выполните `./scripts/check.sh` и `./.venv/bin/python -m ml validate --profile release`.
 - Выполните `./scripts/build_macos.sh --help` и соберите локально подписанный пакет по параметрам команды. Проверьте подпись через `codesign --verify --deep --strict dist/PRISM-AI.app`.
 - Создайте новые тестовые файлы командой `./.venv/bin/python scripts/acceptance_inputs.py local-review`. Проверьте пакет командой `./.venv/bin/python scripts/verify_macos_bundle.py dist/PRISM-AI.app local-review .local/acceptance/local-review/inputs/resume-confirmed-scan.pdf --check-cache`. Выбирайте новый ID для каждого прогона. Сверьте импорт, прогноз, резервную копию и восстановление.
-- Сверьте отчёт приёмки с активной сборкой. [Последний протокол](../reports/acceptance/prism-v1-recruiter-ui.json)
+- Сверьте отчёт приёмки с активной сборкой. [Последний протокол](../reports/acceptance/prism-v1-current-acceptance.json)
 
 ## Хранение сборок
 

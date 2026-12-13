@@ -296,7 +296,9 @@ def exercise_evidence_cases(client, inputs, imported_document):
     )
 
 
-def exercise(client, scan, expected_model, *, check_cache=False):
+def exercise(
+    client, scan, expected_model, *, check_cache=False, check_match_cohort=False
+):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
         client,
@@ -552,6 +554,27 @@ def exercise(client, scan, expected_model, *, check_cache=False):
             and analytics["dataset_version"] == expected_model["dataset"]
         )
     assert analytics["series"]
+    if check_match_cohort:
+        matching = request(
+            client,
+            "POST",
+            "analytics",
+            report_query | {"metric": "match_distribution", "vacancy_id": role["id"]},
+        )
+        values = {
+            row["application_id"]: row["value"]
+            for row in matching["series"]
+            if row.get("application_id")
+        }
+        assert set(values) == {application_id, comparison_application["id"]}, values
+        assert (
+            values[application_id] is not None
+            and values[comparison_application["id"]] is None
+        )
+        print(
+            "Verified packaged match cohort: measured and unmeasured applications.",
+            flush=True,
+        )
     staffing = request(
         client,
         "POST",
@@ -801,6 +824,7 @@ def main():
     parser.add_argument("scan", type=Path)
     parser.add_argument("--evidence-cases", type=Path)
     parser.add_argument("--check-cache", action="store_true")
+    parser.add_argument("--check-match-cohort", action="store_true")
     args = parser.parse_args()
     app = args.application.resolve(strict=True)
     if (
@@ -822,6 +846,7 @@ def main():
             args.scan,
             manifest.get("prediction_model"),
             check_cache=args.check_cache,
+            check_match_cohort=args.check_match_cohort,
         )
         if args.evidence_cases is not None:
             exercise_evidence_cases(client, args.evidence_cases, identity)

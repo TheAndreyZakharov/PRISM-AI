@@ -1412,3 +1412,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Materialized 283,251 training-fold rows across 12 distinct typed Parquet tables. Verified all file digests, row counts and output columns against their staging manifests. A separate fair-selection test fold exercised partition selection. The raw source files, synthetic release and trained models were preserved.
 - Evidence — [Reproducible command](DATASETS.md#локальные-промежуточные-таблицы), [Aggregate staging receipt](../reports/evaluation/source-staging-v1.json), `.local/logs/prism-source-train-v2.log` and `.local/logs/prism-source-test-v1.log`.
 - Related entries — R126 and decision 113.
+
+### R135 — Rebuilt, verified and activated the sole retained macOS application
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I1, I2, I4 and J3, §§ 12–13
+- Kind — Final for the packaged release and retention change
+- Outcome — Removed 19 superseded generated app packages after owner confirmation and preserved their manifests. The complete build succeeded with more than seven GiB available. Verified the newly signed arm64 app on a separate synthetic profile before atomically switching the active link. Checked measured and missing match observations, local forecasts, typed resume evidence, export, OCR, encrypted backup, restore, migration and native child lifetime. Removed the prior active package after verifying the new link. Exactly one generated app package remains in the release and acceptance directories.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-current-acceptance.json), `.local/logs/prism-v1-current-verified.log`, `.local/logs/prune-macos-applied.log` and `.local/logs/prune-macos-after-activation.log`.
+- Related entries — R129, R132, R133 and decision 112.
