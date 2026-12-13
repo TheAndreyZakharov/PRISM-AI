@@ -265,6 +265,53 @@ def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(
                     and row["records"] == count
                     for row in durations["series"]
                 )
+            funnel = await send("POST", "analytics", query | {"metric": "funnel"})
+            individual = [row for row in funnel["series"] if row.get("application_id")]
+            assert (
+                len({row["application_id"] for row in individual})
+                == funnel["records"]
+                == 3
+            )
+            for row in funnel["series"]:
+                if row["group"] == "Достигли этапа":
+                    assert row["value"] == sum(
+                        item["stage"] == row["stage"] for item in individual
+                    )
+            volume_query = query | {"metric": "volume"}
+            volume = await send("POST", "analytics", volume_query)
+            individual = [row for row in volume["series"] if row.get("application_id")]
+            assert (
+                len({row["application_id"] for row in individual})
+                == volume["records"]
+                == 3
+            )
+            for row in volume["series"]:
+                if row["group"] == "Отклики":
+                    assert row["value"] == sum(
+                        item["key"] == row["key"] for item in individual
+                    )
+            exported = await api.get(
+                "/v1/analytics/export",
+                params={
+                    "format": "csv",
+                    "query": json.dumps(volume_query),
+                    "chart_group": "Отдельные отклики",
+                },
+            )
+            assert exported.status_code == 200
+            rows = csv.DictReader(exported.content.decode("utf-8-sig").splitlines()[2:])
+            assert {row["application_id"] for row in rows} == {
+                row["application_id"] for row in individual
+            }
+            closings = [
+                row for row in volume["series"] if row["group"] == "Отдельные закрытия"
+            ]
+            assert len(closings) == 3 and all(row["vacancy_id"] for row in closings)
+            for row in volume["series"]:
+                if row["group"] == "Закрытия вакансий":
+                    assert row["value"] == sum(
+                        item["key"] == row["key"] for item in closings
+                    )
             observations = {
                 "query": json.dumps(query | {"metric": "stage_duration"}),
                 "chart_group": "Отдельные заявки",

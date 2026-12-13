@@ -409,6 +409,44 @@ def _vacancies(db, data, timing, activities):
     return records
 
 
+FUNNEL_OBSERVATIONS = "Этапы отдельных заявок"
+VOLUME_OBSERVATIONS = "Отдельные отклики"
+VOLUME_CLOSINGS = "Отдельные закрытия"
+
+
+def _application_observations(data, metric):
+    if not 0 < len(data.cohort) < 30:
+        return []
+    rows = []
+    for key in sorted(
+        data.cohort, key=lambda item: (data.apps[item]["applied_at"], item)
+    ):
+        if metric == "funnel":
+            reached = {
+                row["to_stage"]
+                for row in data.events[key]
+                if row["event_type"] in TRANSITIONS
+            }
+            rows.extend(
+                _series(
+                    stage,
+                    1,
+                    1,
+                    group=FUNNEL_OBSERVATIONS,
+                    stage=stage,
+                    application_id=key,
+                )
+                for stage in STAGES
+                if stage in reached
+            )
+        else:
+            day = data.day(data.apps[key]["applied_at"]).isoformat()
+            rows.append(
+                _series(day, 1, 1, group=VOLUME_OBSERVATIONS, application_id=key)
+            )
+    return rows
+
+
 def _funnel(db, data):
     entries = Counter()
     reached = Counter()
@@ -493,18 +531,19 @@ def _volumes(data, timing):
     applications = Counter(
         bucket(data.day(data.apps[key]["applied_at"])) for key in data.cohort
     )
-    closings = Counter(
-        bucket(data.day(row["occurred_at"]))
-        for records in timing.values()
+    closing_events = sorted(
+        (row["occurred_at"], vacancy_id)
+        for vacancy_id, records in timing.items()
         for row in records
         if row["kind"] == "closed" and _period(data.day(row["occurred_at"]), data.query)
     )
+    closings = Counter(bucket(data.day(when)) for when, _ in closing_events)
     if not applications and not closings:
         return []
     buckets = sorted(
         {bucket(data.query.from_day + timedelta(days=offset)) for offset in range(days)}
     )
-    return [
+    summary = [
         _series(key, values[key], values[key], group=group)
         for key in buckets
         for group, values in (
@@ -512,6 +551,19 @@ def _volumes(data, timing):
             ("Закрытия вакансий", closings),
         )
     ]
+    if data.query.metric == "volume" and 0 < len(closing_events) < 30:
+        summary.extend(
+            _series(
+                data.day(when).isoformat(),
+                1,
+                1,
+                group=VOLUME_CLOSINGS,
+                vacancy_id=key,
+                vacancy_title=data.roles[key]["title"],
+            )
+            for when, key in closing_events
+        )
+    return summary
 
 
 def _durations(data):
@@ -1119,9 +1171,12 @@ def aggregate(db, query):
     reason = None
     origin, dataset_version = "local", None
     if query.metric == "funnel":
-        series, denominator = _funnel(db, data), records
+        series, denominator = (
+            _funnel(db, data) + _application_observations(data, "funnel"),
+            records,
+        )
     elif query.metric == "volume":
-        series = _volumes(data, timing)
+        series = _volumes(data, timing) + _application_observations(data, "volume")
     elif query.metric == "stage_duration":
         series, unit = _durations(data), "days"
     elif query.metric == "match_distribution":
@@ -1239,9 +1294,14 @@ def export_report(
     if chart_group is not None:
         rows = [row for row in result["series"] if row.get("group") == chart_group]
         small_cohort_groups = {
+            "funnel": FUNNEL_OBSERVATIONS,
+            "volume": VOLUME_OBSERVATIONS,
             "stage_duration": "Отдельные заявки",
             "match_distribution": "Наблюдения по заявкам",
             "outcomes": "Наблюдения по заявкам",
+            "time_to_fill": "Закрытые вакансии",
+            "time_to_hire": "Заявки",
+            "cost_per_hire": "Закрытые вакансии",
         }
         if body.metric == "vacancy_comparison":
             ids = list(dict.fromkeys(row["vacancy_id"] for row in rows))
@@ -1257,8 +1317,14 @@ def export_report(
         elif (
             rows
             and page == 0
-            and chart_group == small_cohort_groups.get(body.metric)
-            and (body.metric != "stage_duration" or result["records"] < 30)
+            and (
+                chart_group == small_cohort_groups.get(body.metric)
+                or (body.metric == "volume" and chart_group == VOLUME_CLOSINGS)
+            )
+            and (
+                body.metric in {"match_distribution", "outcomes", "funnel", "volume"}
+                or result["records"] < 30
+            )
         ):
             result = result | {"series": rows}
         else:

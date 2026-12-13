@@ -1135,3 +1135,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Verify the publisher's Git LFS object and read only the inspected numeric profile blocks. Separate professional CSV and audit-only group CSV by publisher fold.
 - Rationale — The published object also contains text, identities, embeddings and outcome scores. Reading known numeric offsets provides the intended controls without executing the pickle or propagating unused modalities.
 - Consequences — The additional corpus stays local. The committed report contains aggregate checks only. No model fits, release data or calibrators change.
+
+### 121 — Preserve individual activity behind small analytics cohorts
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.3–9.4
+- Decision — Keep funnel and period totals while exposing the individual applications, attained stages and separate closure events for small cohorts. Open the linked local record from the detail table and reuse scoped exports.
+- Rationale — Small aggregates need a traceable denominator and can be driven by a single record. Closing events can have a different denominator from applications.
+- Consequences — Activity rows use the same date and stage filters as the aggregate. The existing summary remains available at all sizes. Matching displays the saved requirements and encoder alongside separate staff evidence and its originating document.

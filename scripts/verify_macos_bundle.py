@@ -307,6 +307,7 @@ def exercise(
     check_match_cohort=False,
     check_report_provenance=False,
     check_observation_export=False,
+    check_application_activity=False,
 ):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
@@ -563,6 +564,32 @@ def exercise(
             and analytics["dataset_version"] == expected_model["dataset"]
         )
     assert analytics["series"]
+    if check_application_activity:
+        funnel = request(
+            client, "POST", "analytics", report_query | {"metric": "funnel"}
+        )
+        individual = [row for row in funnel["series"] if row.get("application_id")]
+        assert {row["application_id"] for row in individual} == {
+            application_id,
+            second_application["id"],
+            comparison_application["id"],
+        }
+        assert any(
+            row["stage"] == "interview" and row["application_id"] == application_id
+            for row in individual
+        )
+        volume = request(
+            client, "POST", "analytics", report_query | {"metric": "volume"}
+        )
+        applications = [row for row in volume["series"] if row.get("application_id")]
+        assert len(applications) == volume["records"] == 3
+        assert sum(
+            row["value"] for row in volume["series"] if row["group"] == "Отклики"
+        ) == len(applications)
+        print(
+            "Verified individual funnel and response records in the packaged small cohort.",
+            flush=True,
+        )
     if check_match_cohort:
         matching = request(
             client,
@@ -873,6 +900,7 @@ def main():
     parser.add_argument("--check-match-cohort", action="store_true")
     parser.add_argument("--check-report-provenance", action="store_true")
     parser.add_argument("--check-observation-export", action="store_true")
+    parser.add_argument("--check-application-activity", action="store_true")
     args = parser.parse_args()
     app = args.application.resolve(strict=True)
     if (
@@ -897,6 +925,7 @@ def main():
             check_match_cohort=args.check_match_cohort,
             check_report_provenance=args.check_report_provenance,
             check_observation_export=args.check_observation_export,
+            check_application_activity=args.check_application_activity,
         )
         if args.evidence_cases is not None:
             exercise_evidence_cases(client, args.evidence_cases, identity)

@@ -1511,3 +1511,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The signed application exported an individual duration cohort in CSV, PDF and PNG on the synthetic profile. Verified report provenance, matching, local forecasts, OCR, cache retention, encrypted backup, restore, migration and native child lifetime. Activated the candidate only after verification. Indexed the evidence for the § 15 criteria and the external datasets used by source-level metrics. Full native accessibility and the remaining chart variants still require acceptance.
 - Evidence — [Active release receipt](../reports/acceptance/prism-v1-observation-export.json), [J3 evidence audit](RELEASE_ACCEPTANCE.md), [Metric cohort definitions](METRICS_AND_LABELS.md) and `.local/logs/prism-v1-observation-export-verified.log`.
 - Related entries — R139, R142–R144.
+
+### R146 — Small activity cohorts and matching sources made inspectable
+
+- Date and phase — 2026-12-13, phases E and J
+- Step and plan reference — E5 and J3, §§ 9.3–9.4
+- Kind — Final for the implemented source and activity views, intermediate for full chart and provenance acceptance
+- Outcome — Added individual funnel stages, response dates, vacancy closings, operational cost and duration drill-down in small cohorts. Regression checks reconcile every exposed funnel and date-bucket count and the selected CSV cohort with the source rows. Also exposed separate calculation inputs, specialist confirmations and linked source documents in the application match view. Neither the trained models nor the dataset changed.
+- Evidence — [Analytics regression](../tests/test_local_analytics.py), [Matching provenance](../apps/desktop/src/Matching.tsx) and `.local/logs/cohort-and-provenance-check.log`.
+- Related entries — R134, R140, R143 and decision 121.

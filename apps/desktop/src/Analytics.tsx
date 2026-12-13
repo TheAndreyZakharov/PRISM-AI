@@ -291,6 +291,7 @@ function VolumeTrend({ rows }: { rows: Row[] }) {
   const groups = ["Отклики", "Закрытия вакансий"];
   const days = new Map<string, Map<string, number | null>>();
   for (const row of rows) {
+    if (!row.group || !groups.includes(row.group)) continue;
     const counts = days.get(row.key) ?? new Map();
     if (row.group) counts.set(row.group, row.value);
     days.set(row.key, counts);
@@ -483,18 +484,190 @@ function scenarioValues(form: FormData, prefix: string): S["ScenarioValues"] {
 }
 
 const observationGroups = {
+  funnel: "Этапы отдельных заявок",
+  volume: "Отдельные отклики",
   match_distribution: "Наблюдения по заявкам",
   stage_duration: "Отдельные заявки",
   outcomes: "Наблюдения по заявкам",
+  time_to_fill: "Закрытые вакансии",
+  time_to_hire: "Заявки",
+  cost_per_hire: "Закрытые вакансии",
 } as const;
 
 function observationGroup(report: Report): string | undefined {
   const metric = report.query.metric as keyof typeof observationGroups;
   const group = observationGroups[metric];
-  if (!group || (metric === "stage_duration" && report.records >= 30)) return;
-  return report.series.some((row) => row.group === group && row.application_id)
+  if (
+    !group ||
+    ([
+      "stage_duration",
+      "time_to_fill",
+      "time_to_hire",
+      "cost_per_hire",
+    ].includes(metric) &&
+      report.records >= 30)
+  )
+    return;
+  return report.series.some(
+    (row) => row.group === group && (row.application_id || row.vacancy_id),
+  )
     ? group
     : undefined;
+}
+
+function SmallApplicationActivity({
+  report,
+  onRow,
+}: {
+  report: Report;
+  onRow?: (id: string) => void;
+}) {
+  const metric = report.query.metric;
+  if (metric !== "funnel" && metric !== "volume") return null;
+  const snapshots = new Map<string, string[]>();
+  for (const row of report.series) {
+    if (row.group !== observationGroups[metric] || !row.application_id)
+      continue;
+    const values = snapshots.get(row.application_id) ?? [];
+    values.push(metric === "funnel" ? label(row.stage ?? row.key) : row.key);
+    snapshots.set(row.application_id, values);
+  }
+  if (snapshots.size === 0) return null;
+  const heading = metric === "funnel" ? "Достигнутые этапы" : "Дата отклика";
+  return (
+    <section className="workspace-card editor">
+      <h4>{observationGroups[metric]}</h4>
+      <p>Малая выборка · {snapshots.size} заявок в когорте.</p>
+      <div
+        className="table-scroll"
+        role="region"
+        tabIndex={0}
+        aria-label={heading}
+      >
+        <table className="workspace-table">
+          <thead>
+            <tr>
+              <th scope="col">Заявка</th>
+              <th scope="col">{heading}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from(snapshots, ([id, values], index) => (
+              <tr key={id}>
+                <th scope="row">
+                  {onRow ? (
+                    <button
+                      type="button"
+                      className="quiet-button"
+                      onClick={() => onRow(id)}
+                    >
+                      Заявка {index + 1}
+                    </button>
+                  ) : (
+                    `Заявка ${index + 1}`
+                  )}
+                </th>
+                <td>{values.join(" · ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+const closingObservationGroup = "Отдельные закрытия";
+
+function SmallVacancyClosings({
+  report,
+  onRow,
+}: {
+  report: Report;
+  onRow?: (id: string) => void;
+}) {
+  if (report.query.metric !== "volume") return null;
+  const closures = report.series.filter(
+    (row) => row.group === closingObservationGroup,
+  );
+  if (!closures.length) return null;
+  return (
+    <section className="workspace-card editor">
+      <h4>{closingObservationGroup}</h4>
+      <p>Малая выборка · {closures.length} закрытий за период.</p>
+      <div
+        className="table-scroll"
+        role="region"
+        tabIndex={0}
+        aria-label="Даты закрытия вакансий"
+      >
+        <table className="workspace-table">
+          <thead>
+            <tr>
+              <th scope="col">Вакансия</th>
+              <th scope="col">Дата закрытия</th>
+            </tr>
+          </thead>
+          <tbody>
+            {closures.map((row, index) => (
+              <tr key={`${row.vacancy_id}-${row.key}-${index}`}>
+                <th scope="row">
+                  {onRow && row.vacancy_id ? (
+                    <button
+                      type="button"
+                      className="quiet-button"
+                      onClick={() => onRow(row.vacancy_id!)}
+                    >
+                      {row.vacancy_title}
+                    </button>
+                  ) : (
+                    row.vacancy_title
+                  )}
+                </th>
+                <td>{row.key}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function SmallOperations({
+  report,
+  openRecord,
+}: {
+  report: Report;
+  openRecord: Navigate;
+}) {
+  const metric = report.query.metric;
+  if (
+    metric !== "time_to_fill" &&
+    metric !== "time_to_hire" &&
+    metric !== "cost_per_hire"
+  )
+    return null;
+  const group = observationGroup(report);
+  if (!group) return null;
+  const isHire = metric === "time_to_hire";
+  const measurements = report.series.filter((row) => row.group === group);
+  const caption =
+    metric === "cost_per_hire" ? "Учтённые расходы" : "Измеренный срок";
+  return (
+    <ComparisonChart
+      title={group}
+      unit={metric === "cost_per_hire" ? "₽" : "дн."}
+      series={[{ label: caption }]}
+      rows={measurements.map((row, index) => ({
+        id: (isHire ? row.application_id : row.vacancy_id)!,
+        label: isHire ? `Заявка ${index + 1}` : row.key,
+        values: [row.value],
+      }))}
+      onRow={(id) => openRecord(isHire ? "applications" : "vacancies", id)}
+      note={`Малая выборка · ${measurements.length} записей.`}
+    />
+  );
 }
 
 function ObservationExport({
@@ -506,26 +679,38 @@ function ObservationExport({
   busy: boolean;
   save: (format: ExportFormat, group: string) => void;
 }) {
-  const group = observationGroup(report);
-  if (!group) return null;
+  const individual = observationGroup(report);
+  const hasClosures =
+    report.query.metric === "volume" &&
+    report.series.some((row) => row.group === closingObservationGroup);
+  const groups = [
+    ...(individual ? [individual] : []),
+    ...(hasClosures ? [closingObservationGroup] : []),
+  ];
+  if (!groups.length) return null;
   return (
-    <div
-      className="editor-actions"
-      role="group"
-      aria-label="Экспорт отдельных наблюдений"
-    >
-      {exportFormats.map((format) => (
-        <button
-          key={format}
-          type="button"
-          className="quiet-button"
-          disabled={busy}
-          onClick={() => save(format, group)}
+    <>
+      {groups.map((group) => (
+        <div
+          className="editor-actions"
+          role="group"
+          aria-label={`Экспорт · ${group}`}
+          key={group}
         >
-          Наблюдения {format.toUpperCase()}
-        </button>
+          {exportFormats.map((format) => (
+            <button
+              key={format}
+              type="button"
+              className="quiet-button"
+              disabled={busy}
+              onClick={() => save(format, group)}
+            >
+              {group} {format.toUpperCase()}
+            </button>
+          ))}
+        </div>
       ))}
-    </div>
+    </>
   );
 }
 
@@ -735,6 +920,10 @@ export function VacancyCharts({
       {report && metric === "stage_duration" && (
         <SmallStageDuration report={report} onRow={openApplication} />
       )}
+      {report && (
+        <SmallApplicationActivity report={report} onRow={openApplication} />
+      )}
+      {report && <SmallVacancyClosings report={report} />}
       {report && (
         <ObservationExport
           report={report}
@@ -1115,6 +1304,15 @@ export default function Analytics({
           {result.query.metric === "outcomes" && (
             <SmallOutcomeCohort report={result} openRecord={openRecord} />
           )}
+          <SmallApplicationActivity
+            report={result}
+            onRow={(id) => openRecord("applications", id)}
+          />
+          <SmallVacancyClosings
+            report={result}
+            onRow={(id) => openRecord("vacancies", id)}
+          />
+          <SmallOperations report={result} openRecord={openRecord} />
           <ObservationExport
             report={result}
             busy={exporting}

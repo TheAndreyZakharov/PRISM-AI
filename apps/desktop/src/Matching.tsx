@@ -351,6 +351,16 @@ export function ApplicationMatching({
   );
   const write = useLocalWrite();
   const match = resource.data;
+  const documents = useResource<S["Document"][]>(
+    match ? `/v1/candidates/${application.candidate_id}/documents` : undefined,
+  );
+  const documentName = (id: string) => {
+    const document = documents.data?.find((item) => item.id === id);
+    return (
+      document?.original_name ??
+      (document ? dateTime(document.imported_at) : undefined)
+    );
+  };
   const edited = match?.criteria.find((item) => item.criterion_key === editKey);
   return (
     <details
@@ -380,6 +390,44 @@ export function ApplicationMatching({
                 "Данных для оценки недостаточно."}
             </p>
           )}
+          <details>
+            <summary>Источники расчёта соответствия</summary>
+            <dl className="definition-list">
+              <div>
+                <dt>Исходные факты</dt>
+                <dd>
+                  Требования версии {match.requirements_version}
+                  {match.inputs?.text_document_id && (
+                    <>
+                      {" "}
+                      · резюме{" "}
+                      {documentName(match.inputs.text_document_id) ??
+                        "из профиля"}
+                    </>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>Оценки специалиста</dt>
+                <dd>
+                  Подтверждений по критериям:{" "}
+                  {match.inputs?.evidence_ids?.length ??
+                    match.criteria.filter((criterion) => criterion.evidence)
+                      .length}
+                  .
+                </dd>
+              </div>
+              <div>
+                <dt>Расчёт соответствия</dt>
+                <dd>
+                  Веса {match.weights_version ?? "по настройкам профиля"}
+                  {match.encoder_version && (
+                    <> · модель текста {match.encoder_version}</>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          </details>
           <dl className="overview-funnel">
             {(Object.keys(componentLabels) as Component[]).map((key) => {
               const value = match.components[key];
@@ -446,6 +494,13 @@ export function ApplicationMatching({
                       )}
                       {criterion.evidence?.excerpt && (
                         <blockquote>{criterion.evidence.excerpt}</blockquote>
+                      )}
+                      {criterion.evidence?.document_id && (
+                        <small>
+                          Документ:{" "}
+                          {documentName(criterion.evidence.document_id) ??
+                            "сохранённая ссылка на резюме"}
+                        </small>
                       )}
                     </td>
                     {!application.archived_at && (
