@@ -1,0 +1,66 @@
+{
+  "applications": 10000,
+  "assumption": "Latent professional fit contributes to simulated productivity and the ramp time. The strength is a scenario assumption.",
+  "comparison": "The same applications, match scores and noise are used across all three scenarios. P and Q are generated potential outcomes.",
+  "dataset": "synthetic-v1",
+  "dataset_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+  "noise_seed": 20261213,
+  "partition": "train",
+  "results": [
+    {
+      "ability_loading": 0.08,
+      "scenario": "weak",
+      "targets": {
+        "potential_P": {
+          "mean": 0.6222935532735221,
+          "p10": 0.40975915928356554,
+          "p90": 0.8373337490294891,
+          "spearman_with_early_match": 0.1412732709069015
+        },
+        "potential_Q": {
+          "mean": 0.6837574363193032,
+          "p10": 0.4321193882162166,
+          "p90": 0.8735140546458813,
+          "spearman_with_early_match": 0.10173147991654187
+        }
+      }
+    },
+    {
+      "ability_loading": 0.2,
+      "scenario": "reference",
+      "targets": {
+        "potential_P": {
+          "mean": 0.633112894703656,
+          "p10": 0.30951994726330284,
+          "p90": 0.9780763999655662,
+          "spearman_with_early_match": 0.2184010675677917
+        },
+        "potential_Q": {
+          "mean": 0.688433394489044,
+          "p10": 0.4028109603201329,
+          "p90": 0.9233706496069781,
+          "spearman_with_early_match": 0.15111855966377985
+        }
+      }
+    },
+    {
+      "ability_loading": 0.34,
+      "scenario": "strong",
+      "targets": {
+        "potential_P": {
+          "mean": 0.6288107747459718,
+          "p10": 0.16267385949436947,
+          "p90": 1.0,
+          "spearman_with_early_match": 0.24084217762043586
+        },
+        "potential_Q": {
+          "mean": 0.6871401473438297,
+          "p10": 0.36224624988301035,
+          "p90": 0.9548333333333334,
+          "spearman_with_early_match": 0.17700916601708708
+        }
+      }
+    }
+  ],
+  "sample": "First nonmissing match scores in stable application ID order"
+}

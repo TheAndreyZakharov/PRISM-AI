@@ -38,6 +38,7 @@
 ## B6 — основания для параметров генератора
 
 - [Результаты проверки](source-evidence/b6-v1/summary.md) · [параметры CSV](source-evidence/b6-v1/source_evidence.csv) · [решения по источникам CSV](source-evidence/b6-v1/source_uses.csv) · [измерения JSON](source-evidence/b6-v1/measurements.json) · [манифест](source-evidence/b6-v1/manifest.json)
+- [Профили вероятностей для synthetic-v1](../data/processed/source_probability_profiles/synthetic-v1/profiles.json) · [Чувствительность к силе связи с продуктивностью](evaluation/productivity-sensitivity-v1.json)
 
 ## C2 — контрольные расчёты
 
@@ -72,3 +73,4 @@
 - [Окружение, ревизия E5 и матрицы входов](models/training/v1/environment.md)
 - [Промежуточные сравнения и диагностика](models/training/v1/development_checks.md)
 - [Сопоставление полных резюме и вакансий](models/training/v1/matching-documents.json) · [Кривые NDCG](models/training/v1/matching-documents-ranking.svg)
+- [Достаточность событий для оценки времени до ухода](evaluation/survival-support-v1.json)

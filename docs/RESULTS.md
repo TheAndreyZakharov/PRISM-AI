@@ -1280,3 +1280,15 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Research evidence — The approved final assessment records MAE/RMSE/R² for P, V and Q and ROC-AUC, PR-AUC, log loss, Brier and calibration for A and R12. The verified D3 report contains the five-seed prediction spread and combined E regression. The pinned environment uses Python 3.12.13 and PyTorch 2.15.0 on macOS arm64.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-forecast-history.json), `.local/logs/forecast-history-full-check.log`, `.local/logs/forecast-history-packaged-offline.log` and `.local/acceptance/ui-history-v1/vacancy-responses-native.png`.
 - Related entries — R092, R099, R118, R119 and decisions 097–098.
+
+### R121 — Source transfers and retention evidence audited
+
+- Date and phase — 2026-12-13, phases B, C and D
+- Step and plan reference — B6, C5 and D3, §§ 3.2, 5.1 and 6.4, release probability evidence, generator sensitivity and support for time-to-event metrics
+- Kind — Final for the three named audits
+- Probability profiles — Reconstructed nine parameter families and 40 parameter settings from the frozen release. The two transferred shapes come from screening-200k experience and HRMD hire-to-join delays. Each has one eligible source under the reviewed scopes. The recorded weights, underlying distributions and scenario fallback can be replayed against the original checksums.
+- Productivity sensitivity — Reused the same 10,000 training applications and simulated noise at ability loadings 0.08, 0.20 and 0.34. Spearman correlation of early match with potential P was 0.1413, 0.2184 and 0.2408. Correlation with potential Q was 0.1017, 0.1511 and 0.1770. The paired comparison measures sensitivity to a simulator assumption.
+- Survival support — The synthetic selection cohorts have 46–96 observed exits and 218–412 right-censored starts, below the minimum of 100 exits. The three external tables have 103, 387 and 16,628 valid dated exits by source status, with 126, 1,467 and 33,372 working rows whose censoring dates are unverified. Two sources contain exit dates alongside a non-exit status. The eligibility report enumerates these cases and leaves C-index and time-dependent Brier unavailable for those cohorts.
+- FairCV availability — The author publishes the FairCVdb input as an object-array NumPy archive. The author instructions load it via pickle. The tabular mirror search found derived implementations and unrelated datasets, so the original optional external audit remains pending a verifiable tabular export. [Author repository](https://github.com/BiDAlab/FairCVtest)
+- Evidence — [Probability profiles](../data/processed/source_probability_profiles/synthetic-v1/profiles.json), [Productivity sensitivity](../reports/evaluation/productivity-sensitivity-v1.json), [Survival support](../reports/evaluation/survival-support-v1.json) and `.local/logs/source-probability-audit-check.log`.
+- Related entries — R033, R092, R099 and decision 099.

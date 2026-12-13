@@ -1,0 +1,1283 @@
+{
+  "dataset": "synthetic-v1",
+  "dataset_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+  "parameter_families": {
+    "candidate": {
+      "candidate.ability": {
+        "origin": "scenario",
+        "setting": {
+          "candidate_fit_mean": 0,
+          "candidate_fit_sd": 1,
+          "role_residual_sd": 0.55,
+          "skill_signal_noise_sd": 0.65
+        },
+        "source_probability": null,
+        "unit": "latent standard deviation"
+      },
+      "candidate.experience": {
+        "origin": "profile_shape",
+        "setting": {
+          "fallback": "uniform_within_role_band",
+          "source_column": "experience_years",
+          "transform": "nearest_whole_month",
+          "within_band": "empirical_cdf"
+        },
+        "source_probability": {
+          "associate": {
+            "minimum_support": 30,
+            "per_role_range_filter": "data/config/role_profiles.yml",
+            "range_months": [
+              0,
+              23
+            ],
+            "sources": [
+              {
+                "compatibility": 1,
+                "field": "experience_years",
+                "fold": "train",
+                "mass": 0.49756107078748146,
+                "month_counts": [
+                  [
+                    0,
+                    4173
+                  ],
+                  [
+                    1,
+                    6956
+                  ],
+                  [
+                    2,
+                    6721
+                  ],
+                  [
+                    3,
+                    7025
+                  ],
+                  [
+                    4,
+                    5936
+                  ],
+                  [
+                    5,
+                    5709
+                  ],
+                  [
+                    6,
+                    6017
+                  ],
+                  [
+                    7,
+                    5074
+                  ],
+                  [
+                    8,
+                    4661
+                  ],
+                  [
+                    9,
+                    5107
+                  ],
+                  [
+                    10,
+                    4358
+                  ],
+                  [
+                    11,
+                    4031
+                  ],
+                  [
+                    12,
+                    4335
+                  ],
+                  [
+                    13,
+                    3710
+                  ],
+                  [
+                    14,
+                    3557
+                  ],
+                  [
+                    15,
+                    3530
+                  ],
+                  [
+                    16,
+                    3111
+                  ],
+                  [
+                    17,
+                    2974
+                  ],
+                  [
+                    18,
+                    2978
+                  ],
+                  [
+                    19,
+                    2619
+                  ],
+                  [
+                    20,
+                    2425
+                  ],
+                  [
+                    21,
+                    2639
+                  ],
+                  [
+                    22,
+                    2218
+                  ],
+                  [
+                    23,
+                    2140
+                  ]
+                ],
+                "n": 102004,
+                "provenance": 0.5,
+                "source_id": "resume-screening-200k",
+                "weight": 1.0
+              }
+            ],
+            "zero_weight_or_low_support": "uniform inclusive integer draw over role experience range"
+          },
+          "senior": {
+            "minimum_support": 30,
+            "per_role_range_filter": "data/config/role_profiles.yml",
+            "range_months": [
+              60,
+              144
+            ],
+            "sources": [
+              {
+                "compatibility": 1,
+                "field": "experience_years",
+                "fold": "train",
+                "mass": 0.4541368556228215,
+                "month_counts": [
+                  [
+                    60,
+                    288
+                  ],
+                  [
+                    61,
+                    245
+                  ],
+                  [
+                    62,
+                    201
+                  ],
+                  [
+                    63,
+                    248
+                  ],
+                  [
+                    64,
+                    230
+                  ],
+                  [
+                    65,
+                    179
+                  ],
+                  [
+                    66,
+                    204
+                  ],
+                  [
+                    67,
+                    178
+                  ],
+                  [
+                    68,
+                    176
+                  ],
+                  [
+                    69,
+                    177
+                  ],
+                  [
+                    70,
+                    145
+                  ],
+                  [
+                    71,
+                    141
+                  ],
+                  [
+                    72,
+                    141
+                  ],
+                  [
+                    73,
+                    124
+                  ],
+                  [
+                    74,
+                    132
+                  ],
+                  [
+                    75,
+                    133
+                  ],
+                  [
+                    76,
+                    105
+                  ],
+                  [
+                    77,
+                    81
+                  ],
+                  [
+                    78,
+                    107
+                  ],
+                  [
+                    79,
+                    79
+                  ],
+                  [
+                    80,
+                    83
+                  ],
+                  [
+                    81,
+                    88
+                  ],
+                  [
+                    82,
+                    77
+                  ],
+                  [
+                    83,
+                    85
+                  ],
+                  [
+                    84,
+                    77
+                  ],
+                  [
+                    85,
+                    67
+                  ],
+                  [
+                    86,
+                    67
+                  ],
+                  [
+                    87,
+                    65
+                  ],
+                  [
+                    88,
+                    63
+                  ],
+                  [
+                    89,
+                    53
+                  ],
+                  [
+                    90,
+                    58
+                  ],
+                  [
+                    91,
+                    33
+                  ],
+                  [
+                    92,
+                    47
+                  ],
+                  [
+                    93,
+                    53
+                  ],
+                  [
+                    94,
+                    34
+                  ],
+                  [
+                    95,
+                    36
+                  ],
+                  [
+                    96,
+                    39
+                  ],
+                  [
+                    97,
+                    28
+                  ],
+                  [
+                    98,
+                    37
+                  ],
+                  [
+                    99,
+                    32
+                  ],
+                  [
+                    100,
+                    22
+                  ],
+                  [
+                    101,
+                    21
+                  ],
+                  [
+                    102,
+                    29
+                  ],
+                  [
+                    103,
+                    25
+                  ],
+                  [
+                    104,
+                    23
+                  ],
+                  [
+                    105,
+                    26
+                  ],
+                  [
+                    106,
+                    18
+                  ],
+                  [
+                    107,
+                    30
+                  ],
+                  [
+                    108,
+                    17
+                  ],
+                  [
+                    109,
+                    21
+                  ],
+                  [
+                    110,
+                    8
+                  ],
+                  [
+                    111,
+                    18
+                  ],
+                  [
+                    112,
+                    14
+                  ],
+                  [
+                    113,
+                    19
+                  ],
+                  [
+                    114,
+                    20
+                  ],
+                  [
+                    115,
+                    12
+                  ],
+                  [
+                    116,
+                    14
+                  ],
+                  [
+                    117,
+                    14
+                  ],
+                  [
+                    118,
+                    10
+                  ],
+                  [
+                    119,
+                    11
+                  ],
+                  [
+                    120,
+                    5
+                  ],
+                  [
+                    121,
+                    6
+                  ],
+                  [
+                    122,
+                    12
+                  ],
+                  [
+                    123,
+                    10
+                  ],
+                  [
+                    124,
+                    8
+                  ],
+                  [
+                    125,
+                    11
+                  ],
+                  [
+                    126,
+                    9
+                  ],
+                  [
+                    127,
+                    7
+                  ],
+                  [
+                    128,
+                    3
+                  ],
+                  [
+                    129,
+                    8
+                  ],
+                  [
+                    130,
+                    8
+                  ],
+                  [
+                    131,
+                    3
+                  ],
+                  [
+                    132,
+                    6
+                  ],
+                  [
+                    133,
+                    5
+                  ],
+                  [
+                    134,
+                    7
+                  ],
+                  [
+                    135,
+                    3
+                  ],
+                  [
+                    136,
+                    2
+                  ],
+                  [
+                    137,
+                    4
+                  ],
+                  [
+                    138,
+                    4
+                  ],
+                  [
+                    139,
+                    3
+                  ],
+                  [
+                    140,
+                    6
+                  ],
+                  [
+                    141,
+                    3
+                  ],
+                  [
+                    142,
+                    2
+                  ],
+                  [
+                    143,
+                    4
+                  ],
+                  [
+                    144,
+                    4
+                  ]
+                ],
+                "n": 4951,
+                "provenance": 0.5,
+                "source_id": "resume-screening-200k",
+                "weight": 1.0
+              }
+            ],
+            "zero_weight_or_low_support": "uniform inclusive integer draw over role experience range"
+          },
+          "specialist": {
+            "minimum_support": 30,
+            "per_role_range_filter": "data/config/role_profiles.yml",
+            "range_months": [
+              24,
+              59
+            ],
+            "sources": [
+              {
+                "compatibility": 1,
+                "field": "experience_years",
+                "fold": "train",
+                "mass": 0.4925373134328358,
+                "month_counts": [
+                  [
+                    24,
+                    2267
+                  ],
+                  [
+                    25,
+                    1804
+                  ],
+                  [
+                    26,
+                    1703
+                  ],
+                  [
+                    27,
+                    1879
+                  ],
+                  [
+                    28,
+                    1636
+                  ],
+                  [
+                    29,
+                    1553
+                  ],
+                  [
+                    30,
+                    1590
+                  ],
+                  [
+                    31,
+                    1318
+                  ],
+                  [
+                    32,
+                    1268
+                  ],
+                  [
+                    33,
+                    1332
+                  ],
+                  [
+                    34,
+                    1172
+                  ],
+                  [
+                    35,
+                    1061
+                  ],
+                  [
+                    36,
+                    1153
+                  ],
+                  [
+                    37,
+                    1061
+                  ],
+                  [
+                    38,
+                    901
+                  ],
+                  [
+                    39,
+                    1007
+                  ],
+                  [
+                    40,
+                    791
+                  ],
+                  [
+                    41,
+                    782
+                  ],
+                  [
+                    42,
+                    746
+                  ],
+                  [
+                    43,
+                    696
+                  ],
+                  [
+                    44,
+                    631
+                  ],
+                  [
+                    45,
+                    670
+                  ],
+                  [
+                    46,
+                    554
+                  ],
+                  [
+                    47,
+                    574
+                  ],
+                  [
+                    48,
+                    562
+                  ],
+                  [
+                    49,
+                    505
+                  ],
+                  [
+                    50,
+                    455
+                  ],
+                  [
+                    51,
+                    485
+                  ],
+                  [
+                    52,
+                    403
+                  ],
+                  [
+                    53,
+                    396
+                  ],
+                  [
+                    54,
+                    439
+                  ],
+                  [
+                    55,
+                    353
+                  ],
+                  [
+                    56,
+                    322
+                  ],
+                  [
+                    57,
+                    343
+                  ],
+                  [
+                    58,
+                    291
+                  ],
+                  [
+                    59,
+                    297
+                  ]
+                ],
+                "n": 33000,
+                "provenance": 0.5,
+                "source_id": "resume-screening-200k",
+                "weight": 1.0
+              }
+            ],
+            "zero_weight_or_low_support": "uniform inclusive integer draw over role experience range"
+          }
+        },
+        "unit": "months"
+      },
+      "candidate.mobility": {
+        "origin": "scenario",
+        "setting": {
+          "availability_delay_days": [
+            0,
+            45
+          ],
+          "cross_family_application_share": 0.17,
+          "expected_pay_to_role_midpoint": [
+            0.8,
+            1.25
+          ]
+        },
+        "source_probability": null,
+        "unit": "ratio and probability"
+      },
+      "candidate.qualification": {
+        "origin": "scenario",
+        "setting": {
+          "qualification_evidence_base": 0.82,
+          "relevant_experience_share_bounds": [
+            0.3,
+            1.0
+          ],
+          "role_skill_evidence_base": 0.66,
+          "verified_equivalent_share": 0.16
+        },
+        "source_probability": null,
+        "unit": "probability and share of total career months"
+      }
+    },
+    "economics": {
+      "economics.costs": {
+        "origin": "scenario",
+        "setting": {
+          "assessment_cost_rub": [
+            900,
+            3200
+          ],
+          "coverage_gap_share": 0.06,
+          "interview_cost_rub": [
+            1500,
+            5500
+          ],
+          "offer_admin_cost_rub": [
+            250,
+            900
+          ],
+          "posting_cost_rub": [
+            2000,
+            11000
+          ],
+          "screening_cost_rub": [
+            250,
+            950
+          ]
+        },
+        "source_probability": null,
+        "unit": "RUB per event or covered vacancy"
+      },
+      "economics.duration": {
+        "origin": "plan",
+        "setting": {
+          "endpoint": "first_effective_offer_accepted",
+          "fill_origin": "vacancy_opened",
+          "hire_origin": "application_first_contact"
+        },
+        "source_probability": null,
+        "unit": "calendar days"
+      },
+      "economics.references": {
+        "origin": "plan",
+        "setting": {
+          "backoff": [
+            "family_level",
+            "family",
+            "overall"
+          ],
+          "lookback_months": 12,
+          "minimum_n": 30
+        },
+        "source_probability": null,
+        "unit": "observations and months"
+      }
+    },
+    "employment": {
+      "employment.adaptation": {
+        "origin": "scenario",
+        "setting": {
+          "ability_logit_coefficient": 0.65,
+          "base_pass_probability": 0.83,
+          "resolution_days": [
+            55,
+            100
+          ]
+        },
+        "source_probability": null,
+        "unit": "binary outcome and days"
+      },
+      "employment.observation": {
+        "origin": "scenario",
+        "setting": {
+          "incomplete_performance_record_share": 0.07,
+          "incomplete_probation_record_share": 0.05,
+          "observation_cutoff": "2026-11-30"
+        },
+        "source_probability": null,
+        "unit": "days and observation probability"
+      },
+      "employment.performance": {
+        "origin": "scenario",
+        "setting": {
+          "ability_loading": 0.2,
+          "normalized_score_center": 0.61,
+          "residual_sd": 0.14,
+          "role_kpi_bounds": "versioned_quality_config",
+          "window_days": [
+            90,
+            180
+          ]
+        },
+        "source_probability": null,
+        "unit": "role KPI and normalized score"
+      },
+      "employment.ramp": {
+        "origin": "scenario",
+        "setting": {
+          "bounds": "versioned_quality_config",
+          "no_attainment_share": 0.12,
+          "residual_days_sd": 26,
+          "typical_days": 85
+        },
+        "source_probability": null,
+        "unit": "days and normalized score"
+      },
+      "employment.retention": {
+        "origin": "scenario",
+        "setting": {
+          "ability_log_hazard_coefficient": -0.25,
+          "exit_time_shape": 1.2,
+          "horizon_days": 365,
+          "reference_retention_day365": 0.76
+        },
+        "source_probability": null,
+        "unit": "probability and elapsed days"
+      }
+    },
+    "experiment": {
+      "experiment.calibration": {
+        "origin": "plan",
+        "setting": {
+          "isotonic_min_per_class": 1000,
+          "one_class_fallback": "train_profile_backoff",
+          "two_class_fallback": "platt"
+        },
+        "source_probability": null,
+        "unit": "per-class calibration observations"
+      },
+      "experiment.distribution": {
+        "origin": "plan",
+        "setting": {
+          "compare_original_and_trimmed": true,
+          "winsorize_quantiles_when_supported": [
+            0.01,
+            0.99
+          ]
+        },
+        "source_probability": null,
+        "unit": "empirical quantile"
+      },
+      "experiment.fairness": {
+        "origin": "plan",
+        "setting": {
+          "change": "protected_attribute_only",
+          "include_in_standard_fit": false,
+          "pair_count": 1200
+        },
+        "source_probability": null,
+        "unit": "paired counterfactual documents"
+      },
+      "experiment.quality": {
+        "origin": "plan",
+        "setting": {
+          "adaptation": 0.2,
+          "performance": 0.4,
+          "ramp_up_speed": 0.1,
+          "retention_12m": 0.3
+        },
+        "source_probability": null,
+        "unit": "normalized component weights"
+      },
+      "experiment.scenarios": {
+        "origin": "scenario",
+        "setting": {
+          "bias_audit_scenario": 0.03,
+          "incomplete_documents": 0.08,
+          "misleading_keywords": 0.08,
+          "role_complexity": 0.06,
+          "scarce_skills": 0.12,
+          "source_shift": 0.05,
+          "typical": 0.58
+        },
+        "source_probability": null,
+        "unit": "scenario mixture"
+      },
+      "experiment.smoothing": {
+        "origin": "plan",
+        "setting": {
+          "backoff": [
+            "role_level",
+            "role_family",
+            "overall"
+          ],
+          "laplace_alpha": 1,
+          "minimum_support": 30
+        },
+        "source_probability": null,
+        "unit": "pseudocounts and support"
+      }
+    },
+    "funnel": {
+      "funnel.accept": {
+        "origin": "scenario",
+        "setting": {
+          "base_probability": 0.66,
+          "competing_offer_logit_coefficient": -0.55,
+          "pay_gap_logit_coefficient": 1.1
+        },
+        "source_probability": null,
+        "unit": "reference probability and logit slopes"
+      },
+      "funnel.assessment": {
+        "origin": "scenario",
+        "setting": {
+          "assigned_share": 0.62,
+          "completion_probability": 0.88,
+          "score_center": 0.57,
+          "score_residual_sd": 0.17
+        },
+        "source_probability": null,
+        "unit": "probability and normalized score"
+      },
+      "funnel.capacity": {
+        "origin": "scenario",
+        "setting": {
+          "headcount_choices": [
+            1,
+            2,
+            3
+          ],
+          "max_active_offers_per_open_seat": 1,
+          "shares": [
+            0.91,
+            0.08,
+            0.01
+          ]
+        },
+        "source_probability": null,
+        "unit": "vacancy headcount and allocation probabilities"
+      },
+      "funnel.channel": {
+        "origin": "scenario",
+        "setting": {
+          "inbound": 0.66,
+          "internal": 0.03,
+          "referral": 0.09,
+          "sourcing": 0.22
+        },
+        "source_probability": null,
+        "unit": "share of all simulated applications"
+      },
+      "funnel.interview": {
+        "origin": "scenario",
+        "setting": {
+          "assessment_logit_coefficient": 0.8,
+          "base_probability": 0.64,
+          "score_center": 0.57,
+          "score_residual_sd": 0.19,
+          "show_probability": 0.92
+        },
+        "source_probability": null,
+        "unit": "reference probability and normalized score"
+      },
+      "funnel.offer": {
+        "origin": "scenario",
+        "setting": {
+          "assessment_logit_coefficient": 0.4,
+          "base_probability": 0.4,
+          "interview_logit_coefficient": 1.15
+        },
+        "source_probability": null,
+        "unit": "reference probability and logit slopes"
+      },
+      "funnel.screen": {
+        "origin": "scenario",
+        "setting": {
+          "base_probability": 0.44,
+          "experience_logit_coefficient": 0.3,
+          "missing_evidence_logit_coefficient": -0.45,
+          "skill_logit_coefficient": 0.85
+        },
+        "source_probability": null,
+        "unit": "reference probability and logit slopes"
+      },
+      "funnel.stage_delays": {
+        "origin": "scenario",
+        "setting": {
+          "acceptance": [
+            0,
+            14
+          ],
+          "applied_to_contact": [
+            0,
+            14
+          ],
+          "assessment": [
+            2,
+            14
+          ],
+          "contact_to_screen": [
+            0,
+            10
+          ],
+          "interview": [
+            2,
+            21
+          ],
+          "offer": [
+            1,
+            14
+          ]
+        },
+        "source_probability": null,
+        "unit": "nonnegative calendar days"
+      },
+      "funnel.start": {
+        "origin": "scenario",
+        "setting": {
+          "base_start_probability": 0.89,
+          "withdrawal_before_start_share": 0.06
+        },
+        "source_probability": null,
+        "unit": "probability"
+      },
+      "funnel.start_delay": {
+        "origin": "profile_shape",
+        "setting": {
+          "simulation_max_days": 60,
+          "simulation_median_days": 14,
+          "source_field": "source_hire_to_join_days",
+          "transform": "median_rescale"
+        },
+        "source_probability": {
+          "cap_days": 60,
+          "rescale_to_median_days": 14,
+          "sampling": "piecewise linear inverse CDF with nearest-day rounding",
+          "sources": [
+            {
+              "compatibility": 0.5,
+              "field": "source_hire_to_join_days",
+              "fold": "train",
+              "mass": 0.10294117647058823,
+              "n": 350,
+              "provenance": 0.5,
+              "quantiles_days": {
+                "1": 1.0,
+                "100": 15.0,
+                "25": 3.0,
+                "5": 1.4499999999999993,
+                "50": 8.0,
+                "75": 12.0,
+                "95": 15.0,
+                "99": 15.0
+              },
+              "source_id": "hrmd-recruitment",
+              "weight": 1.0
+            }
+          ]
+        },
+        "unit": "calendar days"
+      }
+    },
+    "match": {
+      "match.components": {
+        "origin": "plan",
+        "setting": {
+          "experience": 0.2,
+          "qualification": 0.15,
+          "skill": 0.5,
+          "text": 0.15
+        },
+        "source_probability": null,
+        "unit": "normalized component weights"
+      },
+      "match.noise": {
+        "origin": "scenario",
+        "setting": {
+          "false_keyword_score_delta": 0.2,
+          "text_residual_sd": 0.2
+        },
+        "source_probability": null,
+        "unit": "score standard deviation"
+      }
+    },
+    "population": {
+      "population.arrival": {
+        "origin": "scenario",
+        "setting": {
+          "applicant_volume_gamma_shape": 2.5,
+          "max_time_open_days": 120,
+          "min_time_open_days": 21,
+          "opening_span_days": 730,
+          "repeat_application_cap": 8
+        },
+        "source_probability": null,
+        "unit": "calendar days"
+      },
+      "population.partition": {
+        "origin": "plan",
+        "setting": {
+          "test": 30000,
+          "train": 140000,
+          "validation_calibration": 15000,
+          "validation_select": 15000
+        },
+        "source_probability": null,
+        "unit": "applications"
+      },
+      "population.release": {
+        "origin": "plan",
+        "setting": {
+          "applications": 200000,
+          "candidates": 75000,
+          "seed": 20261030,
+          "vacancies": 30000
+        },
+        "source_probability": null,
+        "unit": "entities"
+      }
+    },
+    "role": {
+      "role.family": {
+        "origin": "scenario",
+        "setting": {
+          "minimum_share_per_family_per_partition": 0.08,
+          "weights": {
+            "equipment_selection": 0.24,
+            "installation": 0.14,
+            "service_commissioning": 0.1,
+            "system_design": 0.14,
+            "technical_procurement": 0.16,
+            "technical_sales": 0.22
+          }
+        },
+        "source_probability": null,
+        "unit": "share of applications and base vacancy allocation"
+      },
+      "role.level": {
+        "origin": "scenario",
+        "setting": {
+          "associate": 0.25,
+          "senior": 0.2,
+          "specialist": 0.55
+        },
+        "source_probability": null,
+        "unit": "share within family"
+      },
+      "role.pay": {
+        "origin": "scenario",
+        "setting": {
+          "ranges": "role_profiles.families.monthly_pay_rub",
+          "within_band": "triangular_midpoint"
+        },
+        "source_probability": null,
+        "unit": "gross RUB per month"
+      },
+      "role.requirements": {
+        "origin": "market_scope",
+        "setting": {
+          "admission_default": "unconfirmed",
+          "mandatory_weight_share": 0.65,
+          "profile_release": "engineering-role-profiles-v1"
+        },
+        "source_probability": null,
+        "unit": "requirement and evidence language"
+      }
+    },
+    "text": {
+      "text.evidence": {
+        "origin": "market_scope",
+        "setting": {
+          "negative_types": [
+            "negated",
+            "unconfirmed",
+            "different_task"
+          ],
+          "source": "engineering-skills-v1"
+        },
+        "source_probability": null,
+        "unit": "evidence class"
+      },
+      "text.missingness": {
+        "origin": "scenario",
+        "setting": {
+          "missing_employment_dates": 0.11,
+          "missing_qualification_proof": 0.14,
+          "missing_resume_text": 0.03,
+          "typo_variant_share": 0.07,
+          "wrong_context_share": 0.08
+        },
+        "source_probability": null,
+        "unit": "probability"
+      },
+      "text.variants": {
+        "origin": "plan",
+        "setting": {
+          "evidence_partitions_allowed": [
+            "development"
+          ],
+          "language": "ru",
+          "max_variants": 40,
+          "min_variants": 20
+        },
+        "source_probability": null,
+        "unit": "distinct variants per role and level"
+      }
+    }
+  },
+  "sample_size_regularization": 500,
+  "seed": 20261030,
+  "source_dispositions": {
+    "ai-fair-recruitment": {
+      "scope": "Predictability of the recorded selection rule. Sensitive attributes and the decision rule stay outside the generator.",
+      "use": "diagnostic"
+    },
+    "ai-recruitment-pipeline": {
+      "scope": "Recorded select/reject and local text-length evidence. Rationale and raw resumes are excluded from generation.",
+      "use": "diagnostic"
+    },
+    "ashby-recops-2026": {
+      "scope": "Publisher opening-to-first-hire medians with distinct endpoint and populations.",
+      "use": "external_comparison"
+    },
+    "attrition-leadership": {
+      "scope": "Performance and exit distributions with unverified construction and observation cutoff.",
+      "use": "external_comparison"
+    },
+    "djinni-study": {
+      "scope": "IT salary and process scope differ from engineering plumbing roles.",
+      "use": "deferred"
+    },
+    "engineering-market-b5": {
+      "scope": "Role requirements and vocabulary from dated market analogues. Holdout annotations remain isolated.",
+      "use": "market_scope"
+    },
+    "esco-en": {
+      "scope": "Versioned word and skill normalization where meaning transfers.",
+      "use": "vocabulary"
+    },
+    "faircvtest": {
+      "scope": "Optional external audit. The separate synthetic paired scenario supplies the primary fairness fixture.",
+      "use": "deferred"
+    },
+    "hh-market": {
+      "scope": "The API probe returned 403. The dated manual engineering source is the B5 input.",
+      "use": "excluded"
+    },
+    "hrmd-recruitment": {
+      "scope": "Relative shape of recorded hire-to-join delay. Counts and posting-to-hire timing serve as context. Currency and complete funnel denominators are unknown.",
+      "use": "profile_shape"
+    },
+    "huebner-v13": {
+      "scope": "Limited employment date and status example with no independently verified common observation cutoff.",
+      "use": "external_comparison"
+    },
+    "ok-016-2025": {
+      "scope": "Optional occupation crosswalk with no comparative numeric input needed in v1.",
+      "use": "deferred"
+    },
+    "onet": {
+      "scope": "Optional crosswalk. The pinned ESCO and B5 terms cover the first generator vocabulary.",
+      "use": "deferred"
+    },
+    "resume-ranking": {
+      "scope": "Source-specific matching score with unknown target construction.",
+      "use": "diagnostic"
+    },
+    "resume-screening-200k": {
+      "scope": "Whole-month experience shape from train. Hired is source-specific and cannot determine a funnel probability.",
+      "use": "profile_shape"
+    },
+    "skillspan": {
+      "scope": "English skill spans and shape observations for a separate language benchmark.",
+      "use": "diagnostic"
+    },
+    "synthetic-employee-records": {
+      "scope": "Rating scale and observed exit durations. Cross-table outcomes do not identify the synthetic hiring cohort.",
+      "use": "external_comparison"
+    },
+    "xing-recsys-2016": {
+      "scope": "Unavailable organizer training source. The project uses a separate ranking benchmark.",
+      "use": "excluded"
+    }
+  },
+  "source_evidence_sha256": "sha256:2515611a3567cec3a0e00efa2a353e085205432a4011c29f156f15abcfe42a66"
+}

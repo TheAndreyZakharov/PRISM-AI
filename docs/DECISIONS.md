@@ -958,3 +958,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Run dashboard calculations in the local job queue. Preserve the last successful report when a subsequent calculation starts, fails or is cancelled. Limit selected-chart CSV, PDF and PNG to the active comparison metric and ten-vacancy page. Keep the full-report exports available.
 - Rationale — Long calculations can run while the recruiter works. The saved comparison should follow the same metric, cutoff and vacancy page shown on screen. Table rows and downloaded data use the same aggregation.
 - Consequences — The queue list shows status and progress. The individual job response supplies the report. A selected comparison preserves its cohorts and units in the export, and its PNG includes every metric row on the selected page.
+
+### 099 — Publish the source transfers and test the productivity assumption
+
+- Date and phase — 2026-12-13, phases B, C and D
+- Step and plan reference — B6, C5 and D3, §§ 3.2, 5.1 and 6.4, probability provenance, sensitive assumptions and retention support
+- Decision — Publish the nine parameter-family profiles from the frozen measurements and the synthetic manifest. Calculate the prescribed credibility and support weights for both approved transfers. Run a paired training-only productivity sensitivity check and record event counts separately from supported survival metrics.
+- Rationale — The screened experience distribution supplies months by seniority. HRMD supplies only the relative shape of a startup delay. The underlying sources have limited provenance and other measurements answer separate questions. Productivity varies with the assumed latent fit coefficient. Censoring requires a verified end of observation.
+- Consequences — The frozen release and installed predictor keep their recorded checksums. Survival scoring remains conditional on the required event and censoring counts. FairCV remains an optional external audit input pending a verifiable tabular export.
+- Related results — R121.

@@ -1,0 +1,182 @@
+{
+  "external": [
+    {
+      "available_fields": [
+        "DateofHire",
+        "DateofTermination",
+        "EmploymentStatus"
+      ],
+      "censored_n": null,
+      "concordance_index": null,
+      "counts": {
+        "date_pairs_out_of_order": 0,
+        "exit_date_without_exit_status": 79,
+        "exit_status_rows": 103,
+        "rows": 310,
+        "unparsed_nonblank_exit_dates": 0,
+        "valid_dated_exit_status_rows": 103,
+        "working_without_documented_censoring_date": 126
+      },
+      "exit_date_formats": [
+        "%m/%d/%Y",
+        "%m/%d/%y"
+      ],
+      "reason": "A reliable end of observation is unavailable for records without observed exits.",
+      "role": "external dated status diagnostic",
+      "source_id": "huebner-v13",
+      "source_statuses": {
+        "active": 184,
+        "future start": 9,
+        "leave of absence": 14,
+        "terminated for cause": 15,
+        "voluntarily terminated": 88
+      },
+      "table": {
+        "file": "downloads/huebner-v13/71f24acc8c48ab26cd7a6277369c6b060123044e/HRDataset_v13.csv",
+        "rows": 310,
+        "sha256": "sha256:c8ce5739286c10d1f0feea3859864aec554db04bb96d71f1c2e8d4aaea034cc7",
+        "table": "HRDataset_v13.csv",
+        "version": "commit:71f24acc8c48ab26cd7a6277369c6b060123044e"
+      },
+      "time_dependent_brier": [],
+      "verified_observation_cutoff": null
+    },
+    {
+      "available_fields": [
+        "StartDate",
+        "ExitDate",
+        "EmployeeStatus"
+      ],
+      "censored_n": null,
+      "concordance_index": null,
+      "counts": {
+        "date_pairs_out_of_order": 0,
+        "exit_date_without_exit_status": 1146,
+        "exit_status_rows": 387,
+        "rows": 3000,
+        "unparsed_nonblank_exit_dates": 0,
+        "valid_dated_exit_status_rows": 387,
+        "working_without_documented_censoring_date": 1467
+      },
+      "exit_date_formats": [
+        "%d-%b-%y"
+      ],
+      "reason": "A reliable end of observation is unavailable for records without observed exits.",
+      "role": "external dated status diagnostic",
+      "source_id": "synthetic-employee-records",
+      "source_statuses": {
+        "active": 2458,
+        "future start": 69,
+        "leave of absence": 86,
+        "terminated for cause": 66,
+        "voluntarily terminated": 321
+      },
+      "table": {
+        "file": "data/raw/synthetic-employee-records/v2/employee_data.csv",
+        "rows": 3000,
+        "sha256": "sha256:1a06f192e6aa3dbd1c573831d33e57cf10b74fdc2df87023093ddad0d4880385",
+        "table": "employee_data.csv",
+        "version": "v2"
+      },
+      "time_dependent_brier": [],
+      "verified_observation_cutoff": null
+    },
+    {
+      "available_fields": [
+        "DateOfHire",
+        "TerminationDate",
+        "EmploymentStatus"
+      ],
+      "censored_n": null,
+      "concordance_index": null,
+      "counts": {
+        "date_pairs_out_of_order": 0,
+        "exit_status_rows": 16628,
+        "rows": 50000,
+        "unparsed_nonblank_exit_dates": 0,
+        "valid_dated_exit_status_rows": 16628,
+        "working_without_documented_censoring_date": 33372
+      },
+      "exit_date_formats": [
+        "%d-%m-%Y"
+      ],
+      "reason": "A reliable end of observation is unavailable for records without observed exits.",
+      "role": "external dated status diagnostic",
+      "source_id": "attrition-leadership",
+      "source_statuses": {
+        "active": 16669,
+        "on leave": 16703,
+        "terminated": 16628
+      },
+      "table": {
+        "file": "data/raw/attrition-leadership/v1/hr analytics data - employees attrition and leadership impact.csv",
+        "rows": 50000,
+        "sha256": "sha256:2f915025f706ccbf3c7e85df8321748d04bc9a44bb5f66668183cdb108bea97a",
+        "table": "hr analytics data - employees attrition and leadership impact.csv",
+        "version": "v1"
+      },
+      "time_dependent_brier": [],
+      "verified_observation_cutoff": null
+    }
+  ],
+  "minimum_censored_observations": 100,
+  "minimum_exit_events": 100,
+  "synthetic": {
+    "checkpoints": {
+      "assessment": {
+        "brier_reason": null,
+        "censored_n": 218,
+        "comparable_pairs": 0,
+        "concordance_index": null,
+        "events_n": 46,
+        "reason": "insufficient_events_or_censoring",
+        "time_dependent_brier": []
+      },
+      "interview": {
+        "brier_reason": null,
+        "censored_n": 412,
+        "comparable_pairs": 0,
+        "concordance_index": null,
+        "events_n": 96,
+        "reason": "insufficient_events_or_censoring",
+        "time_dependent_brier": []
+      },
+      "match": {
+        "brier_reason": null,
+        "censored_n": 412,
+        "comparable_pairs": 0,
+        "concordance_index": null,
+        "events_n": 96,
+        "reason": "insufficient_events_or_censoring",
+        "time_dependent_brier": []
+      },
+      "offer": {
+        "brier_reason": null,
+        "censored_n": 412,
+        "comparable_pairs": 0,
+        "concordance_index": null,
+        "events_n": 96,
+        "reason": "insufficient_events_or_censoring",
+        "time_dependent_brier": []
+      },
+      "screening": {
+        "brier_reason": null,
+        "censored_n": 412,
+        "comparable_pairs": 0,
+        "concordance_index": null,
+        "events_n": 96,
+        "reason": "insufficient_events_or_censoring",
+        "time_dependent_brier": []
+      }
+    },
+    "dataset": "synthetic-v1",
+    "dataset_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+    "fold": "validation_select",
+    "horizons_days": [
+      90,
+      180,
+      365
+    ],
+    "report_sha256": "sha256:49653250c90892ecb177ca5b228f1618c6b8ac999da4d11ee7ca8cb6045a283c"
+  }
+}
