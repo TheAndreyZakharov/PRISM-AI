@@ -1079,3 +1079,11 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Materialize typed Parquet per source table and fold from the frozen membership files. Store field purposes and source lineage in the local staging manifest.
 - Rationale — Keeping sources and folds separate preserves their distinct observation units, label definitions and downstream uses.
 - Consequences — Source files remain unchanged. The public report contains aggregate receipts. Identifiers, protected columns and raw text remain outside the typed staging output.
+
+### 114 — Use the report origin to label dates and model evaluation
+
+- Date and phase — 2026-12-13, phases D, E and J
+- Step and plan reference — D5, E5 and J3, §§ 9.4 and 12.2
+- Decision — Show operational dates for local profile data, and identify the dataset or scenario for non-operational results. Reuse the verified evaluation note in PDF and PNG output.
+- Rationale — A local date filter does not define the cohort behind a frozen synthetic test metric.
+- Consequences — Reports retain their existing aggregate data and export contract. The UI and exported chart headers identify the context of the results.

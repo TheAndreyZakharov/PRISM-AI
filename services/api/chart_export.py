@@ -106,16 +106,27 @@ def _chart_page(pdf, title, result, rows, page_number, page_count):
     page.insert_text(
         (40, 48), title[:106], fontsize=20, fontname="PrismFont", color=ink
     )
+    origin = result["data_origin"]
+    context = {
+        "synthetic": "Синтетическая оценка",
+        "benchmark": "Сравнительный набор",
+        "scenario": "Сценарный расчёт",
+    }.get(origin, f"Локальный профиль · {query['from']} — {query['until']}")
     page.insert_text(
         (40, 73),
-        f"{query['from']} — {query['until']} · Число записей: {result['records']} · {result['definition_version']}",
+        f"{context} · Число записей: {result['records']} · {result['definition_version']}",
         fontsize=10,
         fontname="PrismFont",
         color=muted,
     )
     page.insert_text(
         (40, 90),
-        f"Срез: {query['cutoff_at']} · {result['timezone']} · стр. {page_number} / {page_count}",
+        (
+            f"Срез: {query['cutoff_at']} · {result['timezone']} · "
+            if origin == "local"
+            else ""
+        )
+        + f"стр. {page_number} / {page_count}",
         fontsize=10,
         fontname="PrismFont",
         color=muted,
@@ -123,7 +134,9 @@ def _chart_page(pdf, title, result, rows, page_number, page_count):
     if result["dataset_version"]:
         page.insert_text(
             (40, 104),
-            f"Данные {result['dataset_version']} · итоговая тестовая выборка",
+            (result.get("reason") or f"Данные {result['dataset_version']}").split(
+                ". ", 1
+            )[0][:120],
             fontsize=9,
             fontname="PrismFont",
             color=muted,

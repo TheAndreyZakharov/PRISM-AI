@@ -888,10 +888,29 @@ export default function Analytics({
             <div className="panel-heading">
               <div>
                 <h2>{name}</h2>
-                <p>
-                  {result.query.from} — {result.query.until} · срез{" "}
-                  {dateTime(result.query.cutoff_at)} · {result.timezone}
-                </p>
+                {result.data_origin === "local" && (
+                  <p>
+                    Локальный профиль · {result.query.from} —{" "}
+                    {result.query.until}
+                    {" · срез "}
+                    {dateTime(result.query.cutoff_at)} · {result.timezone}
+                  </p>
+                )}
+                {result.data_origin === "synthetic" && (
+                  <p>
+                    Синтетическая оценка ·{" "}
+                    {result.dataset_version ?? "выпуск не определён"}
+                  </p>
+                )}
+                {result.data_origin === "scenario" && (
+                  <p>Сценарный расчёт по введённым допущениям</p>
+                )}
+                {result.data_origin === "benchmark" && (
+                  <p>
+                    Сравнительный набор ·{" "}
+                    {result.dataset_version ?? "выпуск не определён"}
+                  </p>
+                )}
               </div>
               <div className="editor-actions" aria-label="Экспорт отчёта">
                 {exportFormats.map((format) => (

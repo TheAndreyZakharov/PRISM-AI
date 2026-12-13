@@ -1421,3 +1421,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Removed 19 superseded generated app packages after owner confirmation and preserved their manifests. The complete build succeeded with more than seven GiB available. Verified the newly signed arm64 app on a separate synthetic profile before atomically switching the active link. Checked measured and missing match observations, local forecasts, typed resume evidence, export, OCR, encrypted backup, restore, migration and native child lifetime. Removed the prior active package after verifying the new link. Exactly one generated app package remains in the release and acceptance directories.
 - Evidence — [Release receipt](../reports/acceptance/prism-v1-current-acceptance.json), `.local/logs/prism-v1-current-verified.log`, `.local/logs/prune-macos-applied.log` and `.local/logs/prune-macos-after-activation.log`.
 - Related entries — R129, R132, R133 and decision 112.
+
+### R136 — Analytics provenance shown in the workspace and exported charts
+
+- Date and phase — 2026-12-13, phases D, E and J
+- Step and plan reference — D5, E5 and J3, §§ 9.4 and 12.2
+- Kind — Final for the report presentation, intermediate for full provenance coverage
+- Outcome — The workspace distinguishes local activity, synthetic evaluation, source benchmarks and scenarios. The rendered PDF preserves the actual evaluation fold and generator release and omits the irrelevant operational date range. The focused forecast and analytics suite passed with four tests. The repository check passed 135 tests before the final PDF assertions were added.
+- Evidence — [Workspace report](../apps/desktop/src/Analytics.tsx), [Export](../services/api/chart_export.py), `.local/logs/analytics-origin-full-check.log` and `.local/logs/analytics-origin-final.log`.
+- Related entries — R129 and decision 114.

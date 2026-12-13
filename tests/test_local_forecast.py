@@ -3,12 +3,14 @@ from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
 
+import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
 from ml.evaluation.recruiting import Reference, efficiency
 from services.api import analytics as analytics_api
 from services.api import forecasts
+from services.api.chart_export import image_report
 from services.api.db.profile import prepare_database
 from services.api.integrations import connections, explanations
 from services.api.integrations.http import JsonReply
@@ -233,6 +235,11 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
             item for item in analytics["series"] if item["key"] == "MAE качества Q"
         )
         assert quality["records"] > 1000 and 0 < quality["value"] < 0.2
+        exported = image_report(analytics, "Оценка модели", "pdf", 0)
+        with pymupdf.open(stream=exported) as pdf:
+            text = pdf[0].get_text()
+        assert "разбиение test" in text and "выпуск генератора synthetic-v1" in text
+        assert analytics["query"]["from"] not in text
     assert prediction["explanation"]["local"]["summary"]
     reopened = TestClient(
         create_app(database, "forecast-session"), base_url="http://127.0.0.1"
