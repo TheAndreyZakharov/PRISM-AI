@@ -1529,3 +1529,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — The regression verifies application identifiers in the report and selected CSV, preserves the unknown evidence status, and reconciles observations with the vacancy-level counts.
 - Evidence — [Analytics regression](../tests/test_local_analytics.py) and `.local/logs/skill-observations-check.log`.
 - Related entries — R146 and decision 122.
+
+### R148 — Signed small-cohort release verified and activated
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 9.4 and 12.1
+- Kind — Final for the packaged checks listed in the receipt
+- Outcome — The clean profile run verified individual funnel and response records, frozen inference and model provenance, scoped observations exports, reviewed resume evidence, encrypted recovery, profile migration and the native child lifetime. The verified release became the active local app. Two superseded bundles were removed and their manifests retained.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-bcb5805.json) and `.local/logs/prism-v1-bcb5805-verify.log`.
+- Related entries — R142, R143, R146 and R147.
