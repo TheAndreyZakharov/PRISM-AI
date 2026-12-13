@@ -17,6 +17,7 @@ from uuid import uuid4
 from zipfile import ZipFile
 
 import httpx
+import pymupdf
 from alembic import command
 from alembic.config import Config
 
@@ -297,7 +298,13 @@ def exercise_evidence_cases(client, inputs, imported_document):
 
 
 def exercise(
-    client, scan, expected_model, *, check_cache=False, check_match_cohort=False
+    client,
+    scan,
+    expected_model,
+    *,
+    check_cache=False,
+    check_match_cohort=False,
+    check_report_provenance=False,
 ):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
@@ -612,6 +619,16 @@ def exercise(
             kind,
             chart.status_code,
         )
+        if kind == "pdf" and check_report_provenance:
+            with pymupdf.open(stream=content) as pdf:
+                rendered = pdf[0].get_text()
+            assert (
+                "разбиение test" in rendered and expected_model["dataset"] in rendered
+            )
+            assert report_query["from"] not in rendered
+            print(
+                "Verified packaged PDF provenance and synthetic test fold.", flush=True
+            )
         selected = client.get(
             "/v1/analytics/export",
             params={
@@ -825,6 +842,7 @@ def main():
     parser.add_argument("--evidence-cases", type=Path)
     parser.add_argument("--check-cache", action="store_true")
     parser.add_argument("--check-match-cohort", action="store_true")
+    parser.add_argument("--check-report-provenance", action="store_true")
     args = parser.parse_args()
     app = args.application.resolve(strict=True)
     if (
@@ -847,6 +865,7 @@ def main():
             manifest.get("prediction_model"),
             check_cache=args.check_cache,
             check_match_cohort=args.check_match_cohort,
+            check_report_provenance=args.check_report_provenance,
         )
         if args.evidence_cases is not None:
             exercise_evidence_cases(client, args.evidence_cases, identity)

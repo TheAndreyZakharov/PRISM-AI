@@ -1448,3 +1448,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Replayed source versions, acquisition dates and terms, dataset and label origin, seed, generator configuration hashes and both deployed model links. The release receipt regenerated identically, with no changes to the dataset or approved artifacts.
 - Evidence — [Lineage receipt](../reports/evaluation/release-lineage-v1.json), `./.venv/bin/python -m ml.evaluation.release_lineage --check`.
 - Related entries — R126, R134, R137 and decision 116.
+
+### R139 — Fresh signed bundle passed the report provenance check
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 12–13
+- Kind — Final for the signed release containing the report presentation changes
+- Outcome — Rebuilt the arm64 application and verified the signed candidate in a separate synthetic profile. Read the generated PDF from the packaged service and confirmed the synthetic test fold, dataset and absence of the operational date range. The complete packaged verifier passed forecast, matching, export, backup, restore, migration and native child lifetime. Switched the active app and kept one generated app bundle.
+- Evidence — [Active release receipt](../reports/acceptance/prism-v1-report-provenance.json), `.local/logs/prism-v1-report-provenance-verified.log` and `.local/logs/prism-v1-report-provenance-retention.log`.
+- Related entries — R135–R138.
