@@ -1163,3 +1163,13 @@
 - Evidence — [Local release receipt](../reports/acceptance/prism-v1-local.json), `dist/releases/prism-v1-local/manifest.json`, `.local/logs/release-full-check-20261213.log`.
 - Open — F2, F3 and the dependent full acceptance items still require external verification. No final J documentation was created.
 - Related entries — R099, R104, R105, R106, R107.
+
+### R109 — Standalone app passed acceptance with external networking denied
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I2 and § 13, native clean-profile verification without external connectivity
+- Kind — Intermediate
+- Outcome — Repeated the complete local frozen-app verifier under a process sandbox that allowed loopback only. A socket probe confirmed that loopback succeeded and a non-loopback connection was denied before running the verifier. OCR, match and interview forecasts, explanations, exports, encrypted backup and restoration, profile migration, and native child-process shutdown all passed on the clean profile. The bundle inventory remained unchanged.
+- External state — A new public hh.ru search still returned HTTP 403. The standard configured Cloudflare credential pair remains incomplete. I2 remains open for the live integration checks.
+- Evidence — `.local/profiles/acceptance-model-loopback-v1/`, `.local/logs/model-loopback-v1-service.log`, and `.local/logs/f2-public-audit-20261213.json`.
+- Related entries — R106, R107, R108.
