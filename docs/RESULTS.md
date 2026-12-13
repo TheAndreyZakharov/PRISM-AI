@@ -1573,3 +1573,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Kind — Final for the desktop build fix
 - Outcome — Corrected a duplicate selector name reported by TypeScript. The vacancy overview and the comparison dashboard now reference their respective selector definitions.
 - Related entries — R151.
+
+### R153 — Scoped trend export verified in the active macOS build
+
+- Date and phase — 2026-12-13, phases I and J
+- Step and plan reference — I2 and J3, §§ 9.4 and 12.1
+- Kind — Final for packaged trend export
+- Outcome — The frozen service's selected trend CSV contained only the response and closure series. Its response total matched the opening cohort and its PDF fit the two series on one page. The full packaged workflow and repository check passed, and the signed app became the active release.
+- Evidence — [Release receipt](../reports/acceptance/prism-v1-5689715.json).
+- Related entries — R151–R152 and decision 124.
