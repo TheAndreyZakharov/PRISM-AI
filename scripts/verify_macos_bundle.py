@@ -8,6 +8,7 @@ import sqlite3
 import subprocess
 import time
 from contextlib import closing, contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from secrets import token_urlsafe
 from shutil import copy2, copytree
@@ -70,7 +71,6 @@ def connection(binary: Path, profile_root: Path, log: Path):
                         raise RuntimeError("The frozen API did not reach readiness.")
                     time.sleep(0.1)
                 assert ready.json()["database_revision"] == DATABASE_REVISION
-                assert ready.json()["model_status"] == "not_installed"
                 assert client.get("/v1/settings").status_code == 401
                 client.headers["Authorization"] = f"Bearer {announced['session']}"
                 yield client, Path(announced["profile"])
@@ -111,7 +111,7 @@ def finished(client, job, timeout=30):
     raise RuntimeError(f"Timed out waiting for job: {job['kind']}")
 
 
-def exercise(client, scan):
+def exercise(client, scan, expected_model):
     request(client, "PATCH", "settings", {"display_name": "PRISM Synthetic Acceptance"})
     role = request(
         client,
@@ -119,7 +119,7 @@ def exercise(client, scan):
         "vacancies",
         {
             "title": "Инженер ВК",
-            "role_family": "water_systems",
+            "role_family": "system_design",
             "description": "Проектирование внутренних систем водоснабжения, ВК и AutoCAD.",
             "requirements": {
                 "criteria": [],
@@ -168,6 +168,144 @@ def exercise(client, scan):
     match = request(client, "GET", f"applications/{item['application_id']}/match")
     assert match["components"]["text"] is not None, match["component_reasons"]
     assert match["encoder_version"] and 0 <= match["components"]["text"] <= 1
+    application_id = item["application_id"]
+    application = request(client, "GET", f"applications/{application_id}")
+    second_role = request(
+        client,
+        "POST",
+        "vacancies",
+        {
+            "title": "Инженер монтажного участка",
+            "role_family": "installation",
+            "requirements": {
+                "criteria": [],
+                "applicable_stages": ["interview"],
+                "reason": "synthetic fixture",
+            },
+        },
+        status=201,
+    )
+    request(client, "PATCH", f"vacancies/{second_role['id']}", {"status": "open"})
+    second_application = request(
+        client,
+        "POST",
+        "applications",
+        {
+            "candidate_id": application["candidate_id"],
+            "vacancy_id": second_role["id"],
+            "source": "synthetic acceptance",
+            "applied_at": datetime.now(UTC).isoformat(),
+        },
+        status=201,
+    )
+    forecast = None
+    if expected_model:
+        model = request(client, "GET", "model")
+        assert model["version"] == expected_model["version"], model
+        assert model["dataset"] == expected_model["dataset"], model
+        request(
+            client,
+            "POST",
+            f"applications/{application_id}/match",
+            {
+                "expected_revision": application["revision"],
+                "reason": "Accepted synthetic evidence",
+            },
+            status=201,
+        )
+        route = f"applications/{application_id}/forecast"
+        state = request(client, "GET", route)
+        assert state["stage"] == "match" and state["checkpoint_token"], state
+        job = request(
+            client,
+            "POST",
+            route,
+            {"checkpoint_token": state["checkpoint_token"]},
+            status=202,
+        )
+        finished(client, job, timeout=90)
+        forecast = request(client, "GET", route)["latest"]
+        assert forecast["stage"] == "match" and forecast["version"] == model["version"]
+        assert (
+            0
+            <= forecast["outputs"]["Q_lower"]
+            <= forecast["outputs"]["Q"]
+            <= forecast["outputs"]["Q_upper"]
+            <= 1
+        )
+        assert forecast["explanation"]["local"]["summary"]
+        request(
+            client,
+            "POST",
+            f"applications/{application_id}/events",
+            {
+                "expected_revision": application["revision"],
+                "action": "transition",
+                "to_stage": "interview",
+                "occurred_at": datetime.now(UTC).isoformat(),
+                "reason": "Confirmed synthetic interview",
+            },
+            status=201,
+        )
+        assert request(client, "GET", route)["stage"] == "match"
+        request(
+            client,
+            "POST",
+            f"applications/{application_id}/assessments",
+            {
+                "stage": "interview",
+                "occurred_at": datetime.now(UTC).isoformat(),
+                "score_basis_points": 8100,
+                "author": "Synthetic reviewer",
+                "source": "acceptance",
+            },
+            status=201,
+        )
+        state = request(client, "GET", route)
+        assert state["stage"] == "interview" and state["latest"] == forecast, state
+        job = request(
+            client,
+            "POST",
+            route,
+            {"checkpoint_token": state["checkpoint_token"]},
+            status=202,
+        )
+        finished(client, job, timeout=90)
+        forecast = request(client, "GET", route)["latest"]
+        assert forecast["stage"] == "interview"
+        print(
+            f"Offline approved {model['version']} forecast and local explanation verified at match and interview.",
+            flush=True,
+        )
+    peer = request(client, "GET", f"applications/{second_application['id']}")
+    assert peer["stage"] == "new" and peer["id"] != application["id"]
+    report_query = {
+        "metric": "model_quality" if expected_model else "funnel",
+        "from": "2026-01-01",
+        "until": "2027-01-01",
+        "cutoff_at": datetime.now(UTC).isoformat(),
+    }
+    analytics = request(client, "POST", "analytics", report_query)
+    if expected_model:
+        assert (
+            analytics["data_origin"] == "synthetic"
+            and analytics["dataset_version"] == expected_model["dataset"]
+        )
+    assert analytics["series"]
+    for kind, marker in (("csv", b"metric"), ("pdf", b"%PDF"), ("png", b"\x89PNG")):
+        chart = client.get(
+            "/v1/analytics/export",
+            params={"format": kind, "query": json.dumps(report_query)},
+        )
+        content = (
+            chart.content.removeprefix(b"\xef\xbb\xbf")
+            if kind == "csv"
+            else chart.content
+        )
+        assert chart.status_code == 200 and content.startswith(marker), (
+            kind,
+            chart.status_code,
+        )
     report = request(
         client,
         "POST",
@@ -229,7 +367,14 @@ def exercise(client, scan):
         f"Local OCR confidence {record['pages'][0]['confidence']}. E5 cosine score {match['components']['text']:.4f}.",
         flush=True,
     )
-    return item["document_id"], original, restored_profile["profile_id"]
+    return (
+        item["document_id"],
+        original,
+        restored_profile["profile_id"],
+        application_id,
+        forecast,
+        second_application["id"],
+    )
 
 
 def check_upgrade(binary, active, profile_root, log, identity, original):
@@ -350,7 +495,9 @@ def main():
     executable = app / "Contents/MacOS/prism-ai"
     assert executable.is_file()
     with connection(binary, profile_root, log) as (client, profile):
-        identity, original, restored_id = exercise(client, args.scan)
+        identity, original, restored_id, application_id, forecast, peer_id = exercise(
+            client, args.scan, manifest.get("prediction_model")
+        )
     with connection(binary, profile_root, log) as (client, reopened):
         assert profile != reopened and reopened == profile_root / restored_id
         loaded = client.get(f"/v1/documents/{identity}/content")
@@ -359,6 +506,14 @@ def main():
             request(client, "GET", "settings")["display_name"]
             == "PRISM Synthetic Acceptance"
         )
+        assert request(client, "GET", f"applications/{peer_id}")["stage"] == "new"
+        if forecast:
+            assert (
+                request(client, "GET", f"applications/{application_id}/forecast")[
+                    "latest"
+                ]
+                == forecast
+            )
     check_upgrade(binary, profile, profile_root, log, identity, original)
     check_native_start(executable, profile_root, log)
     assert manifest["files"] == inventory(app)

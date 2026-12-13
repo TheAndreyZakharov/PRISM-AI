@@ -1132,3 +1132,23 @@
 - Evidence — `dist/releases/prism-v1-local/manifest.json`, `dist/PRISM-AI.app` and `.local/logs/model-native-v1-service.log`.
 - Follow-up — Record the independent native restart, migration and recovery checks under I2–I4. Live hh.ru and Cloudflare remain separate from local checks.
 - Related entries — 091, R100, R104.
+
+### R106 — Standalone app passed local forecast and profile workflows
+
+- Date and phase — 2026-12-13, phases E, H and I
+- Step and plan reference — E2, H2, I2, §§ 9 and 12–13, standalone clean-profile workflow
+- Kind — Final for E2 and intermediate for H2 and I2
+- Outcome — The fresh frozen service accepted the corrected OCR fixture at confidence 94, computed E5 text similarity 0.9283, and ran approved offline forecasts with local explanations at matching and interview. The same person had a second application with independent state. CSV, PDF and PNG analytics exports succeeded after the test accepted the intended UTF-8 BOM. Encrypted backup, separate restore, activation, reopen and document byte comparison succeeded. The restored profile retained both applications and the saved forecast. The native shell started its packaged child and released the profile lock on exit. The immutable app inventory remained byte-for-byte unchanged.
+- Remaining checks — F2 is waiting on a successful public hh.ru connection after repeated HTTP 403. F3 needs populated credentials and confirmed live gateway settings. Full live acceptance under H2 and I2 and the corresponding H3 sign-off remain open. The native test covers the independent local workflow and does not certify the unrun manual UI or external provider paths.
+- Evidence — `scripts/verify_macos_bundle.py`, `.local/profiles/acceptance-model-native-v2/`, `.local/logs/model-native-v2-service.log`; existing application, vacancy, contact and task tests in `tests/test_local_applications.py` and `tests/test_local_vacancies.py`.
+- Related entries — R064, R104, R105.
+
+### R107 — LaunchServices and isolated installation lifecycle verified
+
+- Date and phase — 2026-12-13, phase I
+- Step and plan reference — I2 and I3, § 13, local launch, update, recovery and app removal from its launch location
+- Kind — Final for I3 and intermediate for I2
+- Outcome — LaunchServices opened a locally signed copy with a separate empty profile. Moving that test app out of its launch location preserved the database byte-for-byte and left the active app unchanged. The native acceptance script upgraded a previous-schema copy, verified the document and profile, reproduced refusal of an unknown future schema, and reopened the known-good database after recovery. Neither test modified the owner's profile.
+- Evidence — `.local/acceptance/model-finder-v1/verification.json`, `.local/profiles/acceptance-model-native-v2-upgrade/`, `.local/profiles/acceptance-model-native-v2-rollback/`.
+- Follow-up — Retain the local app for use. The final network-integrated I2 check remains open.
+- Related entries — R083, R105, R106.
