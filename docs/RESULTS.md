@@ -1201,3 +1201,12 @@
 - Outcome — A minimal vacancy search with only per_page and the configured developer contact in both user-agent headers returned HTTP 403 with error type forbidden. The public dictionaries endpoint returned HTTP 200 using the same host, transport and developer contact. The comparisons rule out an unreachable host and the optional search filters as explanations for the observed refusal. They do not establish which provider-side condition governs access to vacancy search.
 - Follow-up — Obtain an explanation or approved access path from hh.ru before repeating the live vacancy snapshot acceptance.
 - Related entries — R109, R110.
+
+### R113 — Live Cloudflare explanation verified in the packaged app
+
+- Date and phase — 2026-12-13, phase F
+- Step and plan reference — F3, §§ 7.6 and 12.3, live privacy verification and prediction explanation
+- Kind — Final
+- Outcome — The configured gateway returned logging disabled and cache TTL zero. The packaged API on a copy of the verified synthetic acceptance profile accepted the connection and privacy confirmation, rejected an explanation request without preview confirmation, and returned and stored a validated live Cloudflare explanation tied to the saved forecast. Repeating the same request key returned the same answer. The local numerical forecast was unchanged. The owner's matching local profile now has verified Cloudflare explanations enabled. No real applicant information was sent.
+- Evidence — `.local/logs/cloudflare-live-packaged-service.log`, active build `prism-v1-cloudflare-format`, and the confirmed production API responses from the synthetic profile. Keychain replacement for the owner profile was independently verified.
+- Related entries — R102, R110, R111.
