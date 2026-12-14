@@ -1691,3 +1691,40 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Confirmed `scripts/train.sh --dataset synthetic-v2 --run-id synthetic-v2-full` selects the v2 release, validates its manifest and file hashes, and prepares separate v2 preprocessors, stage matrices and train/validation E5 vectors before scheduling the model comparisons. The aggregate report now labels its validation cohort using the selected release version instead of always saying synthetic v1. End-to-end preflight remains pending until K2 publishes the v2 release; fitting and probability calibration were not run.
 - Evidence — [Training queue](../ml/training/full_run.py) · [Report generator](../ml/modeling/development_report.py) · [Launcher](../scripts/train.sh).
 - Related entries — R163–R164, Decision 130 and K4.
+
+### R166 — Synthetic-v2 400,000-application release completed
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K2
+- Step and plan reference — K2, § 17
+- Kind — Final for the frozen K2 release
+- Outcome — `./scripts/build_dataset.sh --dataset synthetic-v2` completed in 98.8 seconds and reported 400,000/400,000 applications generated and validated. The release contains 280,000 train, 30,000 validation selection, 30,000 validation calibration and 60,000 test applications; the manifest records SHA-256 `fa5f43d694a8f60c5e67782c925e3a21bd31fcc859a41ea8e25923eacec7d185`. Parquet files occupy about 419 MB in the local repository. The test target values remain unopened by K3.
+- Evidence — [Dataset manifest](../data/synthetic/v2/manifest.json) · local build summary `.local/dataset-builds/synthetic-v2-20261214-010746/summary.json` · progress receipt `.local/dataset-builds/synthetic-v2-20261214-010746/progress.json`.
+- Related entries — R163–R165, Decision 130 and K2.
+
+### R167 — Synthetic-v2 dataset analysis accepted for K4
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K3
+- Step and plan reference — K3, § 17
+- Kind — Final for K3; test evaluation deliberately not performed
+- Outcome — Executed the project-environment analysis notebook and saved the aggregate profile, written report and five PNG/SVG figures. Verified manifest-linked file hashes, Parquet schemas and row quotas across all partitions; checked candidate, vacancy and application IDs for duplicates and cross-partition overlap; confirmed match-stage timestamps do not post-date the prediction cutoff. The test partition was restricted to manifest sizes, file hashes, schemas, row counts and entity-isolation checks; no test features or labels were loaded. All six role families and both A/R12 classes have support in train and both validation folds. Positive rates in train are 81.3% for A and 81.0% for R12; `potential_P` equals 1.0 in 66.9% of train applications. This ceiling and the positive-class prevalence require prevalence-aware metrics and role-level diagnostics.
+- Comparison — The K1 tabular pilot's single v1 reference seed versus three v2 seeds shows validation MAE of 0.194 vs 0.050 for P, 0.220 vs 0.089 for V, and 0.168 vs 0.088 for Q; ±0.10 coverage is 32.4% vs 82.4%, 28.0% vs 74.9%, and 33.3% vs 70.4%. Binary ROC-AUC is 0.596 vs 0.860 for A and 0.534 vs 0.837 for R12. These small, like-sized pilot cohorts provide directional evidence only, not a paired statistical comparison, final 400k-release result or real-world claim.
+- Evidence — [Executed notebook](../notebooks/synthetic/synthetic-v2-analysis.ipynb) · [Analysis report](../reports/synthetic/v2/analysis/analysis.md) · [Aggregate profile](../reports/synthetic/v2/analysis/profile.json) · [Figures and index](../reports/index.md#synthetic-v2--анализ-выпущенного-датасета).
+- Related entries — Decision 132 and K3.
+
+### R168 — Dataset training now selects MPS or CPU from runtime availability
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K4 preparation
+- Step and plan reference — K4, § 17
+- Kind — Implementation and schedule verification; model fitting not started
+- Outcome — The current project `.venv` runs on arm64 with an MPS-enabled PyTorch build but reports MPS unavailable. The training queue now selects CPU in that environment and retains MPS when available. The selected device is recorded in the training input receipt and shown in the log; the same device is passed to local E5 preparation, neural tasks and matching validation. Updated the schedule test; all three training-progress tests passed. No training task was started.
+- Evidence — [Training queue](../ml/training/full_run.py) · [Training schedule tests](../tests/test_training_progress.py) · CLI help, Ruff and syntax checks.
+- Related entries — Decision 131 and K4.
+
+### R169 — Synthetic-v2 K4 input preflight completed
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K4 preparation
+- Step and plan reference — K4, § 17
+- Kind — Final for input preparation and schedule validation; model fitting remains pending
+- Outcome — Ran `./scripts/train.sh --dataset synthetic-v2 --run-id synthetic-v2-full --check-only`. Verified the release-bound preprocessing manifest, five-stage training/validation matrices and local E5 resume-vector cache; the cache contains 101,512 resume vectors and 432 vacancy vectors. The preflight selected CPU because MPS is unavailable in this runtime and validated a schedule of 9 pipeline, 100 classical and 100 neural tasks (209 total). The command exited successfully. `--check-only` did not fit models or produce final model-quality results; run the training command separately when ready.
+- Evidence — [Training queue and preflight](../ml/training/full_run.py) · local input manifests under `.local/d1/preprocessing-v2/`, `.local/d3/stage-data-v2/` and `.local/d3/e5-cache-v2/` (not tracked).
+- Related entries — R166–R168, Decision 131 and K4.

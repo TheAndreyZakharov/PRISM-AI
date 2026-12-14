@@ -1225,3 +1225,21 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The 400,000-row build and full comparison need visible, recoverable progress, while an explicit dataset selector prevents training a run against whichever release happened to be hard-coded in a module. Dataset-specific local artifacts prevent preprocessing statistics and text vectors from crossing release versions.
 - Consequences — Build and training commands stay within the repository. ETA is an estimate based on recent row throughput and includes a finalization allowance. The dashboard implementation is ready, but the full v2 release and training run remain unstarted; performance and ETA will be observed during the owner's first release.
 - Related entries — K2, K4, and R163.
+
+### 131 — Fall back to CPU when Metal is unavailable
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K4 preparation
+- Step and plan reference — K4 device selection and reproducible run receipt
+- Decision — Select MPS when `torch.backends.mps.is_available()` is true in the project environment; otherwise run E5 preparation, neural comparisons and matching validation on CPU. Record the selected training device in the run inputs receipt and console log. Do not let `--check-only` or the training command terminate solely because MPS is unavailable.
+- Rationale — The 2026-12-14 project `.venv` reports an Apple arm64 host and an MPS-enabled PyTorch build, but MPS is not available to the process. The original hard gate would make the documented v2 training command fail before it could prepare or run any comparisons. Neural and embedding code already support CPU, which preserves the same data and model definitions while allowing slower execution.
+- Consequences — The same command works on MPS-capable and CPU-only project environments. A CPU run may take substantially longer; the selected device is visible in the receipt and run log, and model results remain device-specific experiment outputs.
+- Related entries — Decision 130, R168 and K4.
+
+### 132 — Accept the synthetic-v2 release for K4 with explicit interpretation limits
+
+- Date and phase — 2026-12-14, synthetic-v2 experiment, K3
+- Step and plan reference — K3, § 17
+- Decision — Accept the generated 400,000-application v2 release for model comparison after the manifest, file fingerprints, Parquet schemas, quotas, temporal availability and partition-isolation checks pass. Keep the test target values sealed through K4 and calibration.
+- Rationale — The train and validation folds preserve consistent role/label distributions, all six role families and both binary classes have support, and match-stage input associations are present without target or latent fields in the feature contract. The three-seed K1 pilot shows stronger development signal than the like-sized v1 reference.
+- Consequences — K4 may proceed on this immutable manifest. Interpret the pilot only as learnability within the synthetic scenario: A/R12 positive prevalence is about 81%, and P has a pronounced ceiling at 1.0. Report prevalence-aware measures and role-specific errors; do not claim real-world validity. The generated release remains project-local and ignored by Git because its Parquet files total about 419 MB.
+- Related entries — Decision 129, K3, K4, and R167.

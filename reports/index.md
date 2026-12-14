@@ -83,3 +83,8 @@
 ## Synthetic-v2 — пилот генератора и прогноза
 
 - [Результат K1 и сравнение по ролям](synthetic/v2/pilot/pilot-v2.md) · [Метрики, протокол и контрольные суммы](synthetic/v2/pilot/pilot-v2.json)
+
+## Synthetic-v2 — анализ выпущенного датасета
+
+- [K3: выводы и ограничения](synthetic/v2/analysis/analysis.md) · [Агрегаты и manifest hash](synthetic/v2/analysis/profile.json) · [Выполненный ноутбук](../notebooks/synthetic/synthetic-v2-analysis.ipynb)
+- Графики: [разбиения и prevalence](synthetic/v2/analysis/figures/split_and_binary_prevalence.png) · [исходы по ролевым семействам](synthetic/v2/analysis/figures/potential_outcomes_by_role.png) · [связи признаков и целей](synthetic/v2/analysis/figures/train_feature_target_associations.png) · [покрытие наблюдаемых меток](synthetic/v2/analysis/figures/observed_label_coverage.png) · [опыт по ролям](synthetic/v2/analysis/figures/experience_by_role.png)

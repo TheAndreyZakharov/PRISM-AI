@@ -64,8 +64,10 @@ def preflight(dataset: str) -> dict:
     ACTIVE_RELEASE = release_root
     child_env = os.environ | {"PRISM_DATASET_PATH": str(release_root)}
     verify_model(read_yaml(CONFIG))
-    if not torch.backends.mps.is_available():
-        raise ValueError("Apple Metal is unavailable in the project Python process.")
+    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    print(
+        f"Training device selected by this project environment: {device}.", flush=True
+    )
     stages, vectors = paths["stages"], paths["vectors"]
     preprocessors = paths["preprocessors"]
 
@@ -113,7 +115,7 @@ def preflight(dataset: str) -> dict:
                     "--output",
                     vectors,
                     "--device",
-                    "mps",
+                    device,
                     "--resume",
                 ]
                 print(f"Resuming local text cache for {dataset}…", flush=True)
@@ -127,7 +129,7 @@ def preflight(dataset: str) -> dict:
                         "--output",
                         vectors,
                         "--device",
-                        "mps",
+                        device,
                     ],
                     vectors,
                     "local text vectors",
@@ -188,11 +190,11 @@ def preflight(dataset: str) -> dict:
         "stage_data_sha256": digest(paths["stages"] / "manifest.json"),
         "embedding_cache_sha256": digest(paths["vectors"] / "manifest.json"),
         "torch": str(torch.__version__),
-        "device": "mps",
+        "device": device,
     }
 
 
-def schedule(run: Path, protocol: dict, paths: dict) -> tuple[Step, ...]:
+def schedule(run: Path, protocol: dict, paths: dict, device: str) -> tuple[Step, ...]:
     python = (sys.executable, "-m")
     data = ("--data", paths["stages"])
     baselines = run / "baselines"
@@ -230,9 +232,9 @@ def schedule(run: Path, protocol: dict, paths: dict) -> tuple[Step, ...]:
     )
     neural_families = (
         ("potential", "mlp", "MLP", "cpu"),
-        ("potential", "multitask_ft_transformer", "MTL FT · potential", "mps"),
-        ("observed", "multitask_ft_transformer", "MTL FT · observed", "mps"),
-        ("potential", "ft_transformer", "FT-Transformer", "mps"),
+        ("potential", "multitask_ft_transformer", "MTL FT · potential", device),
+        ("observed", "multitask_ft_transformer", "MTL FT · observed", device),
+        ("potential", "ft_transformer", "FT-Transformer", device),
     )
     neural = (
         Step(
@@ -313,7 +315,7 @@ def schedule(run: Path, protocol: dict, paths: dict) -> tuple[Step, ...]:
         ),
         Step(
             "Professional evidence matching",
-            (*python, "ml.modeling.matching_validation", "--device", "mps"),
+            (*python, "ml.modeling.matching_validation", "--device", device),
             "matching-evidence.json",
         ),
         Step(
@@ -458,9 +460,11 @@ def main() -> None:
         protocol = read_yaml(PROTOCOL_FILE)
         paths = DATASETS[args.dataset]
         inputs = preflight(args.dataset)
-        steps = schedule(run, protocol, paths)
+        steps = schedule(run, protocol, paths, inputs["device"])
         if args.check_only:
-            print(f"Verified {args.dataset} development inputs and Apple Metal.")
+            print(
+                f"Verified {args.dataset} development inputs; selected device: {inputs['device']}."
+            )
             for mode in ("pipeline", "classical", "neural"):
                 print(
                     f"{mode}: {sum(step.mode == mode for step in steps)} scheduled tasks"

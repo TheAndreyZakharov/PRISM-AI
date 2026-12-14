@@ -31,8 +31,11 @@ def test_dashboard_schedule_matches_the_frozen_comparison(tmp_path, monkeypatch)
             }
         )
     )
-    monkeypatch.setattr(full_run, "STAGES", tmp_path)
-    steps = full_run.schedule(tmp_path / "run", protocol)
+    paths = dict(full_run.DATASETS["synthetic-v1"])
+    paths["stages"] = tmp_path
+    paths["vectors"] = tmp_path / "vectors"
+    paths["preprocessors"] = tmp_path / "preprocessors.json"
+    steps = full_run.schedule(tmp_path / "run", protocol, paths, "cpu")
     assert Counter(step.mode for step in steps) == {
         "pipeline": 9,
         "classical": 100,
@@ -61,6 +64,11 @@ def test_dashboard_schedule_matches_the_frozen_comparison(tmp_path, monkeypatch)
     }
     assert steps[-1].artifact == "report"
     assert all("--stop-after" not in step.command for step in steps)
+    assert all(
+        step.command[step.command.index("--device") + 1] == "cpu"
+        for step in steps
+        if "--device" in step.command
+    )
 
 
 def test_progress_consumes_a_quiet_subprocess_and_writes_final_files(
@@ -94,6 +102,9 @@ print("fixture completed", flush=True)
         "MLP",
         "match",
         10,
+    )
+    (tmp_path / "inputs.json").write_text(
+        json.dumps({"dataset_version": "synthetic-v2"})
     )
     terminal = io.StringIO()
     progress = Progress(
@@ -130,6 +141,9 @@ def test_progress_forecasts_only_after_measurements_and_keeps_interrupted_state(
     first = Step("First", (), "classical/one", "classical", "XGBoost", "match", 100)
     second = Step(
         "Second", (), "classical/two", "classical", "XGBoost", "assessment", 50
+    )
+    (tmp_path / "inputs.json").write_text(
+        json.dumps({"dataset_version": "synthetic-v1"})
     )
     progress = Progress(tmp_path, (first, second), plain=True)
     assert progress.snapshot("running")["eta_seconds"] is None

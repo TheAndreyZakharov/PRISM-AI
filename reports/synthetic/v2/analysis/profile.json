@@ -1,0 +1,1190 @@
+{
+  "application_time_checks": {
+    "train": {
+      "application_at_match_cutoff": true,
+      "candidate_known_at_application": true,
+      "match_known_at_cutoff": true,
+      "vacancy_known_at_application": true
+    },
+    "validation_calibration": {
+      "application_at_match_cutoff": true,
+      "candidate_known_at_application": true,
+      "match_known_at_cutoff": true,
+      "vacancy_known_at_application": true
+    },
+    "validation_select": {
+      "application_at_match_cutoff": true,
+      "candidate_known_at_application": true,
+      "match_known_at_cutoff": true,
+      "vacancy_known_at_application": true
+    }
+  },
+  "dataset_version": "synthetic-v2",
+  "entity_partition_checks": {
+    "duplicates_within_partition": [],
+    "overlap": {
+      "application_id": 0,
+      "candidate_id": 0,
+      "vacancy_id": 0
+    }
+  },
+  "fairness_audit": {
+    "changed_attribute": "age",
+    "pairs": 1200
+  },
+  "figures": [
+    "[PNG](figures/split_and_binary_prevalence.png) · [SVG](figures/split_and_binary_prevalence.svg)",
+    "[PNG](figures/potential_outcomes_by_role.png) · [SVG](figures/potential_outcomes_by_role.svg)",
+    "[PNG](figures/train_feature_target_associations.png) · [SVG](figures/train_feature_target_associations.svg)",
+    "[PNG](figures/observed_label_coverage.png) · [SVG](figures/observed_label_coverage.svg)",
+    "[PNG](figures/experience_by_role.png) · [SVG](figures/experience_by_role.svg)"
+  ],
+  "files": {
+    "audit": {
+      "fairness_pairs": {
+        "bytes": 124204,
+        "rows": 2400,
+        "sha256": "sha256:b182c735d86a2b9afa07f7650119264a9c635b5dfbb61c68fb19246e2e63e2fb"
+      }
+    },
+    "test": {
+      "application_events": {
+        "bytes": 21346671,
+        "rows": 319737,
+        "sha256": "sha256:8b4201e31ea4d6f510712006aea2428baf29fb43517dd573d9d76ee4b1a9e6bf"
+      },
+      "applications": {
+        "bytes": 5528545,
+        "rows": 60000,
+        "sha256": "sha256:4c6da136acc0967925b2f35c1640c3aeba564edf84033421970914ca2b41c960"
+      },
+      "candidates": {
+        "bytes": 1078493,
+        "rows": 22500,
+        "sha256": "sha256:ecd3e9722864c8b965f93ff045903ae45a6fac9a6d62abdb44d244763b03f77d"
+      },
+      "documents": {
+        "bytes": 5329156,
+        "rows": 31500,
+        "sha256": "sha256:3997c18b7ef78f1c5831ff79a6449758689520c26f86c6130d11de281029a205"
+      },
+      "employment_outcomes": {
+        "bytes": 2656690,
+        "rows": 60000,
+        "sha256": "sha256:4af493f912c107084403e4353179d35eb55e22b49a85b19d99671f74cf8529ba"
+      },
+      "match_snapshots": {
+        "bytes": 8492906,
+        "rows": 60000,
+        "sha256": "sha256:0b91e7e03a9664035e50321b1fb809c7f6162363cd98409eb0280365e9278216"
+      },
+      "offers": {
+        "bytes": 648999,
+        "rows": 5288,
+        "sha256": "sha256:c842a33b15cef035a56f4880592b361aefa76e27d690f07e81888188dd8c4b23"
+      },
+      "training_labels": {
+        "bytes": 3569065,
+        "rows": 60000,
+        "sha256": "sha256:f36348503c334445f63da87e87efd5358b97f7baf7fa7c2044022c8a60ad89e2"
+      },
+      "vacancies": {
+        "bytes": 848514,
+        "rows": 9000,
+        "sha256": "sha256:c3cacf391182b8f44fc5ceec613d18ba8f551def78f558d722ef139d2fd6f3f5"
+      },
+      "vacancy_cost_events": {
+        "bytes": 10551357,
+        "rows": 103929,
+        "sha256": "sha256:56531cb123606490a2bc97da0f4f3f98b46c866ecbef35cd3c5847ec7cc29611"
+      },
+      "vacancy_requirements": {
+        "bytes": 502379,
+        "rows": 38754,
+        "sha256": "sha256:bf3478a0a0e753908f85e5c95f1b0503bf33a6af6c04a9faf7fc1e7852e7a27b"
+      }
+    },
+    "train": {
+      "application_events": {
+        "bytes": 99610148,
+        "rows": 1492130,
+        "sha256": "sha256:3660d47d9071eacab3d90b2901f6b48f7b4313f3c56a4a7a2ea94a51297587a6"
+      },
+      "applications": {
+        "bytes": 32873736,
+        "rows": 280000,
+        "sha256": "sha256:e70ede21c63d1667fb6ddd4abbce1abe1e640b33b0dc17617dc19a0fa49cb4e9"
+      },
+      "candidates": {
+        "bytes": 4990023,
+        "rows": 105000,
+        "sha256": "sha256:9bcee63b124d53a635b47a7a2198c47fe8a0913cf2602f499d44660698242d77"
+      },
+      "documents": {
+        "bytes": 23311283,
+        "rows": 147000,
+        "sha256": "sha256:003c2be2d7deaa06864e312d5c66a48ccf06e78548428504adc81d03266b1364"
+      },
+      "employment_outcomes": {
+        "bytes": 12311265,
+        "rows": 280000,
+        "sha256": "sha256:21c414f8f327a88fb90dddf1a28d7eeee030d54ea1b5ca575dab3bab35e91721"
+      },
+      "match_snapshots": {
+        "bytes": 46663764,
+        "rows": 280000,
+        "sha256": "sha256:c1995e51dbb80d47c7948d6d2c48e6842c069913726834fda275ccbe1461a14d"
+      },
+      "offers": {
+        "bytes": 2999211,
+        "rows": 24320,
+        "sha256": "sha256:a9b9cda1225ccf3e60d33108e4ea6d7d6672185fb1d0547a8ad61893424a219d"
+      },
+      "training_labels": {
+        "bytes": 16587669,
+        "rows": 280000,
+        "sha256": "sha256:ee79d19b204c42ab9b50151bccfaad3b24ffd0b9076e9e964f84d26c939a7a76"
+      },
+      "vacancies": {
+        "bytes": 3841733,
+        "rows": 42000,
+        "sha256": "sha256:816e4459036af2849766ab7f1749758f9530e5e2fdd1a692be548245b26f52dd"
+      },
+      "vacancy_cost_events": {
+        "bytes": 53648996,
+        "rows": 485206,
+        "sha256": "sha256:d352560fc4def0ef43a2910c41b459bc50918d028e38980e5ecde3a3905b2b27"
+      },
+      "vacancy_requirements": {
+        "bytes": 2323340,
+        "rows": 180852,
+        "sha256": "sha256:66e47a49e856d3ce07ab637e02e2718f6d6bed29b1f466bbf701df0a34f6c4a4"
+      }
+    },
+    "validation_calibration": {
+      "application_events": {
+        "bytes": 10762785,
+        "rows": 161272,
+        "sha256": "sha256:b5b3bf2f87f2249d4df9d2e8a0c788964c4781c66d3bccf5fa89e360d3844f08"
+      },
+      "applications": {
+        "bytes": 2390626,
+        "rows": 30000,
+        "sha256": "sha256:7bff87a75a2ef8fcb4e40310e93c0f01730dbad55d6a2deab8f7ae47255d88e2"
+      },
+      "candidates": {
+        "bytes": 539767,
+        "rows": 11250,
+        "sha256": "sha256:b5de40ed715db45ca15ef9dd67e2b5666d124f4600f488430cca9cca56702a6d"
+      },
+      "documents": {
+        "bytes": 2674366,
+        "rows": 15750,
+        "sha256": "sha256:a4e29a88739df43419e464af9a7db3dc27887ce41755512e54f07da830af0923"
+      },
+      "employment_outcomes": {
+        "bytes": 1335071,
+        "rows": 30000,
+        "sha256": "sha256:733f4c0746c871888ed53ea09d9e0072c9bf3658b80987d5da5f19c2d54e29fd"
+      },
+      "match_snapshots": {
+        "bytes": 3874876,
+        "rows": 30000,
+        "sha256": "sha256:cd2772aa41c5b7ce6820ae08fd67b594c7f9d521da0f86e1780c415edb572ced"
+      },
+      "offers": {
+        "bytes": 327637,
+        "rows": 2664,
+        "sha256": "sha256:4d7f3e86132a9f99969f04b6678bdbe696647bcf75ec35f72dbc4d1c265ea9c6"
+      },
+      "training_labels": {
+        "bytes": 1784420,
+        "rows": 30000,
+        "sha256": "sha256:f29473bab1cf723b1dca4614d8e562265a4fae77e0c152654a48b4db1f0d8b80"
+      },
+      "vacancies": {
+        "bytes": 438061,
+        "rows": 4500,
+        "sha256": "sha256:f2b1015165898a6deebe1b63dd020468302efc98718065f4e0476cdf1d606600"
+      },
+      "vacancy_cost_events": {
+        "bytes": 5172733,
+        "rows": 52618,
+        "sha256": "sha256:f59056f835e891f8e90273384f1f01e231246ac7a7cf84fad80be64dc67cddef"
+      },
+      "vacancy_requirements": {
+        "bytes": 252635,
+        "rows": 19375,
+        "sha256": "sha256:13c6d38e3b2372bc876071e1043cce756a1513fd3d32bdf950ec06beabfd462a"
+      }
+    },
+    "validation_select": {
+      "application_events": {
+        "bytes": 10703644,
+        "rows": 160319,
+        "sha256": "sha256:7a61e77deab6b498091cafac2a59a0dab922a20caa081a9be1473dac7ccff4a4"
+      },
+      "applications": {
+        "bytes": 2390268,
+        "rows": 30000,
+        "sha256": "sha256:f3b8981981a384ab0fdea1e8d6c5350a44978cb04f20afbf6dcbe4583291700a"
+      },
+      "candidates": {
+        "bytes": 539361,
+        "rows": 11250,
+        "sha256": "sha256:4c5b418290f0988ae4c6e55a43285a49fdc3763152e2be4f545ba56a96dbbe84"
+      },
+      "documents": {
+        "bytes": 2674136,
+        "rows": 15750,
+        "sha256": "sha256:cd93e4971e7e091d3836132693d2bc466dab77b29601ccc675601230c8aa8ba8"
+      },
+      "employment_outcomes": {
+        "bytes": 1331837,
+        "rows": 30000,
+        "sha256": "sha256:fedc0b7c7767c610a82cf86f6c492fb4191ca75fe74fdb6ec84c4134cc784f2d"
+      },
+      "match_snapshots": {
+        "bytes": 3874841,
+        "rows": 30000,
+        "sha256": "sha256:99501ede1b3d0ee70110c9fd96a5331647354c27bbe4ac266fc01ccc5bb4db80"
+      },
+      "offers": {
+        "bytes": 326393,
+        "rows": 2654,
+        "sha256": "sha256:278ecd51d9ab11b96513bdf7c23a67a7003141290a2a819d3ad252516561ab0b"
+      },
+      "training_labels": {
+        "bytes": 1788371,
+        "rows": 30000,
+        "sha256": "sha256:f2a3d4a783a368025e758b3873b9b8b0ccb73d4b27177784630d639f1620bb3a"
+      },
+      "vacancies": {
+        "bytes": 437880,
+        "rows": 4500,
+        "sha256": "sha256:120625566c9f9720bfccea77c83de489754a64a220c776afda13459c313808df"
+      },
+      "vacancy_cost_events": {
+        "bytes": 5137648,
+        "rows": 52227,
+        "sha256": "sha256:a3e47a2c68689b139a2cb2eb92ce12d1a8048a43c599e78776e3e21f27192928"
+      },
+      "vacancy_requirements": {
+        "bytes": 251982,
+        "rows": 19375,
+        "sha256": "sha256:3c93bb34926a0d2e0e10e87b0a1f90ae2901ba891499b20a983cb6298afbd2e1"
+      }
+    }
+  },
+  "findings": {
+    "notes": [
+      "Recorded split quotas, file fingerprints, schemas, application-time availability checks and cross-partition identity checks passed.",
+      "Potential A and R12 have roughly 81% positive prevalence; use ROC-AUC, PR-AUC and balanced accuracy rather than raw accuracy alone.",
+      "Potential P has a substantial ceiling mass at 1.0. The learnable educational scenario may make P metrics optimistic; inspect role-specific errors and calibration.",
+      "The K1 multi-seed pilot shows materially stronger v2 validation signal than the v1 reference. This demonstrates learnability in the simulator, not real-world validity."
+    ],
+    "status": "accepted_for_k4"
+  },
+  "manifest_sha256": "sha256:fa5f43d694a8f60c5e67782c925e3a21bd31fcc859a41ea8e25923eacec7d185",
+  "model_feature_contract": {
+    "match_features": [
+      "vacancy_family",
+      "vacancy_seniority",
+      "vacancy_headcount",
+      "total_experience_months",
+      "relevant_experience_months",
+      "skill_score",
+      "experience_score",
+      "qualification_score",
+      "text_score",
+      "match_score",
+      "mandatory_evidence",
+      "resume_text",
+      "vacancy_text"
+    ],
+    "restricted_features_excluded": true,
+    "schema_source": "data/config/analytical_schema_v1.yml"
+  },
+  "operation_as_of": "2026-11-30T23:59:59.999999+03:00",
+  "partition_counts": {
+    "test": {
+      "applications": 60000,
+      "candidates": 22500,
+      "vacancies": 9000
+    },
+    "train": {
+      "applications": 280000,
+      "candidates": 105000,
+      "vacancies": 42000
+    },
+    "validation_calibration": {
+      "applications": 30000,
+      "candidates": 11250,
+      "vacancies": 4500
+    },
+    "validation_select": {
+      "applications": 30000,
+      "candidates": 11250,
+      "vacancies": 4500
+    }
+  },
+  "pilot_model_comparison": {
+    "pilot_sha256": "sha256:3fc1c285eef74e180233174c7da836147fb4f2b759a9557753b437da189a2c1b",
+    "seed_counts": {
+      "synthetic-v1": 1,
+      "synthetic-v2": 3
+    },
+    "tabular_validation_means": {
+      "synthetic-v1": {
+        "potential_A": {
+          "brier": 0.16362772715090285,
+          "roc_auc": 0.5958520304511865
+        },
+        "potential_P": {
+          "mae": 0.19414968559337856,
+          "within_0_10": 0.3244444444444444
+        },
+        "potential_Q": {
+          "mae": 0.16801981522251916,
+          "within_0_10": 0.3333333333333333
+        },
+        "potential_R12": {
+          "brier": 0.18652505338613057,
+          "roc_auc": 0.533450132806963
+        },
+        "potential_V": {
+          "mae": 0.21978395089766553,
+          "within_0_10": 0.28
+        }
+      },
+      "synthetic-v2": {
+        "potential_A": {
+          "brier": 0.09167275575695889,
+          "roc_auc": 0.860009829811461
+        },
+        "potential_P": {
+          "mae": 0.04966411293936099,
+          "within_0_10": 0.8244444444444444
+        },
+        "potential_Q": {
+          "mae": 0.08821298210049784,
+          "within_0_10": 0.704074074074074
+        },
+        "potential_R12": {
+          "brier": 0.09727234984976128,
+          "roc_auc": 0.8372651240717728
+        },
+        "potential_V": {
+          "mae": 0.08859156796338193,
+          "within_0_10": 0.7485185185185186
+        }
+      }
+    }
+  },
+  "roles_and_scenarios": {
+    "train": {
+      "applications": 280000,
+      "observed_targets": {
+        "applications": 280000,
+        "confirmed_starts": 12166,
+        "observed_A": {
+          "coverage_among_starts": 0.8843498273878021,
+          "known": 10759,
+          "negative": 1241,
+          "positive": 9518,
+          "unknown_after_start": 1407
+        },
+        "observed_P": {
+          "coverage_among_starts": 0.7731382541509124,
+          "known": 9406,
+          "mean": 0.9030844437772182,
+          "unknown_after_start": 2760
+        },
+        "observed_Q": {
+          "coverage_among_starts": 0.6333223738287029,
+          "known": 7705,
+          "mean": 0.874783944310045,
+          "unknown_after_start": 4461
+        },
+        "observed_R12": {
+          "coverage_among_starts": 0.7496301167187243,
+          "known": 9120,
+          "negative": 1382,
+          "positive": 7738,
+          "unknown_after_start": 3046
+        },
+        "observed_V": {
+          "coverage_among_starts": 0.910406049646556,
+          "known": 11076,
+          "mean": 0.5686665259466345,
+          "unknown_after_start": 1090
+        }
+      },
+      "potential_targets": {
+        "potential_A": {
+          "n": 280000,
+          "negative": 52364,
+          "positive": 227636,
+          "positive_rate": 0.8129857142857143
+        },
+        "potential_P": {
+          "at_one_share": 0.6686607142857143,
+          "at_zero_share": 0.12505,
+          "max": 1.0,
+          "mean": 0.7799275009481685,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 280000,
+          "q05": 0.0,
+          "q95": 1.0,
+          "sd": 0.36958609642576573
+        },
+        "potential_Q": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.034178571428571426,
+          "max": 0.9979310344827587,
+          "mean": 0.7700050414900678,
+          "median": 0.9488888888888889,
+          "min": 0.0,
+          "n": 280000,
+          "q05": 0.04230769230769232,
+          "q95": 0.9740740740740741,
+          "sd": 0.2943110765652164
+        },
+        "potential_R12": {
+          "n": 280000,
+          "negative": 53147,
+          "positive": 226853,
+          "positive_rate": 0.8101892857142857
+        },
+        "potential_V": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.08645357142857144,
+          "max": 0.9793103448275862,
+          "mean": 0.5238011253937178,
+          "median": 0.5714285714285714,
+          "min": 0.0,
+          "n": 280000,
+          "q05": 0.0,
+          "q95": 0.7448275862068965,
+          "sd": 0.19754294027177913
+        }
+      },
+      "roles": {
+        "equipment_selection": 67200,
+        "installation": 39200,
+        "service_commissioning": 28000,
+        "system_design": 39200,
+        "technical_procurement": 44800,
+        "technical_sales": 61600
+      },
+      "scenarios": {
+        "bias_audit_scenario": 8441,
+        "incomplete_documents": 22548,
+        "misleading_keywords": 22605,
+        "role_complexity": 17093,
+        "scarce_skills": 33571,
+        "source_shift": 13384,
+        "typical": 162358
+      }
+    },
+    "validation_calibration": {
+      "applications": 30000,
+      "observed_targets": {
+        "applications": 30000,
+        "confirmed_starts": 1354,
+        "observed_A": {
+          "coverage_among_starts": 0.8833087149187593,
+          "known": 1196,
+          "negative": 140,
+          "positive": 1056,
+          "unknown_after_start": 158
+        },
+        "observed_P": {
+          "coverage_among_starts": 0.7791728212703102,
+          "known": 1055,
+          "mean": 0.9104635351307596,
+          "unknown_after_start": 299
+        },
+        "observed_Q": {
+          "coverage_among_starts": 0.6344165435745938,
+          "known": 859,
+          "mean": 0.8753793002547497,
+          "unknown_after_start": 495
+        },
+        "observed_R12": {
+          "coverage_among_starts": 0.7451994091580503,
+          "known": 1009,
+          "negative": 153,
+          "positive": 856,
+          "unknown_after_start": 345
+        },
+        "observed_V": {
+          "coverage_among_starts": 0.9098966026587888,
+          "known": 1232,
+          "mean": 0.5748024114865248,
+          "unknown_after_start": 122
+        }
+      },
+      "potential_targets": {
+        "potential_A": {
+          "n": 30000,
+          "negative": 5389,
+          "positive": 24611,
+          "positive_rate": 0.8203666666666667
+        },
+        "potential_P": {
+          "at_one_share": 0.6724,
+          "at_zero_share": 0.12153333333333333,
+          "max": 1.0,
+          "mean": 0.7845036808462954,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 30000,
+          "q05": 0.0,
+          "q95": 1.0,
+          "sd": 0.36634957628812875
+        },
+        "potential_Q": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.03283333333333333,
+          "max": 0.9917241379310345,
+          "mean": 0.7741288134118766,
+          "median": 0.9492307692307692,
+          "min": 0.0,
+          "n": 30000,
+          "q05": 0.044444444444444446,
+          "q95": 0.9738461538461539,
+          "sd": 0.29071777315849723
+        },
+        "potential_R12": {
+          "n": 30000,
+          "negative": 5638,
+          "positive": 24362,
+          "positive_rate": 0.8120666666666667
+        },
+        "potential_V": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.08233333333333333,
+          "max": 0.9172413793103449,
+          "mean": 0.5263400774002498,
+          "median": 0.5714285714285714,
+          "min": 0.0,
+          "n": 30000,
+          "q05": 0.0,
+          "q95": 0.7448275862068965,
+          "sd": 0.19456460327160072
+        }
+      },
+      "roles": {
+        "equipment_selection": 7200,
+        "installation": 4200,
+        "service_commissioning": 3000,
+        "system_design": 4200,
+        "technical_procurement": 4800,
+        "technical_sales": 6600
+      },
+      "scenarios": {
+        "bias_audit_scenario": 812,
+        "incomplete_documents": 2353,
+        "misleading_keywords": 2487,
+        "role_complexity": 1702,
+        "scarce_skills": 3674,
+        "source_shift": 1576,
+        "typical": 17396
+      }
+    },
+    "validation_select": {
+      "applications": 30000,
+      "observed_targets": {
+        "applications": 30000,
+        "confirmed_starts": 1331,
+        "observed_A": {
+          "coverage_among_starts": 0.8700225394440271,
+          "known": 1158,
+          "negative": 137,
+          "positive": 1021,
+          "unknown_after_start": 173
+        },
+        "observed_P": {
+          "coverage_among_starts": 0.7468069120961683,
+          "known": 994,
+          "mean": 0.9089754252235406,
+          "unknown_after_start": 337
+        },
+        "observed_Q": {
+          "coverage_among_starts": 0.6100676183320811,
+          "known": 812,
+          "mean": 0.8773835192846415,
+          "unknown_after_start": 519
+        },
+        "observed_R12": {
+          "coverage_among_starts": 0.7565740045078888,
+          "known": 1007,
+          "negative": 167,
+          "positive": 840,
+          "unknown_after_start": 324
+        },
+        "observed_V": {
+          "coverage_among_starts": 0.9151014274981217,
+          "known": 1218,
+          "mean": 0.5680213683625156,
+          "unknown_after_start": 113
+        }
+      },
+      "potential_targets": {
+        "potential_A": {
+          "n": 30000,
+          "negative": 5490,
+          "positive": 24510,
+          "positive_rate": 0.817
+        },
+        "potential_P": {
+          "at_one_share": 0.6683,
+          "at_zero_share": 0.11983333333333333,
+          "max": 1.0,
+          "mean": 0.7823683050471567,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 30000,
+          "q05": 0.0,
+          "q95": 1.0,
+          "sd": 0.3663695275026494
+        },
+        "potential_Q": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.032266666666666666,
+          "max": 0.9924137931034482,
+          "mean": 0.7723436564305133,
+          "median": 0.9488888888888889,
+          "min": 0.0,
+          "n": 30000,
+          "q05": 0.04384615384615385,
+          "q95": 0.9740740740740741,
+          "sd": 0.29115222150199527
+        },
+        "potential_R12": {
+          "n": 30000,
+          "negative": 5648,
+          "positive": 24352,
+          "positive_rate": 0.8117333333333333
+        },
+        "potential_V": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.0846,
+          "max": 0.9241379310344827,
+          "mean": 0.524763344116505,
+          "median": 0.5703703703703704,
+          "min": 0.0,
+          "n": 30000,
+          "q05": 0.0,
+          "q95": 0.7448275862068965,
+          "sd": 0.19609010432843818
+        }
+      },
+      "roles": {
+        "equipment_selection": 7200,
+        "installation": 4200,
+        "service_commissioning": 3000,
+        "system_design": 4200,
+        "technical_procurement": 4800,
+        "technical_sales": 6600
+      },
+      "scenarios": {
+        "bias_audit_scenario": 939,
+        "incomplete_documents": 2269,
+        "misleading_keywords": 2462,
+        "role_complexity": 1832,
+        "scarce_skills": 3679,
+        "source_shift": 1424,
+        "typical": 17395
+      }
+    }
+  },
+  "schema_version": "analytical_schema_v1",
+  "seed": 20261214,
+  "test_embargo": {
+    "applications": 60000,
+    "files_verified": 11,
+    "target_values_opened": false
+  },
+  "total_size_bytes": 418847485,
+  "train_feature_target_associations": {
+    "potential_A": {
+      "experience_score": {
+        "direction_free_auc": 0.7070278018423833,
+        "n": 142354,
+        "roc_auc": 0.7070278018423833,
+        "spearman_rho": 0.27841256917843965
+      },
+      "match_score": {
+        "direction_free_auc": 0.8013540207582824,
+        "n": 99154,
+        "roc_auc": 0.8013540207582824,
+        "spearman_rho": 0.366550745460157
+      },
+      "qualification_score": {
+        "direction_free_auc": 0.6938372848888239,
+        "n": 240720,
+        "roc_auc": 0.6938372848888239,
+        "spearman_rho": 0.38229485039728933
+      },
+      "relevant_experience_months": {
+        "direction_free_auc": 0.6068347051984394,
+        "n": 229242,
+        "roc_auc": 0.6068347051984394,
+        "spearman_rho": 0.14494445927908806
+      },
+      "skill_score": {
+        "direction_free_auc": 0.7777257214656454,
+        "n": 134602,
+        "roc_auc": 0.7777257214656454,
+        "spearman_rho": 0.3503462353540358
+      },
+      "text_score": {
+        "direction_free_auc": 0.537412484895383,
+        "n": 271444,
+        "roc_auc": 0.537412484895383,
+        "spearman_rho": 0.0504667441996194
+      },
+      "total_experience_months": {
+        "direction_free_auc": 0.5956443255849856,
+        "n": 229242,
+        "roc_auc": 0.5956443255849856,
+        "spearman_rho": 0.12975458749226548
+      }
+    },
+    "potential_P": {
+      "experience_score": {
+        "n": 142354,
+        "spearman_rho": 0.5351747630481525
+      },
+      "match_score": {
+        "n": 99154,
+        "spearman_rho": 0.7794793146324921
+      },
+      "qualification_score": {
+        "n": 240720,
+        "spearman_rho": 0.47791365740981867
+      },
+      "relevant_experience_months": {
+        "n": 229242,
+        "spearman_rho": 0.2781507035727212
+      },
+      "skill_score": {
+        "n": 134602,
+        "spearman_rho": 0.7269172346634193
+      },
+      "text_score": {
+        "n": 271444,
+        "spearman_rho": 0.02599088065255714
+      },
+      "total_experience_months": {
+        "n": 229242,
+        "spearman_rho": 0.24924722273323482
+      }
+    },
+    "potential_Q": {
+      "experience_score": {
+        "n": 142354,
+        "spearman_rho": 0.5073380159905242
+      },
+      "match_score": {
+        "n": 99154,
+        "spearman_rho": 0.6868481164505239
+      },
+      "qualification_score": {
+        "n": 240720,
+        "spearman_rho": 0.411586935754106
+      },
+      "relevant_experience_months": {
+        "n": 229242,
+        "spearman_rho": 0.2577721422456394
+      },
+      "skill_score": {
+        "n": 134602,
+        "spearman_rho": 0.6269378963951627
+      },
+      "text_score": {
+        "n": 271444,
+        "spearman_rho": -0.046619083434844194
+      },
+      "total_experience_months": {
+        "n": 229242,
+        "spearman_rho": 0.23128446319485946
+      }
+    },
+    "potential_R12": {
+      "experience_score": {
+        "direction_free_auc": 0.6930789463601307,
+        "n": 142354,
+        "roc_auc": 0.6930789463601307,
+        "spearman_rho": 0.2581889315637875
+      },
+      "match_score": {
+        "direction_free_auc": 0.7700653960448963,
+        "n": 99154,
+        "roc_auc": 0.7700653960448963,
+        "spearman_rho": 0.32773559809949376
+      },
+      "qualification_score": {
+        "direction_free_auc": 0.6947331138907404,
+        "n": 240720,
+        "roc_auc": 0.6947331138907404,
+        "spearman_rho": 0.3879022781929842
+      },
+      "relevant_experience_months": {
+        "direction_free_auc": 0.5979631709337978,
+        "n": 229242,
+        "roc_auc": 0.5979631709337978,
+        "spearman_rho": 0.13349398356041134
+      },
+      "skill_score": {
+        "direction_free_auc": 0.7494522102348145,
+        "n": 134602,
+        "roc_auc": 0.7494522102348145,
+        "spearman_rho": 0.3137412266577231
+      },
+      "text_score": {
+        "direction_free_auc": 0.5433273585022161,
+        "n": 271444,
+        "roc_auc": 0.5433273585022161,
+        "spearman_rho": 0.05880603056472531
+      },
+      "total_experience_months": {
+        "direction_free_auc": 0.5882557120935491,
+        "n": 229242,
+        "roc_auc": 0.5882557120935491,
+        "spearman_rho": 0.12025854133478006
+      }
+    },
+    "potential_V": {
+      "experience_score": {
+        "n": 142354,
+        "spearman_rho": 0.3067457556714283
+      },
+      "match_score": {
+        "n": 99154,
+        "spearman_rho": 0.4014713212258011
+      },
+      "qualification_score": {
+        "n": 240720,
+        "spearman_rho": 0.311810873417969
+      },
+      "relevant_experience_months": {
+        "n": 229242,
+        "spearman_rho": 0.16065223283989774
+      },
+      "skill_score": {
+        "n": 134602,
+        "spearman_rho": 0.3670752834508789
+      },
+      "text_score": {
+        "n": 271444,
+        "spearman_rho": -0.12859054877971113
+      },
+      "total_experience_months": {
+        "n": 229242,
+        "spearman_rho": 0.1444377612542829
+      }
+    }
+  },
+  "train_potential_outcomes_by_role": {
+    "equipment_selection": {
+      "applications": 67200,
+      "potential_A": {
+        "mean": 0.8043601190476191,
+        "negative": 13147,
+        "positive": 54053
+      },
+      "potential_P": {
+        "mean": 0.7599139530146449,
+        "negative": null,
+        "positive": null
+      },
+      "potential_Q": {
+        "mean": 0.7577522341362609,
+        "negative": null,
+        "positive": null
+      },
+      "potential_R12": {
+        "mean": 0.7979910714285714,
+        "negative": 13575,
+        "positive": 53625
+      },
+      "potential_V": {
+        "mean": 0.5351730769230768,
+        "negative": null,
+        "positive": null
+      }
+    },
+    "installation": {
+      "applications": 39200,
+      "potential_A": {
+        "mean": 0.8259693877551021,
+        "negative": 6822,
+        "positive": 32378
+      },
+      "potential_P": {
+        "mean": 0.8059607956781231,
+        "negative": null,
+        "positive": null
+      },
+      "potential_Q": {
+        "mean": 0.7732888858125515,
+        "negative": null,
+        "positive": null
+      },
+      "potential_R12": {
+        "mean": 0.8299489795918368,
+        "negative": 6666,
+        "positive": 32534
+      },
+      "potential_V": {
+        "mean": 0.367259961127308,
+        "negative": null,
+        "positive": null
+      }
+    },
+    "service_commissioning": {
+      "applications": 28000,
+      "potential_A": {
+        "mean": 0.8195357142857143,
+        "negative": 5053,
+        "positive": 22947
+      },
+      "potential_P": {
+        "mean": 0.7912558121693068,
+        "negative": null,
+        "positive": null
+      },
+      "potential_Q": {
+        "mean": 0.7758788083842062,
+        "negative": null,
+        "positive": null
+      },
+      "potential_R12": {
+        "mean": 0.8168928571428572,
+        "negative": 5127,
+        "positive": 22873
+      },
+      "potential_V": {
+        "mean": 0.504014835164835,
+        "negative": null,
+        "positive": null
+      }
+    },
+    "system_design": {
+      "applications": 39200,
+      "potential_A": {
+        "mean": 0.7998724489795919,
+        "negative": 7845,
+        "positive": 31355
+      },
+      "potential_P": {
+        "mean": 0.7558196591969615,
+        "negative": null,
+        "positive": null
+      },
+      "potential_Q": {
+        "mean": 0.7646211430595024,
+        "negative": null,
+        "positive": null
+      },
+      "potential_R12": {
+        "mean": 0.7961989795918367,
+        "negative": 7989,
+        "positive": 31211
+      },
+      "potential_V": {
+        "mean": 0.6345909570724841,
+        "negative": null,
+        "positive": null
+      }
+    },
+    "technical_procurement": {
+      "applications": 44800,
+      "potential_A": {
+        "mean": 0.8194196428571429,
+        "negative": 8090,
+        "positive": 36710
+      },
+      "potential_P": {
+        "mean": 0.7978660147954674,
+        "negative": null,
+        "positive": null
+      },
+      "potential_Q": {
+        "mean": 0.7860061157396155,
+        "negative": null,
+        "positive": null
+      },
+      "potential_R12": {
+        "mean": 0.8205580357142858,
+        "negative": 8039,
+        "positive": 36761
+      },
+      "potential_V": {
+        "mean": 0.5680837053571429,
+        "negative": null,
+        "positive": null
+      }
+    },
+    "technical_sales": {
+      "applications": 61600,
+      "potential_A": {
+        "mean": 0.8148214285714286,
+        "negative": 11407,
+        "positive": 50193
+      },
+      "potential_P": {
+        "mean": 0.7823397498088017,
+        "negative": null,
+        "positive": null
+      },
+      "potential_Q": {
+        "mean": 0.7704010995387204,
+        "negative": null,
+        "positive": null
+      },
+      "potential_R12": {
+        "mean": 0.809237012987013,
+        "negative": 11751,
+        "positive": 49849
+      },
+      "potential_V": {
+        "mean": 0.5172981000481001,
+        "negative": null,
+        "positive": null
+      }
+    }
+  },
+  "v1_train_comparison": {
+    "v1_manifest_sha256": "sha256:a75d9b9a3463aa75d48bb6c2eb19a28fe00e15ceacb99545637cd351b5e424c6",
+    "v1_train_applications": 140000,
+    "v1_vs_v2": {
+      "potential_A": {
+        "change": {
+          "positive_rate": 0.017592857142857188
+        },
+        "v1": {
+          "n": 140000,
+          "negative": 28645,
+          "positive": 111355,
+          "positive_rate": 0.7953928571428571
+        },
+        "v2": {
+          "n": 280000,
+          "negative": 52364,
+          "positive": 227636,
+          "positive_rate": 0.8129857142857143
+        }
+      },
+      "potential_P": {
+        "change": {
+          "mean": 0.19547167233096308
+        },
+        "v1": {
+          "at_one_share": 0.06532142857142857,
+          "at_zero_share": 0.014635714285714285,
+          "max": 1.0,
+          "mean": 0.5844558286172055,
+          "median": 0.5908837917792192,
+          "min": 0.0,
+          "n": 140000,
+          "q05": 0.144559394472453,
+          "q95": 1.0,
+          "sd": 0.251925837625107
+        },
+        "v2": {
+          "at_one_share": 0.6686607142857143,
+          "at_zero_share": 0.12505,
+          "max": 1.0,
+          "mean": 0.7799275009481685,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 280000,
+          "q05": 0.0,
+          "q95": 1.0,
+          "sd": 0.36958609642576573
+        }
+      },
+      "potential_Q": {
+        "change": {
+          "mean": 0.10892410110842377
+        },
+        "v1": {
+          "at_one_share": 0.0013,
+          "at_zero_share": 0.0012,
+          "max": 1.0,
+          "mean": 0.661080940381644,
+          "median": 0.7036935941155171,
+          "min": 0.0,
+          "n": 140000,
+          "q05": 0.2652935734527811,
+          "q95": 0.9451749114743315,
+          "sd": 0.21094088959666804
+        },
+        "v2": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.034178571428571426,
+          "max": 0.9979310344827587,
+          "mean": 0.7700050414900678,
+          "median": 0.9488888888888889,
+          "min": 0.0,
+          "n": 280000,
+          "q05": 0.04230769230769232,
+          "q95": 0.9740740740740741,
+          "sd": 0.2943110765652164
+        }
+      },
+      "potential_R12": {
+        "change": {
+          "positive_rate": 0.06216785714285711
+        },
+        "v1": {
+          "n": 140000,
+          "negative": 35277,
+          "positive": 104723,
+          "positive_rate": 0.7480214285714286
+        },
+        "v2": {
+          "n": 280000,
+          "negative": 53147,
+          "positive": 226853,
+          "positive_rate": 0.8101892857142857
+        }
+      },
+      "potential_V": {
+        "change": {
+          "mean": 0.08566503604610137
+        },
+        "v1": {
+          "at_one_share": 0.0108,
+          "at_zero_share": 0.1787642857142857,
+          "max": 1.0,
+          "mean": 0.43813608934761644,
+          "median": 0.47619047619047616,
+          "min": 0.0,
+          "n": 140000,
+          "q05": 0.0,
+          "q95": 0.8592592592592593,
+          "sd": 0.2780931631937352
+        },
+        "v2": {
+          "at_one_share": 0.0,
+          "at_zero_share": 0.08645357142857144,
+          "max": 0.9793103448275862,
+          "mean": 0.5238011253937178,
+          "median": 0.5714285714285714,
+          "min": 0.0,
+          "n": 280000,
+          "q05": 0.0,
+          "q95": 0.7448275862068965,
+          "sd": 0.19754294027177913
+        }
+      }
+    },
+    "v2_train_applications": 280000
+  }
+}
