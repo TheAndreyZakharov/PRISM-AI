@@ -19,6 +19,14 @@ Flat collection of implementation-oriented diagrams. Each file contains its own 
 - [Analytics and evaluation](13-analytics-and-evaluation.md)
 - [Release and macOS package](14-release-and-macos-package.md)
 - [Resume import and matching](15-resume-import-and-matching.md)
+- [Management diagnosis and strategy](16-management-diagnosis-and-strategy.md)
+- [Stakeholders and influence](17-stakeholders-and-influence.md)
+- [Project RACI and accountability](18-project-raci-and-accountability.md)
+- [Change management](19-change-management-lewin.md)
+- [Strategy objectives and HR KPIs](20-strategy-goals-and-hr-kpis.md)
+- [Ishikawa recruitment cause analysis](21-ishikawa-recruitment-causes.md)
+- [Thesis evidence chain](22-thesis-evidence-chain.md)
+- [Implementation roadmap](23-implementation-roadmap.md)
 
 ```mermaid
 flowchart LR

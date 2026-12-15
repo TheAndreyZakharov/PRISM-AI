@@ -1891,3 +1891,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Limitations — Mermaid diagrams are explanatory views of current contracts, not executable specifications. The diagrams distinguish tested Frappe API compatibility from an absent PRISM-AI connector and distinguish simulated dataset outcomes from company observations.
 - Evidence — [Diagram index](./diagrams/00-index.md) · [Architecture reference](./ARCHITECTURE.md) · [Synthetic-v2 evaluation](../reports/synthetic/v2/models/evaluation.md) · [Integration compatibility](../reports/product/integration-compatibility.md)
 - Related entries — Decision 140 and § 19
+
+### R185 — Management-oriented dissertation diagrams added
+
+- Date and phase — 2026-12-15, dissertation-support documentation
+- Step and plan reference — § 20, explain how the technical artifact fits the recruitment-management study
+- Kind — Management and implementation diagrams; no company facts added
+- Outcome — Added eight flat Markdown diagrams covering strategy diagnosis (PESTEL/COPS/Ishikawa/SWOT/TOWS), stakeholders and influence, RACI/accountability, a Lewin-style change sequence, recruitment goals and HR-KPIs, a cause-analysis template, the thesis evidence chain, and a conditional implementation roadmap. The index and § 20 checklist now link these additions.
+- Verification — Every new file contains a Mermaid block, local Markdown references resolve, and `git diff --check` passes. The diagrams explicitly label unverified company roles, causes, baselines, and rollout steps as templates/proposals. The KPI tree separates model quality from actual organizational effect.
+- Limitations — The diagrams are research scaffolds; they do not establish ООО «Термоцентр»'s current process, stakeholder positions, causal factors, baseline values, or approval to implement the proposal.
+- Evidence — [Diagram index](./diagrams/00-index.md) · [Dissertation reminder](./DISSERTATION_REMINDER.md) · [Synthetic-v2 model limits](../reports/synthetic/v2/models/evaluation.md)
+- Related entries — Decision 141 and § 20

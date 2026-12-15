@@ -1317,3 +1317,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The project spans two distinct lifecycles (research/model development and local recruitment operations) plus multiple optional external services. Topic-specific diagrams make each view readable while a system-context diagram explains their boundaries. A flat folder matches the owner's request and avoids duplicating a new architecture definition outside the existing API, data, model and privacy contracts.
 - Consequences — Treat the diagrams as navigational summaries, not a replacement for the linked source-of-truth contracts. Label Frappe as a tested compatibility candidate without an adapter, Plane as a generic task connector, and external data flows as explicit and scoped. Update the affected diagram when the relevant contract changes.
 - Related results — [R184](./RESULTS.md#r184--architecture-and-workflow-diagrams-added)
+
+### 141 — Separate proposed management models from verified company facts
+
+- Date and phase — 2026-12-15, dissertation-support diagrams
+- Step and plan reference — § 20, management diagnosis, stakeholders, implementation and effect measurement
+- Decision — Add separate diagrams for strategic diagnosis, stakeholder relationships, project accountability, change management, recruitment objectives and HR indicators, Ishikawa cause analysis, thesis evidence logic and an implementation roadmap. Mark organizational roles, causes, baselines and implementation steps as templates or proposals unless verified for ООО «Термоцентр».
+- Rationale — The thesis concerns recruitment management and human-resource strategy, while PRISM-AI is a technical decision-support artifact. Management diagrams help connect the system to organizational analysis but can misrepresent the company if hypothetical participants, causes, approvals or impacts are drawn as observed facts.
+- Consequences — Keep proposed change steps conditional on company access, ownership, readiness, privacy/security approval and a measured baseline. Treat model metrics as technical evidence only; measure organizational outcomes separately after an actual implementation. Link each diagram to the dissertation reminder and relevant product/evaluation contracts.
+- Related results — [R185](./RESULTS.md#r185--management-oriented-dissertation-diagrams-added)

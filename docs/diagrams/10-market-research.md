@@ -2,23 +2,23 @@
 
 ```mermaid
 sequenceDiagram
-  actor Recruiter
-  participant UI as Market tab
-  participant API as Local API
-  participant Source as Работа России public API
-  participant DB as Local profile
-  Recruiter->>UI: Enter role/query, region and result count
-  Recruiter->>UI: Choose enabled sources
-  UI->>API: Start dated snapshot job
-  API->>Source: Search text + region + limit/offset
-  Source-->>API: Public vacancy cards and paging data
-  API->>API: Normalize supported fields; retain source and timestamp
-  API->>DB: Save query, found/saved counts and selected results
-  API-->>UI: Snapshot, status and partial-result warnings
-  Recruiter->>UI: Compare snapshot against local vacancy
-  UI->>API: Request comparison
-  API->>DB: Read vacancy requirements and the chosen source snapshot
-  API-->>UI: Salary, experience and requirement summaries with n/date/source
+  participant HR as Recruiter
+  participant Screen as Market tab
+  participant Service as Local service
+  participant RR as Public vacancies API
+  participant Profile as Local profile
+  HR->>Screen: Enter role, region, and result count
+  HR->>Screen: Choose enabled sources
+  Screen->>Service: Start dated snapshot job
+  Service->>RR: Search text, region, limit, and offset
+  RR-->>Service: Public vacancy cards and paging data
+  Service->>Service: Normalize supported fields and retain source/time
+  Service->>Profile: Save query, counts, and selected results
+  Service-->>Screen: Snapshot status and partial-result warnings
+  HR->>Screen: Compare snapshot against local vacancy
+  Screen->>Service: Request comparison
+  Service->>Profile: Read local vacancy and selected snapshot
+  Service-->>Screen: Salary, experience, and requirements with sample size
 ```
 
 ```mermaid
