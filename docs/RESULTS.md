@@ -1828,24 +1828,24 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Limitations — User must configure a Plane API key with project-read access for the connection probe and `projects.work_items:write` for the upsert, plus matching workspace/project IDs. Displayed state is the most recently returned state; automatic webhooks/polling are not enabled. A live Plane tenant was not available for end-to-end acceptance.
 - Related entries — R176–R177, Decision 137 and § 18.2.4–18.2.6
 
-### R179 — Frappe HR local compatibility spike blocked by unavailable container runtime
+### R179 — Frappe HR local compatibility preflight initially blocked
 
 - Date and phase — 2026-12-15, post-acceptance product work, § 18.2.2
 - Step and plan reference — § 18.2.2, install a pinned local Frappe HR version and check required DocTypes/permissions using synthetic records
-- Kind — Environment preflight; compatibility acceptance not performed
-- Outcome — The project environment has Docker CLI 29.6.1, but `docker info` consistently reports no daemon on the configured `desktop-linux` socket. The bundled Docker Desktop launch attempts did not start a daemon, and no Colima or Podman runtime is available. The host volume has 24 GiB free. Frappe's documented REST v2 and recruitment DocType model were reviewed and recorded in R176, but no server was launched, no API token was used, and no DocType write/permission claim is made.
-- Action — Keep § 18.2.2 open. Restore a working local container runtime, pin a compatible Frappe Framework/HRMS version under `.local/integrations/frappe-hr/`, then run the synthetic API field/permission/transition and attachment spike before adding an exporter.
+- Kind — Environment preflight; later superseded by R183
+- Outcome — At this checkpoint Docker CLI 29.6.1 was present but no daemon was available on the configured socket, so no server/API acceptance was performed then. The documented API and DocType model were reviewed only; no write/permission claim was made at that time. A later local Docker runtime became available and the acceptance was completed in R183.
+- Action — Historical preflight retained for traceability; § 18.2.2 is now closed based on R183. This record does not describe the current environment status.
 - Evidence — [Integration compatibility report](../reports/product/integration-compatibility.md) · [Frappe API v2 docs](https://docs.frappe.io/framework/user/en/guides/integration/rest_api) · `docker info` · `docker context ls` · `df -h .`
 - Related entries — R176 and § 18.2.2–18.2.3
 
-### R180 — Frappe HR exporter deferred; Horilla remains the accepted ATS export
+### R180 — Frappe HR exporter remains deferred; Horilla remains the accepted ATS export
 
 - Date and phase — 2026-12-15, post-acceptance product work, § 18.2.3
 - Step and plan reference — § 18.2.3, determine whether an optional manual Frappe exporter is needed
 - Kind — Scope decision; no Frappe adapter implemented
-- Outcome — Do not create a second ATS exporter before a local Frappe compatibility spike. The existing Horilla workflow already provides a verified selective one-way export with explicit preview and consent plus a local file-export fallback. Plane is limited to privacy-safe team tasks. Frappe HR remains a researched candidate but is not an accepted destination; no Employee creation, candidate sync, or bidirectional sync is implemented.
-- Reason — Frappe DocType mandatory fields, roles and workflow transitions are configuration-specific, and the local server precondition for checking them is currently unavailable. Shipping a guessed exporter would contradict the plan's explicit compatibility gate.
-- Evidence — [R074 Horilla live synthetic export](#r074--horilla-250-selective-export-verified-against-the-local-server) · [R176 compatibility table](#r176--open-source-ats-and-hrms-options-compared) · [R179 environment block](#r179--frappe-hr-local-compatibility-spike-blocked-by-unavailable-container-runtime)
+- Outcome — Defer the optional second ATS exporter. Horilla already provides a verified selective one-way export with explicit preview and consent plus a local file-export fallback. Frappe's local compatibility was subsequently verified in R183, but the owner need does not require a second ATS export path. Frappe remains unaccepted as a PRISM-AI destination; no Employee creation, candidate sync, or bidirectional sync is implemented.
+- Reason — The Frappe spike is now complete, but implementing an unused second exporter adds configuration, mapping and maintenance burden without closing a required workflow. Keep it deferred until a concrete owner request.
+- Evidence — [R074 Horilla live synthetic export](#r074--horilla-250-selective-export-verified-against-the-local-server) · [R176 compatibility table](#r176--open-source-ats-and-hrms-options-compared) · [R183 local Frappe API spike](#r183--frappe-hr-v15-local-synthetic-api-compatibility-verified)
 - Related entries — Decision 137 and § 18.2.2–18.2.6
 
 ### R181 — Current-stage visualization edge cases covered by automated checks
@@ -1868,3 +1868,15 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Checks — `./.venv/bin/python -m pytest -q` (139 passed); scoped Ruff check/format; `npm run contracts:check`; `npm run lint`; `npm run format:check`; `cargo fmt --all -- --check`; `scripts/check_env.sh`. Cargo Clippy remained blocked by unavailable crates.io DNS; its failed attempt did not modify dependencies or lockfiles.
 - Evidence — [API contract test](../tests/test_api_contract.py) · [Tauri command manifest](../apps/desktop/src-tauri/build.rs) · [Main-window capability](../apps/desktop/src-tauri/capabilities/default.json) · [Dataset build command receipt](../ml/data_generation/build_dataset.py)
 - Related entries — R178, R181, Decision 137 and § 18.2.4/18.2.6
+
+### R183 — Frappe HR v15 local synthetic API compatibility verified
+
+- Date and phase — 2026-12-15, post-acceptance integration work, § 18.2.2
+- Step and plan reference — § 18.2.2, pin a local HRMS release and verify recruitment DocTypes, permissions, transitions and attachments through its supported API
+- Kind — Local API compatibility spike using synthetic-only records
+- Outcome — Ran the official Frappe Docker stack in `.local/integrations/frappe-hr/` and verified REST API v2 metadata/list/create/update/submit/upload flows against Frappe 15.130.1, ERPNext 15.128.0 and HRMS 15.64.12 (HRMS image digest `sha256:d6f763e98553d7d8c2e046aeb3b383be71502a5b6b892b4bed2f7276f8107ed8`; `frappe_docker` revision `5c39c58db29128e1a0029d0d92dd858cd23f1c67`). Synthetic records covered Job Opening, Job Applicant, Interview, Interview Feedback and Job Offer. Required fields, status values, roles, submit rules and IDs are in the local `compatibility-evidence.json` and the tracked [compatibility report](../reports/product/integration-compatibility.md).
+- Permission and workflow findings — HR User could create/open a Job Opening, create and transition a Job Applicant, create/update an Interview, and create/submit a Job Offer for an accepted applicant. The assigned Interviewer could create and submit Interview Feedback; HR User creation was denied with 403. Feedback submission before the scheduled day was denied. In this pinned release, `Interview` uses `interview_round`, and `scheduled_on` is set-once. A private synthetic resume upload created a File record; the returned private URL then had to be PATCHed into `Job Applicant.resume_attachment` for field readback. The effective max upload size falls back to 10 MiB when the site setting is zero/unset; oversized uploads were not tested.
+- Environment and scope — The HRMS image is amd64 and ran under Docker Desktop emulation on Apple Silicon. The DB uses the Docker-managed Linux case-sensitive volume `prism-frappe-hr-db-case-sensitive`; a macOS APFS bind mount selected incompatible MariaDB case behavior during site setup. Site files, configuration and logs remain under ignored `.local/integrations/frappe-hr/`. Synthetic DocTypes were accessed through REST v2; a direct DB query was used only to inspect MariaDB's case-sensitivity setting, not recruitment records. Tokens and `.env` remain ignored. The services were stopped without deleting data. This proves the pinned local API contract only; it does not implement or accept a Frappe adapter or establish compatibility with other versions/configurations.
+- Checks — Metadata and endpoint results were inspected for each required DocType; HR User and Interviewer permission boundaries and workflow constraints were exercised using synthetic `.invalid` identities. No live or personal candidate data was used. The server was not manually inspected through the PRISM-AI desktop application.
+- Evidence — [Local compatibility report](../reports/product/integration-compatibility.md) · [Local evidence JSON](../.local/integrations/frappe-hr/compatibility-evidence.json) (ignored, owner-local) · [Frappe REST API v2](https://docs.frappe.io/framework/user/en/guides/integration/rest_api) · [Job Opening](https://docs.frappe.io/hr/job-opening) · [Job Applicant](https://docs.frappe.io/hr/job-applicant) · [Interview management](https://docs.frappe.io/hr/interview-management) · [Interview Feedback](https://docs.frappe.io/hr/interview-feedback) · [Job Offer](https://docs.frappe.io/hr/job-offer)
+- Related entries — R179 (initial preflight), R180 (exporter deferred), Decision 139 and § 18.2.2–18.2.6
