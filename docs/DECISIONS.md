@@ -1326,3 +1326,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The thesis concerns recruitment management and human-resource strategy, while PRISM-AI is a technical decision-support artifact. Management diagrams help connect the system to organizational analysis but can misrepresent the company if hypothetical participants, causes, approvals or impacts are drawn as observed facts.
 - Consequences — Keep proposed change steps conditional on company access, ownership, readiness, privacy/security approval and a measured baseline. Treat model metrics as technical evidence only; measure organizational outcomes separately after an actual implementation. Link each diagram to the dissertation reminder and relevant product/evaluation contracts.
 - Related results — [R185](./RESULTS.md#r185--management-oriented-dissertation-diagrams-added)
+
+### 142 — Add root-level command and repository maps without duplicating dependency manifests
+
+- Date and phase — 2026-12-15, repository usability
+- Step and plan reference — Repository operation and documentation navigation
+- Decision — Add concise root-level `COMMANDS.md` and `PROJECT_MAP.md` as navigation aids. Keep detailed operating procedures in `docs/` and make the command reference call the existing scripts. Continue to use `pyproject.toml`/`uv.lock`, `package.json`/`package-lock.json`, and `Cargo.toml`/`Cargo.lock` as the dependency sources of truth; do not add a parallel `requirements.txt`. Leave the root `README.md` unchanged.
+- Rationale — The owner wants useful files visible at the repository root. A command sheet and directory map improve discoverability without copying package versions, adding manual setup steps, or turning a second dependency list into a drift risk.
+- Consequences — Update the root command reference when script interfaces change; it should link to the complete setup and technical guides. Keep credentials and generated outputs local/ignored as before.
+- Related results — [R186](./RESULTS.md#r186--root-command-reference-and-repository-map-added)

@@ -1902,3 +1902,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Limitations — The diagrams are research scaffolds; they do not establish ООО «Термоцентр»'s current process, stakeholder positions, causal factors, baseline values, or approval to implement the proposal.
 - Evidence — [Diagram index](./diagrams/00-index.md) · [Dissertation reminder](./DISSERTATION_REMINDER.md) · [Synthetic-v2 model limits](../reports/synthetic/v2/models/evaluation.md)
 - Related entries — Decision 141 and § 20
+
+### R186 — Root command reference and repository map added
+
+- Date and phase — 2026-12-15, repository usability
+- Step and plan reference — Root-level navigation and command discovery
+- Kind — Documentation-only repository aids
+- Outcome — Added `COMMANDS.md` with setup, launch, analysis, dataset generation, model training, verification, and packaging commands, including a warning to use new dataset paths and training run IDs. Added `PROJECT_MAP.md` describing the repository's main folders and linking into the detailed docs. No dependency source was duplicated and the root README was not modified.
+- Verification — Checked the referenced commands and options against the scripts and setup guide; checked relative links and `git diff --check`.
+- Evidence — [Command reference](../COMMANDS.md) · [Repository map](../PROJECT_MAP.md) · [Setup guide](./SETUP.md) · [Pinned Python dependencies](../pyproject.toml) · [Pinned JavaScript dependencies](../package.json) · [Pinned Rust dependencies](../Cargo.toml)
+- Related entries — Decision 142
