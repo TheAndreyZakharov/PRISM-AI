@@ -2246,6 +2246,7 @@ components:
               application_id: { $ref: '#/components/schemas/Id' }
               vacancy_title: { type: string }
               stage: { $ref: '#/components/schemas/Stage' }
+              last_activity_at: { $ref: '#/components/schemas/Instant' }
               reason: { type: [string, 'null'] }
     ImportUpload:
       type: object

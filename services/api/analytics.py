@@ -569,6 +569,7 @@ def _volumes(data, timing):
 def _durations(data):
     grouped = defaultdict(list)
     rows = []
+    cutoff = data.query.cutoff_at.astimezone(data.zone)
     for key in sorted(data.cohort):
         events = [row for row in data.events[key] if row["event_type"] in TRANSITIONS]
         for start, end in zip(events, events[1:], strict=False):
@@ -586,6 +587,21 @@ def _durations(data):
                         application_id=key,
                     )
                 )
+        stage = data.stages[key]
+        if key in data.active and stage not in TERMINAL and events:
+            last = _datetime(events[-1]["occurred_at"]).astimezone(data.zone)
+            elapsed = max(0.0, (cutoff - last).total_seconds() / 86_400)
+            rows.append(
+                _series(
+                    key,
+                    elapsed,
+                    1,
+                    stage=stage,
+                    group="Текущие заявки",
+                    application_id=key,
+                    last_activity_at=last.isoformat(),
+                )
+            )
     return [
         value
         for stage in STAGES
@@ -1400,6 +1416,7 @@ def export_report(
             and page == 0
             and (
                 chart_group == small_cohort_groups.get(body.metric)
+                or (body.metric == "stage_duration" and chart_group == "Текущие заявки")
                 or (body.metric == "volume" and chart_group == VOLUME_CLOSINGS)
             )
             and (
@@ -1411,6 +1428,7 @@ def export_report(
                     "funnel",
                     "volume",
                 }
+                or (body.metric == "stage_duration" and chart_group == "Текущие заявки")
                 or result["records"] < 30
             )
         ):

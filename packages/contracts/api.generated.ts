@@ -1774,6 +1774,7 @@ export interface components {
                 application_id?: components["schemas"]["Id"];
                 vacancy_title?: string;
                 stage?: components["schemas"]["Stage"];
+                last_activity_at?: components["schemas"]["Instant"];
                 reason?: string | null;
             }[];
         };

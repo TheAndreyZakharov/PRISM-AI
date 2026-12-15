@@ -4,6 +4,7 @@ import itertools
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -12,10 +13,164 @@ import pymupdf
 import pytest
 
 from services.api import access, costs
+from services.api.analytics import _durations
 from services.api.db.profile import prepare_database
 from services.api.main import create_app
 
 CONFIG = Path(__file__).resolve().parents[1] / "alembic.ini"
+
+
+def test_stage_duration_separates_open_age_and_last_available_transition():
+    cutoff = datetime(2026, 12, 15, 12, tzinfo=UTC)
+    origin = datetime(2026, 12, 10, 12, tzinfo=UTC)
+
+    def event(application_id, day, stage):
+        occurred = origin + timedelta(days=day)
+        return {
+            "event_type": "transition",
+            "to_stage": stage,
+            "occurred_at": int(occurred.timestamp() * 1_000_000),
+        }
+
+    data = SimpleNamespace(
+        query=SimpleNamespace(cutoff_at=cutoff),
+        zone=ZoneInfo("UTC"),
+        cohort={"open", "closed", "terminal"},
+        active={"open", "terminal"},
+        stages={"open": "interview", "closed": "offer", "terminal": "hired"},
+        events={
+            "open": [event("open", 0, "new"), event("open", 3, "interview")],
+            "closed": [event("closed", 0, "new"), event("closed", 2, "offer")],
+            "terminal": [event("terminal", 0, "new"), event("terminal", 3, "hired")],
+        },
+        day=lambda microseconds: datetime.fromtimestamp(
+            microseconds / 1_000_000, UTC
+        ).date(),
+    )
+
+    rows = _durations(data)
+    current = [row for row in rows if row.get("group") == "Текущие заявки"]
+    completed = [row for row in rows if row.get("group") == "Отдельные заявки"]
+
+    assert len(current) == 1
+    assert current[0]["application_id"] == "open"
+    assert current[0]["stage"] == "interview"
+    assert current[0]["value"] == pytest.approx(2)
+    assert current[0]["last_activity_at"] == "2026-12-13T12:00:00+00:00"
+    assert [(row["application_id"], row["value"]) for row in completed] == [
+        ("closed", 2),
+        ("open", 3),
+        ("terminal", 3),
+    ]
+
+
+def test_current_stage_age_obeys_analytics_filters_and_chart_export(tmp_path):
+    app = create_app(prepare_database(tmp_path, CONFIG), "analytics-session")
+    now = datetime.now(UTC).replace(microsecond=0)
+    applied = now - timedelta(days=10)
+    last_action = now - timedelta(days=4)
+
+    async def run():
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://127.0.0.1",
+            headers={"Authorization": "Bearer analytics-session"},
+        ) as api:
+
+            async def send(method, path, data=None, status=200):
+                response = await api.request(
+                    method,
+                    "/v1/" + path,
+                    json=data,
+                    headers={"Idempotency-Key": str(uuid4())},
+                )
+                assert response.status_code == status, response.text
+                return response.json()
+
+            person = await send(
+                "POST",
+                "candidates",
+                {"display_name": "Synthetic Candidate", "source": "fixture"},
+                201,
+            )
+            role = await send(
+                "POST",
+                "vacancies",
+                {
+                    "title": "Synthetic Engineer",
+                    "role_family": "engineering",
+                    "requirements": {
+                        "criteria": [],
+                        "applicable_stages": ["screening"],
+                        "reason": "fixture",
+                    },
+                },
+                201,
+            )
+            await send(
+                "PATCH",
+                f"vacancies/{role['id']}",
+                {"status": "open", "status_occurred_at": applied.isoformat()},
+            )
+            registration = await send(
+                "POST",
+                "applications",
+                {
+                    "candidate_id": person["id"],
+                    "vacancy_id": role["id"],
+                    "source": "fixture-source",
+                    "applied_at": applied.isoformat(),
+                },
+                201,
+            )
+            for revision, stage, offset in ((1, "screening", 4),):
+                await send(
+                    "POST",
+                    f"applications/{registration['id']}/events",
+                    {
+                        "expected_revision": revision,
+                        "action": "transition",
+                        "to_stage": stage,
+                        "occurred_at": (now - timedelta(days=offset)).isoformat(),
+                        "reason": "fixture",
+                    },
+                    201,
+                )
+            query = {
+                "metric": "stage_duration",
+                "from": (now - timedelta(days=20)).date().isoformat(),
+                "until": (now + timedelta(days=1)).date().isoformat(),
+                "cutoff_at": datetime.now(UTC).isoformat(),
+                "vacancy_id": role["id"],
+                "stage": "screening",
+                "source": "fixture-source",
+            }
+            report = await send("POST", "analytics", query)
+            current = [
+                row for row in report["series"] if row.get("group") == "Текущие заявки"
+            ]
+            assert report["records"] == 1
+            assert len(current) == 1
+            assert current[0]["application_id"] == registration["id"]
+            assert current[0]["value"] == pytest.approx(4, abs=1e-3)
+            assert (
+                current[0]["last_activity_at"]
+                == last_action.astimezone(ZoneInfo("Europe/Moscow")).isoformat()
+            )
+
+            exported = await api.get(
+                "/v1/analytics/export",
+                params={
+                    "format": "csv",
+                    "query": json.dumps(query),
+                    "chart_group": "Текущие заявки",
+                },
+            )
+            assert exported.status_code == 200, exported.text
+            assert "Текущие заявки" in exported.text
+            assert str(registration["id"]) in exported.text
+
+    asyncio.run(run())
 
 
 def test_closed_cost_cohort_confirmed_outcomes_and_report_exports(

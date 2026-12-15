@@ -738,11 +738,15 @@ function ObservationExport({
   save: (format: ExportFormat, group: string) => void;
 }) {
   const individual = observationGroup(report);
+  const currentStages =
+    report.query.metric === "stage_duration" &&
+    report.series.some((row) => row.group === "Текущие заявки");
   const hasClosures =
     report.query.metric === "volume" &&
     report.series.some((row) => row.group === closingObservationGroup);
   const groups = [
     ...(individual ? [individual] : []),
+    ...(currentStages ? ["Текущие заявки"] : []),
     ...(hasClosures ? [closingObservationGroup] : []),
   ];
   if (!groups.length) return null;
@@ -818,8 +822,13 @@ function SmallStageDuration({
   report: Report;
   onRow?: (applicationId: string) => void;
 }) {
-  const intervals = report.series.filter((row) => row.application_id);
-  if (intervals.length === 0 || report.records >= 30) return null;
+  const intervals = report.series.filter(
+    (row) => row.group === "Отдельные заявки" && row.application_id,
+  );
+  const openIntervals = report.series
+    .filter((row) => row.group === "Текущие заявки" && row.application_id)
+    .sort((left, right) => (right.value ?? 0) - (left.value ?? 0));
+  if (intervals.length === 0 && openIntervals.length === 0) return null;
   const applications = new Map<string, number>();
   const recordByRow = new Map<string, string>();
   const rows = intervals.map((row, index) => {
@@ -836,14 +845,35 @@ function SmallStageDuration({
     };
   });
   return (
-    <ComparisonChart
-      title="Завершённые интервалы по заявкам"
-      unit="дн."
-      series={[{ label: "Длительность этапа" }]}
-      rows={rows}
-      onRow={onRow ? (id) => onRow(recordByRow.get(id)!) : undefined}
-      note={`Малая выборка · ${report.records} заявок в когорте · ${intervals.length} завершённых интервалов. Открытые интервалы не входят в расчёт.`}
-    />
+    <>
+      {openIntervals.length > 0 && (
+        <ComparisonChart
+          title="Заявки дольше всего на текущем этапе"
+          unit="дн."
+          series={[{ label: "Дней с последнего перехода" }]}
+          rows={openIntervals.slice(0, 20).map((row, index) => ({
+            id: row.application_id!,
+            label: `Заявка ${index + 1} · ${label(row.stage ?? row.key)}`,
+            values: [row.value],
+            note: row.last_activity_at
+              ? `Последнее действие: ${dateTime(row.last_activity_at)}`
+              : undefined,
+          }))}
+          onRow={onRow}
+          note={`Активные заявки в выбранной когорте: ${openIntervals.length}. Показаны до 20 самых давних; срок считается от последнего перехода, известного на дату среза.`}
+        />
+      )}
+      {report.records < 30 && (
+        <ComparisonChart
+          title="Завершённые интервалы по заявкам"
+          unit="дн."
+          series={[{ label: "Длительность этапа" }]}
+          rows={rows}
+          onRow={onRow ? (id) => onRow(recordByRow.get(id)!) : undefined}
+          note={`Малая выборка · ${report.records} заявок в когорте · ${intervals.length} завершённых интервалов. Открытые интервалы учитываются отдельно выше.`}
+        />
+      )}
+    </>
   );
 }
 
