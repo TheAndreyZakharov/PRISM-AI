@@ -1261,3 +1261,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The legacy runtime previously resolved the v1 vacancy forecast directory even when evaluating or packaging a v2 candidate, causing release-manifest disagreement and risking mixed-version predictions. Explicit model-relative artifact paths preserve a single release lineage.
 - Consequences — The registered `synthetic-v2-20261215` model includes its matching vacancy forecast artifacts. The accepted macOS package was replayed and checked before activation; v1 remains available as a separate historical artifact.
 - Related entries — R171–R172 and K6.
+
+### 135 — Prioritize missing visualizations and bounded ATS/task integrations
+
+- Date and phase — 2026-12-15, post-acceptance product backlog
+- Step and plan reference — § 18.1–18.2
+- Decision — Define follow-up work as analysis of missing recruiter-facing visualizations and selective integration with relevant open-source systems. Keep the existing Horilla adapter. Prioritize a local Frappe HR compatibility check for recruitment records; treat Plane only as an optional project-task link that carries no candidate PII. Evaluate other self-hosted ATS/HRMS products before choosing an adapter. Do not include Plain in the hiring data flow without a separate supported use case.
+- Rationale — PRISM-AI already contains multiple recruitment charts, so useful follow-up should find concrete unanswered questions in the current data (pipeline conversion/time, skill evidence, market comparison) instead of manually inspecting the app or adding charts indiscriminately. Horilla is already integrated. Frappe HR has recruitment entities and a documented REST API. Plane's REST/webhook contract concerns projects and work items, so its reasonable use is recruiting-team tasks, not candidate records. Plain is a B2B support platform.
+- Consequences — Section 18 now contains code/data-contract and automated-check tasks; it does not require opening the app for manual review and does not block the accepted release. Keep sync opt-in, minimal, idempotent and safe when the external system is unavailable.
+- Related entries — F4, R173 and § 18.
