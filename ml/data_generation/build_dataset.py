@@ -418,7 +418,11 @@ def build(config, profile: str, destination: Path, progress=None) -> dict:
                 else ""
             )
             + (
-                f" --output {destination.relative_to(ROOT).as_posix()}"
+                (
+                    f" --output {destination.relative_to(ROOT).as_posix()}"
+                    if destination.is_relative_to(ROOT)
+                    else f" --output {destination.as_posix()}"
+                )
                 if destination != ROOT / OUTPUTS[profile]
                 else ""
             )

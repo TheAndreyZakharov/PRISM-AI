@@ -63,12 +63,16 @@ def test_contract_example(example) -> None:
 
 def test_mutations_and_security_are_declared() -> None:
     ids = set()
-    read_only_posts = {
+    posts_without_idempotency_header = {
         "/v1/analytics",
         "/v1/integrations/cloudflare/check",
         "/v1/integrations/horilla/check",
         "/v1/integrations/horilla/directory",
         "/v1/integrations/horilla/preview",
+        "/v1/integrations/plane/check",
+        # Plane's upstream upsert key and local (application, task kind) unique
+        # constraint make this create-or-update operation idempotent by design.
+        "/v1/integrations/plane/work-items",
     }
     assert CONTRACT["security"] == [{"LocalSession": []}]
     for path, item in CONTRACT["paths"].items():
@@ -81,7 +85,10 @@ def test_mutations_and_security_are_declared() -> None:
             else:
                 assert "security" not in operation
                 assert "default" in operation["responses"]
-            if verb in {"post", "patch", "delete"} and path not in read_only_posts:
+            if (
+                verb in {"post", "patch", "delete"}
+                and path not in posts_without_idempotency_header
+            ):
                 assert {"$ref": "#/components/parameters/IdempotencyKey"} in operation[
                     "parameters"
                 ]

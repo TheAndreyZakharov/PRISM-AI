@@ -1290,3 +1290,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — The Plane connection probe needs project-read access and task creation needs `projects.work_items:write`. Task state is the latest value returned by Plane at a user-triggered upsert. Plane failure does not change the local application or recruitment workflow. The existing PRISM-AI file export remains independent.
 - Verification plan — Contract fixtures must verify target-bound credentials, correct v2 path/key, stable external ID, privacy-minimized payload, forbidden/rate-limit/timeout handling, no secret or PII logs, and returned status/link. Live Plane acceptance requires a configured owner tenant and remains separate.
 - Related results — [R178](./RESULTS.md#r178--plane-work-item-link-implemented-with-privacy-safe-upsert), [R179](./RESULTS.md#r179--frappe-hr-local-compatibility-spike-blocked-by-unavailable-container-runtime), [R180](./RESULTS.md#r180--frappe-hr-exporter-deferred-horilla-remains-the-accepted-ats-export)
+
+### 138 — Keep dataset build receipts reproducible for external temporary output paths
+
+- Date and phase — 2026-12-15, post-acceptance regression work
+- Step and plan reference — § 18.1.3, full-suite regression verification
+- Decision — When a generated dataset's output directory is inside the repository, record a repository-relative `--output` argument in its reproduction command. When the destination is outside the repository (for example, a test-managed temporary directory), record the absolute destination instead.
+- Rationale — `Path.relative_to(ROOT)` raises for temporary destinations outside the project, which made otherwise valid synthetic acceptance fixtures fail after generation. An absolute path preserves the correct output target without moving test artifacts into the repository or broadening cleanup behavior.
+- Consequences — Normal project runs retain concise repository-relative receipts; external temporary builds produce a valid, explicit command. Temporary acceptance artifacts remain outside the repository.
+- Related results — [R182](./RESULTS.md#r182--full-regression-suite-completed-after-closing-the-visualization-checks)

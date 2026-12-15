@@ -1847,3 +1847,24 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Reason — Frappe DocType mandatory fields, roles and workflow transitions are configuration-specific, and the local server precondition for checking them is currently unavailable. Shipping a guessed exporter would contradict the plan's explicit compatibility gate.
 - Evidence — [R074 Horilla live synthetic export](#r074--horilla-250-selective-export-verified-against-the-local-server) · [R176 compatibility table](#r176--open-source-ats-and-hrms-options-compared) · [R179 environment block](#r179--frappe-hr-local-compatibility-spike-blocked-by-unavailable-container-runtime)
 - Related entries — Decision 137 and § 18.2.2–18.2.6
+
+### R181 — Current-stage visualization edge cases covered by automated checks
+
+- Date and phase — 2026-12-15, post-acceptance product work, § 18.1.3
+- Step and plan reference — § 18.1.3, verify visualization calculations, filters, exports and keyboard affordances
+- Kind — Deterministic analytics fixtures, export contract and static accessibility contract
+- Outcome — Added explicit checks for a zero-day active stage and an active application with no recorded transition; the latter is omitted instead of being assigned a fabricated zero. The API fixture covers empty, one-record and 31-record cohorts, the records denominator, vacancy/stage/source filters, source application ID and selected current-stage CSV/PNG/PDF export. The component contract confirms that exact values are available in a labelled focusable region and row drill-down uses a native keyboard-operable button.
+- Checks — Focused analytics/accessibility tests: 5 passed. Full Python suite: 139 passed. Ruff check/format for changed Python files; `npm run contracts:check`, `npm run lint`, `npm run format:check`, and `cargo fmt --all -- --check` passed. `cargo clippy --locked --workspace --all-targets -- -D warnings` could not resolve crates.io because network DNS is unavailable. SwigPy deprecation warnings remain environmental.
+- Evidence — [Analytics fixtures](../tests/test_local_analytics.py) · [Keyboard contract](../tests/test_visualization_accessibility.py) · [Comparison chart](../apps/desktop/src/ComparisonChart.tsx) · [§ 18.1.3 checklist](./DEVELOPMENT_PLAN.md)
+- Limitations — PNG/PDF checks validate successful response and file signature, while the CSV checks selected series content and source ID; no raster or PDF pixel-level visual comparison was performed. Keyboard behavior is verified through its semantic source contract, not an interactive browser session. No manual application review was performed.
+- Related entries — R174–R175, Decision 136 and § 18.1.3
+
+### R182 — Full regression suite completed after closing the visualization checks
+
+- Date and phase — 2026-12-15, post-acceptance product work, § 18.1.3 regression pass
+- Step and plan reference — § 18.1.3 and regression follow-up for § 18.2.4/18.2.6
+- Kind — Full Python regression suite and contract corrections
+- Outcome — The first full-suite pass exposed two integration declaration gaps and a test-output path bug. Added the Plane task command to the main-window permission manifest, explicitly classified its stable-key upsert as idempotent in the API contract test, and made the dataset builder's reproduction command preserve absolute output paths when tests build outside the repository. The corrected full Python suite passed all 139 tests.
+- Checks — `./.venv/bin/python -m pytest -q` (139 passed); scoped Ruff check/format; `npm run contracts:check`; `npm run lint`; `npm run format:check`; `cargo fmt --all -- --check`; `scripts/check_env.sh`. Cargo Clippy remained blocked by unavailable crates.io DNS; its failed attempt did not modify dependencies or lockfiles.
+- Evidence — [API contract test](../tests/test_api_contract.py) · [Tauri command manifest](../apps/desktop/src-tauri/build.rs) · [Main-window capability](../apps/desktop/src-tauri/capabilities/default.json) · [Dataset build command receipt](../ml/data_generation/build_dataset.py)
+- Related entries — R178, R181, Decision 137 and § 18.2.4/18.2.6

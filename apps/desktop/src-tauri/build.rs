@@ -22,6 +22,7 @@ fn main() {
         "save_profile_backup",
         "restart_with_profile",
         "save_selection_export",
+        "create_plane_work_item",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("Could not build PRISM-AI");

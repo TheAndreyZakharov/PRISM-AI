@@ -35,13 +35,21 @@ def test_stage_duration_separates_open_age_and_last_available_transition():
     data = SimpleNamespace(
         query=SimpleNamespace(cutoff_at=cutoff),
         zone=ZoneInfo("UTC"),
-        cohort={"open", "closed", "terminal"},
-        active={"open", "terminal"},
-        stages={"open": "interview", "closed": "offer", "terminal": "hired"},
+        cohort={"open", "closed", "terminal", "zero", "unknown"},
+        active={"open", "terminal", "zero", "unknown"},
+        stages={
+            "open": "interview",
+            "closed": "offer",
+            "terminal": "hired",
+            "zero": "screening",
+            "unknown": "new",
+        },
         events={
             "open": [event("open", 0, "new"), event("open", 3, "interview")],
             "closed": [event("closed", 0, "new"), event("closed", 2, "offer")],
             "terminal": [event("terminal", 0, "new"), event("terminal", 3, "hired")],
+            "zero": [event("zero", 5, "screening")],
+            "unknown": [],
         },
         day=lambda microseconds: datetime.fromtimestamp(
             microseconds / 1_000_000, UTC
@@ -52,10 +60,11 @@ def test_stage_duration_separates_open_age_and_last_available_transition():
     current = [row for row in rows if row.get("group") == "Текущие заявки"]
     completed = [row for row in rows if row.get("group") == "Отдельные заявки"]
 
-    assert len(current) == 1
-    assert current[0]["application_id"] == "open"
+    assert [(row["application_id"], row["value"]) for row in current] == [
+        ("open", pytest.approx(2)),
+        ("zero", 0),
+    ]
     assert current[0]["stage"] == "interview"
-    assert current[0]["value"] == pytest.approx(2)
     assert current[0]["last_activity_at"] == "2026-12-13T12:00:00+00:00"
     assert [(row["application_id"], row["value"]) for row in completed] == [
         ("closed", 2),
@@ -64,7 +73,11 @@ def test_stage_duration_separates_open_age_and_last_available_transition():
     ]
 
 
-def test_current_stage_age_obeys_analytics_filters_and_chart_export(tmp_path):
+def test_current_stage_age_obeys_analytics_filters_and_chart_export(
+    tmp_path, monkeypatch
+):
+    request_clock = itertools.count(step=2)
+    monkeypatch.setattr(access, "monotonic", lambda: next(request_clock))
     app = create_app(prepare_database(tmp_path, CONFIG), "analytics-session")
     now = datetime.now(UTC).replace(microsecond=0)
     applied = now - timedelta(days=10)
@@ -158,17 +171,91 @@ def test_current_stage_age_obeys_analytics_filters_and_chart_export(tmp_path):
                 == last_action.astimezone(ZoneInfo("Europe/Moscow")).isoformat()
             )
 
-            exported = await api.get(
+            empty_query = query | {"stage": "offer"}
+            empty = await send("POST", "analytics", empty_query)
+            assert empty["records"] == 0
+            assert not any(
+                row.get("group") == "Текущие заявки" for row in empty["series"]
+            )
+            empty_export = await api.get(
                 "/v1/analytics/export",
                 params={
                     "format": "csv",
-                    "query": json.dumps(query),
+                    "query": json.dumps(empty_query),
                     "chart_group": "Текущие заявки",
                 },
             )
-            assert exported.status_code == 200, exported.text
-            assert "Текущие заявки" in exported.text
-            assert str(registration["id"]) in exported.text
+            assert empty_export.status_code == 422
+
+            for index in range(30):
+                other = await send(
+                    "POST",
+                    "candidates",
+                    {"display_name": f"Synthetic {index}", "source": "fixture"},
+                    201,
+                )
+                other_app = await send(
+                    "POST",
+                    "applications",
+                    {
+                        "candidate_id": other["id"],
+                        "vacancy_id": role["id"],
+                        "source": "fixture-source",
+                        "applied_at": applied.isoformat(),
+                    },
+                    201,
+                )
+                await send(
+                    "POST",
+                    f"applications/{other_app['id']}/events",
+                    {
+                        "expected_revision": 1,
+                        "action": "transition",
+                        "to_stage": "screening",
+                        "occurred_at": last_action.isoformat(),
+                        "reason": "fixture",
+                    },
+                    201,
+                )
+            large_query = query | {"cutoff_at": datetime.now(UTC).isoformat()}
+            large = await send("POST", "analytics", large_query)
+            large_current = [
+                row for row in large["series"] if row.get("group") == "Текущие заявки"
+            ]
+            assert large["records"] == 31
+            assert len(large_current) == 31
+            assert all(row["value"] is not None for row in large_current)
+
+            for format_name, signature in (
+                ("csv", None),
+                ("png", b"\x89PNG\r\n\x1a\n"),
+                ("pdf", b"%PDF"),
+            ):
+                exported = await api.get(
+                    "/v1/analytics/export",
+                    params={
+                        "format": format_name,
+                        "query": json.dumps(query),
+                        "chart_group": "Текущие заявки",
+                    },
+                )
+                assert exported.status_code == 200, exported.text
+                if signature is None:
+                    assert "Текущие заявки" in exported.text
+                    assert str(registration["id"]) in exported.text
+                else:
+                    assert exported.content.startswith(signature)
+
+            large_export = await api.get(
+                "/v1/analytics/export",
+                params={
+                    "format": "csv",
+                    "query": json.dumps(large_query),
+                    "chart_group": "Текущие заявки",
+                },
+            )
+            assert large_export.status_code == 200, large_export.text
+            assert len(list(csv.reader(large_export.text.splitlines()))) >= 32
 
     asyncio.run(run())
 
