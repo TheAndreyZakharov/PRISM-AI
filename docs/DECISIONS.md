@@ -1270,3 +1270,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — PRISM-AI already contains multiple recruitment charts, so useful follow-up should find concrete unanswered questions in the current data (pipeline conversion/time, skill evidence, market comparison) instead of manually inspecting the app or adding charts indiscriminately. Horilla is already integrated. Frappe HR has recruitment entities and a documented REST API. Plane's REST/webhook contract concerns projects and work items, so its reasonable use is recruiting-team tasks, not candidate records. Plain is a B2B support platform.
 - Consequences — Section 18 now contains code/data-contract and automated-check tasks; it does not require opening the app for manual review and does not block the accepted release. Keep sync opt-in, minimal, idempotent and safe when the external system is unavailable.
 - Related entries — F4, R173 and § 18.
+
+### 136 — Extend stage-duration analytics with open-stage age
+
+- Date and phase — 2026-12-15, post-acceptance product work
+- Step and plan reference — § 18.1.1–18.1.2
+- Decision — Add active applications' current-stage age and latest transition timestamp to the existing `stage_duration` report. Keep these records in a distinct series group from completed intervals. Defer a candidate-source quality chart until a defensible shared outcome denominator is defined.
+- Rationale — The data model records transition time, availability time, current stage and application source. The audit found completed intervals already visualized, while current open intervals were omitted. Combining open and completed durations would misstate the populations; source-level conclusions would also be misleading without a common outcome definition and sufficient counts.
+- Consequences — Filters and cutoff semantics remain those of the existing analytics query. Open-stage items can drill down to the application and report the timestamp of the latest transition known by the cutoff. No unsupported source-effectiveness claim is added.
+- Related results — [R174](./RESULTS.md#r174--recruiter-visualization-audit-completed)
+- Related decisions — [135](#135--prioritize-useful-visualization-gaps-and-isolated-integration-work)
