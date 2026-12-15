@@ -1103,6 +1103,53 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/IntegrationConnection' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/plane/check:
+    post:
+      operationId: checkPlaneConnection
+      responses:
+        '200':
+          description: Plane accepted the target-bound key and returned the selected project
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/IntegrationConnection' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/plane/work-items:
+    post:
+      operationId: createPlaneRecruiterWorkItem
+      description: Creates or updates a generic work item for an explicitly selected application. Candidate details, notes, resume content and forecasts are never sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlaneWorkItemInput' }
+      responses:
+        '200':
+          description: Existing task updated through its stable external ID
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlaneWorkItemLink' }
+        '201':
+          description: New task created through the documented external-ID upsert
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlaneWorkItemLink' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/integrations/plane/work-items/{application_id}:
+    get:
+      operationId: listPlaneRecruiterWorkItems
+      parameters:
+        - { name: application_id, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
+      responses:
+        '200':
+          description: Local links created for this application, with cached Plane state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/PlaneWorkItemLink' } }
+        default: { $ref: '#/components/responses/Error' }
   /v1/integrations/horilla/directory:
     post:
       operationId: readHorillaDirectories
@@ -2451,7 +2498,7 @@ components:
       type: object
       required: [provider, status]
       properties:
-        provider: { type: string, enum: [cloudflare, horilla] }
+        provider: { type: string, enum: [cloudflare, horilla, plane] }
         status: { const: connected }
         model: { $ref: '#/components/schemas/CloudflareModel' }
     CloudflareModel:
@@ -2573,6 +2620,9 @@ components:
             - { $ref: '#/components/schemas/CloudflareModel' }
             - { type: 'null' }
         horilla_base_url: { type: [string, 'null'], format: uri }
+        plane_base_url: { type: [string, 'null'], format: uri }
+        plane_workspace_slug: { type: [string, 'null'], pattern: '^[a-zA-Z0-9_-]{1,80}$' }
+        plane_project_id: { type: [string, 'null'], pattern: '^[a-zA-Z0-9_-]{1,100}$' }
     Settings:
       type: object
       required: [display_name, timezone, base_currency, cloudflare_enabled, cloudflare_model, trudvsem_api_url]
@@ -2587,6 +2637,27 @@ components:
         cloudflare_gateway_id: { type: [string, 'null'] }
         cloudflare_model: { $ref: '#/components/schemas/CloudflareModel' }
         horilla_base_url: { type: [string, 'null'], format: uri }
+        plane_base_url: { type: [string, 'null'], format: uri }
+        plane_workspace_slug: { type: [string, 'null'] }
+        plane_project_id: { type: [string, 'null'] }
+    PlaneWorkItemInput:
+      type: object
+      additionalProperties: false
+      required: [application_id, task_kind]
+      properties:
+        application_id: { $ref: '#/components/schemas/Id' }
+        task_kind: { type: string, enum: [screening_followup, interview_feedback, offer_coordination] }
+        target_date: { $ref: '#/components/schemas/Day' }
+    PlaneWorkItemLink:
+      type: object
+      required: [application_id, task_kind, identifier, state, url]
+      properties:
+        application_id: { $ref: '#/components/schemas/Id' }
+        task_kind: { type: string, enum: [screening_followup, interview_feedback, offer_coordination] }
+        identifier: { type: string }
+        state: { type: [string, 'null'] }
+        url: { type: string, format: uri }
+        remote_status: { type: integer }
     BackupInput:
       type: object
       additionalProperties: false

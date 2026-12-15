@@ -733,6 +733,9 @@ export default function Settings({
                 timezone: formValue(form, "timezone"),
                 trudvsem_api_url: formValue(form, "trudvsemApiUrl") || null,
                 horilla_base_url: formValue(form, "horillaUrl") || null,
+                plane_base_url: formValue(form, "planeBaseUrl") || null,
+                plane_workspace_slug: formValue(form, "planeWorkspace") || null,
+                plane_project_id: formValue(form, "planeProject") || null,
                 cloudflare_account_id:
                   formValue(form, "cloudflareAccount") || null,
                 cloudflare_gateway_id:
@@ -814,6 +817,36 @@ export default function Settings({
                 />
               </label>
               <label>
+                Plane API URL
+                <input
+                  type="url"
+                  name="planeBaseUrl"
+                  defaultValue={config.plane_base_url ?? "https://api.plane.so"}
+                  spellCheck={false}
+                  autoCapitalize="none"
+                />
+              </label>
+              <label>
+                Plane workspace slug
+                <input
+                  name="planeWorkspace"
+                  defaultValue={config.plane_workspace_slug ?? ""}
+                  maxLength={80}
+                  spellCheck={false}
+                  autoCapitalize="none"
+                />
+              </label>
+              <label>
+                Plane project ID
+                <input
+                  name="planeProject"
+                  defaultValue={config.plane_project_id ?? ""}
+                  maxLength={100}
+                  spellCheck={false}
+                  autoCapitalize="none"
+                />
+              </label>
+              <label>
                 Cloudflare Account ID
                 <input
                   name="cloudflareAccount"
@@ -872,6 +905,16 @@ export default function Settings({
             <IntegrationCredentials
               provider="horilla"
               target={config.horilla_base_url ?? undefined}
+            />
+            <IntegrationCredentials
+              provider="plane"
+              target={
+                config.plane_base_url &&
+                config.plane_workspace_slug &&
+                config.plane_project_id
+                  ? `${config.plane_base_url}/${config.plane_workspace_slug}/${config.plane_project_id}`
+                  : undefined
+              }
             />
             <IntegrationCredentials
               provider="cloudflare"

@@ -732,6 +732,24 @@ horilla_application_link = Table(
     CheckConstraint("remote_id > 0", name="positive_remote_id"),
 )
 
+plane_work_item_link = Table(
+    "plane_work_item_link",
+    metadata,
+    Column(
+        "application_id",
+        String(36),
+        ForeignKey("application.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("task_kind", Text, primary_key=True),
+    Column("destination", Text, nullable=False),
+    Column("remote_id", String(36), nullable=False),
+    Column("identifier", Text, nullable=False),
+    Column("state", Text),
+    Column("url", Text, nullable=False),
+    Column("updated_at", Integer, nullable=False),
+)
+
 metric_snapshot = Table(
     "metric_snapshot",
     metadata,

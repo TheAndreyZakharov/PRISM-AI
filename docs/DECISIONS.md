@@ -1280,3 +1280,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Filters and cutoff semantics remain those of the existing analytics query. Open-stage items can drill down to the application and report the timestamp of the latest transition known by the cutoff. No unsupported source-effectiveness claim is added.
 - Related results — [R174](./RESULTS.md#r174--recruiter-visualization-audit-completed)
 - Related decisions — [135](#135--prioritize-useful-visualization-gaps-and-isolated-integration-work)
+
+### 137 — Limit Plane to explicit privacy-safe recruiter tasks
+
+- Date and phase — 2026-12-15, post-acceptance integration work
+- Step and plan reference — § 18.2.4 and § 18.2.6
+- Decision — Implement only explicit user-triggered Plane v2 task upsert. Use the documented `(external_source, external_id)` pair with `prism-ai` and `{application UUID}:{task kind}` for stable retries. Create only one of three generic action labels plus an optional due date and opaque application reference. Keep the returned link and latest state locally. Bind the API key to the configured API origin, workspace slug and project ID in macOS Keychain. Do not build automatic sync/webhooks or transfer candidate PII, vacancy details, notes, assessments, resumes or model output.
+- Rationale — Plane is a project work-item system, not a recruitment record store. Its documented upsert supports repeatable imports. Keeping only opaque references and generic actions supports team coordination while the local PRISM-AI profile remains the source for recruitment data. Frappe HR's local compatibility gate is blocked and its optional exporter is deferred; Horilla remains the accepted ATS path.
+- Consequences — The Plane connection probe needs project-read access and task creation needs `projects.work_items:write`. Task state is the latest value returned by Plane at a user-triggered upsert. Plane failure does not change the local application or recruitment workflow. The existing PRISM-AI file export remains independent.
+- Verification plan — Contract fixtures must verify target-bound credentials, correct v2 path/key, stable external ID, privacy-minimized payload, forbidden/rate-limit/timeout handling, no secret or PII logs, and returned status/link. Live Plane acceptance requires a configured owner tenant and remains separate.
+- Related results — [R178](./RESULTS.md#r178--plane-work-item-link-implemented-with-privacy-safe-upsert), [R179](./RESULTS.md#r179--frappe-hr-local-compatibility-spike-blocked-by-unavailable-container-runtime), [R180](./RESULTS.md#r180--frappe-hr-exporter-deferred-horilla-remains-the-accepted-ats-export)

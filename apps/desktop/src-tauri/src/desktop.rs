@@ -513,6 +513,7 @@ pub fn run() {
             credentials::explain_cloudflare_forecast,
             credentials::horilla_directory,
             credentials::confirm_horilla_export,
+            credentials::create_plane_work_item,
             credentials::open_cloudflare_page,
             select_import_files,
             save_document_copy,

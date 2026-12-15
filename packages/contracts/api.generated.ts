@@ -875,6 +875,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/integrations/plane/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkPlaneConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations/plane/work-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Creates or updates a generic work item for an explicitly selected application. Candidate details, notes, resume content and forecasts are never sent. */
+        post: operations["createPlaneRecruiterWorkItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations/plane/work-items/{application_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPlaneRecruiterWorkItems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/integrations/horilla/directory": {
         parameters: {
             query?: never;
@@ -1962,7 +2011,7 @@ export interface components {
         };
         IntegrationConnection: {
             /** @enum {string} */
-            provider: "cloudflare" | "horilla";
+            provider: "cloudflare" | "horilla" | "plane";
             /** @constant */
             status: "connected";
             model?: components["schemas"]["CloudflareModel"];
@@ -2062,6 +2111,10 @@ export interface components {
             cloudflare_model?: components["schemas"]["CloudflareModel"] | null;
             /** Format: uri */
             horilla_base_url?: string | null;
+            /** Format: uri */
+            plane_base_url?: string | null;
+            plane_workspace_slug?: string | null;
+            plane_project_id?: string | null;
         };
         Settings: {
             display_name: components["schemas"]["Text"];
@@ -2080,6 +2133,26 @@ export interface components {
             cloudflare_model: components["schemas"]["CloudflareModel"];
             /** Format: uri */
             horilla_base_url?: string | null;
+            /** Format: uri */
+            plane_base_url?: string | null;
+            plane_workspace_slug?: string | null;
+            plane_project_id?: string | null;
+        };
+        PlaneWorkItemInput: {
+            application_id: components["schemas"]["Id"];
+            /** @enum {string} */
+            task_kind: "screening_followup" | "interview_feedback" | "offer_coordination";
+            target_date?: components["schemas"]["Day"];
+        };
+        PlaneWorkItemLink: {
+            application_id: components["schemas"]["Id"];
+            /** @enum {string} */
+            task_kind: "screening_followup" | "interview_feedback" | "offer_coordination";
+            identifier: string;
+            state: string | null;
+            /** Format: uri */
+            url: string;
+            remote_status?: number;
         };
         BackupInput: {
             destination_handle: components["schemas"]["Id"];
@@ -4164,6 +4237,86 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntegrationConnection"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    checkPlaneConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Plane accepted the target-bound key and returned the selected project */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationConnection"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createPlaneRecruiterWorkItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaneWorkItemInput"];
+            };
+        };
+        responses: {
+            /** @description Existing task updated through its stable external ID */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaneWorkItemLink"];
+                };
+            };
+            /** @description New task created through the documented external-ID upsert */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaneWorkItemLink"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listPlaneRecruiterWorkItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                application_id: components["schemas"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Local links created for this application, with cached Plane state */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["PlaneWorkItemLink"][];
+                    };
                 };
             };
             default: components["responses"]["Error"];

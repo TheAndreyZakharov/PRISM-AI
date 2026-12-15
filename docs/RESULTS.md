@@ -1796,3 +1796,54 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Evidence — [Analytics implementation](../services/api/analytics.py) · [Desktop visualization](../apps/desktop/src/Analytics.tsx) · [OpenAPI contract](../packages/contracts/openapi.yaml) · [Focused tests](../tests/test_local_analytics.py) · [Audit map](../reports/product/visualization-audit.md)
 - Limitations — Only the 20 longest active records are charted for readability; the table identifies the subset and the complete API series remains available for export. The age begins at the latest recorded stage transition, not at any unlogged contact. The focused tests cover the selected CSV path; broader empty/small/large/unknown/PDF/PNG and keyboard-path checks remain open under § 18.1.3. No manual app session was performed.
 - Related entries — [R174](#r174--recruiter-visualization-audit-completed), Decision 136 and § 18.1.2–18.1.3
+
+### R176 — Open-source ATS and HRMS options compared
+
+- Date and phase — 2026-12-15, post-acceptance integration work, § 18.2.5
+- Step and plan reference — § 18.2.5, compare supported systems before choosing connectors
+- Kind — Current official-documentation review and shortlist; no compatibility claim from docs alone
+- Outcome — Compared Horilla, Frappe HR, Plane, OpenCATS, Odoo Recruitment and OrangeHRM Starter using deployment/edition, documented API, record coverage, authentication/permissions and maintenance constraints. Horilla remains the only ATS/HRMS option with a local live synthetic integration spike already completed. Frappe HR is promising but its generic REST CRUD API leaves required fields, workflow gates and permissions deployment-specific. Plane is suitable only for generic recruiter actions with no candidate data. OpenCATS lacks a documented supported record API in the reviewed current docs. Odoo external API use depends on Custom pricing and its legacy RPC APIs are transitioning. OrangeHRM Starter API v2 is documented for 5.5+, but a local mapping spike is not done.
+- Evidence — [Compatibility matrix](../reports/product/integration-compatibility.md) · [Frappe API v2](https://docs.frappe.io/framework/user/en/guides/integration/rest_api) · [Plane upsert](https://developers.plane.so/api-reference/v2/work-items/upsert-work-item) · [OpenCATS docs](https://www.opencats.org/doc_index/) · [Odoo API terms](https://www.odoo.com/documentation/19.0/developer/reference/external_rpc_api.html) · [OrangeHRM API](https://api-starter-orangehrm.readme.io/reference/get-started)
+- Limitations — Current docs and product pages do not replace a version-pinned local API contract test. Frappe's required local synthetic spike remains blocked by the absent Docker daemon; OrangeHRM was not selected for an adapter.
+- Related entries — R074, § 18.2.2–18.2.5
+
+### R177 — Horilla adapter and synthetic contract rechecked
+
+- Date and phase — 2026-12-15, post-acceptance integration work, § 18.2.1
+- Step and plan reference — § 18.2.1, preserve the supported Horilla contract and regression tests
+- Kind — Existing adapter version/fixture review and regression test
+- Outcome — Confirmed the adapter is pinned to Horilla 2.5.0 / `df40aa19035f2ced2b136be5d32ce0526496f0d7` in the earlier local live result. Existing synthetic tests cover target-bound Keychain credentials, permission denial, preview digest invalidation, explicit candidate/PDF selection, selective export, duplicate request key, recovery after ambiguous remote write, partial failure reporting and file fallback. The focused Horilla suite passed in this pass.
+- Checks — `pytest -q tests/test_horilla_export.py`; synthetic SQLite fixture only; no new remote data sent.
+- Evidence — [Horilla tests](../tests/test_horilla_export.py) · [R074 local live verification](#r074--horilla-250-selective-export-verified-against-the-local-server) · [provider adapter](../services/api/integrations/horilla_provider.py)
+- Related entries — Decision 069 and § 18.2.1, 18.2.6
+
+### R178 — Plane work-item link implemented with privacy-safe upsert
+
+- Date and phase — 2026-12-15, post-acceptance product work, § 18.2.4 and § 18.2.6
+- Step and plan reference — § 18.2.4, explicit Plane recruiter-task linking; § 18.2.6, isolated connector contract
+- Kind — Optional settings, macOS Keychain, local API adapter, Tauri bridge, selected-card UI and mocked Plane v2 contract
+- Outcome — Added an optional Plane API base URL/workspace/project configuration and a target-bound Keychain key. The application card lets the user select one of three generic recruiter actions and an optional due date. The API validates an active local application and calls documented Plane v2 work-item upsert using the stable external ID `{application_uuid}:{task_kind}`. It saves the returned identifier/state/link locally and displays them on that application's card. Repeated calls update the same external item. Plane receives only a generic action label, optional due date and opaque application reference; it never receives candidate name, contacts, resume, vacancy title, notes, scores, assessments or model output. No automatic or bidirectional status sync is implemented.
+- Checks — `pytest -q tests/test_plane_integration.py` (1 passed); Horilla and analytics regression group (5 passed); Ruff, OpenAPI generation/check, desktop TypeScript typecheck, ESLint, Prettier and `cargo fmt --all -- --check` passed. The Plane fixture checked target-bound auth, GET project connection, create/update response status, stable external ID, cached link/state, PII-free payload, 403, 429 with Retry-After, timeout, and safe captured logs. No live Plane account or external request was used.
+- Evidence — [Plane adapter](../services/api/integrations/plane.py) · [Plane integration test](../tests/test_plane_integration.py) · [Settings and Keychain boundary](../apps/desktop/src/Settings.tsx) · [Application-card action](../apps/desktop/src/Applications.tsx) · [Plane v2 upsert docs](https://developers.plane.so/api-reference/v2/work-items/upsert-work-item)
+- Limitations — User must configure a Plane API key with project-read access for the connection probe and `projects.work_items:write` for the upsert, plus matching workspace/project IDs. Displayed state is the most recently returned state; automatic webhooks/polling are not enabled. A live Plane tenant was not available for end-to-end acceptance.
+- Related entries — R176–R177, Decision 137 and § 18.2.4–18.2.6
+
+### R179 — Frappe HR local compatibility spike blocked by unavailable container runtime
+
+- Date and phase — 2026-12-15, post-acceptance product work, § 18.2.2
+- Step and plan reference — § 18.2.2, install a pinned local Frappe HR version and check required DocTypes/permissions using synthetic records
+- Kind — Environment preflight; compatibility acceptance not performed
+- Outcome — The project environment has Docker CLI 29.6.1, but `docker info` consistently reports no daemon on the configured `desktop-linux` socket. The bundled Docker Desktop launch attempts did not start a daemon, and no Colima or Podman runtime is available. The host volume has 24 GiB free. Frappe's documented REST v2 and recruitment DocType model were reviewed and recorded in R176, but no server was launched, no API token was used, and no DocType write/permission claim is made.
+- Action — Keep § 18.2.2 open. Restore a working local container runtime, pin a compatible Frappe Framework/HRMS version under `.local/integrations/frappe-hr/`, then run the synthetic API field/permission/transition and attachment spike before adding an exporter.
+- Evidence — [Integration compatibility report](../reports/product/integration-compatibility.md) · [Frappe API v2 docs](https://docs.frappe.io/framework/user/en/guides/integration/rest_api) · `docker info` · `docker context ls` · `df -h .`
+- Related entries — R176 and § 18.2.2–18.2.3
+
+### R180 — Frappe HR exporter deferred; Horilla remains the accepted ATS export
+
+- Date and phase — 2026-12-15, post-acceptance product work, § 18.2.3
+- Step and plan reference — § 18.2.3, determine whether an optional manual Frappe exporter is needed
+- Kind — Scope decision; no Frappe adapter implemented
+- Outcome — Do not create a second ATS exporter before a local Frappe compatibility spike. The existing Horilla workflow already provides a verified selective one-way export with explicit preview and consent plus a local file-export fallback. Plane is limited to privacy-safe team tasks. Frappe HR remains a researched candidate but is not an accepted destination; no Employee creation, candidate sync, or bidirectional sync is implemented.
+- Reason — Frappe DocType mandatory fields, roles and workflow transitions are configuration-specific, and the local server precondition for checking them is currently unavailable. Shipping a guessed exporter would contradict the plan's explicit compatibility gate.
+- Evidence — [R074 Horilla live synthetic export](#r074--horilla-250-selective-export-verified-against-the-local-server) · [R176 compatibility table](#r176--open-source-ats-and-hrms-options-compared) · [R179 environment block](#r179--frappe-hr-local-compatibility-spike-blocked-by-unavailable-container-runtime)
+- Related entries — Decision 137 and § 18.2.2–18.2.6

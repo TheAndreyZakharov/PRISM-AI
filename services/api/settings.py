@@ -29,6 +29,9 @@ CONFIG_KEYS = {
     "cloudflare_gateway_id",
     "cloudflare_model",
     "horilla_base_url",
+    "plane_base_url",
+    "plane_workspace_slug",
+    "plane_project_id",
 }
 
 
@@ -64,6 +67,29 @@ def horilla_address(value: str) -> str:
         raise ValueError("Horilla requires an HTTPS origin or loopback HTTP.")
     if parsed.port == 0:
         raise ValueError("The Horilla port must be nonzero.")
+    return parsed._replace(path="").geturl()
+
+
+def plane_address(value: str) -> str:
+    parsed = urlsplit(value)
+    if (
+        not value.isascii()
+        or any(char.isspace() for char in value)
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.path not in {"", "/"}
+        or parsed.query
+        or parsed.fragment
+        or not (
+            parsed.scheme == "https"
+            or parsed.scheme == "http"
+            and parsed.hostname in {"127.0.0.1", "localhost", "::1"}
+        )
+    ):
+        raise ValueError("Plane requires an HTTPS origin or loopback HTTP.")
+    if parsed.port == 0:
+        raise ValueError("The Plane port must be nonzero.")
     return parsed._replace(path="").geturl()
 
 
@@ -114,6 +140,13 @@ class SettingsUpdate(LocalModel):
     ) = None
     cloudflare_model: CloudflareModel | None = None
     horilla_base_url: Annotated[str, Field(max_length=400)] | None = None
+    plane_base_url: Annotated[str, Field(max_length=400)] | None = None
+    plane_workspace_slug: (
+        Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,80}$")] | None
+    ) = None
+    plane_project_id: (
+        Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")] | None
+    ) = None
 
     @model_validator(mode="after")
     def validate_settings(self):
@@ -126,6 +159,8 @@ class SettingsUpdate(LocalModel):
                 raise ValueError("Invalid IANA timezone.") from error
         if self.horilla_base_url is not None:
             self.horilla_base_url = horilla_address(self.horilla_base_url)
+        if self.plane_base_url is not None:
+            self.plane_base_url = plane_address(self.plane_base_url)
         if self.trudvsem_api_url is not None:
             self.trudvsem_api_url = _trudvsem_address(self.trudvsem_api_url)
         return self

@@ -30,6 +30,7 @@ from services.api.integrations.horilla import HorillaExport
 from services.api.integrations.horilla import router as horilla_router
 from services.api.integrations.market import capture_market, market_schedule
 from services.api.integrations.market import router as market_router
+from services.api.integrations.plane import router as plane_router
 from services.api.jobs import JobHandler, JobQueue
 from services.api.jobs import router as jobs_router
 from services.api.matching import router as matching_router
@@ -151,6 +152,7 @@ def create_app(
     app.include_router(market_router)
     app.include_router(connections_router)
     app.include_router(horilla_router)
+    app.include_router(plane_router)
 
     @app.exception_handler(ApiError)
     async def local_error(_request: Request, error: ApiError):

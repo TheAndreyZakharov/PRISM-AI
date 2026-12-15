@@ -13,6 +13,7 @@ fn service(provider: &str) -> Result<&'static str, &'static str> {
     match provider {
         "cloudflare" => Ok("com.theandreyzakharov.prismai.cloudflare"),
         "horilla" => Ok("com.theandreyzakharov.prismai.horilla"),
+        "plane" => Ok("com.theandreyzakharov.prismai.plane"),
         _ => Err("integration_unknown"),
     }
 }
@@ -33,6 +34,11 @@ async fn target(provider: &str) -> Result<String, &'static str> {
         .map_err(|_| "integration_settings_unavailable")?;
     match provider {
         "horilla" => settings["horilla_base_url"].as_str().map(str::to_owned),
+        "plane" => settings["plane_base_url"]
+            .as_str()
+            .zip(settings["plane_workspace_slug"].as_str())
+            .zip(settings["plane_project_id"].as_str())
+            .map(|((base, workspace), project)| format!("{base}/{workspace}/{project}")),
         "cloudflare" => settings["cloudflare_account_id"]
             .as_str()
             .zip(settings["cloudflare_gateway_id"].as_str())
@@ -160,6 +166,7 @@ pub async fn check_integration_connection(
     let path = match provider.as_str() {
         "cloudflare" => "/v1/integrations/cloudflare/check",
         "horilla" => "/v1/integrations/horilla/check",
+        "plane" => "/v1/integrations/plane/check",
         _ => return Err("integration_unknown"),
     };
     let body = (provider == "cloudflare")
@@ -199,6 +206,20 @@ pub async fn confirm_horilla_export(
     request(
         "horilla",
         "/v1/integrations/horilla/exports",
+        Some(body),
+        Some(&idempotency_key),
+    )
+    .await
+}
+
+#[tauri::command]
+pub async fn create_plane_work_item(
+    body: Value,
+    idempotency_key: String,
+) -> Result<Value, &'static str> {
+    request(
+        "plane",
+        "/v1/integrations/plane/work-items",
         Some(body),
         Some(&idempotency_key),
     )

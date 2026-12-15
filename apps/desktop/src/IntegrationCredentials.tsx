@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/api.generated";
 
 type S = components["schemas"];
-type Provider = "cloudflare" | "horilla";
+type Provider = "cloudflare" | "horilla" | "plane";
 const messages: Record<string, string> = {
   integration_keychain_unavailable: "macOS не предоставила доступ к Keychain.",
   integration_invalid_keychain_entry:
@@ -31,7 +31,12 @@ export default function IntegrationCredentials({
   const [confirmPrivacy, setConfirmPrivacy] = useState(false);
   const [message, setMessage] = useState("");
   const [problem, setProblem] = useState("");
-  const title = provider === "cloudflare" ? "Cloudflare" : "Horilla";
+  const title =
+    provider === "cloudflare"
+      ? "Cloudflare"
+      : provider === "horilla"
+        ? "Horilla"
+        : "Plane";
 
   useEffect(() => {
     if (!target) return;

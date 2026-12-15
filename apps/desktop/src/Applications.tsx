@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import type { components } from "../../../packages/contracts/api.generated";
 import EntityPicker from "./EntityPicker";
 import ListActions from "./ListActions";
@@ -11,6 +12,7 @@ import {
   formValue,
   localTimeInput,
   minorUnitFactor,
+  newRequestKey,
   useLocalWrite,
   useResource,
 } from "./workspace";
@@ -622,6 +624,12 @@ export function ApplicationDetail({
   const [panel, setPanel] = useState<"stage" | "assessment" | "change">();
   const [eventCursor, setEventCursor] = useState<string>();
   const [revision, setRevision] = useState(0);
+  const [planeKind, setPlaneKind] =
+    useState<S["PlaneWorkItemInput"]["task_kind"]>("screening_followup");
+  const [planeDate, setPlaneDate] = useState("");
+  const [planeBusy, setPlaneBusy] = useState(false);
+  const [planeMessage, setPlaneMessage] = useState("");
+  const [planeProblem, setPlaneProblem] = useState("");
   const path = `/v1/applications/${id}` as const;
   const detail = useResource<Application>(path, {}, revision);
   const { data: application } = detail;
@@ -646,6 +654,11 @@ export function ApplicationDetail({
     {},
     revision,
   );
+  const planeLinks = useResource<{ items: S["PlaneWorkItemLink"][] }>(
+    application ? `/v1/integrations/plane/work-items/${id}` : undefined,
+    {},
+    revision,
+  );
   const active = !application?.archived_at;
   const problem =
     detail.error ||
@@ -653,7 +666,8 @@ export function ApplicationDetail({
     candidate.error ||
     requirements.error ||
     events.error ||
-    assessments.error;
+    assessments.error ||
+    planeLinks.error;
   const currentEvents = events.data?.items ?? [];
   const stageActions = !events.data?.next_cursor && events.data;
 
@@ -688,6 +702,103 @@ export function ApplicationDetail({
           </p>
           <ApplicationMatching application={application} onSnapshot={saved} />
           <ApplicationPay application={application} />
+          <section className="workspace-card editor" aria-label="Задачи Plane">
+            <h4>Задачи команды в Plane</h4>
+            <p>
+              Создаётся только общая задача и технический ID заявки. Имя,
+              контакты, резюме, заметки, оценки и прогнозы не отправляются.
+            </p>
+            <div className="editor-actions">
+              <label>
+                Тип задачи
+                <select
+                  value={planeKind}
+                  onChange={(event) =>
+                    setPlaneKind(
+                      event.target
+                        .value as S["PlaneWorkItemInput"]["task_kind"],
+                    )
+                  }
+                >
+                  <option value="screening_followup">
+                    Проверить результат отбора
+                  </option>
+                  <option value="interview_feedback">
+                    Собрать отзывы по интервью
+                  </option>
+                  <option value="offer_coordination">
+                    Согласовать подготовку предложения
+                  </option>
+                </select>
+              </label>
+              <label>
+                Срок, если нужен
+                <input
+                  type="date"
+                  value={planeDate}
+                  onChange={(event) => setPlaneDate(event.target.value)}
+                />
+              </label>
+              <button
+                type="button"
+                className="quiet-button"
+                disabled={!active || planeBusy}
+                onClick={() => {
+                  setPlaneBusy(true);
+                  setPlaneMessage("");
+                  setPlaneProblem("");
+                  void invoke<{
+                    status: number;
+                    body: S["PlaneWorkItemLink"] | S["Error"];
+                  }>("create_plane_work_item", {
+                    body: {
+                      application_id: id,
+                      task_kind: planeKind,
+                      ...(planeDate ? { target_date: planeDate } : {}),
+                    },
+                    idempotencyKey: newRequestKey(),
+                  })
+                    .then(
+                      (response) => {
+                        if ("message" in response.body) {
+                          setPlaneProblem(response.body.message);
+                        } else {
+                          setPlaneMessage(
+                            "Задача Plane создана или обновлена.",
+                          );
+                          setRevision((value) => value + 1);
+                        }
+                      },
+                      (error: unknown) =>
+                        setPlaneProblem(
+                          error instanceof Error
+                            ? error.message
+                            : "Не удалось связаться с Plane.",
+                        ),
+                    )
+                    .finally(() => setPlaneBusy(false));
+                }}
+              >
+                {planeBusy ? "Отправляем…" : "Создать задачу в Plane"}
+              </button>
+            </div>
+            {planeMessage && <p role="status">{planeMessage}</p>}
+            {planeProblem && (
+              <p role="alert" className="problem">
+                {planeProblem}
+              </p>
+            )}
+            <ul className="record-list">
+              {planeLinks.data?.items.map((item) => (
+                <li key={`${item.task_kind}:${item.identifier}`}>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    {item.identifier} · {item.task_kind}
+                  </a>
+                  <small>Состояние Plane: {item.state ?? "не указано"}</small>
+                </li>
+              ))}
+            </ul>
+          </section>
           <Forecast
             key={application.id}
             application={application}
