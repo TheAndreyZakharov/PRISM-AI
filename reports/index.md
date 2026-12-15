@@ -79,6 +79,7 @@
 - [Достаточность событий для оценки времени до ухода](evaluation/survival-support-v1.json)
 - [Аудит прокси и калибровки по группам внешнего источника](evaluation/source-fairness-v1.json) · [Графики](evaluation/source-fairness-v1.svg)
 - [Объяснимость CatBoost по пяти этапам](evaluation/tabular-attribution-v1.json) · [Графики](evaluation/tabular-attribution-v1.svg)
+- [Сравнение моделей synthetic-v2-full](models/training/synthetic-v2-full/index.md)
 
 ## Synthetic-v2 — пилот генератора и прогноза
 
@@ -88,3 +89,9 @@
 
 - [K3: выводы и ограничения](synthetic/v2/analysis/analysis.md) · [Агрегаты и manifest hash](synthetic/v2/analysis/profile.json) · [Выполненный ноутбук](../notebooks/synthetic/synthetic-v2-analysis.ipynb)
 - Графики: [разбиения и prevalence](synthetic/v2/analysis/figures/split_and_binary_prevalence.png) · [исходы по ролевым семействам](synthetic/v2/analysis/figures/potential_outcomes_by_role.png) · [связи признаков и целей](synthetic/v2/analysis/figures/train_feature_target_associations.png) · [покрытие наблюдаемых меток](synthetic/v2/analysis/figures/observed_label_coverage.png) · [опыт по ролям](synthetic/v2/analysis/figures/experience_by_role.png)
+
+## Synthetic-v2 — K5: оценка моделей
+
+- [Сводный отчёт и ограничения](synthetic/v2/models/evaluation.md) · [Метрики JSON](synthetic/v2/models/metrics.json) · [Исполненный ноутбук](../notebooks/synthetic/synthetic-v2-model-evaluation.ipynb)
+- Графики: [ошибки v1/v2](synthetic/v2/models/figures/v1-v2-error-reduction.png) · [Q: факт и прогноз](synthetic/v2/models/figures/q-actual-vs-predicted.png) · [калибровка вероятностей](synthetic/v2/models/figures/test-reliability.png) · [ошибка Q по ролям](synthetic/v2/models/figures/q-error-by-role.png) · [разброс seed](synthetic/v2/models/figures/validation-seed-dispersion.png)
+- [Полный отчёт D3](models/training/synthetic-v2-full/index.md)

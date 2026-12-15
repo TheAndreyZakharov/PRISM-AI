@@ -356,7 +356,8 @@ def _guarded_snapshot(db, args, checksum):
 
 
 def _staffing_estimate(path, checksum, manifest, snapshot, vacancy_id, quality, engine):
-    if not (path.parent / ARTIFACT).is_dir():
+    artifact = manifest.get("vacancy_artifact", f"../{ARTIFACT}")
+    if not (path / artifact).is_dir():
         return None
     from services.api.analytics import AnalyticsQuery, staffing_reference
 

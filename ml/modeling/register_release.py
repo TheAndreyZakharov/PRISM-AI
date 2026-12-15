@@ -9,7 +9,7 @@ from pathlib import Path
 from ml.artifact_io import atomic_json, digest
 from ml.data_generation.engineering_profiles import ROOT
 from ml.inference.bundle import load_manifest
-from ml.modeling.calibrate_release import read
+from ml.modeling.calibrate_release import D3, read
 
 D5 = ROOT / ".local/d5"
 
@@ -93,11 +93,15 @@ def activate(version: str):
         os.replace(marker, REGISTRY / "approved")
 
 
-def register(version: str):
+def register(
+    version: str,
+    *,
+    activate_after: bool = True,
+    source_version: str | None = None,
+):
     version = _version(version)
-    bundle, manifest, evaluation_path, report = _approved_export(D5 / version)
-    if manifest["version"] != version:
-        raise ValueError("Export version differs from its registry key.")
+    source_version = _version(source_version or version)
+    bundle, manifest, evaluation_path, report = _approved_export(D5 / source_version)
     target = REGISTRY / version
     REGISTRY.mkdir(parents=True, exist_ok=True)
     if target.exists():
@@ -106,6 +110,19 @@ def register(version: str):
         release = Path(staging) / version
         shutil.copytree(bundle, release)
         shutil.copyfile(evaluation_path, release / "final-evaluation.json")
+        manifest["version"] = version
+        training = D3 / "training-runs" / manifest["source_run"]
+        vacancy_source = training / "vacancy"
+        if vacancy_source.is_dir():
+            vacancy_receipt = read(vacancy_source / "manifest.json")
+            if vacancy_receipt.get("release_sha256") != report["dataset_sha256"]:
+                raise ValueError("The vacancy forecasts use a different data release.")
+            shutil.copytree(vacancy_source, release / "vacancy-cost-time")
+            manifest["vacancy_artifact"] = "vacancy-cost-time"
+            for path in (release / "vacancy-cost-time").rglob("*"):
+                if path.is_file():
+                    name = path.relative_to(release).as_posix()
+                    manifest["files"][name] = digest(path)
         (release / "MODEL_CARD.md").write_text(
             _card(manifest, report), encoding="utf-8"
         )
@@ -116,7 +133,8 @@ def register(version: str):
         atomic_json(release / "manifest.json", manifest)
         load_manifest(release, approved=True)
         release.rename(target)
-    activate(version)
+    if activate_after:
+        activate(version)
 
 
 def main():
@@ -125,8 +143,26 @@ def main():
     parser.add_argument(
         "--activate", action="store_true", help="Activate an existing approved version."
     )
+    parser.add_argument(
+        "--no-activate",
+        action="store_true",
+        help="Register the verified model while keeping the current approved alias active.",
+    )
+    parser.add_argument(
+        "--source-version",
+        help="D5 candidate version to register under this immutable registry version.",
+    )
     args = parser.parse_args()
-    (activate if args.activate else register)(args.version)
+    if args.activate and args.no_activate:
+        parser.error("Choose either --activate or --no-activate.")
+    if args.activate:
+        activate(args.version)
+    else:
+        register(
+            args.version,
+            activate_after=not args.no_activate,
+            source_version=args.source_version,
+        )
 
 
 if __name__ == "__main__":

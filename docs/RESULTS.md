@@ -1728,3 +1728,31 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Ran `./scripts/train.sh --dataset synthetic-v2 --run-id synthetic-v2-full --check-only`. Verified the release-bound preprocessing manifest, five-stage training/validation matrices and local E5 resume-vector cache; the cache contains 101,512 resume vectors and 432 vacancy vectors. The preflight selected CPU because MPS is unavailable in this runtime and validated a schedule of 9 pipeline, 100 classical and 100 neural tasks (209 total). The command exited successfully. `--check-only` did not fit models or produce final model-quality results; run the training command separately when ready.
 - Evidence — [Training queue and preflight](../ml/training/full_run.py) · local input manifests under `.local/d1/preprocessing-v2/`, `.local/d3/stage-data-v2/` and `.local/d3/e5-cache-v2/` (not tracked).
 - Related entries — R166–R168, Decision 131 and K4.
+
+
+### R170 — Synthetic-v2 full training completed
+
+- Date and phase — 2026-12-15, synthetic-v2 experiment, K4
+- Step and plan reference — K4, § 17
+- Kind — Completed full model training and development comparison
+- Outcome — The owner-run `./scripts/train.sh --dataset synthetic-v2 --run-id synthetic-v2-full` completed all 209/209 scheduled tasks on MPS. The run began 2026-12-14 03:10:53 MSK and reported 25 h 59 min 51 s active training. The immutable input receipt identifies `synthetic-v2`, its dataset manifest and feature artifacts; the run summary reports 100% completion and status `completed`. Development reports and task receipts are saved under `.local/d3/training-runs/synthetic-v2-full/` and `reports/models/training/synthetic-v2-full/`.
+- Evidence — [D3 report index](../reports/models/training/synthetic-v2-full/index.md) · local run summary (ignored by Git)
+- Related entries — R169, Decision 132 and K4.
+
+### R171 — Synthetic-v2 candidate calibrated and evaluated once on held-out test
+
+- Date and phase — 2026-12-15, synthetic-v2 experiment, K5
+- Step and plan reference — K5, § 17
+- Kind — Final frozen-candidate evaluation
+- Outcome — The stage-specific candidate passed all configured release gates. Calibration and working thresholds were fitted using `validation_calibration` only; the held-out test was opened once after candidate freeze. The saved aggregate test cohorts contained 60,000 match, 58,682 screening, 14,487 assessment, 13,297 interview and 5,288 offer rows. Compared with the separate synthetic-v1 test report, unweighted five-stage mean errors decreased by 74.1% for P MAE, 59.2% for V MAE, 45.6% for Q MAE, 47.6% for R12 Brier and 35.2% for A Brier. Mean R12/A ROC-AUC increased by 26.0/21.9 percentage points. These are descriptive differences between independently generated versions and test cohorts, not paired significance claims or real-world hiring accuracy. Test threshold metrics were computed from the saved prediction archive using cutoffs selected on calibration data; raw test rows were not reopened.
+- Evidence — [K5 evaluation report](../reports/synthetic/v2/models/evaluation.md) · [aggregate metrics](../reports/synthetic/v2/models/metrics.json) · [executed notebook](../notebooks/synthetic/synthetic-v2-model-evaluation.ipynb) · local frozen evaluation and prediction archive under `.local/d5/synthetic-v2-candidate/` (ignored by Git)
+- Related entries — R170, Decision 132 and K5.
+
+### R172 — Synthetic-v2 model packaged, accepted and activated
+
+- Date and phase — 2026-12-15, synthetic-v2 experiment, K6
+- Step and plan reference — K6 and release verification, § 17
+- Kind — Completed local release acceptance
+- Outcome — Registered the passing candidate as `synthetic-v2-20261215`, including the matching v2 vacancy cost/time model artifacts. Independent replay and the packaged macOS acceptance suite passed before activation. The package verifies offline forecasts, local explanations, paginated history, vacancy/candidate comparisons, PDF provenance, OCR/E5 processing, exports, backup/restore and runtime bundle integrity. `dist/PRISM-AI.app` now resolves to `dist/releases/synthetic-v2-20261215/PRISM-AI.app`; embedded model and bundle manifests agree.
+- Evidence — [K6 plan record](DEVELOPMENT_PLAN.md) · [registered model manifest](../ml/artifacts/synthetic-v2-20261215/manifest.json) · local packaged acceptance logs under `.local/acceptance/synthetic-v2-k6/` (ignored by Git)
+- Related entries — R171, Decisions 133–134 and K6.

@@ -20,14 +20,21 @@ if [[ ! -x .venv/bin/pyinstaller ]]; then
 fi
 
 prism_kind="acceptance"
+prism_model_source_rel="${PRISM_MODEL_SOURCE:-ml/artifacts/approved}"
+if [[ "$prism_model_source_rel" == /* || "$prism_model_source_rel" == *".."* ]]; then
+    echo "PRISM_MODEL_SOURCE must be a project-relative model registry path." >&2
+    exit 2
+fi
+prism_model_source="$PRISM_ROOT/$prism_model_source_rel"
 if [[ "$prism_mode" == --release ]]; then
     prism_kind="releases"
-    .venv/bin/python -m ml replay-model ml/artifacts/approved
-    .venv/bin/python - <<'PY_VERIFY'
+    .venv/bin/python -m ml replay-model "$prism_model_source"
+    .venv/bin/python - "$prism_model_source" <<'PY_VERIFY'
+import sys
 from pathlib import Path
 from ml.inference.bundle import load_manifest
 
-load_manifest(Path("ml/artifacts/approved"), approved=True)
+load_manifest(Path(sys.argv[1]), approved=True)
 PY_VERIFY
 fi
 prism_destination="$PRISM_ROOT/dist/$prism_kind/$prism_build_id"
@@ -117,7 +124,7 @@ PY
 if [[ "$prism_mode" == --release ]]; then
     prism_installed="$prism_runtime/_internal/ml/artifacts/approved"
     mkdir -p "$(dirname "$prism_installed")"
-    /usr/bin/ditto "$PRISM_ROOT/ml/artifacts/approved/" "$prism_installed"
+    /usr/bin/ditto "$prism_model_source/" "$prism_installed"
     .venv/bin/python - "$prism_installed" <<'PY_VERIFY'
 import sys
 from pathlib import Path
@@ -129,7 +136,11 @@ PY_VERIFY
 fi
 /usr/bin/codesign --force --deep --sign - --timestamp=none "$prism_app"
 /usr/bin/codesign --verify --deep --strict "$prism_app"
-.venv/bin/python -m scripts.bundle_manifest "$prism_app" "$prism_staged/manifest.json"
+if [[ "$prism_mode" == --release ]]; then
+    .venv/bin/python -m scripts.bundle_manifest "$prism_app" "$prism_staged/manifest.json" --model-source "$prism_model_source"
+else
+    .venv/bin/python -m scripts.bundle_manifest "$prism_app" "$prism_staged/manifest.json"
+fi
 mv "$prism_staged" "$prism_destination"
 if [[ "$prism_mode" == --release && "${PRISM_DEFER_ACTIVATION:-0}" != 1 ]]; then
     .venv/bin/python - "$prism_build_id" <<'PY_ACTIVATE'

@@ -35,6 +35,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("application", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--model-source",
+        type=Path,
+        default=Path("ml/artifacts/approved"),
+        help="Registry folder whose approved artifact was embedded in the app.",
+    )
     args = parser.parse_args()
     root = args.application.resolve(strict=True)
     if root.suffix != ".app":
@@ -62,7 +68,7 @@ def main() -> None:
     model = load_manifest(model_path, approved=True) if model_path.is_dir() else None
     prediction_model = None
     if model:
-        source = Path("ml/artifacts/approved/manifest.json")
+        source = args.model_source / "manifest.json"
         embedded = model_path / "manifest.json"
         if digest(source) != digest(embedded):
             raise ValueError(
@@ -76,7 +82,9 @@ def main() -> None:
             "manifest_sha256": digest(embedded),
             "evaluated_bundle_sha256": model["evaluated_bundle_sha256"],
             "vacancy_projection_sha256": digest(
-                model_path.parent / ARTIFACT / "manifest.json"
+                model_path
+                / model.get("vacancy_artifact", f"../{ARTIFACT}")
+                / "manifest.json"
             ),
         }
     value = {

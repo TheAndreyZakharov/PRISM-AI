@@ -1,0 +1,816 @@
+{
+  "best_objective": 0.08701676243435746,
+  "best_parameters": {
+    "learning_rate": 0.12,
+    "max_depth": 7,
+    "min_child_weight": 1,
+    "n_estimators": 160,
+    "subsample": 1.0
+  },
+  "protocol_sha256": "sha256:ae42052cc17dd9c912d43ac0a4e6750dbea16fd83d20ab925be9a8443938566b",
+  "refits": [
+    {
+      "artifact_sha256": "sha256:562d8c27203525a15f6daad49cc2e95cb04c894f02fd98fb06c945b46663a8fb",
+      "by_role": {
+        "equipment_selection": {
+          "eligible_n": 7200,
+          "evaluated_n": 7200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08650273621138897,
+          "prediction_coverage": 1.0,
+          "r2": 0.8125661171659386,
+          "rmse": 0.13155296809088304
+        },
+        "installation": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08168084771976629,
+          "prediction_coverage": 1.0,
+          "r2": 0.7922292623374197,
+          "rmse": 0.12448520434799046
+        },
+        "service_commissioning": {
+          "eligible_n": 3000,
+          "evaluated_n": 3000,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08646072972410669,
+          "prediction_coverage": 1.0,
+          "r2": 0.7872448887861414,
+          "rmse": 0.12831663193548318
+        },
+        "system_design": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09013036739308432,
+          "prediction_coverage": 1.0,
+          "r2": 0.8030168687803219,
+          "rmse": 0.13504592220429834
+        },
+        "technical_procurement": {
+          "eligible_n": 4800,
+          "evaluated_n": 4800,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08803384203327975,
+          "prediction_coverage": 1.0,
+          "r2": 0.7811545149557675,
+          "rmse": 0.13065888878723547
+        },
+        "technical_sales": {
+          "eligible_n": 6600,
+          "evaluated_n": 6600,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0885047633185891,
+          "prediction_coverage": 1.0,
+          "r2": 0.7945843295428494,
+          "rmse": 0.1326928564393087
+        }
+      },
+      "metrics": {
+        "eligible_n": 30000,
+        "evaluated_n": 30000,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08701676243435746,
+        "prediction_coverage": 1.0,
+        "r2": 0.7979413740795297,
+        "rmse": 0.13087345483028623
+      },
+      "seed": 20261030,
+      "vacancy_ranking": {
+        "eligible_vacancies": 4500,
+        "evaluated_vacancies": 4500,
+        "ndcg": {
+          "1": 0.977305089106526,
+          "10": 0.9903688047528477,
+          "3": 0.9798348057886449,
+          "5": 0.9847971211983616
+        }
+      },
+      "validation_predictions_sha256": "sha256:cf96a50b1bf9e1395940761b1538135367ca7ac25e8f75b43dd42e6a106f604f"
+    },
+    {
+      "artifact_sha256": "sha256:00e1d0bd0ce8d77020b491859fc699da20b64a2073e1b1cffe76590b188bf03a",
+      "by_role": {
+        "equipment_selection": {
+          "eligible_n": 7200,
+          "evaluated_n": 7200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08650273621138897,
+          "prediction_coverage": 1.0,
+          "r2": 0.8125661171659386,
+          "rmse": 0.13155296809088304
+        },
+        "installation": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08168084771976629,
+          "prediction_coverage": 1.0,
+          "r2": 0.7922292623374197,
+          "rmse": 0.12448520434799046
+        },
+        "service_commissioning": {
+          "eligible_n": 3000,
+          "evaluated_n": 3000,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08646072972410669,
+          "prediction_coverage": 1.0,
+          "r2": 0.7872448887861414,
+          "rmse": 0.12831663193548318
+        },
+        "system_design": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09013036739308432,
+          "prediction_coverage": 1.0,
+          "r2": 0.8030168687803219,
+          "rmse": 0.13504592220429834
+        },
+        "technical_procurement": {
+          "eligible_n": 4800,
+          "evaluated_n": 4800,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08803384203327975,
+          "prediction_coverage": 1.0,
+          "r2": 0.7811545149557675,
+          "rmse": 0.13065888878723547
+        },
+        "technical_sales": {
+          "eligible_n": 6600,
+          "evaluated_n": 6600,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0885047633185891,
+          "prediction_coverage": 1.0,
+          "r2": 0.7945843295428494,
+          "rmse": 0.1326928564393087
+        }
+      },
+      "metrics": {
+        "eligible_n": 30000,
+        "evaluated_n": 30000,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08701676243435746,
+        "prediction_coverage": 1.0,
+        "r2": 0.7979413740795297,
+        "rmse": 0.13087345483028623
+      },
+      "seed": 20261031,
+      "vacancy_ranking": {
+        "eligible_vacancies": 4500,
+        "evaluated_vacancies": 4500,
+        "ndcg": {
+          "1": 0.977305089106526,
+          "10": 0.9903688047528477,
+          "3": 0.9798348057886449,
+          "5": 0.9847971211983616
+        }
+      },
+      "validation_predictions_sha256": "sha256:cf96a50b1bf9e1395940761b1538135367ca7ac25e8f75b43dd42e6a106f604f"
+    },
+    {
+      "artifact_sha256": "sha256:7475eb2855228bb88792492de9bd4dacbb2966fad3ab4728aa32dfd0a0ec037f",
+      "by_role": {
+        "equipment_selection": {
+          "eligible_n": 7200,
+          "evaluated_n": 7200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08650273621138897,
+          "prediction_coverage": 1.0,
+          "r2": 0.8125661171659386,
+          "rmse": 0.13155296809088304
+        },
+        "installation": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08168084771976629,
+          "prediction_coverage": 1.0,
+          "r2": 0.7922292623374197,
+          "rmse": 0.12448520434799046
+        },
+        "service_commissioning": {
+          "eligible_n": 3000,
+          "evaluated_n": 3000,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08646072972410669,
+          "prediction_coverage": 1.0,
+          "r2": 0.7872448887861414,
+          "rmse": 0.12831663193548318
+        },
+        "system_design": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09013036739308432,
+          "prediction_coverage": 1.0,
+          "r2": 0.8030168687803219,
+          "rmse": 0.13504592220429834
+        },
+        "technical_procurement": {
+          "eligible_n": 4800,
+          "evaluated_n": 4800,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08803384203327975,
+          "prediction_coverage": 1.0,
+          "r2": 0.7811545149557675,
+          "rmse": 0.13065888878723547
+        },
+        "technical_sales": {
+          "eligible_n": 6600,
+          "evaluated_n": 6600,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0885047633185891,
+          "prediction_coverage": 1.0,
+          "r2": 0.7945843295428494,
+          "rmse": 0.1326928564393087
+        }
+      },
+      "metrics": {
+        "eligible_n": 30000,
+        "evaluated_n": 30000,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08701676243435746,
+        "prediction_coverage": 1.0,
+        "r2": 0.7979413740795297,
+        "rmse": 0.13087345483028623
+      },
+      "seed": 20261101,
+      "vacancy_ranking": {
+        "eligible_vacancies": 4500,
+        "evaluated_vacancies": 4500,
+        "ndcg": {
+          "1": 0.977305089106526,
+          "10": 0.9903688047528477,
+          "3": 0.9798348057886449,
+          "5": 0.9847971211983616
+        }
+      },
+      "validation_predictions_sha256": "sha256:cf96a50b1bf9e1395940761b1538135367ca7ac25e8f75b43dd42e6a106f604f"
+    },
+    {
+      "artifact_sha256": "sha256:4ffbf0dcb127003d8863c3f1d73a8f044b020a845dc3085f727da812c1689718",
+      "by_role": {
+        "equipment_selection": {
+          "eligible_n": 7200,
+          "evaluated_n": 7200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08650273621138897,
+          "prediction_coverage": 1.0,
+          "r2": 0.8125661171659386,
+          "rmse": 0.13155296809088304
+        },
+        "installation": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08168084771976629,
+          "prediction_coverage": 1.0,
+          "r2": 0.7922292623374197,
+          "rmse": 0.12448520434799046
+        },
+        "service_commissioning": {
+          "eligible_n": 3000,
+          "evaluated_n": 3000,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08646072972410669,
+          "prediction_coverage": 1.0,
+          "r2": 0.7872448887861414,
+          "rmse": 0.12831663193548318
+        },
+        "system_design": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09013036739308432,
+          "prediction_coverage": 1.0,
+          "r2": 0.8030168687803219,
+          "rmse": 0.13504592220429834
+        },
+        "technical_procurement": {
+          "eligible_n": 4800,
+          "evaluated_n": 4800,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08803384203327975,
+          "prediction_coverage": 1.0,
+          "r2": 0.7811545149557675,
+          "rmse": 0.13065888878723547
+        },
+        "technical_sales": {
+          "eligible_n": 6600,
+          "evaluated_n": 6600,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0885047633185891,
+          "prediction_coverage": 1.0,
+          "r2": 0.7945843295428494,
+          "rmse": 0.1326928564393087
+        }
+      },
+      "metrics": {
+        "eligible_n": 30000,
+        "evaluated_n": 30000,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08701676243435746,
+        "prediction_coverage": 1.0,
+        "r2": 0.7979413740795297,
+        "rmse": 0.13087345483028623
+      },
+      "seed": 20261102,
+      "vacancy_ranking": {
+        "eligible_vacancies": 4500,
+        "evaluated_vacancies": 4500,
+        "ndcg": {
+          "1": 0.977305089106526,
+          "10": 0.9903688047528477,
+          "3": 0.9798348057886449,
+          "5": 0.9847971211983616
+        }
+      },
+      "validation_predictions_sha256": "sha256:cf96a50b1bf9e1395940761b1538135367ca7ac25e8f75b43dd42e6a106f604f"
+    },
+    {
+      "artifact_sha256": "sha256:f11677a6df71aa5d350c65a3bec4525d44ae200fad4461a3deb6a81053a898c9",
+      "by_role": {
+        "equipment_selection": {
+          "eligible_n": 7200,
+          "evaluated_n": 7200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08650273621138897,
+          "prediction_coverage": 1.0,
+          "r2": 0.8125661171659386,
+          "rmse": 0.13155296809088304
+        },
+        "installation": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08168084771976629,
+          "prediction_coverage": 1.0,
+          "r2": 0.7922292623374197,
+          "rmse": 0.12448520434799046
+        },
+        "service_commissioning": {
+          "eligible_n": 3000,
+          "evaluated_n": 3000,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08646072972410669,
+          "prediction_coverage": 1.0,
+          "r2": 0.7872448887861414,
+          "rmse": 0.12831663193548318
+        },
+        "system_design": {
+          "eligible_n": 4200,
+          "evaluated_n": 4200,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09013036739308432,
+          "prediction_coverage": 1.0,
+          "r2": 0.8030168687803219,
+          "rmse": 0.13504592220429834
+        },
+        "technical_procurement": {
+          "eligible_n": 4800,
+          "evaluated_n": 4800,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08803384203327975,
+          "prediction_coverage": 1.0,
+          "r2": 0.7811545149557675,
+          "rmse": 0.13065888878723547
+        },
+        "technical_sales": {
+          "eligible_n": 6600,
+          "evaluated_n": 6600,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0885047633185891,
+          "prediction_coverage": 1.0,
+          "r2": 0.7945843295428494,
+          "rmse": 0.1326928564393087
+        }
+      },
+      "metrics": {
+        "eligible_n": 30000,
+        "evaluated_n": 30000,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08701676243435746,
+        "prediction_coverage": 1.0,
+        "r2": 0.7979413740795297,
+        "rmse": 0.13087345483028623
+      },
+      "seed": 20261103,
+      "vacancy_ranking": {
+        "eligible_vacancies": 4500,
+        "evaluated_vacancies": 4500,
+        "ndcg": {
+          "1": 0.977305089106526,
+          "10": 0.9903688047528477,
+          "3": 0.9798348057886449,
+          "5": 0.9847971211983616
+        }
+      },
+      "validation_predictions_sha256": "sha256:cf96a50b1bf9e1395940761b1538135367ca7ac25e8f75b43dd42e6a106f604f"
+    }
+  ],
+  "search_sha256": "sha256:b89d45c99e8014f4ea8864dc88afc9540fc845ba8c29746b390d06186aa0ab21",
+  "stage_data_sha256": "sha256:76e0c8fcb5c4ae46048b3141784e08c31246dad5a5573eeb2d4286b0384a843b",
+  "task": "match/Q/xgboost",
+  "train_rows": 280000,
+  "training_code_sha256": "sha256:e97bae44ee67d6a051f4231333237204dde314da509d4fda14ba687c8ac609ec",
+  "trials": [
+    {
+      "index": 0,
+      "objective": 0.09643797940925773,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 80,
+        "subsample": 0.7
+      },
+      "seconds": 0.6650921250111423
+    },
+    {
+      "index": 1,
+      "objective": 0.11604593377923982,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 10,
+        "n_estimators": 40,
+        "subsample": 0.85
+      },
+      "seconds": 0.5479739579895977
+    },
+    {
+      "index": 2,
+      "objective": 0.09363041185057179,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 120,
+        "subsample": 0.85
+      },
+      "seconds": 0.9993788749852683
+    },
+    {
+      "index": 3,
+      "objective": 0.11609629470746731,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 2,
+        "min_child_weight": 10,
+        "n_estimators": 80,
+        "subsample": 1.0
+      },
+      "seconds": 0.602846124995267
+    },
+    {
+      "index": 4,
+      "objective": 0.08920942085500573,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 1,
+        "n_estimators": 160,
+        "subsample": 1.0
+      },
+      "seconds": 1.5094535420066677
+    },
+    {
+      "index": 5,
+      "objective": 0.11734635539567487,
+      "parameters": {
+        "learning_rate": 0.07,
+        "max_depth": 3,
+        "min_child_weight": 4,
+        "n_estimators": 40,
+        "subsample": 1.0
+      },
+      "seconds": 0.45018016701214947
+    },
+    {
+      "index": 6,
+      "objective": 0.11608814427421506,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 1,
+        "n_estimators": 40,
+        "subsample": 1.0
+      },
+      "seconds": 0.5194742500025313
+    },
+    {
+      "index": 7,
+      "objective": 0.08702822024375588,
+      "parameters": {
+        "learning_rate": 0.07,
+        "max_depth": 7,
+        "min_child_weight": 4,
+        "n_estimators": 160,
+        "subsample": 0.7
+      },
+      "seconds": 2.0276013749826234
+    },
+    {
+      "index": 8,
+      "objective": 0.08908087016924983,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 160,
+        "subsample": 1.0
+      },
+      "seconds": 1.502875167003367
+    },
+    {
+      "index": 9,
+      "objective": 0.09111221706647193,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 120,
+        "subsample": 0.7
+      },
+      "seconds": 1.2918905410042498
+    },
+    {
+      "index": 10,
+      "objective": 0.08756604904417957,
+      "parameters": {
+        "learning_rate": 0.07,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 160,
+        "subsample": 0.7
+      },
+      "seconds": 1.6246010000177193
+    },
+    {
+      "index": 11,
+      "objective": 0.11000725383675114,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_weight": 4,
+        "n_estimators": 80,
+        "subsample": 0.7
+      },
+      "seconds": 1.1258500829862896
+    },
+    {
+      "index": 12,
+      "objective": 0.08914959654799119,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 160,
+        "subsample": 0.7
+      },
+      "seconds": 1.641813624999486
+    },
+    {
+      "index": 13,
+      "objective": 0.12455624243781979,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_weight": 4,
+        "n_estimators": 120,
+        "subsample": 0.7
+      },
+      "seconds": 1.0102958329953253
+    },
+    {
+      "index": 14,
+      "objective": 0.09732328434652106,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_weight": 1,
+        "n_estimators": 120,
+        "subsample": 0.85
+      },
+      "seconds": 1.5672759170120116
+    },
+    {
+      "index": 15,
+      "objective": 0.14625316820110892,
+      "parameters": {
+        "learning_rate": 0.07,
+        "max_depth": 2,
+        "min_child_weight": 1,
+        "n_estimators": 40,
+        "subsample": 0.85
+      },
+      "seconds": 0.4121588330017403
+    },
+    {
+      "index": 16,
+      "objective": 0.11004410569218646,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 2,
+        "min_child_weight": 1,
+        "n_estimators": 160,
+        "subsample": 1.0
+      },
+      "seconds": 1.0449200829898473
+    },
+    {
+      "index": 17,
+      "objective": 0.12455624243781979,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 120,
+        "subsample": 0.7
+      },
+      "seconds": 1.0291717920044903
+    },
+    {
+      "index": 18,
+      "objective": 0.15338397210703308,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 2,
+        "min_child_weight": 1,
+        "n_estimators": 120,
+        "subsample": 0.7
+      },
+      "seconds": 0.909510291996412
+    },
+    {
+      "index": 19,
+      "objective": 0.11646660891936238,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 1,
+        "n_estimators": 80,
+        "subsample": 0.7
+      },
+      "seconds": 0.9043907909945119
+    },
+    {
+      "index": 20,
+      "objective": 0.16977899071143088,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 2,
+        "min_child_weight": 10,
+        "n_estimators": 40,
+        "subsample": 0.7
+      },
+      "seconds": 0.4267566250055097
+    },
+    {
+      "index": 21,
+      "objective": 0.09285524591645614,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 3,
+        "min_child_weight": 10,
+        "n_estimators": 160,
+        "subsample": 1.0
+      },
+      "seconds": 1.1187108340091072
+    },
+    {
+      "index": 22,
+      "objective": 0.10964995279477055,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "min_child_weight": 1,
+        "n_estimators": 40,
+        "subsample": 1.0
+      },
+      "seconds": 0.628249915986089
+    },
+    {
+      "index": 23,
+      "objective": 0.14046767241026972,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 4,
+        "n_estimators": 40,
+        "subsample": 1.0
+      },
+      "seconds": 0.4275229579943698
+    },
+    {
+      "index": 24,
+      "objective": 0.08980982643791552,
+      "parameters": {
+        "learning_rate": 0.07,
+        "max_depth": 5,
+        "min_child_weight": 10,
+        "n_estimators": 80,
+        "subsample": 1.0
+      },
+      "seconds": 0.8255080829840153
+    },
+    {
+      "index": 25,
+      "objective": 0.15349108689095592,
+      "parameters": {
+        "learning_rate": 0.02,
+        "max_depth": 2,
+        "min_child_weight": 4,
+        "n_estimators": 120,
+        "subsample": 1.0
+      },
+      "seconds": 0.7809472090157215
+    },
+    {
+      "index": 26,
+      "objective": 0.10382930144782876,
+      "parameters": {
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 120,
+        "subsample": 1.0
+      },
+      "seconds": 0.9248366249958053
+    },
+    {
+      "index": 27,
+      "objective": 0.08726209714521732,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 5,
+        "min_child_weight": 10,
+        "n_estimators": 120,
+        "subsample": 0.85
+      },
+      "seconds": 1.2118852919957135
+    },
+    {
+      "index": 28,
+      "objective": 0.08701676243435746,
+      "parameters": {
+        "learning_rate": 0.12,
+        "max_depth": 7,
+        "min_child_weight": 1,
+        "n_estimators": 160,
+        "subsample": 1.0
+      },
+      "seconds": 1.6720322920009494
+    },
+    {
+      "index": 29,
+      "objective": 0.11779062620827074,
+      "parameters": {
+        "learning_rate": 0.07,
+        "max_depth": 2,
+        "min_child_weight": 4,
+        "n_estimators": 120,
+        "subsample": 1.0
+      },
+      "seconds": 0.7824451250198763
+    }
+  ],
+  "validation_rows": 30000
+}

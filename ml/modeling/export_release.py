@@ -22,6 +22,10 @@ from ml.neural.models import ARCHITECTURE
 from ml.text.embeddings import CONFIG, RECEIPT
 
 D5 = ROOT / ".local/d5"
+DATASET_ARTIFACTS = {
+    "synthetic-v1": (D3 / "stage-data-v1", D3 / "e5-cache-v1"),
+    "synthetic-v2": (D3 / "stage-data-v2", D3 / "e5-cache-v2"),
+}
 EXPORT_BATCH_SIZE = 32
 OUTPUT_COLUMNS = ["P", "R12", "A", "V", "Q", "Q_lower", "Q_upper"]
 
@@ -96,14 +100,18 @@ def export(candidate_path: Path, destination: Path):
         raise FileExistsError(destination)
     candidate = read(candidate_path / "manifest.json")
     _verify_lineage(candidate)
+    try:
+        stage_data_path, embedding_path = DATASET_ARTIFACTS[candidate["dataset"]]
+    except KeyError as error:
+        raise ValueError("The candidate names an unsupported dataset.") from error
     states = read(candidate_path / "preprocessors.json")
     if (
         digest(candidate_path / "preprocessors.json")
         != candidate["preprocessors_sha256"]
     ):
         raise ValueError("Candidate preprocessors failed verification.")
-    stage_data = D3 / "stage-data-v1"
-    embeddings = EmbeddingIndex(D3 / "e5-cache-v1", torch.device("cpu"))
+    stage_data = stage_data_path
+    embeddings = EmbeddingIndex(embedding_path, torch.device("cpu"))
     if (
         embeddings.manifest_sha256 != candidate["lineage"]["embedding_cache_sha256"]
         or digest(stage_data / "manifest.json")

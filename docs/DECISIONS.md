@@ -1243,3 +1243,21 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The train and validation folds preserve consistent role/label distributions, all six role families and both binary classes have support, and match-stage input associations are present without target or latent fields in the feature contract. The three-seed K1 pilot shows stronger development signal than the like-sized v1 reference.
 - Consequences — K4 may proceed on this immutable manifest. Interpret the pilot only as learnability within the synthetic scenario: A/R12 positive prevalence is about 81%, and P has a pronounced ceiling at 1.0. Report prevalence-aware measures and role-specific errors; do not claim real-world validity. The generated release remains project-local and ignored by Git because its Parquet files total about 419 MB.
 - Related entries — Decision 129, K3, K4, and R167.
+
+### 133 — Select stage models and thresholds without using the held-out test
+
+- Date and phase — 2026-12-15, synthetic-v2 experiment, K5
+- Step and plan reference — K4–K5, § 17
+- Decision — For each recruitment stage, select the FT-Transformer seed with the lowest validation-selection Q MAE. Fit binary probability calibration and choose the R12/A working threshold using `validation_calibration` only; maximize balanced accuracy, resolving ties by the threshold closest to 0.50 and then the lower threshold. Open the held-out test once after freezing the candidate and calibration. Calculate test threshold metrics only from the immutable test prediction archive.
+- Rationale — The selection, calibration and final test have distinct roles. This keeps the held-out test from influencing model or threshold selection while providing operational classification metrics in addition to probability scores.
+- Consequences — The fitted candidate and thresholds are tied to the recorded v2 manifest and calibration split. Threshold results are reported alongside sensitivity, specificity, accuracy and balanced accuracy; high positive prevalence can make accuracy alone misleading. Test predictions are retained without direct identifiers for reproducible analysis.
+- Related entries — R170–R171 and K4–K5.
+
+### 134 — Package each registered release with its matching vacancy forecast models
+
+- Date and phase — 2026-12-15, synthetic-v2 experiment, K6
+- Step and plan reference — K6 and macOS packaging, § 17
+- Decision — Resolve vacancy cost/time forecast artifacts from the registered model manifest and package the artifacts that belong to the selected model release. Build and verify the versioned application before changing the active model alias or `dist/PRISM-AI.app` link.
+- Rationale — The legacy runtime previously resolved the v1 vacancy forecast directory even when evaluating or packaging a v2 candidate, causing release-manifest disagreement and risking mixed-version predictions. Explicit model-relative artifact paths preserve a single release lineage.
+- Consequences — The registered `synthetic-v2-20261215` model includes its matching vacancy forecast artifacts. The accepted macOS package was replayed and checked before activation; v1 remains available as a separate historical artifact.
+- Related entries — R171–R172 and K6.

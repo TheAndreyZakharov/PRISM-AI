@@ -28,8 +28,8 @@ from ml.modeling.matrices import load_stage, tabular_matrix
 from ml.modeling.stage_data import PROTOCOL_FILE, _release_inputs
 
 
-def _rows(split: str, table: str, columns: str):
-    stream = pq.ParquetFile(DEFAULT_RELEASE / split / f"{table}.parquet")
+def _rows(split: str, table: str, columns: str, release_path=DEFAULT_RELEASE):
+    stream = pq.ParquetFile(release_path / split / f"{table}.parquet")
     for batch in stream.iter_batches(columns=columns.split()):
         yield from batch.to_pylist()
 
@@ -38,7 +38,9 @@ def _fact(row, occurred, confirmed):
     return Fact(row[occurred], row[confirmed]) if row[occurred] is not None else None
 
 
-def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vacancy]:
+def covered_vacancies(
+    split: str, *, filled_only: bool = False, release_path=DEFAULT_RELEASE
+) -> Iterator[Vacancy]:
     vacancies = {
         row["vacancy_id"]: row
         for row in _rows(
@@ -46,13 +48,16 @@ def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vaca
             "vacancies",
             "vacancy_id role_family seniority opened_at available_at closed_at close_available_at "
             "close_status costs_complete_through costs_coverage_available_at",
+            release_path,
         )
         if row["costs_complete_through"] is not None
         and (not filled_only or row["close_status"] == "filled")
     }
     applications = {
         row["application_id"]: row["vacancy_id"]
-        for row in _rows(split, "applications", "application_id vacancy_id")
+        for row in _rows(
+            split, "applications", "application_id vacancy_id", release_path
+        )
         if row["vacancy_id"] in vacancies
     }
     offers = defaultdict(list)
@@ -60,6 +65,7 @@ def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vaca
         split,
         "offers",
         "offer_id application_id accepted_at accepted_available_at revoked_at revoked_available_at",
+        release_path,
     ):
         if row["application_id"] in applications:
             offers[row["application_id"]].append(
@@ -74,6 +80,7 @@ def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vaca
         split,
         "employment_outcomes",
         "application_id start_at start_available_at accepted_offer_id",
+        release_path,
     ):
         app_id = row["application_id"]
         if app_id in applications:
@@ -90,6 +97,7 @@ def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vaca
         split,
         "vacancy_cost_events",
         "vacancy_id expense_id amount_minor currency incurred_at available_at",
+        release_path,
     ):
         if row["vacancy_id"] in vacancies:
             expenses[row["vacancy_id"]].append(
@@ -114,9 +122,13 @@ def covered_vacancies(split: str, *, filled_only: bool = False) -> Iterator[Vaca
         )
 
 
-def vacancy_targets(split: str, operation_as_of: datetime) -> dict:
+def vacancy_targets(
+    split: str, operation_as_of: datetime, release_path=DEFAULT_RELEASE
+) -> dict:
     targets = {}
-    for record in covered_vacancies(split, filled_only=True):
+    for record in covered_vacancies(
+        split, filled_only=True, release_path=release_path
+    ):
         summary = vacancy_measures(record, operation_as_of)
         if summary.time_to_fill_days is not None and summary.cost_rub_minor is not None:
             targets[record.vacancy_id.encode("ascii")] = (

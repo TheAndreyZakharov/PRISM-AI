@@ -10,7 +10,7 @@ import pyarrow.parquet as pq
 import torch
 
 from ml.artifact_io import atomic_json, digest
-from ml.data_generation.engineering_profiles import read_yaml
+from ml.data_generation.engineering_profiles import ROOT, read_yaml
 from ml.evaluation.paired_outcomes import paired_checkpoint_metrics
 from ml.evaluation.prediction import (
     binary_metrics,
@@ -18,7 +18,7 @@ from ml.evaluation.prediction import (
     vacancy_ndcg,
 )
 from ml.features.professional_text import professional_text
-from ml.features.release import DEFAULT_RELEASE, final_evidence
+from ml.features.release import final_evidence
 from ml.inference.bundle import load_manifest
 from ml.inference.replay import run_export
 from ml.modeling.calibrate_release import D3, read
@@ -33,6 +33,11 @@ from ml.modeling.vacancy_forecasts import (
 )
 from ml.text.embeddings import CONFIG, LocalTextEncoder
 from ml.training.baselines import portable_predict
+
+DATASETS = {
+    "synthetic-v1": (ROOT / "data/synthetic/v1", D3 / "e5-cache-v1"),
+    "synthetic-v2": (ROOT / "data/synthetic/v2", D3 / "e5-cache-v2"),
+}
 
 
 def _tabular(cohort, state):
@@ -55,19 +60,17 @@ def _metrics(target, actual, predictions):
 def _baselines(folder, stage, target, actual, matrix, eligible):
     receipt = read(folder / "manifest.json")
     scores = {}
+    predictions = {}
     for family in ("dummy", "linear"):
         item = receipt["results"][f"{stage}/{target}/{family}"]
         file = folder / item["path"]
         if digest(file) != item["sha256"]:
             raise ValueError("A frozen baseline artifact changed.")
-        scores[family] = _metrics(
-            target,
-            actual,
-            np.where(
-                eligible, portable_predict(read(file)["parameters"], matrix), None
-            ),
+        predictions[family] = np.where(
+            eligible, portable_predict(read(file)["parameters"], matrix), None
         )
-    return scores
+        scores[family] = _metrics(target, actual, predictions[family])
+    return scores, predictions
 
 
 def _gate(target, metrics, comparators, config, acceptance):
@@ -161,10 +164,10 @@ def _vacancy_metrics(folder, stage, cohort, matrix, targets, gate):
 
 
 @torch.inference_mode()
-def _fairness(bundle, manifest, cohorts, device):
-    release = read(DEFAULT_RELEASE / "manifest.json")
+def _fairness(bundle, manifest, cohorts, device, release_path):
+    release = read(release_path / "manifest.json")
     meta = release["files"]["audit"]["fairness_pairs"]
-    file = DEFAULT_RELEASE / meta["path"]
+    file = release_path / meta["path"]
     if digest(file) != meta["sha256"]:
         raise ValueError("Counterfactual audit input changed.")
     groups = defaultdict(list)
@@ -233,10 +236,14 @@ def evaluate(bundle: Path, device: str):
             "A final evaluation already exists for this frozen bundle."
         )
     manifest = load_manifest(bundle)
+    try:
+        release_path, vector_path = DATASETS[manifest["dataset"]]
+    except KeyError as error:
+        raise ValueError("The exported bundle names an unsupported dataset.") from error
     _verify_lineage(manifest)
     if (
         manifest["status"] != "exported"
-        or digest(DEFAULT_RELEASE / "manifest.json") != manifest["release_sha256"]
+        or digest(release_path / "manifest.json") != manifest["release_sha256"]
     ):
         raise ValueError(
             "Final evaluation requires a valid exported candidate and its frozen data."
@@ -260,14 +267,15 @@ def evaluate(bundle: Path, device: str):
     torch.set_num_threads(2)
     protocol = read_yaml(PROTOCOL_FILE)
     cohorts = _load(
-        "test", states, protocol, D3 / "e5-cache-v1", device, final_evidence
+        "test", states, protocol, vector_path, device, final_evidence, release_path
     )
-    release = read(DEFAULT_RELEASE / "manifest.json")
+    release = read(release_path / "manifest.json")
     vacancy_truth = vacancy_targets(
-        "test", datetime.fromisoformat(release["operation_as_of"])
+        "test", datetime.fromisoformat(release["operation_as_of"]), release_path
     )
     outcomes = {name: {} for name in manifest["application_targets"]}
     predictions, errors, summaries = {}, [], {}
+    test_arrays = {}
     for stage in protocol["checkpoints"]:
         cohort = cohorts[stage]
         matrix = _tabular(cohort, states[stage])
@@ -279,6 +287,11 @@ def evaluate(bundle: Path, device: str):
         by_role = {}
         results = {}
         predictions[stage] = {}
+        test_arrays[f"{stage}_application_id"] = np.asarray(
+            cohort.application_ids, dtype="U36"
+        )
+        test_arrays[f"{stage}_role_family"] = np.asarray(cohort.roles, dtype="U40")
+        test_arrays[f"{stage}_eligible"] = cohort.eligible
         for name, spec in manifest["application_targets"].items():
             column = manifest["output_columns"].index(name)
             values = np.where(cohort.eligible, scores[:, column], None)
@@ -286,6 +299,12 @@ def evaluate(bundle: Path, device: str):
             outcomes[name].update(zip(cohort.application_ids, actual, strict=True))
             predictions[stage][name] = dict(
                 zip(cohort.application_ids, values, strict=True)
+            )
+            test_arrays[f"{stage}_{name}_actual"] = np.asarray(
+                [np.nan if value is None else value for value in actual], dtype=float
+            )
+            test_arrays[f"{stage}_{name}_predicted"] = np.asarray(
+                [np.nan if value is None else value for value in values], dtype=float
             )
             metrics = (
                 _metrics(name, actual, values)
@@ -297,14 +316,26 @@ def evaluate(bundle: Path, device: str):
                     upper=np.where(cohort.eligible, scores[:, 6], None),
                 )
             )
-            simple = _baselines(
+            simple, baseline_predictions = _baselines(
                 training / "baselines", stage, name, actual, matrix, cohort.eligible
             )
+            paired_baselines = {
+                family: paired_checkpoint_metrics(
+                    outcomes[name],
+                    dict(zip(cohort.application_ids, scores, strict=True)),
+                    predictions[stage][name],
+                    kind=spec["kind"],
+                    resamples=protocol["comparison"]["bootstrap_replicates"],
+                    seed=protocol["seeds"][0],
+                )
+                for family, scores in baseline_predictions.items()
+            }
             reasons = _gate(name, metrics, simple, spec, gates)
             errors.extend(f"{stage}/{name}/{reason}" for reason in reasons)
             results[name] = {
                 "metrics": metrics,
                 "baselines": simple,
+                "paired_baseline_comparisons": paired_baselines,
                 "failures": reasons,
                 "observed_diagnostic": _metrics(name, cohort.observed[name], values),
             }
@@ -345,12 +376,14 @@ def evaluate(bundle: Path, device: str):
             protocol["checkpoints"], protocol["checkpoints"][1:], strict=False
         )
     }
-    fairness = _fairness(bundle, manifest, cohorts, device)
+    fairness = _fairness(bundle, manifest, cohorts, device, release_path)
     errors.extend(
         f"{stage}/fairness/age"
         for stage, result in fairness["stages"].items()
         if not result["passed"]
     )
+    prediction_file = report.parent / "test-predictions.npz"
+    np.savez_compressed(prediction_file, **test_arrays)
     atomic_json(
         report,
         {
@@ -361,6 +394,15 @@ def evaluate(bundle: Path, device: str):
             "stages": summaries,
             "paired_stages": paired,
             "counterfactual_fairness": fairness,
+            "test_predictions": {
+                "path": prediction_file.name,
+                "sha256": digest(prediction_file),
+                "contains_direct_identifiers": False,
+                "rows_per_stage": {
+                    stage: len(values.application_ids)
+                    for stage, values in cohorts.items()
+                },
+            },
         },
     )
     print(f"Final evaluation recorded at {report}", flush=True)

@@ -52,7 +52,9 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
         if problem:
             pytest.skip("Approved local Git LFS bundle is unavailable")
         version = manifest["version"]
+        expected_dataset = manifest["dataset"]
     else:
+        expected_dataset = "synthetic-v1"
         monkeypatch.setattr(
             forecasts,
             "active_model",
@@ -236,9 +238,9 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
             },
         )
         assert analytics["data_origin"] == "synthetic"
-        assert analytics["dataset_version"] == "synthetic-v1"
-        assert "набор synthetic-v1 · разбиение test" in analytics["reason"]
-        assert "выпуск генератора synthetic-v1" in analytics["reason"]
+        assert analytics["dataset_version"] == expected_dataset
+        assert f"набор {expected_dataset} · разбиение test" in analytics["reason"]
+        assert f"выпуск генератора {expected_dataset}" in analytics["reason"]
         assert all(item["group"] == "Сопоставление" for item in analytics["series"])
         quality = next(
             item for item in analytics["series"] if item["key"] == "MAE качества Q"
@@ -247,7 +249,8 @@ def test_local_forecast_uses_confirmed_stage_and_persists_after_reopening(
         exported = image_report(analytics, "Оценка модели", "pdf", 0)
         with pymupdf.open(stream=exported) as pdf:
             text = pdf[0].get_text()
-        assert "разбиение test" in text and "выпуск генератора synthetic-v1" in text
+        assert "разбиение test" in text
+        assert f"выпуск генератора {expected_dataset}" in text
         assert analytics["query"]["from"] not in text
     assert prediction["explanation"]["local"]["summary"]
     reopened = TestClient(

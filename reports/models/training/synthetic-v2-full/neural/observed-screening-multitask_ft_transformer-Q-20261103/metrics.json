@@ -1,0 +1,4750 @@
+{
+  "architecture_code_sha256": "sha256:27364d84fbd8878d4abda16b18c055c973929a20626a5d0e263a15ac20987f5f",
+  "architecture_config_sha256": "sha256:8a8e566b30ae5af5ef57393b79ccd5ecdd59bc9f8b360803b86cfde1cec381c5",
+  "best_epoch": 7,
+  "best_validation_loss": 0.16121533513069153,
+  "by_role": {
+    "equipment_selection": {
+      "A": {
+        "average_precision": 0.9844825287536828,
+        "brier": 0.05633322445968014,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.08410730957984924
+          },
+          {
+            "high": 0.2,
+            "low": 0.1,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.1854804828763008
+          },
+          {
+            "high": 0.3,
+            "low": 0.2,
+            "n": 2,
+            "observed": 0.5,
+            "predicted": 0.252100333571434
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.38572345674037933
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 6,
+            "observed": 0.3333333333333333,
+            "predicted": 0.47358467678229016
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 7,
+            "observed": 0.7142857142857143,
+            "predicted": 0.5591801660401481
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 17,
+            "observed": 0.8235294117647058,
+            "predicted": 0.646005234297584
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 20,
+            "observed": 0.85,
+            "predicted": 0.7538347035646439
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 23,
+            "observed": 0.9130434782608695,
+            "predicted": 0.8619085265242535
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 177,
+            "observed": 0.9830508474576272,
+            "predicted": 0.9641761863972508
+          }
+        ],
+        "calibration_error": 0.0512583470367557,
+        "eligible_n": 259,
+        "evaluated_n": 259,
+        "log_loss": 0.20474035070603833,
+        "negatives": 25,
+        "positives": 234,
+        "pr_auc": 0.984425508913481,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.8945299145299146
+      },
+      "P": {
+        "eligible_n": 221,
+        "evaluated_n": 221,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.04637146865047211,
+        "prediction_coverage": 1.0,
+        "r2": 0.8253710428173476,
+        "rmse": 0.1013379667838786
+      },
+      "Q": {
+        "eligible_n": 176,
+        "evaluated_n": 176,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.06619266302070835,
+        "prediction_coverage": 1.0,
+        "r2": 0.6461353619124144,
+        "rmse": 0.10769620441249333
+      },
+      "R12": {
+        "average_precision": 0.9626081575691564,
+        "brier": 0.11035862376245367,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 7,
+            "observed": 0.14285714285714285,
+            "predicted": 0.0503968953021935
+          },
+          {
+            "high": 0.2,
+            "low": 0.1,
+            "n": 1,
+            "observed": 1.0,
+            "predicted": 0.19788247346878052
+          },
+          {
+            "high": 0.3,
+            "low": 0.2,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.2272999957203865
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 1,
+            "observed": 0.0,
+            "predicted": 0.3000369966030121
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 4,
+            "observed": 0.75,
+            "predicted": 0.4630202278494835
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 6,
+            "observed": 0.8333333333333334,
+            "predicted": 0.5619499484697977
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 10,
+            "observed": 0.6,
+            "predicted": 0.6536485731601716
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 20,
+            "observed": 0.65,
+            "predicted": 0.7416845351457596
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 35,
+            "observed": 0.8285714285714286,
+            "predicted": 0.8586917979376657
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 144,
+            "observed": 0.9305555555555556,
+            "predicted": 0.9435239285230637
+          }
+        ],
+        "calibration_error": 0.04466100310825782,
+        "eligible_n": 230,
+        "evaluated_n": 230,
+        "log_loss": 0.3606447310584584,
+        "negatives": 38,
+        "positives": 192,
+        "pr_auc": 0.962495876269094,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.8281250000000001
+      },
+      "V": {
+        "eligible_n": 277,
+        "evaluated_n": 277,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.06990730052390254,
+        "prediction_coverage": 1.0,
+        "r2": 0.06964193398257279,
+        "rmse": 0.1243147650367818
+      }
+    },
+    "installation": {
+      "A": {
+        "average_precision": 0.9850157670856672,
+        "brier": 0.0690283074787474,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.0826784074306488
+          },
+          {
+            "high": 0.3,
+            "low": 0.2,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.2815006524324417
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 3,
+            "observed": 0.3333333333333333,
+            "predicted": 0.44835368792215985
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 5,
+            "observed": 0.8,
+            "predicted": 0.5389175415039062
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 5,
+            "observed": 0.8,
+            "predicted": 0.6475667953491211
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 12,
+            "observed": 0.8333333333333334,
+            "predicted": 0.7436541120211283
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 22,
+            "observed": 0.7727272727272727,
+            "predicted": 0.8646660122004423
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 114,
+            "observed": 0.9736842105263158,
+            "predicted": 0.9586366472537058
+          }
+        ],
+        "calibration_error": 0.04842109062585486,
+        "eligible_n": 166,
+        "evaluated_n": 166,
+        "log_loss": 0.23420902081956319,
+        "negatives": 19,
+        "positives": 147,
+        "pr_auc": 0.9849603621403927,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.891156462585034
+      },
+      "P": {
+        "eligible_n": 137,
+        "evaluated_n": 137,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.04708521450992103,
+        "prediction_coverage": 1.0,
+        "r2": 0.848654987303231,
+        "rmse": 0.09104559728758843
+      },
+      "Q": {
+        "eligible_n": 114,
+        "evaluated_n": 114,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.06882579574001986,
+        "prediction_coverage": 1.0,
+        "r2": 0.6062335884275166,
+        "rmse": 0.1102735330512841
+      },
+      "R12": {
+        "average_precision": 0.9680059232578744,
+        "brier": 0.07500969996026867,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.05319645069539547
+          },
+          {
+            "high": 0.3,
+            "low": 0.2,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.2712920606136322
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 1,
+            "observed": 1.0,
+            "predicted": 0.38564547896385193
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 2,
+            "observed": 0.5,
+            "predicted": 0.46762749552726746
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.555539608001709
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 6,
+            "observed": 0.5,
+            "predicted": 0.6785762508710226
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 6,
+            "observed": 1.0,
+            "predicted": 0.7441226144631704
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 30,
+            "observed": 0.8,
+            "predicted": 0.8596180021762848
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 84,
+            "observed": 0.9880952380952381,
+            "predicted": 0.9435922602812449
+          }
+        ],
+        "calibration_error": 0.0818250543876168,
+        "eligible_n": 136,
+        "evaluated_n": 136,
+        "log_loss": 0.26091486910492145,
+        "negatives": 18,
+        "positives": 118,
+        "pr_auc": 0.9675671413942043,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.8761770244821092
+      },
+      "V": {
+        "eligible_n": 171,
+        "evaluated_n": 171,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08675769362489731,
+        "prediction_coverage": 1.0,
+        "r2": 0.058418793510283895,
+        "rmse": 0.12375093749324563
+      }
+    },
+    "service_commissioning": {
+      "A": {
+        "average_precision": 0.9627693421196563,
+        "brier": 0.11366485951752218,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 2,
+            "observed": 0.5,
+            "predicted": 0.06705780327320099
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 4,
+            "observed": 1.0,
+            "predicted": 0.38999202847480774
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 2,
+            "observed": 1.0,
+            "predicted": 0.4333881288766861
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 5,
+            "observed": 0.0,
+            "predicted": 0.5650891065597534
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 8,
+            "observed": 0.625,
+            "predicted": 0.6628474369645119
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 8,
+            "observed": 0.875,
+            "predicted": 0.7554155215620995
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 20,
+            "observed": 0.85,
+            "predicted": 0.8461379915475845
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 80,
+            "observed": 0.9375,
+            "predicted": 0.9597850903868675
+          }
+        ],
+        "calibration_error": 0.08049680835516879,
+        "eligible_n": 129,
+        "evaluated_n": 129,
+        "log_loss": 0.3623651844465038,
+        "negatives": 18,
+        "positives": 111,
+        "pr_auc": 0.9625688684483994,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.7957957957957957
+      },
+      "P": {
+        "eligible_n": 117,
+        "evaluated_n": 117,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.05302901312501894,
+        "prediction_coverage": 1.0,
+        "r2": 0.8765846949857858,
+        "rmse": 0.09618316085375325
+      },
+      "Q": {
+        "eligible_n": 94,
+        "evaluated_n": 94,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.08314352399332726,
+        "prediction_coverage": 1.0,
+        "r2": 0.6323497961140468,
+        "rmse": 0.12324250805151662
+      },
+      "R12": {
+        "average_precision": 0.9201694753984759,
+        "brier": 0.11284785636850228,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.0407739020884037
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 6,
+            "observed": 0.5,
+            "predicted": 0.46154017249743146
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 2,
+            "observed": 0.5,
+            "predicted": 0.5556909441947937
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 7,
+            "observed": 0.7142857142857143,
+            "predicted": 0.6507420284407479
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 12,
+            "observed": 0.75,
+            "predicted": 0.7493282854557037
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 23,
+            "observed": 0.9130434782608695,
+            "predicted": 0.85606180584949
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 57,
+            "observed": 0.9122807017543859,
+            "predicted": 0.9442051868689688
+          }
+        ],
+        "calibration_error": 0.036759900458909,
+        "eligible_n": 109,
+        "evaluated_n": 109,
+        "log_loss": 0.38027858630394934,
+        "negatives": 18,
+        "positives": 91,
+        "pr_auc": 0.9192177105450546,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.7319902319902319
+      },
+      "V": {
+        "eligible_n": 137,
+        "evaluated_n": 137,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.05996996599392299,
+        "prediction_coverage": 1.0,
+        "r2": 0.16863559118412685,
+        "rmse": 0.09577442531243323
+      }
+    },
+    "system_design": {
+      "A": {
+        "average_precision": 0.947603437260415,
+        "brier": 0.10135105437905675,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.06827563047409058
+          },
+          {
+            "high": 0.3,
+            "low": 0.2,
+            "n": 1,
+            "observed": 1.0,
+            "predicted": 0.20569977164268494
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 2,
+            "observed": 0.0,
+            "predicted": 0.38102512061595917
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 4,
+            "observed": 0.5,
+            "predicted": 0.46440932899713516
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 7,
+            "observed": 0.2857142857142857,
+            "predicted": 0.5788923161370414
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 10,
+            "observed": 0.6,
+            "predicted": 0.641948127746582
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 11,
+            "observed": 0.9090909090909091,
+            "predicted": 0.7486436421220953
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 10,
+            "observed": 0.8,
+            "predicted": 0.8586944222450257
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 111,
+            "observed": 0.9369369369369369,
+            "predicted": 0.9673446368526768
+          }
+        ],
+        "calibration_error": 0.0635070300932172,
+        "eligible_n": 158,
+        "evaluated_n": 158,
+        "log_loss": 0.3484435277695409,
+        "negatives": 25,
+        "positives": 133,
+        "pr_auc": 0.9472279904871572,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.8051127819548872
+      },
+      "P": {
+        "eligible_n": 134,
+        "evaluated_n": 134,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.04960888342361953,
+        "prediction_coverage": 1.0,
+        "r2": 0.8643768138631945,
+        "rmse": 0.10488073654973651
+      },
+      "Q": {
+        "eligible_n": 112,
+        "evaluated_n": 112,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.07555936985383076,
+        "prediction_coverage": 1.0,
+        "r2": 0.7159406969487446,
+        "rmse": 0.1115458708313985
+      },
+      "R12": {
+        "average_precision": 0.958562142035634,
+        "brier": 0.12394953102988059,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.04346751545866331
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 1,
+            "observed": 0.0,
+            "predicted": 0.3893636465072632
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 2,
+            "observed": 1.0,
+            "predicted": 0.47696326673030853
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 5,
+            "observed": 0.8,
+            "predicted": 0.5672868728637696
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 11,
+            "observed": 0.5454545454545454,
+            "predicted": 0.6685846285386519
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 19,
+            "observed": 0.3684210526315789,
+            "predicted": 0.7471457500206796
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 11,
+            "observed": 0.8181818181818182,
+            "predicted": 0.8668756918473677
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 86,
+            "observed": 0.9534883720930233,
+            "predicted": 0.9454813675824986
+          }
+        ],
+        "calibration_error": 0.09060753954817422,
+        "eligible_n": 138,
+        "evaluated_n": 138,
+        "log_loss": 0.3781427354064409,
+        "negatives": 28,
+        "positives": 110,
+        "pr_auc": 0.9583314921988962,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.8480519480519481
+      },
+      "V": {
+        "eligible_n": 165,
+        "evaluated_n": 165,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.10302194067926118,
+        "prediction_coverage": 1.0,
+        "r2": -0.21491190768340585,
+        "rmse": 0.14249952559506585
+      }
+    },
+    "technical_procurement": {
+      "A": {
+        "average_precision": 0.9741600955808027,
+        "brier": 0.07325343769854391,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 1,
+            "observed": 0.0,
+            "predicted": 0.0645536556839943
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 5,
+            "observed": 0.6,
+            "predicted": 0.33841108679771426
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 3,
+            "observed": 0.6666666666666666,
+            "predicted": 0.46649303038914997
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 6,
+            "observed": 0.5,
+            "predicted": 0.5587963660558065
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 10,
+            "observed": 0.7,
+            "predicted": 0.669814932346344
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 15,
+            "observed": 0.9333333333333333,
+            "predicted": 0.7715046167373657
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 31,
+            "observed": 0.9032258064516129,
+            "predicted": 0.8517901416747801
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 119,
+            "observed": 0.9663865546218487,
+            "predicted": 0.957176990368787
+          }
+        ],
+        "calibration_error": 0.04076590792913184,
+        "eligible_n": 190,
+        "evaluated_n": 190,
+        "log_loss": 0.2565528364086122,
+        "negatives": 18,
+        "positives": 172,
+        "pr_auc": 0.9740434147196195,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.8142764857881136
+      },
+      "P": {
+        "eligible_n": 164,
+        "evaluated_n": 164,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.05152359521925086,
+        "prediction_coverage": 1.0,
+        "r2": 0.8451400853487541,
+        "rmse": 0.09197692802555579
+      },
+      "Q": {
+        "eligible_n": 132,
+        "evaluated_n": 132,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.07972713303046697,
+        "prediction_coverage": 1.0,
+        "r2": 0.5305787860877018,
+        "rmse": 0.1203469649683461
+      },
+      "R12": {
+        "average_precision": 0.9020259356230609,
+        "brier": 0.1258022003903105,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 1,
+            "observed": 0.0,
+            "predicted": 0.03968625143170357
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.3841350277264913
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 4,
+            "observed": 0.25,
+            "predicted": 0.416775718331337
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 4,
+            "observed": 0.5,
+            "predicted": 0.5671131014823914
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 3,
+            "observed": 1.0,
+            "predicted": 0.671290914217631
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 20,
+            "observed": 0.7,
+            "predicted": 0.762438902258873
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 38,
+            "observed": 0.7894736842105263,
+            "predicted": 0.8584444350317905
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 94,
+            "observed": 0.9148936170212766,
+            "predicted": 0.9409061993690248
+          }
+        ],
+        "calibration_error": 0.056458821486748655,
+        "eligible_n": 167,
+        "evaluated_n": 167,
+        "log_loss": 0.41567240953515294,
+        "negatives": 31,
+        "positives": 136,
+        "pr_auc": 0.9010138662822914,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.7305502846299811
+      },
+      "V": {
+        "eligible_n": 202,
+        "evaluated_n": 202,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.06839318573474884,
+        "prediction_coverage": 1.0,
+        "r2": 0.11618641155172005,
+        "rmse": 0.11757688910185139
+      }
+    },
+    "technical_sales": {
+      "A": {
+        "average_precision": 0.9545092432047233,
+        "brier": 0.08713565217767685,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.07604194432497025
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 5,
+            "observed": 0.2,
+            "predicted": 0.3592712163925171
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 4,
+            "observed": 0.75,
+            "predicted": 0.4485129341483116
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 10,
+            "observed": 0.8,
+            "predicted": 0.5570090532302856
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 9,
+            "observed": 0.4444444444444444,
+            "predicted": 0.6419923504193624
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 24,
+            "observed": 0.8333333333333334,
+            "predicted": 0.7467016826073328
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 32,
+            "observed": 0.90625,
+            "predicted": 0.8604114037007093
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 169,
+            "observed": 0.9408284023668639,
+            "predicted": 0.9571384145663335
+          }
+        ],
+        "calibration_error": 0.04976819359580989,
+        "eligible_n": 256,
+        "evaluated_n": 256,
+        "log_loss": 0.30196828547415333,
+        "negatives": 32,
+        "positives": 224,
+        "pr_auc": 0.954111101408254,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.7947823660714286
+      },
+      "P": {
+        "eligible_n": 221,
+        "evaluated_n": 221,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.04039594210785438,
+        "prediction_coverage": 1.0,
+        "r2": 0.8472520258166873,
+        "rmse": 0.08078672417589419
+      },
+      "Q": {
+        "eligible_n": 184,
+        "evaluated_n": 184,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.07956578440802253,
+        "prediction_coverage": 1.0,
+        "r2": 0.4749274347862843,
+        "rmse": 0.1156045707841259
+      },
+      "R12": {
+        "average_precision": 0.9482196601815573,
+        "brier": 0.10234950416304521,
+        "calibration_bins": [
+          {
+            "high": 0.1,
+            "low": 0.0,
+            "n": 3,
+            "observed": 0.0,
+            "predicted": 0.05125762025515238
+          },
+          {
+            "high": 0.4,
+            "low": 0.3,
+            "n": 4,
+            "observed": 0.25,
+            "predicted": 0.38701164722442627
+          },
+          {
+            "high": 0.5,
+            "low": 0.4,
+            "n": 6,
+            "observed": 0.6666666666666666,
+            "predicted": 0.45638469358285266
+          },
+          {
+            "high": 0.6,
+            "low": 0.5,
+            "n": 4,
+            "observed": 0.5,
+            "predicted": 0.5694450289011002
+          },
+          {
+            "high": 0.7,
+            "low": 0.6,
+            "n": 11,
+            "observed": 0.7272727272727273,
+            "predicted": 0.6529657515612516
+          },
+          {
+            "high": 0.8,
+            "low": 0.7,
+            "n": 22,
+            "observed": 0.6818181818181818,
+            "predicted": 0.7593185847455804
+          },
+          {
+            "high": 0.9,
+            "low": 0.8,
+            "n": 40,
+            "observed": 0.85,
+            "predicted": 0.8593781620264054
+          },
+          {
+            "high": 1.0,
+            "low": 0.9,
+            "n": 137,
+            "observed": 0.9416058394160584,
+            "predicted": 0.936407770988715
+          }
+        ],
+        "calibration_error": 0.02577506104229828,
+        "eligible_n": 227,
+        "evaluated_n": 227,
+        "log_loss": 0.34224213695861505,
+        "negatives": 34,
+        "positives": 193,
+        "pr_auc": 0.9479956345918819,
+        "prediction_coverage": 1.0,
+        "roc_auc": 0.7842121304480341
+      },
+      "V": {
+        "eligible_n": 266,
+        "evaluated_n": 266,
+        "interval_coverage": null,
+        "interval_n": 0,
+        "mae": 0.07277148525069531,
+        "prediction_coverage": 1.0,
+        "r2": 0.06166174981513817,
+        "rmse": 0.1271841038038759
+      }
+    }
+  },
+  "device": "mps",
+  "elapsed_seconds_final_invocation": 85.15124974999344,
+  "embedding_cache_sha256": "sha256:c05cffae74f63ed8e84bb79e002f5f11ef873f6475fcc370d2f34aa1de7f7eb3",
+  "family": "multitask_ft_transformer",
+  "label_origin": "observed",
+  "protocol_sha256": "sha256:ae42052cc17dd9c912d43ac0a4e6750dbea16fd83d20ab925be9a8443938566b",
+  "records": [
+    {
+      "epoch": 1,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9609057882232789,
+          "brier": 0.094303419545767,
+          "calibration_bins": [
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 9,
+              "observed": 0.5555555555555556,
+              "predicted": 0.16133454938729605
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 29,
+              "observed": 0.5862068965517241,
+              "predicted": 0.2628605807649678
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 21,
+              "observed": 0.6190476190476191,
+              "predicted": 0.36498054720106576
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 16,
+              "observed": 0.5625,
+              "predicted": 0.43920850194990635
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 17,
+              "observed": 0.4117647058823529,
+              "predicted": 0.5427002486060647
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 40,
+              "observed": 0.675,
+              "predicted": 0.6515713706612587
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 59,
+              "observed": 0.7796610169491526,
+              "predicted": 0.7549927911515963
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 198,
+              "observed": 0.8434343434343434,
+              "predicted": 0.8632391495536073
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 769,
+              "observed": 0.9492847854356307,
+              "predicted": 0.9381217714713981
+            }
+          ],
+          "calibration_error": 0.03226018027886619,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.31598457701427707,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9608722791777206,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7878493247638997
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.1372171283083063,
+          "prediction_coverage": 1.0,
+          "r2": 0.1109198269821966,
+          "rmse": 0.22958124911357586
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.11490831755129208,
+          "prediction_coverage": 1.0,
+          "r2": 0.3419903185033143,
+          "rmse": 0.14798112177510328
+        },
+        "R12": {
+          "average_precision": 0.9307208194323218,
+          "brier": 0.12781262977853056,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 9,
+              "observed": 0.4444444444444444,
+              "predicted": 0.08059242284960216
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 42,
+              "observed": 0.42857142857142855,
+              "predicted": 0.15346045490531696
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 23,
+              "observed": 0.5652173913043478,
+              "predicted": 0.2394167178350946
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 14,
+              "observed": 0.7142857142857143,
+              "predicted": 0.3464648446866444
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 30,
+              "observed": 0.6,
+              "predicted": 0.4546739459037781
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 33,
+              "observed": 0.6060606060606061,
+              "predicted": 0.5599535613348989
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 61,
+              "observed": 0.639344262295082,
+              "predicted": 0.6622050062554782
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 104,
+              "observed": 0.8461538461538461,
+              "predicted": 0.7611762268038896
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 315,
+              "observed": 0.8761904761904762,
+              "predicted": 0.8591478434820023
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 376,
+              "observed": 0.9414893617021277,
+              "predicted": 0.9243837008450894
+            }
+          ],
+          "calibration_error": 0.055000880268858375,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.410800462218736,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9306261718392708,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7585614485315084
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.1020604295056613,
+          "prediction_coverage": 1.0,
+          "r2": 0.06755946788832734,
+          "rmse": 0.1455421681821514
+        }
+      },
+      "seconds": 3.922381541982759,
+      "train_loss": 0.2143568875996963,
+      "validation_loss": 0.1909325122833252
+    },
+    {
+      "epoch": 2,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9640419090935206,
+          "brier": 0.08461692873908809,
+          "calibration_bins": [
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 39,
+              "observed": 0.358974358974359,
+              "predicted": 0.3638709027033586
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 41,
+              "observed": 0.4878048780487805,
+              "predicted": 0.4508672647359895
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 51,
+              "observed": 0.7254901960784313,
+              "predicted": 0.5606554407699436
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 79,
+              "observed": 0.7088607594936709,
+              "predicted": 0.6496968095815634
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 60,
+              "observed": 0.9,
+              "predicted": 0.7446348130702972
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 97,
+              "observed": 0.9278350515463918,
+              "predicted": 0.8577721272547221
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 791,
+              "observed": 0.9481668773704172,
+              "predicted": 0.9518153575518641
+            }
+          ],
+          "calibration_error": 0.029179529024735258,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2918519405468555,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9640009704342412,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8159954817446757
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09891762451776556,
+          "prediction_coverage": 1.0,
+          "r2": 0.659733650706094,
+          "rmse": 0.14202848437553967
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0973509279942241,
+          "prediction_coverage": 1.0,
+          "r2": 0.4663617063610386,
+          "rmse": 0.13326425224916674
+        },
+        "R12": {
+          "average_precision": 0.9373771854955208,
+          "brier": 0.11255787963183345,
+          "calibration_bins": [
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 26,
+              "observed": 0.19230769230769232,
+              "predicted": 0.36586470443468827
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 41,
+              "observed": 0.4634146341463415,
+              "predicted": 0.44628432974582766
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 47,
+              "observed": 0.6382978723404256,
+              "predicted": 0.554141787772483
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 79,
+              "observed": 0.6455696202531646,
+              "predicted": 0.6442941789385639
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 61,
+              "observed": 0.7704918032786885,
+              "predicted": 0.7509521382753966
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 103,
+              "observed": 0.8155339805825242,
+              "predicted": 0.8601921333850009
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 650,
+              "observed": 0.9292307692307692,
+              "predicted": 0.9383757127248323
+            }
+          ],
+          "calibration_error": 0.020860817486858644,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3704043260168383,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9372819373632434,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7824779013401768
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.104371192797786,
+          "prediction_coverage": 1.0,
+          "r2": 0.0911005689318013,
+          "rmse": 0.14369318940391237
+        }
+      },
+      "seconds": 3.2485885829955805,
+      "train_loss": 0.1769893052785293,
+      "validation_loss": 0.17066656053066254
+    },
+    {
+      "epoch": 3,
+      "metrics": {
+        "A": {
+          "average_precision": 0.966061780454909,
+          "brier": 0.08082609912100824,
+          "calibration_bins": [
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 11,
+              "observed": 0.0,
+              "predicted": 0.17330958084626633
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 7,
+              "observed": 0.42857142857142855,
+              "predicted": 0.23809653094836644
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 8,
+              "observed": 0.25,
+              "predicted": 0.35303280502557755
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 33,
+              "observed": 0.5454545454545454,
+              "predicted": 0.44962989380865387
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 28,
+              "observed": 0.6071428571428571,
+              "predicted": 0.5479420508657183
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 57,
+              "observed": 0.631578947368421,
+              "predicted": 0.6561765618491591
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 74,
+              "observed": 0.7567567567567568,
+              "predicted": 0.7485505125007114
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 117,
+              "observed": 0.9145299145299145,
+              "predicted": 0.8526823897647042
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 823,
+              "observed": 0.9501822600243013,
+              "predicted": 0.9505440106803273
+            }
+          ],
+          "calibration_error": 0.015912811295973897,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2804810756789756,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9660275632511932,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8227585664548138
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.05705773433149461,
+          "prediction_coverage": 1.0,
+          "r2": 0.8036717181814186,
+          "rmse": 0.10788408554613256
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07715972143872252,
+          "prediction_coverage": 1.0,
+          "r2": 0.5851329319813833,
+          "rmse": 0.11750183648608657
+        },
+        "R12": {
+          "average_precision": 0.9395091089741481,
+          "brier": 0.11023773827227067,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.08323320001363754
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 21,
+              "observed": 0.19047619047619047,
+              "predicted": 0.1433199406379745
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 3,
+              "observed": 0.0,
+              "predicted": 0.2602307101090749
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 12,
+              "observed": 0.4166666666666667,
+              "predicted": 0.3639761457840602
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 29,
+              "observed": 0.4827586206896552,
+              "predicted": 0.4435407724873773
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 25,
+              "observed": 0.68,
+              "predicted": 0.5481782674789428
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 49,
+              "observed": 0.5714285714285714,
+              "predicted": 0.6560875493652967
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 58,
+              "observed": 0.6379310344827587,
+              "predicted": 0.7452405382846964
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 121,
+              "observed": 0.7933884297520661,
+              "predicted": 0.8581240871721063
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 688,
+              "observed": 0.9287790697674418,
+              "predicted": 0.938830298826445
+            }
+          ],
+          "calibration_error": 0.031817135072748866,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3646638743124652,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9394135707412355,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7921727972626177
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.09160003436603913,
+          "prediction_coverage": 1.0,
+          "r2": 0.17990250903289895,
+          "rmse": 0.13649319830829806
+        }
+      },
+      "seconds": 3.3944299170107115,
+      "train_loss": 0.16194494327773218,
+      "validation_loss": 0.16506990790367126
+    },
+    {
+      "epoch": 4,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9624922685910199,
+          "brier": 0.08133888618676328,
+          "calibration_bins": [
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 10,
+              "observed": 0.1,
+              "predicted": 0.2746732234954834
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 6,
+              "observed": 0.16666666666666666,
+              "predicted": 0.35204603771368664
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 17,
+              "observed": 0.4117647058823529,
+              "predicted": 0.4659648590228137
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 33,
+              "observed": 0.5454545454545454,
+              "predicted": 0.5544658628377047
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 77,
+              "observed": 0.5844155844155844,
+              "predicted": 0.6513592647267626
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 89,
+              "observed": 0.8089887640449438,
+              "predicted": 0.7538175181056677
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 115,
+              "observed": 0.8956521739130435,
+              "predicted": 0.8471967738607655
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 811,
+              "observed": 0.9543773119605425,
+              "predicted": 0.9529697952376341
+            }
+          ],
+          "calibration_error": 0.01801084272807947,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2829054559053518,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9624523327386432,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.813221616134175
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.055090260274063656,
+          "prediction_coverage": 1.0,
+          "r2": 0.8264492627752923,
+          "rmse": 0.10143297963045185
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07894286190118328,
+          "prediction_coverage": 1.0,
+          "r2": 0.615679516300287,
+          "rmse": 0.11309331636093849
+        },
+        "R12": {
+          "average_precision": 0.9351972315821598,
+          "brier": 0.10960019954056119,
+          "calibration_bins": [
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 9,
+              "observed": 0.1111111111111111,
+              "predicted": 0.16496490024858051
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 9,
+              "observed": 0.0,
+              "predicted": 0.21858363350232443
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 8,
+              "observed": 0.25,
+              "predicted": 0.3632373474538326
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 17,
+              "observed": 0.5294117647058824,
+              "predicted": 0.4624294638633728
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 40,
+              "observed": 0.55,
+              "predicted": 0.5588807597756386
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 66,
+              "observed": 0.5909090909090909,
+              "predicted": 0.6555414606224407
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 78,
+              "observed": 0.7435897435897436,
+              "predicted": 0.7547900661444052
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 202,
+              "observed": 0.8366336633663366,
+              "predicted": 0.8658116029040648
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 578,
+              "observed": 0.9342560553633218,
+              "predicted": 0.932221218067057
+            }
+          ],
+          "calibration_error": 0.016942608135991872,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3627738895141897,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9349680103413297,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7871471343028229
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.08436303279761757,
+          "prediction_coverage": 1.0,
+          "r2": 0.26485441306901125,
+          "rmse": 0.1292304765783074
+        }
+      },
+      "seconds": 3.5698547920037527,
+      "train_loss": 0.1610090680744337,
+      "validation_loss": 0.1647934764623642
+    },
+    {
+      "epoch": 5,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9649022064322474,
+          "brier": 0.08089890171661443,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 3,
+              "observed": 0.0,
+              "predicted": 0.09160315990447998
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 9,
+              "observed": 0.1111111111111111,
+              "predicted": 0.139043557147185
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.20530878007411957
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 6,
+              "observed": 0.5,
+              "predicted": 0.3624319980541865
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 17,
+              "observed": 0.35294117647058826,
+              "predicted": 0.45571612435228687
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 27,
+              "observed": 0.5925925925925926,
+              "predicted": 0.5564606079348812
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 48,
+              "observed": 0.5416666666666666,
+              "predicted": 0.652202179034551
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 105,
+              "observed": 0.7714285714285715,
+              "predicted": 0.7529678174427578
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 121,
+              "observed": 0.8842975206611571,
+              "predicted": 0.8477048750751275
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 821,
+              "observed": 0.951278928136419,
+              "predicted": 0.9575259273148048
+            }
+          ],
+          "calibration_error": 0.01820400361750206,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2805844430007983,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9648682543322584,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8190767602965463
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04712633068825098,
+          "prediction_coverage": 1.0,
+          "r2": 0.8446463983454923,
+          "rmse": 0.09596803774998337
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0702831000525486,
+          "prediction_coverage": 1.0,
+          "r2": 0.6435953455103363,
+          "rmse": 0.108908520165086
+        },
+        "R12": {
+          "average_precision": 0.9427410096381936,
+          "brier": 0.11229370533926356,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 10,
+              "observed": 0.0,
+              "predicted": 0.06281418576836587
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 8,
+              "observed": 0.125,
+              "predicted": 0.1260250760242343
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 4,
+              "observed": 0.25,
+              "predicted": 0.3897412121295929
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 7,
+              "observed": 0.2857142857142857,
+              "predicted": 0.46427310364586966
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 17,
+              "observed": 0.4117647058823529,
+              "predicted": 0.5517843400730806
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 33,
+              "observed": 0.5454545454545454,
+              "predicted": 0.6552355271397214
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 79,
+              "observed": 0.6455696202531646,
+              "predicted": 0.7630589234678051
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 143,
+              "observed": 0.7552447552447552,
+              "predicted": 0.8510468076992702
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 706,
+              "observed": 0.9235127478753541,
+              "predicted": 0.9423133894674501
+            }
+          ],
+          "calibration_error": 0.04439218136617898,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.370311525528254,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9425887213701809,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7998289136013688
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07770848864986146,
+          "prediction_coverage": 1.0,
+          "r2": 0.29885854899267295,
+          "rmse": 0.1262063161357942
+        }
+      },
+      "seconds": 6.682187458005501,
+      "train_loss": 0.15892063534778098,
+      "validation_loss": 0.16586622595787048
+    },
+    {
+      "epoch": 6,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9683899238578711,
+          "brier": 0.07988065986088294,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 9,
+              "observed": 0.1111111111111111,
+              "predicted": 0.07205503723687595
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 5,
+              "observed": 0.0,
+              "predicted": 0.11506514847278596
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 5,
+              "observed": 0.2,
+              "predicted": 0.2666480839252472
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 14,
+              "observed": 0.5,
+              "predicted": 0.35151871187346323
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 15,
+              "observed": 0.5333333333333333,
+              "predicted": 0.45681807001431785
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 31,
+              "observed": 0.5161290322580645,
+              "predicted": 0.5545649932276818
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 62,
+              "observed": 0.5967741935483871,
+              "predicted": 0.6520451220773882
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 88,
+              "observed": 0.8409090909090909,
+              "predicted": 0.7494326999241655
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 102,
+              "observed": 0.8921568627450981,
+              "predicted": 0.8496696165963715
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 827,
+              "observed": 0.9504232164449818,
+              "predicted": 0.9622070821049424
+            }
+          ],
+          "calibration_error": 0.026972131765027798,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.27689654937580843,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9683615674744317,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8301793718767201
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04297389151173376,
+          "prediction_coverage": 1.0,
+          "r2": 0.8778383310180679,
+          "rmse": 0.08510075841772691
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07187303846353307,
+          "prediction_coverage": 1.0,
+          "r2": 0.6408836970380978,
+          "rmse": 0.10932204173170207
+        },
+        "R12": {
+          "average_precision": 0.942222122332197,
+          "brier": 0.10874979635770105,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 17,
+              "observed": 0.058823529411764705,
+              "predicted": 0.05560612152604496
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.10014477372169495
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.2572608249528067
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 10,
+              "observed": 0.5,
+              "predicted": 0.3556167870759964
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 13,
+              "observed": 0.5384615384615384,
+              "predicted": 0.44376991116083586
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 26,
+              "observed": 0.46153846153846156,
+              "predicted": 0.5504610859430753
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 69,
+              "observed": 0.6231884057971014,
+              "predicted": 0.6559579130532085
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 86,
+              "observed": 0.7441860465116279,
+              "predicted": 0.7530027475467947
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 141,
+              "observed": 0.8014184397163121,
+              "predicted": 0.8610311640915296
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 637,
+              "observed": 0.9324960753532182,
+              "predicted": 0.9405243151603352
+            }
+          ],
+          "calibration_error": 0.022324918753577574,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.35857078281008287,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9420643110587096,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7998930710008554
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07696587110186005,
+          "prediction_coverage": 1.0,
+          "r2": 0.3248290367433264,
+          "rmse": 0.12384690189984143
+        }
+      },
+      "seconds": 5.291476791986497,
+      "train_loss": 0.15850110416826996,
+      "validation_loss": 0.16168935596942902
+    },
+    {
+      "epoch": 7,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9679452930877395,
+          "brier": 0.08026780463418753,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 14,
+              "observed": 0.07142857142857142,
+              "predicted": 0.07597882194178444
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 2,
+              "observed": 0.0,
+              "predicted": 0.1854804828763008
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 5,
+              "observed": 0.4,
+              "predicted": 0.2545803487300873
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 18,
+              "observed": 0.4444444444444444,
+              "predicted": 0.3656598213646147
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 22,
+              "observed": 0.5454545454545454,
+              "predicted": 0.4592960693619468
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 40,
+              "observed": 0.55,
+              "predicted": 0.560235233604908
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 59,
+              "observed": 0.6779661016949152,
+              "predicted": 0.6511570205122738
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 90,
+              "observed": 0.8666666666666667,
+              "predicted": 0.7530261920558081
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 138,
+              "observed": 0.8695652173913043,
+              "predicted": 0.8572095053783362
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 770,
+              "observed": 0.9584415584415584,
+              "predicted": 0.9607302319693874
+            }
+          ],
+          "calibration_error": 0.0174106452002838,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.27612655826348653,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9679129920590464,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.83022941584392
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.047211395066195885,
+          "prediction_coverage": 1.0,
+          "r2": 0.8508115231385192,
+          "rmse": 0.09404454114912907
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07504713790160902,
+          "prediction_coverage": 1.0,
+          "r2": 0.607012963827382,
+          "rmse": 0.11436135316985437
+        },
+        "R12": {
+          "average_precision": 0.9440213120844178,
+          "brier": 0.10847225342248686,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 18,
+              "observed": 0.05555555555555555,
+              "predicted": 0.04803225729200575
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 1,
+              "observed": 1.0,
+              "predicted": 0.19788247346878052
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 4,
+              "observed": 0.0,
+              "predicted": 0.24929602816700935
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 10,
+              "observed": 0.2,
+              "predicted": 0.3775497794151306
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 24,
+              "observed": 0.5833333333333334,
+              "predicted": 0.45482977107167244
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 24,
+              "observed": 0.5833333333333334,
+              "predicted": 0.5638486370444298
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 48,
+              "observed": 0.6458333333333334,
+              "predicted": 0.6607096741596857
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 99,
+              "observed": 0.6464646464646465,
+              "predicted": 0.7519184037892506
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 177,
+              "observed": 0.8305084745762712,
+              "predicted": 0.8591176392668385
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 602,
+              "observed": 0.9401993355481728,
+              "predicted": 0.9418493956822493
+            }
+          ],
+          "calibration_error": 0.024302960966289186,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3566762971369516,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9439307650281685,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8019104647847162
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07601562561849606,
+          "prediction_coverage": 1.0,
+          "r2": 0.32771141386121594,
+          "rmse": 0.12358226131210899
+        }
+      },
+      "seconds": 6.950184290995821,
+      "train_loss": 0.15744989980822025,
+      "validation_loss": 0.16121533513069153
+    },
+    {
+      "epoch": 8,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9654600474676633,
+          "brier": 0.08046417611334698,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.08126359752246312
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 7,
+              "observed": 0.0,
+              "predicted": 0.12494219307388578
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 2,
+              "observed": 0.0,
+              "predicted": 0.2967887967824936
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 9,
+              "observed": 0.3333333333333333,
+              "predicted": 0.35999677578608197
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 9,
+              "observed": 0.5555555555555556,
+              "predicted": 0.44963418775134617
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 18,
+              "observed": 0.5555555555555556,
+              "predicted": 0.5588196383582221
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 42,
+              "observed": 0.5714285714285714,
+              "predicted": 0.6546401424067361
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 81,
+              "observed": 0.654320987654321,
+              "predicted": 0.7534828966046557
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 146,
+              "observed": 0.8904109589041096,
+              "predicted": 0.85609273306311
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 837,
+              "observed": 0.9498207885304659,
+              "predicted": 0.9514610743864462
+            }
+          ],
+          "calibration_error": 0.018188018467605406,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.27949824024588704,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9654284606064563,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.819469962895973
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.042664534527802805,
+          "prediction_coverage": 1.0,
+          "r2": 0.8530834441077118,
+          "rmse": 0.09332571399344484
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.06897510920554914,
+          "prediction_coverage": 1.0,
+          "r2": 0.6528033219606355,
+          "rmse": 0.10749244812782724
+        },
+        "R12": {
+          "average_precision": 0.9388921752698315,
+          "brier": 0.11005091269608998,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 18,
+              "observed": 0.05555555555555555,
+              "predicted": 0.04246629329605235
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.19217264652252197
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 6,
+              "observed": 0.3333333333333333,
+              "predicted": 0.26051859309275943
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 8,
+              "observed": 0.375,
+              "predicted": 0.34865912422537804
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 8,
+              "observed": 0.25,
+              "predicted": 0.442422479391098
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 22,
+              "observed": 0.6363636363636364,
+              "predicted": 0.5588870482011274
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 39,
+              "observed": 0.5128205128205128,
+              "predicted": 0.6498983792769604
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 79,
+              "observed": 0.6835443037974683,
+              "predicted": 0.7558273393896562
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 147,
+              "observed": 0.7959183673469388,
+              "predicted": 0.8606386829395684
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 679,
+              "observed": 0.9234167893961709,
+              "predicted": 0.9406372031336856
+            }
+          ],
+          "calibration_error": 0.036327908155919866,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.36361636185741614,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9387221776765611,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7952167094382664
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07395370315442287,
+          "prediction_coverage": 1.0,
+          "r2": 0.3211651734405998,
+          "rmse": 0.12418247927255482
+        }
+      },
+      "seconds": 3.74273612498655,
+      "train_loss": 0.15805499320444855,
+      "validation_loss": 0.16379503905773163
+    },
+    {
+      "epoch": 9,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9672368071003054,
+          "brier": 0.080425510051553,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.09478526030267988
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.16226004702704294
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 7,
+              "observed": 0.0,
+              "predicted": 0.2595368027687073
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 7,
+              "observed": 0.5714285714285714,
+              "predicted": 0.3483097808701651
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 17,
+              "observed": 0.5882352941176471,
+              "predicted": 0.45201216901049895
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 30,
+              "observed": 0.5,
+              "predicted": 0.5487045109272003
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 74,
+              "observed": 0.5945945945945946,
+              "predicted": 0.6535891656940048
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 90,
+              "observed": 0.8777777777777778,
+              "predicted": 0.7505986723634932
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 164,
+              "observed": 0.8719512195121951,
+              "predicted": 0.8587817527898928
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 755,
+              "observed": 0.9589403973509933,
+              "predicted": 0.9496145094467314
+            }
+          ],
+          "calibration_error": 0.028186871134555407,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2791525918187858,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.96720726376602,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8250391415314884
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04201450763327413,
+          "prediction_coverage": 1.0,
+          "r2": 0.8786604779214511,
+          "rmse": 0.08481391132452668
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07978534630357559,
+          "prediction_coverage": 1.0,
+          "r2": 0.5992184211656966,
+          "rmse": 0.11548991169865853
+        },
+        "R12": {
+          "average_precision": 0.9370213895906286,
+          "brier": 0.10916625382700706,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 19,
+              "observed": 0.05263157894736842,
+              "predicted": 0.04531985099770521
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 8,
+              "observed": 0.375,
+              "predicted": 0.16146042197942734
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 9,
+              "observed": 0.3333333333333333,
+              "predicted": 0.25879501468605465
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 9,
+              "observed": 0.5555555555555556,
+              "predicted": 0.34876537654134965
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 23,
+              "observed": 0.43478260869565216,
+              "predicted": 0.44868437881055084
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 45,
+              "observed": 0.6222222222222222,
+              "predicted": 0.5577993432680766
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 64,
+              "observed": 0.671875,
+              "predicted": 0.647675727494061
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 74,
+              "observed": 0.7837837837837838,
+              "predicted": 0.7527426763160808
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 238,
+              "observed": 0.8403361344537815,
+              "predicted": 0.8608548728858724
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 518,
+              "observed": 0.944015444015444,
+              "predicted": 0.9423941719025719
+            }
+          ],
+          "calibration_error": 0.01704770634958913,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.35982665467657343,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9368881398294643,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.789724123182207
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07435706540275433,
+          "prediction_coverage": 1.0,
+          "r2": 0.3547994403847847,
+          "rmse": 0.12106695971797486
+        }
+      },
+      "seconds": 5.054605040990282,
+      "train_loss": 0.1573123407104741,
+      "validation_loss": 0.16247615218162537
+    },
+    {
+      "epoch": 10,
+      "metrics": {
+        "A": {
+          "average_precision": 0.96451329767181,
+          "brier": 0.08201460887588842,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 2,
+              "observed": 0.0,
+              "predicted": 0.09553186222910881
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 6,
+              "observed": 0.16666666666666666,
+              "predicted": 0.11882446085413297
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 4,
+              "observed": 0.0,
+              "predicted": 0.23991690576076508
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 10,
+              "observed": 0.3,
+              "predicted": 0.3504921466112137
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 23,
+              "observed": 0.6086956521739131,
+              "predicted": 0.4578420701234237
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 35,
+              "observed": 0.5142857142857142,
+              "predicted": 0.5580027529171535
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 75,
+              "observed": 0.6133333333333333,
+              "predicted": 0.6581391723950704
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 115,
+              "observed": 0.8521739130434782,
+              "predicted": 0.7512991226237753
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 148,
+              "observed": 0.8783783783783784,
+              "predicted": 0.8620949166046606
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 740,
+              "observed": 0.9608108108108108,
+              "predicted": 0.9528145739355602
+            }
+          ],
+          "calibration_error": 0.02610590781160793,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.28273877272820774,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9644721608838038,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8201777275749409
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0445017659222947,
+          "prediction_coverage": 1.0,
+          "r2": 0.861849848440765,
+          "rmse": 0.09049855287916891
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07573197701982604,
+          "prediction_coverage": 1.0,
+          "r2": 0.6167404260557383,
+          "rmse": 0.11293711245810216
+        },
+        "R12": {
+          "average_precision": 0.9412187775818126,
+          "brier": 0.10861213141961996,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 11,
+              "observed": 0.0,
+              "predicted": 0.04460231756622141
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 6,
+              "observed": 0.16666666666666666,
+              "predicted": 0.14676884189248085
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 4,
+              "observed": 0.25,
+              "predicted": 0.2672564387321472
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 9,
+              "observed": 0.2222222222222222,
+              "predicted": 0.354703684647878
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 18,
+              "observed": 0.5555555555555556,
+              "predicted": 0.44519881241851383
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 23,
+              "observed": 0.5217391304347826,
+              "predicted": 0.5572500280711962
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 58,
+              "observed": 0.6206896551724138,
+              "predicted": 0.6525650353267275
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 110,
+              "observed": 0.7090909090909091,
+              "predicted": 0.7494173998182471
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 196,
+              "observed": 0.8112244897959183,
+              "predicted": 0.8630205757763921
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 572,
+              "observed": 0.9458041958041958,
+              "predicted": 0.9410678082621181
+            }
+          ],
+          "calibration_error": 0.023654891694077456,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.356813073383721,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9411060553545899,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7981893356144854
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0711654241507252,
+          "prediction_coverage": 1.0,
+          "r2": 0.34855038678156836,
+          "rmse": 0.12165184052559942
+        }
+      },
+      "seconds": 4.830790334002813,
+      "train_loss": 0.1587614948334901,
+      "validation_loss": 0.1627615988254547
+    },
+    {
+      "epoch": 11,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9662154812228385,
+          "brier": 0.08034945755220414,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.08298717226300921
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 5,
+              "observed": 0.0,
+              "predicted": 0.16342923939228057
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.20206284523010254
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 10,
+              "observed": 0.3,
+              "predicted": 0.3599498838186264
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 12,
+              "observed": 0.4166666666666667,
+              "predicted": 0.4469762121637662
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 26,
+              "observed": 0.5769230769230769,
+              "predicted": 0.5601269327677213
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 59,
+              "observed": 0.5423728813559322,
+              "predicted": 0.6589291489730447
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 81,
+              "observed": 0.8148148148148148,
+              "predicted": 0.7516300141075511
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 118,
+              "observed": 0.8813559322033898,
+              "predicted": 0.8525511491096626
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 839,
+              "observed": 0.9475566150178785,
+              "predicted": 0.962102257523406
+            }
+          ],
+          "calibration_error": 0.026283038931292316,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2789723038239306,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9661801661627785,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8253751510255439
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04291563149952935,
+          "prediction_coverage": 1.0,
+          "r2": 0.8406849986987998,
+          "rmse": 0.09718389198178996
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07190649031335718,
+          "prediction_coverage": 1.0,
+          "r2": 0.6147932331213029,
+          "rmse": 0.11322364376730769
+        },
+        "R12": {
+          "average_precision": 0.940535650736199,
+          "brier": 0.10990980307686814,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 18,
+              "observed": 0.05555555555555555,
+              "predicted": 0.03288916281114022
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 8,
+              "observed": 0.25,
+              "predicted": 0.24226807430386543
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 11,
+              "observed": 0.45454545454545453,
+              "predicted": 0.338300959630446
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 13,
+              "observed": 0.5384615384615384,
+              "predicted": 0.4506033338033236
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 22,
+              "observed": 0.5,
+              "predicted": 0.5532717162912543
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 64,
+              "observed": 0.609375,
+              "predicted": 0.6585198864340782
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 74,
+              "observed": 0.7162162162162162,
+              "predicted": 0.7513454580629194
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 108,
+              "observed": 0.7685185185185185,
+              "predicted": 0.861227446132236
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 689,
+              "observed": 0.9274310595065312,
+              "predicted": 0.951289593567869
+            }
+          ],
+          "calibration_error": 0.036006559202560434,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.36384855520818654,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.940419492453012,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7968990590248075
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07875440932645146,
+          "prediction_coverage": 1.0,
+          "r2": 0.3483285677328706,
+          "rmse": 0.12167255003121911
+        }
+      },
+      "seconds": 4.155916749994503,
+      "train_loss": 0.15642384601675946,
+      "validation_loss": 0.16373632848262787
+    },
+    {
+      "epoch": 12,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9679130688467171,
+          "brier": 0.08056919554214581,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.07348389391388212
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 3,
+              "observed": 0.0,
+              "predicted": 0.17474113404750824
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 4,
+              "observed": 0.0,
+              "predicted": 0.24445818737149239
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 5,
+              "observed": 0.2,
+              "predicted": 0.3584412276744843
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 11,
+              "observed": 0.36363636363636365,
+              "predicted": 0.4607710702852769
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 30,
+              "observed": 0.6,
+              "predicted": 0.5554912686347961
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 62,
+              "observed": 0.532258064516129,
+              "predicted": 0.6478819818265976
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 110,
+              "observed": 0.8272727272727273,
+              "predicted": 0.7472120772708546
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 154,
+              "observed": 0.8571428571428571,
+              "predicted": 0.8548851597618747
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 772,
+              "observed": 0.9598445595854922,
+              "predicted": 0.9551008037952562
+            }
+          ],
+          "calibration_error": 0.021734747829781027,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.27722564155844925,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.967882053096131,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8295145020267807
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04357969979835221,
+          "prediction_coverage": 1.0,
+          "r2": 0.8742497870262356,
+          "rmse": 0.08634164455546982
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07469904537225518,
+          "prediction_coverage": 1.0,
+          "r2": 0.636983740966996,
+          "rmse": 0.10991405032385322
+        },
+        "R12": {
+          "average_precision": 0.9400567736027063,
+          "brier": 0.10928825957404283,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 12,
+              "observed": 0.0,
+              "predicted": 0.0347079555504024
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 5,
+              "observed": 0.2,
+              "predicted": 0.1299033969640732
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.20213626325130463
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 5,
+              "observed": 0.2,
+              "predicted": 0.3636989891529083
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 14,
+              "observed": 0.42857142857142855,
+              "predicted": 0.4578976737601416
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 27,
+              "observed": 0.5185185185185185,
+              "predicted": 0.551321976714664
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 63,
+              "observed": 0.6031746031746031,
+              "predicted": 0.6613955194987948
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 104,
+              "observed": 0.7211538461538461,
+              "predicted": 0.7488803227360432
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 243,
+              "observed": 0.823045267489712,
+              "predicted": 0.8607709581959885
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 533,
+              "observed": 0.9474671669793621,
+              "predicted": 0.9383363677905157
+            }
+          ],
+          "calibration_error": 0.023504866531272216,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.35872362284426,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9399444801751331,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7947961220416311
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07161237939133971,
+          "prediction_coverage": 1.0,
+          "r2": 0.34473693773501324,
+          "rmse": 0.1220073831134703
+        }
+      },
+      "seconds": 4.454052582994336,
+      "train_loss": 0.15632850190867548,
+      "validation_loss": 0.16177989542484283
+    },
+    {
+      "epoch": 13,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9680883512830012,
+          "brier": 0.08132099193230131,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.07307801076344081
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 4,
+              "observed": 0.0,
+              "predicted": 0.1454503834247589
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 5,
+              "observed": 0.0,
+              "predicted": 0.24172689020633698
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 8,
+              "observed": 0.375,
+              "predicted": 0.35820647701621056
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 8,
+              "observed": 0.625,
+              "predicted": 0.4543492719531059
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 28,
+              "observed": 0.5714285714285714,
+              "predicted": 0.5497860674347196
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 33,
+              "observed": 0.6060606060606061,
+              "predicted": 0.6528626860994281
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 63,
+              "observed": 0.5555555555555556,
+              "predicted": 0.7506965521782164
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 136,
+              "observed": 0.8823529411764706,
+              "predicted": 0.8562452188309502
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 866,
+              "observed": 0.9480369515011547,
+              "predicted": 0.9596957684802128
+            }
+          ],
+          "calibration_error": 0.02752156407670443,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.28035437307029615,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9680595277564823,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8277200683457608
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.040938984330741675,
+          "prediction_coverage": 1.0,
+          "r2": 0.855146221384641,
+          "rmse": 0.09266822961372194
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07009906250423766,
+          "prediction_coverage": 1.0,
+          "r2": 0.6258178026487466,
+          "rmse": 0.11159165893496609
+        },
+        "R12": {
+          "average_precision": 0.9372927474395039,
+          "brier": 0.1101702770423457,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 17,
+              "observed": 0.058823529411764705,
+              "predicted": 0.0391497213174315
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 2,
+              "observed": 0.5,
+              "predicted": 0.1432899534702301
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 7,
+              "observed": 0.14285714285714285,
+              "predicted": 0.2411307373217174
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 13,
+              "observed": 0.46153846153846156,
+              "predicted": 0.3627508901632749
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 20,
+              "observed": 0.55,
+              "predicted": 0.44951354116201403
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 25,
+              "observed": 0.56,
+              "predicted": 0.5485162115097046
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 39,
+              "observed": 0.5897435897435898,
+              "predicted": 0.6546981502801944
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 74,
+              "observed": 0.6621621621621622,
+              "predicted": 0.7511042372600453
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 162,
+              "observed": 0.8518518518518519,
+              "predicted": 0.8644558397340186
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 648,
+              "observed": 0.9197530864197531,
+              "predicted": 0.9449029945664935
+            }
+          ],
+          "calibration_error": 0.03254297938726864,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3641755313070723,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9371647542972943,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7895352152837183
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07150221305130101,
+          "prediction_coverage": 1.0,
+          "r2": 0.35091349816935047,
+          "rmse": 0.12143099610347943
+        }
+      },
+      "seconds": 4.804765791981481,
+      "train_loss": 0.1567041990549668,
+      "validation_loss": 0.16404908895492554
+    },
+    {
+      "epoch": 14,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9674106875248658,
+          "brier": 0.08369576037873369,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 10,
+              "observed": 0.1,
+              "predicted": 0.08052190020680428
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 6,
+              "observed": 0.16666666666666666,
+              "predicted": 0.12692933032910028
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 6,
+              "observed": 0.16666666666666666,
+              "predicted": 0.27070285876592
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 20,
+              "observed": 0.45,
+              "predicted": 0.3561213791370392
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 35,
+              "observed": 0.6571428571428571,
+              "predicted": 0.45158344422067914
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 55,
+              "observed": 0.5636363636363636,
+              "predicted": 0.5520418904044412
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 83,
+              "observed": 0.8192771084337349,
+              "predicted": 0.6477996620787195
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 78,
+              "observed": 0.8846153846153846,
+              "predicted": 0.7465425867300767
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 158,
+              "observed": 0.8481012658227848,
+              "predicted": 0.858854349655441
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 707,
+              "observed": 0.9674681753889675,
+              "predicted": 0.9595782365623593
+            }
+          ],
+          "calibration_error": 0.037173359537423144,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.28408386211095904,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9673752083286221,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8292571330526105
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04612096073832063,
+          "prediction_coverage": 1.0,
+          "r2": 0.8501980601437835,
+          "rmse": 0.09423769835686455
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07568194872006921,
+          "prediction_coverage": 1.0,
+          "r2": 0.5885955643411953,
+          "rmse": 0.11701045235768398
+        },
+        "R12": {
+          "average_precision": 0.9388912233132475,
+          "brier": 0.10990669965705704,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 18,
+              "observed": 0.05555555555555555,
+              "predicted": 0.037431244324478835
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 1,
+              "observed": 0.0,
+              "predicted": 0.14878936111927032
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 8,
+              "observed": 0.25,
+              "predicted": 0.35428156703710556
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 20,
+              "observed": 0.6,
+              "predicted": 0.4566220507025719
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 35,
+              "observed": 0.5142857142857142,
+              "predicted": 0.5545363358088902
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 40,
+              "observed": 0.575,
+              "predicted": 0.6649228557944298
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 97,
+              "observed": 0.7216494845360825,
+              "predicted": 0.7544134566464376
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 204,
+              "observed": 0.8235294117647058,
+              "predicted": 0.8599291832423678
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 584,
+              "observed": 0.934931506849315,
+              "predicted": 0.947637347223824
+            }
+          ],
+          "calibration_error": 0.027017273014372505,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3611748277449465,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9387796428539478,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7921799258625606
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07242524573558021,
+          "prediction_coverage": 1.0,
+          "r2": 0.3287777408694762,
+          "rmse": 0.12348421457936533
+        }
+      },
+      "seconds": 4.092426125018392,
+      "train_loss": 0.15575282146101413,
+      "validation_loss": 0.16433081030845642
+    },
+    {
+      "epoch": 15,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9638421455470272,
+          "brier": 0.0821315586611839,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 15,
+              "observed": 0.13333333333333333,
+              "predicted": 0.07110734631617864
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 5,
+              "observed": 0.2,
+              "predicted": 0.15853741019964218
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 11,
+              "observed": 0.45454545454545453,
+              "predicted": 0.2598257064819336
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 21,
+              "observed": 0.5714285714285714,
+              "predicted": 0.3530515858105251
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 26,
+              "observed": 0.6538461538461539,
+              "predicted": 0.44956508851968324
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 39,
+              "observed": 0.46153846153846156,
+              "predicted": 0.5550256661879711
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 51,
+              "observed": 0.6862745098039216,
+              "predicted": 0.6531657132447934
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 83,
+              "observed": 0.9036144578313253,
+              "predicted": 0.7565523084387722
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 138,
+              "observed": 0.8913043478260869,
+              "predicted": 0.8614991994007773
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 769,
+              "observed": 0.953185955786736,
+              "predicted": 0.9560048484058157
+            }
+          ],
+          "calibration_error": 0.03195284222074121,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2823605913757697,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9637784054058285,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8221866354011023
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.04182716107880884,
+          "prediction_coverage": 1.0,
+          "r2": 0.8512263706968655,
+          "rmse": 0.09391369556214874
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07578388338890202,
+          "prediction_coverage": 1.0,
+          "r2": 0.5810817016668255,
+          "rmse": 0.11807415297258587
+        },
+        "R12": {
+          "average_precision": 0.9377763717256493,
+          "brier": 0.11164838676974463,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 19,
+              "observed": 0.05263157894736842,
+              "predicted": 0.03701446695547355
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 2,
+              "observed": 1.0,
+              "predicted": 0.14434923604130745
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 11,
+              "observed": 0.18181818181818182,
+              "predicted": 0.24783040583133698
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 12,
+              "observed": 0.5833333333333334,
+              "predicted": 0.35120200365781784
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 16,
+              "observed": 0.6875,
+              "predicted": 0.444599824026227
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 22,
+              "observed": 0.36363636363636365,
+              "predicted": 0.5442176136103544
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 33,
+              "observed": 0.6363636363636364,
+              "predicted": 0.6606362407857721
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 68,
+              "observed": 0.6764705882352942,
+              "predicted": 0.7548946694416159
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 164,
+              "observed": 0.8170731707317073,
+              "predicted": 0.8591947014011988
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 660,
+              "observed": 0.9212121212121213,
+              "predicted": 0.9399023056030273
+            }
+          ],
+          "calibration_error": 0.038486805945161295,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3685403589036645,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9376696321827261,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7877958368976333
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0722575221556332,
+          "prediction_coverage": 1.0,
+          "r2": 0.36495792172176267,
+          "rmse": 0.12011009766361348
+        }
+      },
+      "seconds": 4.520928916026605,
+      "train_loss": 0.15527803029703058,
+      "validation_loss": 0.1656310260295868
+    },
+    {
+      "epoch": 16,
+      "metrics": {
+        "A": {
+          "average_precision": 0.96598346142073,
+          "brier": 0.08031795767461108,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 14,
+              "observed": 0.14285714285714285,
+              "predicted": 0.06374957731791905
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 5,
+              "observed": 0.0,
+              "predicted": 0.1431374192237854
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 4,
+              "observed": 0.5,
+              "predicted": 0.26897095143795013
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 4,
+              "observed": 0.5,
+              "predicted": 0.3524571880698204
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 22,
+              "observed": 0.5454545454545454,
+              "predicted": 0.46408959004012024
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 23,
+              "observed": 0.5217391304347826,
+              "predicted": 0.5617056955461917
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 53,
+              "observed": 0.5471698113207547,
+              "predicted": 0.6546320791514415
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 87,
+              "observed": 0.7816091954022989,
+              "predicted": 0.7578638977017896
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 149,
+              "observed": 0.912751677852349,
+              "predicted": 0.8529964661438193
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 797,
+              "observed": 0.9510664993726474,
+              "predicted": 0.9534501828991784
+            }
+          ],
+          "calibration_error": 0.021253371228414114,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.27762206029780295,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9659457504099882,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8259041872502271
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.045757929484244675,
+          "prediction_coverage": 1.0,
+          "r2": 0.8526222683470986,
+          "rmse": 0.09347207542339413
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0810146288225987,
+          "prediction_coverage": 1.0,
+          "r2": 0.5855809267745034,
+          "rmse": 0.11743837708720134
+        },
+        "R12": {
+          "average_precision": 0.9351600103761092,
+          "brier": 0.11072339075344421,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 20,
+              "observed": 0.1,
+              "predicted": 0.03875417970120907
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 4,
+              "observed": 0.25,
+              "predicted": 0.17147117480635643
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 7,
+              "observed": 0.2857142857142857,
+              "predicted": 0.26448574662208557
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 12,
+              "observed": 0.5,
+              "predicted": 0.3657800828417142
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 20,
+              "observed": 0.65,
+              "predicted": 0.4577196329832077
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 30,
+              "observed": 0.4,
+              "predicted": 0.5471418221791585
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 54,
+              "observed": 0.6851851851851852,
+              "predicted": 0.6574280835964061
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 96,
+              "observed": 0.75,
+              "predicted": 0.756092032417655
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 299,
+              "observed": 0.8494983277591973,
+              "predicted": 0.8628113032583409
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 465,
+              "observed": 0.9483870967741935,
+              "predicted": 0.9336624245489797
+            }
+          ],
+          "calibration_error": 0.024299308191522453,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.3657455069972856,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.935047692019195,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7823139435414884
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.07185414762424278,
+          "prediction_coverage": 1.0,
+          "r2": 0.3678609234530158,
+          "rmse": 0.11983525034917251
+        }
+      },
+      "seconds": 6.077282334008487,
+      "train_loss": 0.15540805199871893,
+      "validation_loss": 0.16372910141944885
+    },
+    {
+      "epoch": 17,
+      "metrics": {
+        "A": {
+          "average_precision": 0.9653267813787285,
+          "brier": 0.08038760071892138,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 9,
+              "observed": 0.1111111111111111,
+              "predicted": 0.07050617287556331
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 9,
+              "observed": 0.1111111111111111,
+              "predicted": 0.13897845149040222
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 5,
+              "observed": 0.6,
+              "predicted": 0.2664595514535904
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 12,
+              "observed": 0.4166666666666667,
+              "predicted": 0.34668949494759244
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 13,
+              "observed": 0.5384615384615384,
+              "predicted": 0.4613383962557866
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 27,
+              "observed": 0.5555555555555556,
+              "predicted": 0.5569917206411008
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 39,
+              "observed": 0.48717948717948717,
+              "predicted": 0.6574852909797277
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 71,
+              "observed": 0.7605633802816901,
+              "predicted": 0.7616141237003703
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 124,
+              "observed": 0.8951612903225806,
+              "predicted": 0.8535891127201819
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 849,
+              "observed": 0.9481743227326266,
+              "predicted": 0.9628823171375216
+            }
+          ],
+          "calibration_error": 0.024631798376742627,
+          "eligible_n": 1158,
+          "evaluated_n": 1158,
+          "log_loss": 0.2797105118961541,
+          "negatives": 137,
+          "positives": 1021,
+          "pr_auc": 0.9652865757031491,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.8220079069468174
+        },
+        "P": {
+          "eligible_n": 994,
+          "evaluated_n": 994,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.03626249529401654,
+          "prediction_coverage": 1.0,
+          "r2": 0.8553981170620524,
+          "rmse": 0.0925876211422807
+        },
+        "Q": {
+          "eligible_n": 812,
+          "evaluated_n": 812,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.06768276426124528,
+          "prediction_coverage": 1.0,
+          "r2": 0.6297328149980282,
+          "rmse": 0.1110063404681961
+        },
+        "R12": {
+          "average_precision": 0.9367043354405232,
+          "brier": 0.11170323075229313,
+          "calibration_bins": [
+            {
+              "high": 0.1,
+              "low": 0.0,
+              "n": 19,
+              "observed": 0.10526315789473684,
+              "predicted": 0.04604569606875118
+            },
+            {
+              "high": 0.2,
+              "low": 0.1,
+              "n": 7,
+              "observed": 0.2857142857142857,
+              "predicted": 0.13908538222312927
+            },
+            {
+              "high": 0.3,
+              "low": 0.2,
+              "n": 9,
+              "observed": 0.3333333333333333,
+              "predicted": 0.24395396643214756
+            },
+            {
+              "high": 0.4,
+              "low": 0.3,
+              "n": 10,
+              "observed": 0.5,
+              "predicted": 0.35412016212940217
+            },
+            {
+              "high": 0.5,
+              "low": 0.4,
+              "n": 19,
+              "observed": 0.5789473684210527,
+              "predicted": 0.4446347293100859
+            },
+            {
+              "high": 0.6,
+              "low": 0.5,
+              "n": 19,
+              "observed": 0.631578947368421,
+              "predicted": 0.5584203130320499
+            },
+            {
+              "high": 0.7,
+              "low": 0.6,
+              "n": 34,
+              "observed": 0.5588235294117647,
+              "predicted": 0.6609237123938168
+            },
+            {
+              "high": 0.8,
+              "low": 0.7,
+              "n": 70,
+              "observed": 0.6857142857142857,
+              "predicted": 0.7495979709284646
+            },
+            {
+              "high": 0.9,
+              "low": 0.8,
+              "n": 145,
+              "observed": 0.7931034482758621,
+              "predicted": 0.8568889782346528
+            },
+            {
+              "high": 1.0,
+              "low": 0.9,
+              "n": 675,
+              "observed": 0.922962962962963,
+              "predicted": 0.9431029828389486
+            }
+          ],
+          "calibration_error": 0.03887128145198123,
+          "eligible_n": 1007,
+          "evaluated_n": 1007,
+          "log_loss": 0.368869050203699,
+          "negatives": 167,
+          "positives": 840,
+          "pr_auc": 0.9365969402341767,
+          "prediction_coverage": 1.0,
+          "roc_auc": 0.7869404049044768
+        },
+        "V": {
+          "eligible_n": 1218,
+          "evaluated_n": 1218,
+          "interval_coverage": null,
+          "interval_n": 0,
+          "mae": 0.0696873908911408,
+          "prediction_coverage": 1.0,
+          "r2": 0.3667936981099389,
+          "rmse": 0.11993636518885241
+        }
+      },
+      "seconds": 7.145561624987749,
+      "train_loss": 0.15498738638732745,
+      "validation_loss": 0.16501453518867493
+    }
+  ],
+  "seed": 20261103,
+  "stage": "screening",
+  "stage_data_sha256": "sha256:76e0c8fcb5c4ae46048b3141784e08c31246dad5a5573eeb2d4286b0384a843b",
+  "targets": [
+    "P",
+    "R12",
+    "A",
+    "V"
+  ],
+  "torch": "2.15.0",
+  "trainer_sha256": "sha256:9ac7ea1530afc81c81e5edddf2136ebdbba806b26406fb29f004979f193a21c2",
+  "training_rows": 11536,
+  "validation_metrics": {
+    "A": {
+      "average_precision": 0.9679452930877395,
+      "brier": 0.08026780463418753,
+      "calibration_bins": [
+        {
+          "high": 0.1,
+          "low": 0.0,
+          "n": 14,
+          "observed": 0.07142857142857142,
+          "predicted": 0.07597882194178444
+        },
+        {
+          "high": 0.2,
+          "low": 0.1,
+          "n": 2,
+          "observed": 0.0,
+          "predicted": 0.1854804828763008
+        },
+        {
+          "high": 0.3,
+          "low": 0.2,
+          "n": 5,
+          "observed": 0.4,
+          "predicted": 0.2545803487300873
+        },
+        {
+          "high": 0.4,
+          "low": 0.3,
+          "n": 18,
+          "observed": 0.4444444444444444,
+          "predicted": 0.3656598213646147
+        },
+        {
+          "high": 0.5,
+          "low": 0.4,
+          "n": 22,
+          "observed": 0.5454545454545454,
+          "predicted": 0.4592960693619468
+        },
+        {
+          "high": 0.6,
+          "low": 0.5,
+          "n": 40,
+          "observed": 0.55,
+          "predicted": 0.560235233604908
+        },
+        {
+          "high": 0.7,
+          "low": 0.6,
+          "n": 59,
+          "observed": 0.6779661016949152,
+          "predicted": 0.6511570205122738
+        },
+        {
+          "high": 0.8,
+          "low": 0.7,
+          "n": 90,
+          "observed": 0.8666666666666667,
+          "predicted": 0.7530261920558081
+        },
+        {
+          "high": 0.9,
+          "low": 0.8,
+          "n": 138,
+          "observed": 0.8695652173913043,
+          "predicted": 0.8572095053783362
+        },
+        {
+          "high": 1.0,
+          "low": 0.9,
+          "n": 770,
+          "observed": 0.9584415584415584,
+          "predicted": 0.9607302319693874
+        }
+      ],
+      "calibration_error": 0.0174106452002838,
+      "eligible_n": 1158,
+      "evaluated_n": 1158,
+      "log_loss": 0.27612655826348653,
+      "negatives": 137,
+      "positives": 1021,
+      "pr_auc": 0.9679129920590464,
+      "prediction_coverage": 1.0,
+      "roc_auc": 0.83022941584392
+    },
+    "P": {
+      "eligible_n": 994,
+      "evaluated_n": 994,
+      "interval_coverage": null,
+      "interval_n": 0,
+      "mae": 0.047211395066195885,
+      "prediction_coverage": 1.0,
+      "r2": 0.8508115231385192,
+      "rmse": 0.09404454114912907
+    },
+    "Q": {
+      "eligible_n": 812,
+      "evaluated_n": 812,
+      "interval_coverage": null,
+      "interval_n": 0,
+      "mae": 0.07504713790160902,
+      "prediction_coverage": 1.0,
+      "r2": 0.607012963827382,
+      "rmse": 0.11436135316985437
+    },
+    "R12": {
+      "average_precision": 0.9440213120844178,
+      "brier": 0.10847225342248686,
+      "calibration_bins": [
+        {
+          "high": 0.1,
+          "low": 0.0,
+          "n": 18,
+          "observed": 0.05555555555555555,
+          "predicted": 0.04803225729200575
+        },
+        {
+          "high": 0.2,
+          "low": 0.1,
+          "n": 1,
+          "observed": 1.0,
+          "predicted": 0.19788247346878052
+        },
+        {
+          "high": 0.3,
+          "low": 0.2,
+          "n": 4,
+          "observed": 0.0,
+          "predicted": 0.24929602816700935
+        },
+        {
+          "high": 0.4,
+          "low": 0.3,
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.3775497794151306
+        },
+        {
+          "high": 0.5,
+          "low": 0.4,
+          "n": 24,
+          "observed": 0.5833333333333334,
+          "predicted": 0.45482977107167244
+        },
+        {
+          "high": 0.6,
+          "low": 0.5,
+          "n": 24,
+          "observed": 0.5833333333333334,
+          "predicted": 0.5638486370444298
+        },
+        {
+          "high": 0.7,
+          "low": 0.6,
+          "n": 48,
+          "observed": 0.6458333333333334,
+          "predicted": 0.6607096741596857
+        },
+        {
+          "high": 0.8,
+          "low": 0.7,
+          "n": 99,
+          "observed": 0.6464646464646465,
+          "predicted": 0.7519184037892506
+        },
+        {
+          "high": 0.9,
+          "low": 0.8,
+          "n": 177,
+          "observed": 0.8305084745762712,
+          "predicted": 0.8591176392668385
+        },
+        {
+          "high": 1.0,
+          "low": 0.9,
+          "n": 602,
+          "observed": 0.9401993355481728,
+          "predicted": 0.9418493956822493
+        }
+      ],
+      "calibration_error": 0.024302960966289186,
+      "eligible_n": 1007,
+      "evaluated_n": 1007,
+      "log_loss": 0.3566762971369516,
+      "negatives": 167,
+      "positives": 840,
+      "pr_auc": 0.9439307650281685,
+      "prediction_coverage": 1.0,
+      "roc_auc": 0.8019104647847162
+    },
+    "V": {
+      "eligible_n": 1218,
+      "evaluated_n": 1218,
+      "interval_coverage": null,
+      "interval_n": 0,
+      "mae": 0.07601562561849606,
+      "prediction_coverage": 1.0,
+      "r2": 0.32771141386121594,
+      "rmse": 0.12358226131210899
+    }
+  },
+  "validation_predictions_sha256": "sha256:37fb18be42d835906c3ef16b224393e82c6db9393f14b220656d79a0ca142566",
+  "validation_rows": 1267,
+  "weights_sha256": "sha256:757f423c4acfab55cb0473071b98f53cb88f8866eaaae40c40273d3142745336"
+}

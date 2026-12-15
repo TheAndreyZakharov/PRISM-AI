@@ -24,9 +24,9 @@ def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _release_inputs(release: dict, split: str) -> None:
+def _release_inputs(release: dict, split: str, root: Path = DEFAULT_RELEASE) -> None:
     for entry in release["files"][split].values():
-        if digest(DEFAULT_RELEASE / entry["path"]) != entry["sha256"]:
+        if digest(root / entry["path"]) != entry["sha256"]:
             raise ValueError(f"Changed physical data in {entry['path']}.")
 
 

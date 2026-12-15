@@ -14,7 +14,6 @@ from ml.artifact_io import digest, write_json
 from ml.data_generation.engineering_profiles import ROOT, read_yaml
 from ml.evaluation.definitions import quality_definitions
 from ml.evaluation.prediction import binary_metrics, regression_metrics
-from ml.features.release import DEFAULT_RELEASE
 from ml.inference.stage_model import (
     calibrated_scores,
     explain,
@@ -22,12 +21,26 @@ from ml.inference.stage_model import (
     predict_logits,
 )
 from ml.modeling.release_inputs import load_calibration
-from ml.modeling.stage_data import PREPROCESSOR_RECEIPT, PROTOCOL_FILE
+from ml.modeling.stage_data import PROTOCOL_FILE
 from ml.neural.models import ARCHITECTURE
 from ml.text.embeddings import CONFIG, RECEIPT, verify_model
 
 D3 = ROOT / ".local/d3"
 D4 = ROOT / ".local/d4"
+DATASETS = {
+    "synthetic-v1": {
+        "release": ROOT / "data/synthetic/v1",
+        "preprocessors": ROOT / ".local/d1/preprocessing-v1-final",
+        "stages": D3 / "stage-data-v1",
+        "vectors": D3 / "e5-cache-v1",
+    },
+    "synthetic-v2": {
+        "release": ROOT / "data/synthetic/v2",
+        "preprocessors": ROOT / ".local/d1/preprocessing-v2",
+        "stages": D3 / "stage-data-v2",
+        "vectors": D3 / "e5-cache-v2",
+    },
+}
 EXPLANATION = {"seed": 20261030, "permutations": 32, "sample_rows": 128}
 REPLAY_TOLERANCE = 1e-5
 
@@ -60,8 +73,8 @@ def select_network(training_run, stage, protocol, lineage):
         candidates.append(
             (manifest["validation_metrics"]["Q"]["mae"], seed, path, manifest)
         )
-    # All of these seed runs share the same architecture and parameter count.
-    return next(item for item in candidates if item[1] == protocol["seeds"][0])
+    # Select on the predeclared primary quality metric in validation_select.
+    return min(candidates, key=lambda item: (item[0], item[1]))
 
 
 def fit_calibrator(logits, actual, minimum_class):
@@ -147,22 +160,30 @@ def aggregate_explanations(network, cohort, state, calibrators, weights):
     }
 
 
-def run(training_run: Path, destination: Path, device: str):
+def run(training_run: Path, destination: Path, device: str, dataset: str):
     protocol = read_yaml(PROTOCOL_FILE)
-    receipt = read(PREPROCESSOR_RECEIPT)
-    prep = ROOT / ".local/d1/preprocessing-v1-final/preprocessors.json"
+    if dataset not in DATASETS:
+        raise ValueError(f"Unsupported dataset: {dataset}")
+    paths = DATASETS[dataset]
+    release_path = paths["release"]
+    prep = paths["preprocessors"] / "preprocessors.json"
+    receipt_path = paths["preprocessors"] / "manifest.json"
+    receipt = read(receipt_path)
     if (
         digest(prep) != receipt["preprocessors_sha256"]
-        or digest(DEFAULT_RELEASE / "manifest.json")
+        or digest(release_path / "manifest.json")
         != receipt["release_manifest_sha256"]
+        or receipt.get("source_release", "synthetic-v1") != dataset
     ):
         raise ValueError("The frozen data or preprocessing differs from D1.")
     states = read(prep)
-    cache_path = D3 / "e5-cache-v1"
-    stage_data = D3 / "stage-data-v1"
+    cache_path = paths["vectors"]
+    stage_data = paths["stages"]
     text_config = read_yaml(CONFIG)
     verify_model(text_config)
-    if read(training_run / "summary.json").get("status") != "completed":
+    summary = read(training_run / "summary.json")
+    inputs = read(training_run / "inputs.json")
+    if summary.get("status") != "completed" or inputs.get("dataset") != dataset:
         raise ValueError("Use a completed D3 training run.")
     lineage = {
         "architecture_config_sha256": digest(ARCHITECTURE),
@@ -176,7 +197,9 @@ def run(training_run: Path, destination: Path, device: str):
         for stage in protocol["checkpoints"]
     }
     torch.set_num_threads(2)
-    cohorts = load_calibration(states, protocol, cache_path, device)
+    cohorts = load_calibration(
+        states, protocol, cache_path, device, release_path=release_path
+    )
     weight_config = quality_definitions()["quality_weights_v1"]
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
@@ -256,7 +279,7 @@ def run(training_run: Path, destination: Path, device: str):
             {
                 "version": destination.name,
                 "status": "candidate",
-                "dataset": protocol["release"],
+                "dataset": dataset,
                 "selection_split": "validation_select",
                 "calibration_split": "validation_calibration",
                 "source_run": training_run.name,
@@ -281,14 +304,17 @@ def run(training_run: Path, destination: Path, device: str):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", default="fresh-v1")
-    parser.add_argument("--version", default="candidate-v1")
+    parser.add_argument("--dataset", choices=tuple(DATASETS), default="synthetic-v1")
+    parser.add_argument("--run-id")
+    parser.add_argument("--version")
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
     args = parser.parse_args()
-    for identity in (args.run_id, args.version):
+    run_id = args.run_id or ("fresh-v1" if args.dataset == "synthetic-v1" else "synthetic-v2-full")
+    version = args.version or ("candidate-v1" if args.dataset == "synthetic-v1" else "synthetic-v2-candidate")
+    for identity in (run_id, version):
         if Path(identity).name != identity or identity in {".", ".."}:
             raise ValueError("Use a simple local run ID and candidate version.")
-    run(D3 / "training-runs" / args.run_id, D4 / args.version, args.device)
+    run(D3 / "training-runs" / run_id, D4 / version, args.device, args.dataset)
 
 
 if __name__ == "__main__":

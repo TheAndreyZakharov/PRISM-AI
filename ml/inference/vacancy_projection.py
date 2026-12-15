@@ -27,7 +27,10 @@ def load_projections(directory: Path, evaluation_hash: str) -> dict:
         raise ValueError("The approved final evaluation has changed.")
     evaluation = _read(evaluation_path)
     approved = _read(directory / "manifest.json")
-    root = directory.parent / ARTIFACT
+    artifact = approved.get("vacancy_artifact", f"../{ARTIFACT}")
+    root = (directory / artifact).resolve()
+    if not root.is_relative_to(directory.parent.resolve()):
+        raise ValueError("The vacancy artifact must remain inside the local registry.")
     manifest_path = root / "manifest.json"
     if digest(manifest_path) != evaluation["vacancy_forecasts_sha256"]:
         raise ValueError("The vacancy forecast manifest differs from final evaluation.")
