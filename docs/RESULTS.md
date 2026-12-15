@@ -1880,3 +1880,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Checks — Metadata and endpoint results were inspected for each required DocType; HR User and Interviewer permission boundaries and workflow constraints were exercised using synthetic `.invalid` identities. No live or personal candidate data was used. The server was not manually inspected through the PRISM-AI desktop application.
 - Evidence — [Local compatibility report](../reports/product/integration-compatibility.md) · [Local evidence JSON](../.local/integrations/frappe-hr/compatibility-evidence.json) (ignored, owner-local) · [Frappe REST API v2](https://docs.frappe.io/framework/user/en/guides/integration/rest_api) · [Job Opening](https://docs.frappe.io/hr/job-opening) · [Job Applicant](https://docs.frappe.io/hr/job-applicant) · [Interview management](https://docs.frappe.io/hr/interview-management) · [Interview Feedback](https://docs.frappe.io/hr/interview-feedback) · [Job Offer](https://docs.frappe.io/hr/job-offer)
 - Related entries — R179 (initial preflight), R180 (exporter deferred), Decision 139 and § 18.2.2–18.2.6
+
+### R184 — Architecture and workflow diagrams added
+
+- Date and phase — 2026-12-15, architecture documentation
+- Step and plan reference — § 19, create detailed diagrams for system, app, data, models and integrations
+- Kind — Documentation-only architecture and workflow mapping
+- Outcome — Added a flat `docs/diagrams/` collection with 16 Markdown files, each containing its own Mermaid diagram. Topics include the system overview, repository structure, Tauri/API runtime, recruiter workflow, research-source lineage, synthetic-v2 construction, model selection and validation, FT-Transformer heads, prediction/explanation path, market snapshots, Horilla/Plane/Frappe boundaries, privacy/backup, analytics, macOS release and resume matching. The index links all topic diagrams.
+- Verification — Confirmed all 16 files contain a Mermaid code block and a closing fence; checked every relative Markdown link in the index and the plan reference resolves. `git diff --check` passed. Diagrams were reviewed against `ARCHITECTURE.md`, `LOCAL_API_CONTRACT.md`, `DATASETS.md`, `RECRUITMENT_WORKFLOW.md`, the v2 model manifest, implementation code and the integration compatibility report. No application code or generated model artifacts were changed.
+- Limitations — Mermaid diagrams are explanatory views of current contracts, not executable specifications. The diagrams distinguish tested Frappe API compatibility from an absent PRISM-AI connector and distinguish simulated dataset outcomes from company observations.
+- Evidence — [Diagram index](./diagrams/00-index.md) · [Architecture reference](./ARCHITECTURE.md) · [Synthetic-v2 evaluation](../reports/synthetic/v2/models/evaluation.md) · [Integration compatibility](../reports/product/integration-compatibility.md)
+- Related entries — Decision 140 and § 19

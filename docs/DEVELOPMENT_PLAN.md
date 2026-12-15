@@ -985,3 +985,7 @@ ROI=\frac{Saving-C_{system}}{C_{system}}\times100\%.
 - **Frappe HR:** [REST API](https://docs.frappe.io/framework/user/en/api/rest) · [Job Applicant](https://docs.frappe.io/hr/job-applicant) · [Interview Management](https://docs.frappe.io/hr/interview-management).
 - **Plane:** [REST API](https://developers.plane.so/api-reference/introduction) · [webhooks](https://developers.plane.so/dev-tools/intro-webhooks).
 - **Дополнительные ATS/HRMS для сравнения:** [OpenCATS](https://www.opencats.org/doc_index/) · [Odoo Recruitment](https://www.odoo.com/documentation/19.0/applications/hr/recruitment.html) · [OrangeHRM Starter REST API](https://api-starter-orangehrm.readme.io/reference/get-started).
+
+## 19. Диаграммы архитектуры и потоков
+
+- [x] Создать плоский каталог `docs/diagrams/` с отдельным Markdown-файлом и Mermaid-схемой на каждую тему: общий контекст и потоки, структура репозитория и приложения, рабочий процесс найма, источники и происхождение данных, синтетический датасет, обучение и оценка, архитектура нейросети, инференс и объяснения, рыночные снимки, интеграции, приватность и хранение, аналитика, выпуск macOS-сборки, импорт резюме и matching. В каждой схеме отличать реализованные потоки от optional/research-only, показывать внешние границы и ограничения и ссылаться на соответствующий контракт или раздел документации. Индекс каталога также содержит Mermaid overview. [Индекс диаграмм](./diagrams/00-index.md); проверка состава и ссылок — R184.
