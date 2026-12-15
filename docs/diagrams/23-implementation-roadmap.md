@@ -21,4 +21,4 @@ flowchart TB
 
 The sequence is a proposed management intervention, not a claim of rollout at ООО «Термоцентр». Select duration, owners, thresholds, and cohort only after access to company context and baseline data is established. A model evaluation gate is separate from the organizational-effect gate.
 
-**References:** [Dissertation reminder, proposed implementation](../DISSERTATION_REMINDER.md) · [Release acceptance](../RELEASE_ACCEPTANCE.md)
+**References:** [Dissertation reminder, proposed implementation](../../dissertation/DISSERTATION_REMINDER.md) · [Release acceptance](../RELEASE_ACCEPTANCE.md)

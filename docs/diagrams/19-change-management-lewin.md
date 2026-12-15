@@ -28,4 +28,4 @@ flowchart LR
 
 Treat this as an implementation proposal, not evidence that a change has already been deployed. Define training, communications, support, and adoption measures for the actual organization; do not assume acceptance or behavioral change.
 
-**References:** [Dissertation reminder, implementation and resistance](../DISSERTATION_REMINDER.md) · [Recruitment workflow](../RECRUITMENT_WORKFLOW.md)
+**References:** [Dissertation reminder, implementation and resistance](../../dissertation/DISSERTATION_REMINDER.md) · [Recruitment workflow](../RECRUITMENT_WORKFLOW.md)

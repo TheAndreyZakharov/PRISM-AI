@@ -1900,7 +1900,7 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added eight flat Markdown diagrams covering strategy diagnosis (PESTEL/COPS/Ishikawa/SWOT/TOWS), stakeholders and influence, RACI/accountability, a Lewin-style change sequence, recruitment goals and HR-KPIs, a cause-analysis template, the thesis evidence chain, and a conditional implementation roadmap. The index and § 20 checklist now link these additions.
 - Verification — Every new file contains a Mermaid block, local Markdown references resolve, and `git diff --check` passes. The diagrams explicitly label unverified company roles, causes, baselines, and rollout steps as templates/proposals. The KPI tree separates model quality from actual organizational effect.
 - Limitations — The diagrams are research scaffolds; they do not establish ООО «Термоцентр»'s current process, stakeholder positions, causal factors, baseline values, or approval to implement the proposal.
-- Evidence — [Diagram index](./diagrams/00-index.md) · [Dissertation reminder](./DISSERTATION_REMINDER.md) · [Synthetic-v2 model limits](../reports/synthetic/v2/models/evaluation.md)
+- Evidence — [Diagram index](./diagrams/00-index.md) · [Dissertation reminder](../dissertation/DISSERTATION_REMINDER.md) · [Synthetic-v2 model limits](../reports/synthetic/v2/models/evaluation.md)
 - Related entries — Decision 141 and § 20
 
 ### R186 — Root command reference and repository map added
@@ -1912,3 +1912,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Checked the referenced commands and options against the scripts and setup guide; checked relative links and `git diff --check`.
 - Evidence — [Command reference](../COMMANDS.md) · [Repository map](../PROJECT_MAP.md) · [Setup guide](./SETUP.md) · [Pinned Python dependencies](../pyproject.toml) · [Pinned JavaScript dependencies](../package.json) · [Pinned Rust dependencies](../Cargo.toml)
 - Related entries — Decision 142
+
+### R187 — Dissertation materials separated from project documentation
+
+- Date and phase — 2026-12-15, repository organization
+- Step and plan reference — Keep thesis working files separate from PRISM-AI implementation documentation
+- Kind — Documentation move and link updates
+- Outcome — Moved `DISSERTATION_REMINDER.md` into the root `dissertation/` folder. Updated project docs, diagram references, and the repository map; the reminder's links back to the development plan now resolve from its new location. The folder is reserved for thesis-only materials, including future Word drafts and figures. The root README was not changed.
+- Verification — Checked all repository references to the moved file and validated their relative paths; `git diff --check` passed.
+- Evidence — [Dissertation folder](../dissertation/) · [Project documentation index](./README.md) · [Repository map](../PROJECT_MAP.md)
+- Related entries — Decision 143

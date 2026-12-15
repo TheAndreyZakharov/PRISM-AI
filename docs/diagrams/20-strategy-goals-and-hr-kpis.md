@@ -30,4 +30,4 @@ flowchart TB
 
 Model performance is a technical indicator. Organizational effect requires a measured baseline, defined cohort and observation window, and actual post-implementation outcomes. If these data are unavailable, report proposed indicators and scenario expectations rather than observed impact.
 
-**References:** [Dissertation reminder, metrics and effect evaluation](../DISSERTATION_REMINDER.md) · [Model metrics and labels](../METRICS_AND_LABELS.md) · [Synthetic model evaluation limits](../../reports/synthetic/v2/models/evaluation.md)
+**References:** [Dissertation reminder, metrics and effect evaluation](../../dissertation/DISSERTATION_REMINDER.md) · [Model metrics and labels](../METRICS_AND_LABELS.md) · [Synthetic model evaluation limits](../../reports/synthetic/v2/models/evaluation.md)

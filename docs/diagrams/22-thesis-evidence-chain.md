@@ -25,4 +25,4 @@ flowchart TB
 
 The chain prevents a technical model score from being presented as proof that hiring effectiveness improved. Distinguish verified company facts, public-source observations, synthetic experiment results, and author assumptions at each step.
 
-**References:** [Dissertation reminder](../DISSERTATION_REMINDER.md) · [Model evaluation](../../reports/synthetic/v2/models/evaluation.md) · [Development plan, product boundary](../DEVELOPMENT_PLAN.md)
+**References:** [Dissertation reminder](../../dissertation/DISSERTATION_REMINDER.md) · [Model evaluation](../../reports/synthetic/v2/models/evaluation.md) · [Development plan, product boundary](../DEVELOPMENT_PLAN.md)

@@ -25,4 +25,4 @@ flowchart TB
 
 This is a stakeholder template for the proposed process, not a claim that these roles, authority relationships, or current systems have been confirmed at ООО «Термоцентр». Validate names, interests, influence, and involvement with company evidence or mark them as a proposed design.
 
-**References:** [Dissertation reminder](../DISSERTATION_REMINDER.md) · [Privacy and security](../PRIVACY_AND_SECURITY.md) · [Integration boundaries](11-integrations.md)
+**References:** [Dissertation reminder](../../dissertation/DISSERTATION_REMINDER.md) · [Privacy and security](../PRIVACY_AND_SECURITY.md) · [Integration boundaries](11-integrations.md)

@@ -34,4 +34,4 @@ flowchart LR
 
 R = responsible for doing the work; A = accountable for the result; C = consulted; I = informed. The diagram deliberately does not assign actual company personnel: replace role labels with verified participants and record the real individual-work arrangement before presenting a final RACI in the thesis.
 
-**References:** [Dissertation reminder, project management](../DISSERTATION_REMINDER.md) · [Development plan](../DEVELOPMENT_PLAN.md)
+**References:** [Dissertation reminder, project management](../../dissertation/DISSERTATION_REMINDER.md) · [Development plan](../DEVELOPMENT_PLAN.md)

@@ -13,6 +13,7 @@
 | `notebooks/` | Executed analysis notebooks and reproducible research work |
 | `reports/` | Dataset, model, product, and release evidence |
 | `docs/` | Development plan, contracts, operating guides, decisions, results, and diagrams |
+| `dissertation/` | Thesis-only materials and working documents, including the dissertation reminder; keep Word drafts and thesis figures here |
 | `scripts/` | Environment setup, run, dataset-build, training, validation, and packaging commands |
 | `.local/` | Ignored local credentials, profiles, caches, integration environments, and run artifacts |
 | `dist/` | Current local application and versioned macOS release packages |

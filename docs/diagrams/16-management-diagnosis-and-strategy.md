@@ -25,4 +25,4 @@ flowchart TB
 
 Use factual company evidence where available. Mark missing inputs as unavailable and expert assumptions as hypotheses; do not populate PESTEL, COPS, SWOT, or Ishikawa with invented company facts. SWOT is a synthesis step, not a substitute for the diagnosis.
 
-**References:** [Dissertation reminder, analysis and strategy sections](../DISSERTATION_REMINDER.md) · [Recruitment workflow](../RECRUITMENT_WORKFLOW.md)
+**References:** [Dissertation reminder, analysis and strategy sections](../../dissertation/DISSERTATION_REMINDER.md) · [Recruitment workflow](../RECRUITMENT_WORKFLOW.md)

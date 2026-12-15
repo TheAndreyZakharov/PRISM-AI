@@ -1335,3 +1335,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner wants useful files visible at the repository root. A command sheet and directory map improve discoverability without copying package versions, adding manual setup steps, or turning a second dependency list into a drift risk.
 - Consequences — Update the root command reference when script interfaces change; it should link to the complete setup and technical guides. Keep credentials and generated outputs local/ignored as before.
 - Related results — [R186](./RESULTS.md#r186--root-command-reference-and-repository-map-added)
+
+### 143 — Keep dissertation working materials in a dedicated root folder
+
+- Date and phase — 2026-12-15, repository organization
+- Step and plan reference — Separate dissertation work products from PRISM-AI technical documentation
+- Decision — Store the dissertation reminder, future Word documents, draft chapters, and thesis-only figures in the root `dissertation/` folder. Keep architecture, implementation instructions, API contracts, decisions, and project results in `docs/`. Update existing links to the moved reminder.
+- Rationale — The dissertation is a separate academic deliverable that will accumulate editable documents and figures. A dedicated root folder makes those materials easy to find without mixing them into implementation documentation or the product's `docs/` directory.
+- Consequences — Keep only thesis-specific artifacts in `dissertation/`; continue to leave the root README unchanged. Link project docs to thesis materials rather than copying the reminder into both locations.
+- Related results — [R187](./RESULTS.md#r187--dissertation-materials-separated-from-project-documentation)

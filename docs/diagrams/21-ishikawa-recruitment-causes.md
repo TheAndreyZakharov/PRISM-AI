@@ -25,4 +25,4 @@ flowchart LR
 
 Replace the generic categories with causes supported by the company's actual records or interviews. Keep observed symptoms separate from hypothesized causes; do not present the diagram itself as proof that a cause exists.
 
-**References:** [Dissertation reminder, Ishikawa and diagnosis](../DISSERTATION_REMINDER.md) · [Visualization/data evidence boundaries](../DEVELOPMENT_PLAN.md)
+**References:** [Dissertation reminder, Ishikawa and diagnosis](../../dissertation/DISSERTATION_REMINDER.md) · [Visualization/data evidence boundaries](../DEVELOPMENT_PLAN.md)
