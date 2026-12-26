@@ -1409,3 +1409,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Use the 16:9 deck as an optional starting point, follow the programme-specific requirements, and confirm page counts above 110 before drafting to that extent.
 - Evidence — [GUAP firm style and presentation template](https://guap.ru/brand) · [RDO 3.160 (2023)](https://docs.guap.ru/smk/3.160.pdf) · [GUAP academic regulations index](https://guap.ru/quality/lna_vo)
 - Related results — [R194](./RESULTS.md#r194--presentation-guidance-and-volume-reconciliation-added)
+
+### 151 — Draft a page-planned dissertation table of contents
+
+- Date and phase — 2026-12-26, dissertation structure planning
+- Step and plan reference — Dissertation reminder and GUAP RDO 3.160
+- Decision — Add a separate dissertation-folder Markdown draft with a complete hierarchical table of contents and provisional page starts. Allocate approximately 110 pages from introduction through conclusion (pages 7–116), references from page 117, and appendices beginning at page 125. Include management diagnosis, synthetic-data/model evidence, strategy, implementation, risks, law, cost structure, effectiveness scenarios, KPIs, and appendices. Keep all detailed page numbers explicitly provisional.
+- Rationale — The owner requested a fully structured contents plan ending around page 125. Counting front matter and references toward the total makes a 125-page pre-appendix document compatible with the GUAP recommendation of 70–110 A4 sheets for the main VКР text; the supervisor's 100–120-page text target still needs programme confirmation above 110.
+- Consequences — The draft must remain subordinate to the approved assignment and programme GIA. Replace page starts with Word-generated contents after drafting. Do not present provisional pagination as a GUAP requirement.
+- Related results — [R195](./RESULTS.md#r195--page-planned-dissertation-contents-draft-added)

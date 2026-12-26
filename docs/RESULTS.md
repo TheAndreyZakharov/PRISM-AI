@@ -1992,3 +1992,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Checked claims against the current GUAP brand page and the 2023 RDO 3.160 presentation guidance (§ 6), report timing (§ 9.4), and volume clause (§ 5.9); `git diff --check` passed. No root README or application code changed.
 - Limitation — The branded deck is a GUAP presentation template, not evidence that the exact visual template is mandatory for this programme. Programme GIA may specify different slide composition, duration, or page volume.
 - Related entries — Decision 150 and the dissertation reminder
+
+### R195 — Page-planned dissertation contents draft added
+
+- Date and phase — 2026-12-26, dissertation structure planning
+- Step and plan reference — Dissertation reminder and GUAP RDO 3.160
+- Kind — Thesis contents and provisional pagination
+- Outcome — Added `dissertation/TABLE_OF_CONTENTS_DRAFT.md` with a detailed hierarchy for preliminary pages, introduction, three management-focused chapters, conclusion, sources and appendices. The main text is budgeted across pages 7–116 (110 pages); references begin on page 117 and Appendix A begins on page 125. Topics include strategy/HR, company and labor-market diagnosis, Ishikawa/SWOT, source and synthetic-dataset analysis, models, proposed process, four-stage implementation, stakeholders, risks, legal safeguards, costs, scenario effectiveness and HR-KPIs.
+- Verification — Checked chapter sequencing and page-start consistency against the dissertation reminder, approved project scope and GUAP RDO 3.160 structure/volume guidance; `git diff --check` passed. Marked pagination as provisional and the 111–120 main-text range as requiring GIA/supervisor confirmation.
+- Limitation — This is a planning draft, not a formally approved contents page; final headings, page numbers and required front matter must follow the current programme GIA and supervisor-approved assignment.
+- Related entries — Decision 151 and [`TABLE_OF_CONTENTS_DRAFT.md`](../dissertation/TABLE_OF_CONTENTS_DRAFT.md)
