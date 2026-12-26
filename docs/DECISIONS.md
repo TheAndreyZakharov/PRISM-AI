@@ -1344,3 +1344,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The dissertation is a separate academic deliverable that will accumulate editable documents and figures. A dedicated root folder makes those materials easy to find without mixing them into implementation documentation or the product's `docs/` directory.
 - Consequences — Keep only thesis-specific artifacts in `dissertation/`; continue to leave the root README unchanged. Link project docs to thesis materials rather than copying the reminder into both locations.
 - Related results — [R187](./RESULTS.md#r187--dissertation-materials-separated-from-project-documentation)
+
+### 144 — Distinguish the original 200k release from the expanded 400k release
+
+- Date and phase — 2026-12-26, dissertation and release-record consistency review
+- Step and plan reference — § 3.2, § 5.3, § 17, K2–K6, and dissertation dataset reporting
+- Decision — Identify the 200,000-application `synthetic-v1` as the original stage-C release and the 400,000-application `synthetic-v2` as a later expanded release. State the v2 partitions as 280,000 train, 30,000 validation selection, 30,000 validation calibration, and 60,000 test wherever a document summarizes the current experiment.
+- Rationale — The development plan correctly preserves the historical C-stage v1 checklist and separately records the later K-stage v2 experiment, but the dissertation reminder and release acceptance table presented 200,000 without identifying the version. That wording could make the thesis describe the wrong dataset size or conflate separate model evaluations.
+- Consequences — Keep the historical C-stage checklist intact, clarify its v1 scope, and have thesis reporting cite the actual version, split, manifest, and evaluation report. Dataset size alone must not be described as evidence of real-world validity.
+- Related results — [R188](./RESULTS.md#r188--dataset-version-and-size-references-reconciled)

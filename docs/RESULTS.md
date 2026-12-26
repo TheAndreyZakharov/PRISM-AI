@@ -1922,3 +1922,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Checked all repository references to the moved file and validated their relative paths; `git diff --check` passed.
 - Evidence — [Dissertation folder](../dissertation/) · [Project documentation index](./README.md) · [Repository map](../PROJECT_MAP.md)
 - Related entries — Decision 143
+
+### R188 — Dataset version and size references reconciled
+
+- Date and phase — 2026-12-26, dissertation and release-record consistency review
+- Step and plan reference — § 5.3, § 17, K2–K6, and dissertation dataset reporting
+- Kind — Documentation consistency correction
+- Outcome — Clarified that the original `synthetic-v1` release contains 200,000 applications and the later `synthetic-v2` release contains 400,000 applications split into 280,000 train, 30,000 validation selection, 30,000 validation calibration, and 60,000 test. Updated the dissertation reminder and release acceptance summary while preserving the historical C-stage plan and its v1 results.
+- Verification — Cross-checked the split against the v2 build receipt in R166, the v2 manifest and the held-out evaluation report; checked the updated Markdown links and `git diff --check`. No application code, dataset, model artifact, or root README was changed.
+- Limitation — The v2 model evaluation is a synthetic-scenario result and does not establish predictive quality on real applicants or hiring outcomes.
+- Related entries — Decision 144, R166, R167, R170 and § 17
