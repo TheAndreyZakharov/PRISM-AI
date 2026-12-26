@@ -2077,3 +2077,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added light counterparts for all eight static presentation visuals as PNG and SVG, and for all ten informational GIF animations. Existing section icons and their overview already have white backgrounds and were kept unchanged. The presentation README documents the filename convention.
 - Verification — Rebuilt both asset groups; parsed all eight light SVGs; verified all eight PNGs and ten GIFs; confirmed each light raster asset has a white corner pixel and recorded animation frame counts; visually inspected the light workflow diagram; and ran `git diff --check`. No model training was run.
 - Related entries — Decision 158, [`presentation/README.md`](../presentation/README.md), [`build_presentation_assets.py`](../presentation_scripts/build_presentation_assets.py), and [`build_extended_presentation_assets.py`](../presentation_scripts/build_extended_presentation_assets.py)
+
+### R203 — Curated dissertation-publication list created
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, use and cite the author's own publications
+- Kind — Curated bibliography and source cleanup
+- Outcome — Added `my_publications/README.md` with 19 consecutively numbered bibliographic records and source links. The list covers direct and adjacent works on AI in recruitment and management, employee adaptation and competencies, workforce and automation, management decisions, synthetic data, and organizational digitalization. The pending article on professional stability and competency-loss risk was not listed as published. Removed the root publication-calendar workbook after extracting the records; no article PDFs or workbook were added to the commit.
+- Verification — Confirmed numbering 1–19, linked source entries, and exactly one file in `my_publications/`; verified the Excel workbook is absent and ran `git diff --check`.
+- Related entries — Decision 159, [`my_publications/README.md`](../my_publications/README.md), and [Decision 154](./DECISIONS.md#154--make-own-work-citation-reminder-unconditional)

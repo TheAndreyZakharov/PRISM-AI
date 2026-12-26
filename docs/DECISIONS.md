@@ -1495,3 +1495,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Rebuild both asset groups, parse generated SVG files, verify PNG/GIF files and frame counts, inspect a representative light visual, and check the repository diff.
 - Related results — [R202](./RESULTS.md#r202--light-background-presentation-variants-added)
 - Related decisions — [156](#156--prepare-a-compact-dissertation-presentation-visual-pack), [157](#157--add-guap-palette-dissertation-icons-and-explanatory-animations)
+
+### 159 — Keep a curated dissertation-publication list
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, use and cite the author's own publications
+- Decision — Create one root-level `my_publications/README.md` with consecutively numbered bibliographic records for the author's published works that directly or indirectly support the dissertation. Link each record to a publisher page, proceedings, article, or DOI. Do not copy or attach publication files.
+- Rationale — A focused list makes relevant work easy to review when writing the dissertation while keeping the dissertation reminder unchanged and avoiding a copy of the publication calendar in the repository.
+- Consequences — The list includes direct HR and recruitment work plus clearly marked adjacent work on workforce, adaptation, management, synthetic data, AI and digital infrastructure. The source Excel calendar is removed after extraction and is not committed. Forthcoming work without published output data is excluded.
+- Verification plan — Check bibliography numbering, links, the single-file folder requirement, removal of the root workbook, and the repository diff.
+- Related results — [R203](./RESULTS.md#r203--curated-dissertation-publication-list-created)
+- Related decisions — [154](#154--make-own-work-citation-reminder-unconditional)
