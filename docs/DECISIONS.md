@@ -1418,3 +1418,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner requested a fully structured contents plan ending around page 125. Counting front matter and references toward the total makes a 125-page pre-appendix document compatible with the GUAP recommendation of 70–110 A4 sheets for the main VКР text; the supervisor's 100–120-page text target still needs programme confirmation above 110.
 - Consequences — The draft must remain subordinate to the approved assignment and programme GIA. Replace page starts with Word-generated contents after drafting. Do not present provisional pagination as a GUAP requirement.
 - Related results — [R195](./RESULTS.md#r195--page-planned-dissertation-contents-draft-added)
+
+
+### 152 — Keep the dissertation contents file focused
+
+- Date and phase — 2026-12-26, dissertation structure planning
+- Step and plan reference — Dissertation contents draft
+- Decision — Remove explanatory preamble, GUAP volume commentary, reminder links, and the limitations section from the contents file. Keep only the contents and the planned section content.
+- Rationale — The owner requested a compact document containing just the table of contents and its explanatory section summaries.
+- Consequences — Keep any necessary project rationale and verification notes in the project decision/result logs, not in the dissertation-facing contents file.
+- Related results — [R196](./RESULTS.md#r196--dissertation-contents-file-simplified)

@@ -2002,3 +2002,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Checked chapter sequencing and page-start consistency against the dissertation reminder, approved project scope and GUAP RDO 3.160 structure/volume guidance; `git diff --check` passed. Marked pagination as provisional and the 111–120 main-text range as requiring GIA/supervisor confirmation.
 - Limitation — This is a planning draft, not a formally approved contents page; final headings, page numbers and required front matter must follow the current programme GIA and supervisor-approved assignment.
 - Related entries — Decision 151 and [`TABLE_OF_CONTENTS_DRAFT.md`](../dissertation/TABLE_OF_CONTENTS_DRAFT.md)
+
+
+### R196 — Dissertation contents file simplified
+
+- Date and phase — 2026-12-26, dissertation structure planning
+- Step and plan reference — Dissertation contents draft
+- Kind — Focused document edit
+- Outcome — Removed the introductory caveats and links, plus the trailing limitations section. The dissertation file now contains only the contents and the planned content of its sections.
+- Verification — Confirmed the document has no explanatory preamble and no sections after “Планируемое содержание разделов”; `git diff --check` passed.
+- Limitation — The provisional page numbers remain in the contents as requested.
+- Related entries — Decision 152 and [`TABLE_OF_CONTENTS_DRAFT.md`](../dissertation/TABLE_OF_CONTENTS_DRAFT.md)
