@@ -1353,3 +1353,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The development plan correctly preserves the historical C-stage v1 checklist and separately records the later K-stage v2 experiment, but the dissertation reminder and release acceptance table presented 200,000 without identifying the version. That wording could make the thesis describe the wrong dataset size or conflate separate model evaluations.
 - Consequences — Keep the historical C-stage checklist intact, clarify its v1 scope, and have thesis reporting cite the actual version, split, manifest, and evaluation report. Dataset size alone must not be described as evidence of real-world validity.
 - Related results — [R188](./RESULTS.md#r188--dataset-version-and-size-references-reconciled)
+
+### 145 — Add advisor-provided thesis length and chapter-planning guidance
+
+- Date and phase — 2026-12-26, dissertation structure planning
+- Step and plan reference — Dissertation reminder, § 8, thesis writing map
+- Decision — Record a planning target of about 100–120 pages for the main text (introduction, three chapters, conclusion), excluding appendices and supplementary material. Give approximate guidance of about 30 pages for Chapter 1 and 20–30 pages for Chapter 2; size Chapter 3 to the remaining space needed for a properly justified management solution. Include appendices at the end where required and permitted by university rules.
+- Rationale — These proportions reflect the supervisor's advice recorded by the owner and make the reminder useful when drafting. The chapter guidance is approximate and must yield to the university's formal methodology. The management-problem thread should connect diagnosis to proposed action without presenting an unimplemented intervention as an observed company result.
+- Consequences — The reminder now distinguishes core argument and evidence from supporting material suitable for appendices. It also requires evidence for claims about organizational interest, financial state and realized effects; unsupported benefits remain scenarios.
+- Related results — [R189](./RESULTS.md#r189--thesis-volume-structure-and-appendix-guidance-added)

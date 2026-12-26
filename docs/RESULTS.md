@@ -1932,3 +1932,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Cross-checked the split against the v2 build receipt in R166, the v2 manifest and the held-out evaluation report; checked the updated Markdown links and `git diff --check`. No application code, dataset, model artifact, or root README was changed.
 - Limitation — The v2 model evaluation is a synthetic-scenario result and does not establish predictive quality on real applicants or hiring outcomes.
 - Related entries — Decision 144, R166, R167, R170 and § 17
+
+### R189 — Thesis volume, structure and appendix guidance added
+
+- Date and phase — 2026-12-26, dissertation structure planning
+- Step and plan reference — Dissertation reminder, § 8, thesis writing map
+- Kind — Dissertation planning guidance
+- Outcome — Added the supervisor-provided planning target of about 100–120 pages for the main text, with approximate guidance of 30 pages for Chapter 1 and 20–30 pages for Chapter 2. Clarified that Chapter 3 should use the remaining space to connect the diagnosed management problem to a justified solution, and that appendices may follow the main text and references under university rules.
+- Verification — Confirmed the guidance appears in the dissertation writing map, keeps the existing introduction / three chapters / conclusion structure, and distinguishes proposed effects from observed company outcomes. `git diff --check` passed. No root README or application code was changed.
+- Limitation — The page count and chapter allocations are planning estimates from the supervisor's advice, not verified university formatting requirements; the institution's current methodology takes precedence.
+- Related entries — Decision 145 and the dissertation reminder
