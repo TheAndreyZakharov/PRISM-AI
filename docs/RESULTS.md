@@ -2046,3 +2046,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Ran `./.venv/bin/python -m ml.modeling.factor_analysis` successfully; validated the notebook structure and `git diff --check`.
 - Limitation — Global SHAP uses 128 validation-calibration examples per stage. Role-family correlations are univariate synthetic-train associations; neither supports real-company claims.
 - Related entries — Decision 155, [`factor-analysis.md`](../reports/synthetic/v2/models/factor-analysis/factor-analysis.md), and [`synthetic-v2-factor-analysis.ipynb`](../notebooks/synthetic/synthetic-v2-factor-analysis.ipynb)
+
+
+### R200 — Presentation visual pack created
+
+- Date and phase — 2026-12-26, dissertation presentation preparation
+- Step and plan reference — Presentation materials, 7–10 minute dissertation defense
+- Kind — Presentation figures and animations
+- Outcome — Added a root-level `presentation/` folder with still visuals for the project cover, human-in-the-loop workflow, synthetic-v2 dataset and split, training curves for the selected model across five stages, validation comparison of all model families, frozen-model test metrics, factor patterns and a proposed implementation roadmap. Added two GIFs: an actual match-stage learning curve and a conceptual recruitment workflow. PNG and SVG versions are available for generated charts, with the application logo as a separate PNG.
+- Verification — Rebuilt the pack with `MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_presentation_assets.py`, inspected representative PNG and GIF frames, and confirmed the generator reads the stored reports and epoch records without training models.
+- Limitation — All model and dataset results shown are synthetic-scenario evidence. The validation family comparison uses Q MAE as one shared metric; final test values are shown separately for the selected frozen model.
+- Related entries — Decision 156, [`presentation/README.md`](../presentation/README.md), and [`build_presentation_assets.py`](../presentation_scripts/build_presentation_assets.py)

@@ -1458,3 +1458,16 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — Existing synthetic-v2 work showed train-only univariate associations but did not present frozen-model feature contribution across stages alongside role-family factor patterns. The generator's evidence weights and model SHAP ranking also differ, so readers need both measures and their distinction.
 - Consequences — Present SHAP as model behavior relative to its neutral reference, correlations as marginal synthetic-data associations, and generator weights as scenario settings. Do not treat any of them as causal effects or hiring rules.
 - Related results — [R199](./RESULTS.md#r199--synthetic-v2-factor-analysis-added)
+
+
+### 156 — Prepare a compact dissertation presentation visual pack
+
+- Date and phase — 2026-12-26, dissertation presentation preparation
+- Step and plan reference — Presentation materials, 7–10 minute dissertation defense
+- Decision — Store presentation visuals in the root-level `presentation/photos/` and `presentation/animations/` folders, and keep their generator in the root-level `presentation_scripts/` folder. Build a small set from existing project reports and model records.
+- Rationale — A short defense needs a few legible visuals covering the workflow, synthetic dataset, training, model comparison, test results, factors and management rollout. Reusing saved outputs keeps presentation figures aligned with the evaluated project.
+- Alternatives — A single unstructured asset folder would mix still figures and GIFs. Recreating charts manually in slides could introduce mismatched values or labels.
+- Consequences — The pack includes aggregate comparisons and a representative learning animation; detailed metrics remain in the model reports. Synthetic results must be described as scenario-specific and not as validated real-hiring accuracy.
+- Verification plan — Rebuild assets from project reports, inspect representative PNG/GIF output and check the repository diff.
+- Related results — [R200](./RESULTS.md#r200--presentation-visual-pack-created)
+- Related decisions — [155](#155--explain-synthetic-v2-factor-signals-without-retraining)
