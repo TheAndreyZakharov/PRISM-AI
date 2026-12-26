@@ -2024,3 +2024,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Confirmed the item is in the evidence/source guidance section; `git diff --check` passed.
 - Limitation — Applicable works still need to be formatted according to the current GUAP programme requirements.
 - Related entries — Decision 153 and [`DISSERTATION_REMINDER.md`](../dissertation/DISSERTATION_REMINDER.md)
+
+
+### R198 — Own-work citation reminder made direct
+
+- Date and phase — 2026-12-26, dissertation writing guidance
+- Step and plan reference — Dissertation reminder, source use
+- Kind — Wording clarification
+- Outcome — Replaced conditional language with a direct reminder to use the author's own articles and works, cite them in the relevant text, and include them in the bibliography.
+- Verification — Confirmed the reminder is unconditional and `git diff --check` passed.
+- Related entries — Decision 154 and [`DISSERTATION_REMINDER.md`](../dissertation/DISSERTATION_REMINDER.md)

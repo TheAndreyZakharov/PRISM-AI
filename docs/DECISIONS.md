@@ -1438,3 +1438,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The bibliography should account for sources actually used, including relevant work authored by the student.
 - Consequences — Add only applicable works and format them under the current GUAP requirements.
 - Related results — [R197](./RESULTS.md#r197--own-publication-citation-reminder-added)
+
+
+### 154 — Make own-work citation reminder unconditional
+
+- Date and phase — 2026-12-26, dissertation writing guidance
+- Step and plan reference — Dissertation reminder, source use
+- Decision — Rephrase the own-publication reminder as a direct instruction to use and cite the author's own articles and works, without conditional wording.
+- Rationale — The owner clarified this is a required reminder, not an optional instruction applying only when such works are already used.
+- Consequences — The dissertation reminder now explicitly prompts the author to use their own publications and cite them in the text and bibliography.
+- Related results — [R198](./RESULTS.md#r198--own-work-citation-reminder-made-direct)
