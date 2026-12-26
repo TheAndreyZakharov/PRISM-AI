@@ -2068,3 +2068,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Ran `MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_extended_presentation_assets.py`; parsed all 22 SVGs, verified all PNG and GIF files, and reviewed the icon contact sheet and representative final animation frames. No model training was run.
 - Limitation — Performance animations use synthetic-v2 experiment data. Risk and finance animations show illustrative structures without assigning unobserved probabilities, budgets or savings.
 - Related entries — Decision 157, [`presentation/README.md`](../presentation/README.md), and [`build_extended_presentation_assets.py`](../presentation_scripts/build_extended_presentation_assets.py)
+
+### R202 — Light-background presentation variants added
+
+- Date and phase — 2026-12-26, dissertation presentation preparation
+- Step and plan reference — Presentation materials, light slide compatibility
+- Kind — Static figures and explanatory animations
+- Outcome — Added light counterparts for all eight static presentation visuals as PNG and SVG, and for all ten informational GIF animations. Existing section icons and their overview already have white backgrounds and were kept unchanged. The presentation README documents the filename convention.
+- Verification — Rebuilt both asset groups; parsed all eight light SVGs; verified all eight PNGs and ten GIFs; confirmed each light raster asset has a white corner pixel and recorded animation frame counts; visually inspected the light workflow diagram; and ran `git diff --check`. No model training was run.
+- Related entries — Decision 158, [`presentation/README.md`](../presentation/README.md), [`build_presentation_assets.py`](../presentation_scripts/build_presentation_assets.py), and [`build_extended_presentation_assets.py`](../presentation_scripts/build_extended_presentation_assets.py)

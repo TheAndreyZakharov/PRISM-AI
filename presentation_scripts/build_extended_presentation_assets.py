@@ -23,6 +23,7 @@ from build_presentation_assets import (
     THEME,
     get_font,
     load_sources,
+    setup as configure_theme,
 )
 
 
@@ -31,6 +32,7 @@ GUAP_PURPLE = "#AB3A8D"
 GUAP_RED = "#E4003A"
 ICON_STROKE = 4.2
 W, H = 1280, 720
+LIGHT_VARIANT = False
 
 ICONS = [
     ("01-strategy", "Стратегия и УЧР"),
@@ -279,6 +281,8 @@ def frame_base(title: str, subtitle: str = "") -> tuple[Image.Image, ImageDraw.I
 def save_gif(frames: list[Image.Image], path: Path, duration: int = 260) -> None:
     if not frames:
         return
+    if LIGHT_VARIANT:
+        path = path.with_name(f"{path.stem}-light{path.suffix}")
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=duration, loop=0, optimize=True)
 
 
@@ -512,6 +516,8 @@ def update_readme() -> None:
 - `animations/cost-effectiveness-logic.gif` — структура простой сценарной оценки затрат и эффекта, без вымышленных сумм.
 - `animations/implementation-roadmap-quarters.gif` — четыре этапа внедрения в пределах трёх кварталов.
 
+Для презентации на светлой подложке рядом с основными GIF автоматически создаются файлы с суффиксом `-light`.
+
 ### Иконки по темам диссертации
 
 В `photos/` лежат 14 отдельных файлов `section-icon-*.svg` и `.png` для стратегии УЧР, организации, рынка труда, найма, данных, моделей, оценки, факторов, рисков, права и персональных данных, финансов, внедрения, KPI и диссертации в целом. Для краткого просмотра есть `section-icons-overview.png`. Для заставок разделов соответствующие короткие GIF лежат в `animations/section-icon-*.gif`.
@@ -534,14 +540,18 @@ def main() -> None:
     ANIMATIONS.mkdir(parents=True, exist_ok=True)
     profile, factors, comparison, final_test = load_sources()
     make_icon_collection()
-    make_dataset_animation(profile)
-    make_family_comparison_animation(comparison)
-    make_test_metrics_animation(final_test)
-    make_factor_animation(factors)
-    make_lifecycle_animation()
-    make_risk_controls_animation()
-    make_finance_animation()
-    make_implementation_animation()
+    global LIGHT_VARIANT
+    for light in (False, True):
+        configure_theme(light=light)
+        LIGHT_VARIANT = light
+        make_dataset_animation(profile)
+        make_family_comparison_animation(comparison)
+        make_test_metrics_animation(final_test)
+        make_factor_animation(factors)
+        make_lifecycle_animation()
+        make_risk_controls_animation()
+        make_finance_animation()
+        make_implementation_animation()
     update_readme()
     print(f"Extended presentation pack written under {ROOT / 'presentation'}")
 

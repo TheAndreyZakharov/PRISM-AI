@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / "presentation" / "photos"
 ANIMATIONS = ROOT / "presentation" / "animations"
-THEME = {
+DARK_THEME = {
     "bg": "#111416",
     "panel": "#1B2023",
     "panel2": "#232A2D",
@@ -31,6 +31,20 @@ THEME = {
     "blue": "#7897B7",
     "grid": "#343B3E",
 }
+LIGHT_THEME = {
+    "bg": "#FFFFFF",
+    "panel": "#F5F7FA",
+    "panel2": "#EDF1F5",
+    "text": "#17232F",
+    "muted": "#526171",
+    "copper": "#A96531",
+    "copper2": "#8D542A",
+    "mint": "#2F806F",
+    "blue": "#547A9C",
+    "grid": "#D5DDE5",
+}
+THEME = dict(DARK_THEME)
+LIGHT_MODE = False
 STAGES = ["match", "screening", "assessment", "interview", "offer"]
 STAGE_RU = ["Подбор", "Скрининг", "Оценка", "Интервью", "Оффер"]
 SELECTED_SEEDS = {
@@ -50,7 +64,11 @@ ROLE_RU = {
 }
 
 
-def setup() -> None:
+def setup(*, light: bool = False) -> None:
+    global LIGHT_MODE
+    THEME.clear()
+    THEME.update(LIGHT_THEME if light else DARK_THEME)
+    LIGHT_MODE = light
     PHOTOS.mkdir(parents=True, exist_ok=True)
     ANIMATIONS.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update(
@@ -81,8 +99,9 @@ def style_axis(ax, *, grid_axis: str = "x") -> None:
 
 
 def save_figure(fig, name: str) -> None:
-    fig.savefig(PHOTOS / f"{name}.png", dpi=160, bbox_inches="tight")
-    svg_path = PHOTOS / f"{name}.svg"
+    suffix = "-light" if LIGHT_MODE else ""
+    fig.savefig(PHOTOS / f"{name}{suffix}.png", dpi=160, bbox_inches="tight")
+    svg_path = PHOTOS / f"{name}{suffix}.svg"
     fig.savefig(svg_path, bbox_inches="tight")
     svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text().splitlines()) + "\n")
     plt.close(fig)
@@ -410,7 +429,8 @@ def make_learning_gif() -> None:
         frames.append(Image.open(stream).convert("RGB").copy())
     # A short hold on the selected epoch makes the model-selection point visible in a slide.
     frames.extend([frames[-1]] * 5)
-    frames[0].save(ANIMATIONS / "match-model-learning.gif", save_all=True, append_images=frames[1:], duration=180, loop=0, optimize=True)
+    suffix = "-light" if LIGHT_MODE else ""
+    frames[0].save(ANIMATIONS / f"match-model-learning{suffix}.gif", save_all=True, append_images=frames[1:], duration=180, loop=0, optimize=True)
 
 
 def make_workflow_gif() -> None:
@@ -440,7 +460,8 @@ def make_workflow_gif() -> None:
         draw.text((265, 596), "История этапов   ·   заметки   ·   сопоставление   ·   обратная связь", font=font_label, fill=THEME["muted"])
         frames.append(image)
     frames.extend([frames[-1]] * 4)
-    frames[0].save(ANIMATIONS / "recruitment-workflow.gif", save_all=True, append_images=frames[1:], duration=650, loop=0, optimize=True)
+    suffix = "-light" if LIGHT_MODE else ""
+    frames[0].save(ANIMATIONS / f"recruitment-workflow{suffix}.gif", save_all=True, append_images=frames[1:], duration=650, loop=0, optimize=True)
 
 
 def copy_logo() -> None:
@@ -449,20 +470,21 @@ def copy_logo() -> None:
 
 
 def main() -> None:
-    setup()
     profile, factors, comparison, final_test = load_sources()
-    make_cover()
-    make_workflow()
-    make_dataset(profile)
-    make_family_comparison(comparison)
-    make_final_test(final_test)
-    make_training_curves()
-    make_factor_signals(factors)
-    make_roadmap()
-    make_learning_gif()
-    make_workflow_gif()
+    for light in (False, True):
+        setup(light=light)
+        make_cover()
+        make_workflow()
+        make_dataset(profile)
+        make_family_comparison(comparison)
+        make_final_test(final_test)
+        make_training_curves()
+        make_factor_signals(factors)
+        make_roadmap()
+        make_learning_gif()
+        make_workflow_gif()
     copy_logo()
-    print(f"Presentation assets written to {PHOTOS} and {ANIMATIONS}")
+    print(f"Dark and light presentation assets written to {PHOTOS} and {ANIMATIONS}")
 
 
 if __name__ == "__main__":

@@ -1484,3 +1484,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Rebuild the extended pack, validate every generated SVG and image file, inspect representative animations, and check the Git diff.
 - Related results — [R201](./RESULTS.md#r201--additional-animations-and-guap-palette-icons)
 - Related decisions — [156](#156--prepare-a-compact-dissertation-presentation-visual-pack)
+
+### 158 — Add light-background presentation variants
+
+- Date and phase — 2026-12-26, dissertation presentation preparation
+- Step and plan reference — Presentation materials, support for light slide backgrounds
+- Decision — Generate light-background counterparts for every dark static presentation visual and informational GIF, using a `-light` filename suffix. Keep the existing dark files as the default variants.
+- Rationale — The dark visuals are hard to read on white slides and do not fit every presentation theme. Matching light variants let the same content be used on either background without manually restyling slides.
+- Consequences — Eight static visuals have light PNG and SVG versions, and ten informational GIFs have light counterparts. The section icons and overview already use white backgrounds, so they remain single-copy assets.
+- Verification plan — Rebuild both asset groups, parse generated SVG files, verify PNG/GIF files and frame counts, inspect a representative light visual, and check the repository diff.
+- Related results — [R202](./RESULTS.md#r202--light-background-presentation-variants-added)
+- Related decisions — [156](#156--prepare-a-compact-dissertation-presentation-visual-pack), [157](#157--add-guap-palette-dissertation-icons-and-explanatory-animations)

@@ -62,3 +62,9 @@ MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_prese
 ```bash
 MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_extended_presentation_assets.py
 ```
+
+## Светлые версии
+
+Для вставки на белые и светлые слайды созданы варианты основных графиков, схем и GIF с суффиксом `-light`. У восьми статичных материалов есть пары `-light.png` и `-light.svg`; у десяти информационных анимаций — пары `-light.gif`. Файлы без суффикса сохраняют тёмную тему.
+
+Тематические иконки разделов и лист `section-icons-overview` уже имеют белый фон, поэтому отдельные дубли для них не создавались. Оба генератора пересобирают тёмные и светлые варианты за один запуск.
