@@ -1517,3 +1517,15 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Check the issue 141 schedule, the pending status and numbering, and confirm that the source workbook is absent from the root and Git index.
 - Related results — [R204](./RESULTS.md#r204--forthcoming-issue-141-article-added-as-pending)
 - Related decisions — [159](#159--keep-a-curated-dissertation-publication-list)
+
+
+### 161 — Separate the dissertation bibliography and correct the pending issue number
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, bibliography preparation
+- Decision — Rename `my_publications/` to `dissertation_bibliography/`; keep the author's numbered records in `my_publications.md` and add external references in `sources.md`. Record the expected article in issue 140.
+- Rationale — Separate the author's works from the broader bibliography, keep both lists easy to locate, and use the issue number confirmed by the author. Bibliography files contain citation records without relevance notes or explanatory paragraphs.
+- Consequences — The folder contains two Markdown files. External sources are grouped by the named instructors, followed by additional Russian, foreign, legal and statistical sources.
+- Verification plan — Check consecutive numbering, issue 140, source grouping, absence of explanatory paragraphs, and removal of the previous folder name.
+- Related results — [R205](./RESULTS.md#r205--dissertation-bibliography-separated-and-corrected)
+- Related decisions — [159](#159--keep-a-curated-dissertation-publication-list), [160](#160--include-the-forthcoming-competency-stability-article-as-pending)

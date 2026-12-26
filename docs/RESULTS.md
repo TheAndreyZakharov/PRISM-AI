@@ -2095,3 +2095,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added the article “Professional stability and risk of competency loss: conditions for development and professional stagnation” as item 20 in `my_publications/README.md`, marked as expected in issue 141 (January 2027). Its page range and final publication data remain pending. The publisher's schedule gives 31 January 2027 as the publication date for issue 141. Removed the reappearing root Excel workbook after extraction; it is not staged or committed.
 - Verification — Confirmed consecutive numbering 1–20, a distinct expected-publication label, exactly one file in `my_publications/`, and no root `.xlsx` file. Checked the publisher issue schedule and ran `git diff --check`.
 - Related entries — Decision 160, [R203](./RESULTS.md#r203--curated-dissertation-publication-list-created), [`my_publications/README.md`](../my_publications/README.md), and [publisher schedule for issue 141](https://ljournal.org/journals/trnio/)
+
+
+### R205 — Dissertation bibliography separated and corrected
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, bibliography preparation
+- Kind — Bibliography restructuring and literature research
+- Outcome — Renamed `my_publications/` to `dissertation_bibliography/`. Added `my_publications.md` with 20 numbered own-work records and `sources.md` with 31 numbered external references grouped by instructor, Russian and foreign literature, and legal/statistical sources. Corrected the pending own-work entry to issue 140.
+- Verification — Confirmed consecutive numbering 1–20 and 1–31, both expected Markdown files, the issue 140 entry, absence of explanatory paragraphs in the bibliography files, and absence of root-level `.xlsx` files.
+- Related entries — Decision 161, [`dissertation_bibliography/my_publications.md`](../dissertation_bibliography/my_publications.md), and [`dissertation_bibliography/sources.md`](../dissertation_bibliography/sources.md)
