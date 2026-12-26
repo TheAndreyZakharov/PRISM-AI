@@ -2057,3 +2057,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Rebuilt the pack with `MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_presentation_assets.py`, inspected representative PNG and GIF frames, and confirmed the generator reads the stored reports and epoch records without training models.
 - Limitation — All model and dataset results shown are synthetic-scenario evidence. The validation family comparison uses Q MAE as one shared metric; final test values are shown separately for the selected frozen model.
 - Related entries — Decision 156, [`presentation/README.md`](../presentation/README.md), and [`build_presentation_assets.py`](../presentation_scripts/build_presentation_assets.py)
+
+
+### R201 — Additional animations and GUAP-palette icons
+
+- Date and phase — 2026-12-26, dissertation presentation preparation
+- Step and plan reference — Presentation materials, explanatory and decorative visuals
+- Kind — Animated charts, management-process visuals and section icons
+- Outcome — Added eight explanatory GIFs for synthetic dataset splitting, validation model-family comparison, final test results, model factor importance, the human-resources lifecycle, risk controls, cost-effectiveness logic, and the four-stage implementation roadmap. Added 14 matching section icons as PNG/SVG files and short draw-on GIFs, plus a contact sheet. The icon artwork follows the official GUAP blue `#005AAA` to purple `#AB3A8D` gradient, with red `#E4003A` accents and a consistent rounded line style. Added a presentation README note with the official brand guide sources and regeneration command.
+- Verification — Ran `MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_extended_presentation_assets.py`; parsed all 22 SVGs, verified all PNG and GIF files, and reviewed the icon contact sheet and representative final animation frames. No model training was run.
+- Limitation — Performance animations use synthetic-v2 experiment data. Risk and finance animations show illustrative structures without assigning unobserved probabilities, budgets or savings.
+- Related entries — Decision 157, [`presentation/README.md`](../presentation/README.md), and [`build_extended_presentation_assets.py`](../presentation_scripts/build_extended_presentation_assets.py)

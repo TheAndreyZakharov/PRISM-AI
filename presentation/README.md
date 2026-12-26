@@ -34,3 +34,31 @@ MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_prese
 - Все данные synthetic-v2 синтетические. Результаты показывают поведение моделей в заданном сценарии и сами по себе не подтверждают точность найма реальных сотрудников.
 
 Для подробных чисел, доверительных интервалов и ограничений используй `../reports/synthetic/v2/models/evaluation.md` и `../reports/synthetic/v2/models/factor-analysis/factor-analysis.md`.
+
+
+## Дополнительные анимации и иконки
+
+### GIF для графиков и объяснения процесса
+
+- `animations/synthetic-dataset-build-and-split.gif` — объём 400k и четыре фактических разбиения; скорость сборки не моделируется.
+- `animations/model-family-validation-comparison.gif` — все семейства моделей по общей validation Q MAE.
+- `animations/test-results-across-stages.gif` — фактические R12 AUC, адаптация AUC и Q MAE для пяти этапов теста.
+- `animations/factor-importance-by-stage.gif` — модельный вклад квалификации, навыков и опыта; в кадре есть оговорка об интерпретации SHAP.
+- `animations/human-resources-lifecycle.gif` — управленческий цикл от кадровой потребности до оценки годового результата.
+- `animations/risk-control-loop.gif` — пример цепочки «риск → мера → контроль», без выдуманных баллов вероятности.
+- `animations/cost-effectiveness-logic.gif` — структура простой сценарной оценки затрат и эффекта, без вымышленных сумм.
+- `animations/implementation-roadmap-quarters.gif` — четыре этапа внедрения в пределах трёх кварталов.
+
+### Иконки по темам диссертации
+
+В `photos/` лежат 14 отдельных файлов `section-icon-*.svg` и `.png` для стратегии УЧР, организации, рынка труда, найма, данных, моделей, оценки, факторов, рисков, права и персональных данных, финансов, внедрения, KPI и диссертации в целом. Для краткого просмотра есть `section-icons-overview.png`. Для заставок разделов соответствующие короткие GIF лежат в `animations/section-icon-*.gif`.
+
+Иконки сделаны по мотивам принципов брендбука ГУАП: фирменный градиент синего `#005AAA` к фиолетовому `#AB3A8D`, при необходимости красный акцент `#E4003A`, одинаковая толщина линий, скруглённые окончания и небольшие разрывы штриха. Это отдельные тематические символы, а не варианты логотипа ГУАП. В брендбуке предписано вести градиент от синего слева/снизу к фиолетовому справа/сверху.
+
+Источники: [официальная страница фирменного стиля ГУАП](https://guap.ru/brand) и [руководство по фирменному стилю, разделы «Цвет» и «Иконки»](https://docs.guap.ru/styles/guap-brand-guide.pdf).
+
+Пересобрать эти дополнительные GIF и иконки:
+
+```bash
+MPLCONFIGDIR=.local/matplotlib .venv/bin/python presentation_scripts/build_extended_presentation_assets.py
+```

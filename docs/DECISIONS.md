@@ -1471,3 +1471,16 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Rebuild assets from project reports, inspect representative PNG/GIF output and check the repository diff.
 - Related results — [R200](./RESULTS.md#r200--presentation-visual-pack-created)
 - Related decisions — [155](#155--explain-synthetic-v2-factor-signals-without-retraining)
+
+
+### 157 — Add GUAP-palette dissertation icons and explanatory animations
+
+- Date and phase — 2026-12-26, dissertation presentation preparation
+- Step and plan reference — Presentation materials, explanatory and decorative visuals
+- Decision — Add a second presentation-asset generator for data-backed chart animations, conceptual management-process animations, and a set of 14 section icons based on the official GUAP visual guidance.
+- Rationale — The dissertation covers technical and managerial subjects including recruitment, model evaluation, factors, risk, law, costs and implementation. Short animations and a consistent icon vocabulary help introduce those topics and reveal results during a brief defense.
+- Alternatives — Applying the university palette to every analytical chart would reduce continuity with the existing PRISM-AI graphics. A single generic illustration would not cover the dissertation's distinct themes.
+- Consequences — Section icons use the GUAP blue-to-purple signature gradient with restrained red accents and consistent rounded strokes. Data animations retain the existing analytical palette and use values from stored reports. Conceptual risk and finance animations display structure only and do not invent scores or amounts.
+- Verification plan — Rebuild the extended pack, validate every generated SVG and image file, inspect representative animations, and check the Git diff.
+- Related results — [R201](./RESULTS.md#r201--additional-animations-and-guap-palette-icons)
+- Related decisions — [156](#156--prepare-a-compact-dissertation-presentation-visual-pack)
