@@ -1942,3 +1942,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Confirmed the guidance appears in the dissertation writing map, keeps the existing introduction / three chapters / conclusion structure, and distinguishes proposed effects from observed company outcomes. `git diff --check` passed. No root README or application code was changed.
 - Limitation — The page count and chapter allocations are planning estimates from the supervisor's advice, not verified university formatting requirements; the institution's current methodology takes precedence.
 - Related entries — Decision 145 and the dissertation reminder
+
+### R190 — Supervisor implementation and financial guidance added
+
+- Date and phase — 2026-12-26, dissertation implementation and business-case planning
+- Step and plan reference — Dissertation reminder, § 3.1, § 3.3, and § 9
+- Kind — Dissertation planning update and coverage review
+- Outcome — Added a proposed four-stage implementation plan within three quarters and less than one year, including preparation, process setup/training, limited pilot/adjustment, and outcome review/scale-up decision. Reframed the financial section around one-time and recurring cost structure plus a cautious scenario estimate of effectiveness. NPV/ЧДД, IRR and payback are no longer required by default; the reminder asks the owner to confirm the recorded “МПВ” acronym with the supervisor before final use.
+- Coverage review — Risk assessment, probability/impact, owners and mitigation were already listed. Legal treatment was already covered across personal-data purpose/basis, candidate rights, minimization, retention/deletion, localization/security, cloud transfer, discrimination, human review, datasets and API terms, and current-law checks. Relevant coursework and management disciplines were already listed. Diagrams already included Ishikawa, PESTEL, COPS, SWOT, Pareto where data support it, recruitment process maps, stakeholder/power-interest, RACI, Lewin forces, Gantt/WBS, risk matrix, financial scenarios and model/data charts. This update adds the missing implementation-duration constraint and aligns the finance wording with the supervisor's direction.
+- Verification — Checked the edited guidance against the existing chapter-three plan, risk/legal reminders and diagram list; `git diff --check` passed. No application code or root README was changed.
+- Limitation — “МПВ” is retained as recorded because its expansion is unclear; confirm it with the supervisor before using the abbreviation in the thesis.
+- Related entries — Decision 146 and the dissertation reminder

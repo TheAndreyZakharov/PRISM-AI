@@ -1362,3 +1362,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — These proportions reflect the supervisor's advice recorded by the owner and make the reminder useful when drafting. The chapter guidance is approximate and must yield to the university's formal methodology. The management-problem thread should connect diagnosis to proposed action without presenting an unimplemented intervention as an observed company result.
 - Consequences — The reminder now distinguishes core argument and evidence from supporting material suitable for appendices. It also requires evidence for claims about organizational interest, financial state and realized effects; unsupported benefits remain scenarios.
 - Related results — [R189](./RESULTS.md#r189--thesis-volume-structure-and-appendix-guidance-added)
+
+### 146 — Apply the supervisor's implementation and financial-scoping guidance
+
+- Date and phase — 2026-12-26, dissertation implementation and business-case planning
+- Step and plan reference — Dissertation reminder, § 3.1, § 3.3, and § 9
+- Decision — Plan a proposed organizational implementation in four stages across three quarters and within one year: process preparation, target-process setup and user training, limited pilot and adjustment, then outcome review and scale-up decision. Present cost structure and an approximate, assumption-based efficiency assessment; do not make NPV/ЧДД, IRR or payback calculations mandatory. Preserve the supervisor's recorded “МПВ” wording and require its expansion to be confirmed before final thesis use.
+- Rationale — The owner recorded the supervisor's direction as a sub-year, four-stage implementation across three quarters, with cost structure and an approximate efficiency estimate rather than an “МПВ” calculation. The existing reminder had detailed risk, legal, discipline and diagram requirements, but allowed investment metrics conditionally and did not encode this exact schedule.
+- Consequences — The proposed schedule must show durations, stage outputs, owners, dependencies and go/no-go conditions in a Gantt/WBS. Financial values must disclose sources and assumptions and must not be presented as realized company savings. Existing risk, legal and diagram guidance remains in force.
+- Related results — [R190](./RESULTS.md#r190--supervisor-implementation-and-financial-guidance-added)
