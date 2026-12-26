@@ -1389,3 +1389,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner asked for a plain-text quick reference with concise explanations. A short file can be read directly from the repository root and distinguishes normal app use from long research runs without duplicating detailed procedures.
 - Consequences — Check commands against the existing scripts when their interfaces change. Keep local credentials out of the command sheet and refer to the ignored `.env.local` only as a local settings location.
 - Related results — [R192](./RESULTS.md#r192--root-plain-text-command-sheet-added)
+
+### 149 — Link the dissertation reminder to official GUAP master's thesis requirements
+
+- Date and phase — 2026-12-26, dissertation formatting resources
+- Step and plan reference — Dissertation reminder, opening reference section
+- Decision — Add official GUAP links for the academic-documentation index, master's thesis title/assignment template, GUAP RDO 3.160 VКР regulation, supervisor review/reviewer forms, GUAP-referenced GOST standards, and the bibliography example. State that the programme's current GIA may add requirements and is to be checked before submission.
+- Rationale — The user needs a reliable entry point to the exact GUAP materials for a master's VКР. The official study-documentation page separates master's VКР forms from unrelated course-work title sheets and links the current study standards. RDO 3.160 (2023) contains master's title form V.4 and task form G.4, plus structure, defense and supporting-form requirements. A programme-specific GIA may add requirements, so the general reminder must not present its links as a substitute for local instructions.
+- Consequences — Prefer the linked official GUAP sources over copied or older templates. Recheck the official page before final formatting because normative pages and forms can change. Do not add the student's institute or department identity to this reference section.
+- Evidence — [GUAP academic documentation](https://guap.ru/regdocs/docs/uch) · [GUAP RDO 3.160 (2023)](https://docs.guap.ru/smk/3.160.pdf) · [GUAP academic regulations index](https://guap.ru/quality/lna_vo)
+- Related results — [R193](./RESULTS.md#r193--official-guap-thesis-resources-added)

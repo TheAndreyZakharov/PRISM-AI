@@ -1972,3 +1972,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added root `COMMANDS.txt` with setup, Python environment activation/deactivation, development and packaged app launch, app stop, basic checks, notebook start, and the dataset-build/training commands. Marked the latter as long research runs and noted that they are not needed for ordinary app use.
 - Verification — Cross-checked every command against `COMMANDS.md`, `docs/SETUP.md` and the current script paths; `git diff --check` passed. No credentials or root README content were added or changed.
 - Related entries — Decision 148 and [`COMMANDS.txt`](../COMMANDS.txt)
+
+### R193 — Official GUAP thesis resources added
+
+- Date and phase — 2026-12-26, dissertation formatting resources
+- Step and plan reference — Dissertation reminder, opening reference section
+- Kind — Official formatting links and applicability note
+- Outcome — Added the GUAP study-documentation index, the master's title/assignment DOCX, the 2023 GUAP RDO 3.160 regulation, supervisor-review and reviewer forms, GUAP-linked GOST 7.32-2017 / GOST R 2.105-2019 / GOST R 7.0.100-2018 resources, and the bibliography example. Added a note to check the current programme GIA for additional requirements and not substitute PhD/doctoral dissertation formatting rules for a master's VКР.
+- Verification — Confirmed the official GUAP page labels the master's VКР forms separately from course-work templates, and RDO 3.160 identifies the master's title form as Appendix V.4 and task form as Appendix G.4. Checked the linked destinations and `git diff --check`. No root README or application files were changed.
+- Limitation — The template and regulation are official GUAP-wide resources; the student's programme GIA may impose additional details and should be checked before final submission.
+- Related entries — Decision 149 and the dissertation reminder
