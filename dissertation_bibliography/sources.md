@@ -42,9 +42,3 @@
 26. Schmidt F. L., Hunter J. E. The Validity and Utility of Selection Methods in Personnel Psychology: Practical and Theoretical Implications of 85 Years of Research Findings // Psychological Bulletin. 1998. Vol. 124, no. 2. P. 262–274. DOI: [10.1037/0033-2909.124.2.262](https://doi.org/10.1037/0033-2909.124.2.262).
 27. Marler J. H., Boudreau J. W. An Evidence-Based Review of HR Analytics // The International Journal of Human Resource Management. 2017. Vol. 28, no. 1. P. 3–26. DOI: [10.1080/09585192.2016.1244699](https://doi.org/10.1080/09585192.2016.1244699).
 28. Raghavan M., Barocas S., Kleinberg J., Levy K. Mitigating Bias in Algorithmic Hiring: Evaluating Claims and Practices // Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency. 2020. P. 469–481. DOI: [10.1145/3351095.3372828](https://doi.org/10.1145/3351095.3372828).
-
-## Нормативные и статистические источники
-
-29. Трудовой кодекс Российской Федерации от 30.12.2001 № 197-ФЗ. [КонсультантПлюс](https://www.consultant.ru/document/cons_doc_LAW_34683/).
-30. Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных». [КонсультантПлюс](https://www.consultant.ru/document/cons_doc_LAW_61801/).
-31. Труд и занятость в России. 2025: статистический сборник. [Росстат](https://rosstat.gov.ru/storage/mediabank/Trud_2025.pdf).

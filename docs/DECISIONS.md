@@ -1529,3 +1529,15 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Check consecutive numbering, issue 140, source grouping, absence of explanatory paragraphs, and removal of the previous folder name.
 - Related results — [R205](./RESULTS.md#r205--dissertation-bibliography-separated-and-corrected)
 - Related decisions — [159](#159--keep-a-curated-dissertation-publication-list), [160](#160--include-the-forthcoming-competency-stability-article-as-pending)
+
+
+### 162 — Separate organization, economic and legal sources
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, organization analysis and legal/economic evidence
+- Decision — Add `company_sources.md` as the third file in `dissertation_bibliography/`. Move legal and statistical references out of `sources.md` and collect organization-specific, financial, industry, labor-market and legal sources in the new file.
+- Rationale — Company evidence, financial statements, market context and applicable law are different source classes from textbooks and research literature. A dedicated file keeps these working references easy to find and avoids duplicating citations.
+- Consequences — The file identifies the target company by INN and OGRN and lists primary registry/reporting services, company materials, market statistics, labor-market data, legal acts and plumbing-related professional standards.
+- Verification plan — Check all three bibliography files, confirm the target-company identifiers and current professional-standard numbers, verify numbering and links, and run `git diff --check`.
+- Related results — [R206](./RESULTS.md#r206--organization-economic-and-legal-source-list-added)
+- Related decisions — [161](#161--separate-the-dissertation-bibliography-and-correct-the-pending-issue-number)

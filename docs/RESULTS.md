@@ -2105,3 +2105,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Renamed `my_publications/` to `dissertation_bibliography/`. Added `my_publications.md` with 20 numbered own-work records and `sources.md` with 31 numbered external references grouped by instructor, Russian and foreign literature, and legal/statistical sources. Corrected the pending own-work entry to issue 140.
 - Verification — Confirmed consecutive numbering 1–20 and 1–31, both expected Markdown files, the issue 140 entry, absence of explanatory paragraphs in the bibliography files, and absence of root-level `.xlsx` files.
 - Related entries — Decision 161, [`dissertation_bibliography/my_publications.md`](../dissertation_bibliography/my_publications.md), and [`dissertation_bibliography/sources.md`](../dissertation_bibliography/sources.md)
+
+
+### R206 — Organization, economic and legal source list added
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, organization analysis and legal/economic evidence
+- Kind — Company, market, legal and statistical bibliography
+- Outcome — Added `dissertation_bibliography/company_sources.md` as the third bibliography file. It contains 23 numbered references for ООО «Термоцентр» (INN 7810834832, OGRN 1117847307511), FNS registries and financial reporting, Saint Petersburg and Russian trade/labor statistics, the Trudvsem API, relevant laws, and current plumbing-related professional standards. Moved the three legal/statistical references from `sources.md` to this file.
+- Verification — Confirmed three files in `dissertation_bibliography/`, numbering 1–23 in the new file and 1–28 in `sources.md`, target-company identifiers, and `git diff --check`.
+- Related entries — Decision 162, [`company_sources.md`](../dissertation_bibliography/company_sources.md), and [`sources.md`](../dissertation_bibliography/sources.md)
