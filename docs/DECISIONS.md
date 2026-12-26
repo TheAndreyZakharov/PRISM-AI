@@ -1428,3 +1428,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner requested a compact document containing just the table of contents and its explanatory section summaries.
 - Consequences — Keep any necessary project rationale and verification notes in the project decision/result logs, not in the dissertation-facing contents file.
 - Related results — [R196](./RESULTS.md#r196--dissertation-contents-file-simplified)
+
+
+### 153 — Cite the author's own relevant publications
+
+- Date and phase — 2026-12-26, dissertation writing guidance
+- Step and plan reference — Dissertation reminder, source use
+- Decision — Add a concise checklist item reminding the author to list their own articles, presentations, or previously published work when used and cite them in the relevant dissertation text.
+- Rationale — The bibliography should account for sources actually used, including relevant work authored by the student.
+- Consequences — Add only applicable works and format them under the current GUAP requirements.
+- Related results — [R197](./RESULTS.md#r197--own-publication-citation-reminder-added)

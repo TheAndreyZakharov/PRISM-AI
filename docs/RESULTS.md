@@ -2013,3 +2013,14 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Confirmed the document has no explanatory preamble and no sections after “Планируемое содержание разделов”; `git diff --check` passed.
 - Limitation — The provisional page numbers remain in the contents as requested.
 - Related entries — Decision 152 and [`TABLE_OF_CONTENTS_DRAFT.md`](../dissertation/TABLE_OF_CONTENTS_DRAFT.md)
+
+
+### R197 — Own-publication citation reminder added
+
+- Date and phase — 2026-12-26, dissertation writing guidance
+- Step and plan reference — Dissertation reminder, source use
+- Kind — Checklist addition
+- Outcome — Added a brief item to include and cite relevant own articles, presentations, or previously published work when used in the dissertation.
+- Verification — Confirmed the item is in the evidence/source guidance section; `git diff --check` passed.
+- Limitation — Applicable works still need to be formatted according to the current GUAP programme requirements.
+- Related entries — Decision 153 and [`DISSERTATION_REMINDER.md`](../dissertation/DISSERTATION_REMINDER.md)
