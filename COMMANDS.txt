@@ -1,0 +1,59 @@
+PRISM-AI — КОМАНДЫ
+Запускай команды из корня репозитория.
+
+ПЕРВЫЙ ЗАПУСК / УСТАНОВКА
+Подготовить локальное окружение проекта:
+  bash scripts/setup_dev.sh
+
+Проверить, что окружение настроено:
+  bash scripts/check_env.sh
+
+ОКРУЖЕНИЕ PYTHON
+Активировать окружение проекта:
+  source .venv/bin/activate
+
+Выйти из активного окружения:
+  deactivate
+
+ЗАПУСК И ОСТАНОВКА ПРИЛОЖЕНИЯ
+Запустить приложение в режиме разработки:
+  bash scripts/dev.sh
+
+Запустить разработку с локальными настройками Cloudflare из .env.local:
+  bash scripts/dev.sh --cloudflare-env
+
+Остановить dev-запуск:
+  Нажать Ctrl+C в терминале, где выполняется команда.
+
+Открыть собранное macOS-приложение:
+  open dist/PRISM-AI.app
+
+ПРОВЕРКА ПРОЕКТА
+Запустить основные проверки проекта:
+  ./scripts/check.sh
+
+Проверить, что готовые модельные артефакты подходят для выпуска:
+  ./.venv/bin/python -m ml validate --profile release
+
+АНАЛИЗ ДАННЫХ
+Установить окружение для анализа и Jupyter:
+  bash scripts/setup_analysis.sh
+
+Запустить JupyterLab:
+  bash scripts/notebooks.sh
+
+В Jupyter выбрать kernel «PRISM-AI (.venv)».
+
+ДОЛГИЕ ИССЛЕДОВАТЕЛЬСКИЕ КОМАНДЫ
+Сгенерировать новый выпуск synthetic-v2 в отдельную папку:
+  ./scripts/build_dataset.sh --dataset synthetic-v2 --output data/synthetic/v2-rerun-01
+
+Обучить модели на synthetic-v2 (подставить новый уникальный идентификатор запуска):
+  ./scripts/train.sh --dataset synthetic-v2 --run-id synthetic-v2-rerun-01
+
+Генерация датасета и обучение могут выполняться долго. Не запускай их для обычной работы с приложением.
+
+ПОДСКАЗКИ
+- Локальные секреты и настройки держать в игнорируемом .env.local; не добавлять их в Git.
+- При непонятной ошибке сначала проверить, что терминал открыт в корне репозитория.
+- Подробные инструкции и дополнительные команды: COMMANDS.md и docs/SETUP.md.

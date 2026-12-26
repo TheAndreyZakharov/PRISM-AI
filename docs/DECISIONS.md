@@ -1380,3 +1380,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner cannot currently confirm what “МПВ” meant. The intended guidance is to give enough financial reasoning to understand the proposal's approximate costs and likely efficiency without overbuilding a financial model or presenting unsupported precision.
 - Consequences — Keep the calculation auditable and proportionate to available evidence. Synthetic model metrics and scenario savings remain separate from measured company outcomes.
 - Related results — [R191](./RESULTS.md#r191--financial-estimation-scope-simplified)
+
+### 148 — Add a concise plain-text command sheet at the repository root
+
+- Date and phase — 2026-12-26, repository usability
+- Step and plan reference — Root-level command discoverability
+- Decision — Add `COMMANDS.txt` with short Russian explanations for environment setup/activation/deactivation, app start/stop, opening the built macOS app, project checks, notebooks, and the long dataset-generation/model-training commands. Keep detailed command guidance in `COMMANDS.md` and `docs/SETUP.md`.
+- Rationale — The owner asked for a plain-text quick reference with concise explanations. A short file can be read directly from the repository root and distinguishes normal app use from long research runs without duplicating detailed procedures.
+- Consequences — Check commands against the existing scripts when their interfaces change. Keep local credentials out of the command sheet and refer to the ignored `.env.local` only as a local settings location.
+- Related results — [R192](./RESULTS.md#r192--root-plain-text-command-sheet-added)

@@ -1963,3 +1963,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Checked that the corporate-finance and Chapter 3 guidance now agree and still distinguish scenario estimates from actual company savings; `git diff --check` passed. No application code or root README was changed.
 - Limitation — Scenario estimates are only as reliable as their inputs and must not be stated as measured organizational outcomes without actual implementation data.
 - Related entries — Decision 147 and the dissertation reminder
+
+### R192 — Root plain-text command sheet added
+
+- Date and phase — 2026-12-26, repository usability
+- Step and plan reference — Root-level command discoverability
+- Kind — Concise command reference
+- Outcome — Added root `COMMANDS.txt` with setup, Python environment activation/deactivation, development and packaged app launch, app stop, basic checks, notebook start, and the dataset-build/training commands. Marked the latter as long research runs and noted that they are not needed for ordinary app use.
+- Verification — Cross-checked every command against `COMMANDS.md`, `docs/SETUP.md` and the current script paths; `git diff --check` passed. No credentials or root README content were added or changed.
+- Related entries — Decision 148 and [`COMMANDS.txt`](../COMMANDS.txt)
