@@ -1399,3 +1399,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Consequences — Prefer the linked official GUAP sources over copied or older templates. Recheck the official page before final formatting because normative pages and forms can change. Do not add the student's institute or department identity to this reference section.
 - Evidence — [GUAP academic documentation](https://guap.ru/regdocs/docs/uch) · [GUAP RDO 3.160 (2023)](https://docs.guap.ru/smk/3.160.pdf) · [GUAP academic regulations index](https://guap.ru/quality/lna_vo)
 - Related results — [R193](./RESULTS.md#r193--official-guap-thesis-resources-added)
+
+### 150 — Add GUAP presentation guidance and reconcile the thesis page target
+
+- Date and phase — 2026-12-26, dissertation defense preparation
+- Step and plan reference — Dissertation reminder, official GUAP references and § 8 thesis volume planning
+- Decision — Link the official GUAP 16:9 PowerPoint template and summarize RDO 3.160 § 6/§ 9 presentation guidance: title slide fields, recommended content flow, slide numbering, consistent readable design, 10-minute master's defense report as the general recommendation, rehearsal, and optional printed handouts. State that the programme GIA determines detailed slide requirements and whether the branded template is mandatory. Preserve the supervisor's 100–120-page text target while noting that RDO 3.160 § 5.9 recommends 70–110 A4 sheets for a master's VКР excluding references and appendices; flag 111–120 for confirmation against the programme GIA.
+- Rationale — The user needs a presentation template and defense guidance. The official regulation supplies broad slide guidance but delegates exact structure to the programme GIA. Its recommended VКРМ volume has an upper bound below the supervisor's top-end range, so the reminder should expose the overlap rather than silently present conflicting limits as one rule.
+- Consequences — Use the 16:9 deck as an optional starting point, follow the programme-specific requirements, and confirm page counts above 110 before drafting to that extent.
+- Evidence — [GUAP firm style and presentation template](https://guap.ru/brand) · [RDO 3.160 (2023)](https://docs.guap.ru/smk/3.160.pdf) · [GUAP academic regulations index](https://guap.ru/quality/lna_vo)
+- Related results — [R194](./RESULTS.md#r194--presentation-guidance-and-volume-reconciliation-added)

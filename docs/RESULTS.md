@@ -1982,3 +1982,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Confirmed the official GUAP page labels the master's VКР forms separately from course-work templates, and RDO 3.160 identifies the master's title form as Appendix V.4 and task form as Appendix G.4. Checked the linked destinations and `git diff --check`. No root README or application files were changed.
 - Limitation — The template and regulation are official GUAP-wide resources; the student's programme GIA may impose additional details and should be checked before final submission.
 - Related entries — Decision 149 and the dissertation reminder
+
+### R194 — Presentation guidance and volume reconciliation added
+
+- Date and phase — 2026-12-26, dissertation defense preparation
+- Step and plan reference — Dissertation reminder, official GUAP references and § 8 thesis volume planning
+- Kind — Official presentation reference and requirement reconciliation
+- Outcome — Added the official GUAP 16:9 PowerPoint template link and summarized the master's defense slide guidance from RDO 3.160: title slide fields, problem/relevance, methods and results, conclusion/contribution, slide numbering, consistent readable design, concise text, and optional printed copies. Added the general 10-minute VКРМ report recommendation and directed the owner to check exact slide structure/time in the programme GIA. Reconciled the supervisor's 100–120-page target with RDO 3.160's 70–110 A4 sheet recommendation (excluding references and appendices): 100–110 is the overlap; 111–120 requires confirmation.
+- Verification — Checked claims against the current GUAP brand page and the 2023 RDO 3.160 presentation guidance (§ 6), report timing (§ 9.4), and volume clause (§ 5.9); `git diff --check` passed. No root README or application code changed.
+- Limitation — The branded deck is a GUAP presentation template, not evidence that the exact visual template is mandatory for this programme. Programme GIA may specify different slide composition, duration, or page volume.
+- Related entries — Decision 150 and the dissertation reminder
