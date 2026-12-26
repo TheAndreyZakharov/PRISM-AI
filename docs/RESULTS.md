@@ -2034,3 +2034,15 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Replaced conditional language with a direct reminder to use the author's own articles and works, cite them in the relevant text, and include them in the bibliography.
 - Verification — Confirmed the reminder is unconditional and `git diff --check` passed.
 - Related entries — Decision 154 and [`DISSERTATION_REMINDER.md`](../dissertation/DISSERTATION_REMINDER.md)
+
+
+### R199 — Synthetic-v2 factor analysis added
+
+- Date and phase — 2026-12-26, model interpretation
+- Step and plan reference — Synthetic-v2 K3/K5 analysis outputs
+- Kind — Frozen-model interpretability and factor plots
+- Outcome — Added `ml/modeling/factor_analysis.py`, a factor-analysis notebook, JSON aggregates, a Markdown report and two PNG/SVG figures. Frozen D4 Q explanations were matched by weight checksum to the registered `synthetic-v2-20261215` release and summarized across all five stages. Pairwise-complete Spearman associations of match-stage training features with generated potential Q were calculated for all six role families using the cached D3 stage data. No model training, tuning, or text encoding was run.
+- Findings — `qualification_score` has the largest mean absolute SHAP contribution to Q in each stage; `match_score` and `skill_score` show the strongest positive univariate associations with Q across role families. Generator evidence settings use skill 0.55, experience 0.30, and qualification 0.15. The report calls out that these are different quantities and not causal effects.
+- Verification — Ran `./.venv/bin/python -m ml.modeling.factor_analysis` successfully; validated the notebook structure and `git diff --check`.
+- Limitation — Global SHAP uses 128 validation-calibration examples per stage. Role-family correlations are univariate synthetic-train associations; neither supports real-company claims.
+- Related entries — Decision 155, [`factor-analysis.md`](../reports/synthetic/v2/models/factor-analysis/factor-analysis.md), and [`synthetic-v2-factor-analysis.ipynb`](../notebooks/synthetic/synthetic-v2-factor-analysis.ipynb)

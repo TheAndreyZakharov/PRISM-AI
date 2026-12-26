@@ -1448,3 +1448,13 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner clarified this is a required reminder, not an optional instruction applying only when such works are already used.
 - Consequences — The dissertation reminder now explicitly prompts the author to use their own publications and cite them in the text and bibliography.
 - Related results — [R198](./RESULTS.md#r198--own-work-citation-reminder-made-direct)
+
+
+### 155 — Explain synthetic-v2 factor signals without retraining
+
+- Date and phase — 2026-12-26, model interpretation
+- Step and plan reference — Synthetic-v2 K3/K5 analysis outputs
+- Decision — Add a factor-analysis report and notebook combining checksum-matched frozen-model Q explanations by recruitment stage with match-stage, role-family correlations against generated potential Q. Use cached D3 feature snapshots and stored D4 explanations; do not fit or tune models.
+- Rationale — Existing synthetic-v2 work showed train-only univariate associations but did not present frozen-model feature contribution across stages alongside role-family factor patterns. The generator's evidence weights and model SHAP ranking also differ, so readers need both measures and their distinction.
+- Consequences — Present SHAP as model behavior relative to its neutral reference, correlations as marginal synthetic-data associations, and generator weights as scenario settings. Do not treat any of them as causal effects or hiring rules.
+- Related results — [R199](./RESULTS.md#r199--synthetic-v2-factor-analysis-added)

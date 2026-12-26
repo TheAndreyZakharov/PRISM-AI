@@ -95,3 +95,5 @@
 - [Сводный отчёт и ограничения](synthetic/v2/models/evaluation.md) · [Метрики JSON](synthetic/v2/models/metrics.json) · [Исполненный ноутбук](../notebooks/synthetic/synthetic-v2-model-evaluation.ipynb)
 - Графики: [ошибки v1/v2](synthetic/v2/models/figures/v1-v2-error-reduction.png) · [Q: факт и прогноз](synthetic/v2/models/figures/q-actual-vs-predicted.png) · [калибровка вероятностей](synthetic/v2/models/figures/test-reliability.png) · [ошибка Q по ролям](synthetic/v2/models/figures/q-error-by-role.png) · [разброс seed](synthetic/v2/models/figures/validation-seed-dispersion.png)
 - [Полный отчёт D3](models/training/synthetic-v2-full/index.md)
+- [Анализ факторов synthetic-v2: отчёт](synthetic/v2/models/factor-analysis/factor-analysis.md) · [агрегаты JSON](synthetic/v2/models/factor-analysis/factor-analysis.json) · [ноутбук](../notebooks/synthetic/synthetic-v2-factor-analysis.ipynb)
+  - Графики: [вклад признаков по этапам](synthetic/v2/models/factor-analysis/figures/feature-importance-by-stage.png) · [связи факторов с Q по семействам ролей](synthetic/v2/models/factor-analysis/figures/train-factor-associations-by-role.png)
