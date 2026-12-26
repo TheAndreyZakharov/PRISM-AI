@@ -1953,3 +1953,13 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Verification — Checked the edited guidance against the existing chapter-three plan, risk/legal reminders and diagram list; `git diff --check` passed. No application code or root README was changed.
 - Limitation — “МПВ” is retained as recorded because its expansion is unclear; confirm it with the supervisor before using the abbreviation in the thesis.
 - Related entries — Decision 146 and the dissertation reminder
+
+### R191 — Financial estimation scope simplified
+
+- Date and phase — 2026-12-26, dissertation business-case clarification
+- Step and plan reference — Dissertation reminder, § 3, § 3.1, and § 3.3
+- Kind — Dissertation planning clarification
+- Outcome — Removed the unexplained “МПВ” acronym. Reframed the financial work as a concise cost structure plus simple, transparent scenario estimates of approximate efficiency. Added a possible time-savings calculation and requires labeling sourced figures, estimates and assumptions. Deep NPV/ЧДД, IRR, discounted cash flow and payback calculations are not expected unless separately required.
+- Verification — Checked that the corporate-finance and Chapter 3 guidance now agree and still distinguish scenario estimates from actual company savings; `git diff --check` passed. No application code or root README was changed.
+- Limitation — Scenario estimates are only as reliable as their inputs and must not be stated as measured organizational outcomes without actual implementation data.
+- Related entries — Decision 147 and the dissertation reminder

@@ -1371,3 +1371,12 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Rationale — The owner recorded the supervisor's direction as a sub-year, four-stage implementation across three quarters, with cost structure and an approximate efficiency estimate rather than an “МПВ” calculation. The existing reminder had detailed risk, legal, discipline and diagram requirements, but allowed investment metrics conditionally and did not encode this exact schedule.
 - Consequences — The proposed schedule must show durations, stage outputs, owners, dependencies and go/no-go conditions in a Gantt/WBS. Financial values must disclose sources and assumptions and must not be presented as realized company savings. Existing risk, legal and diagram guidance remains in force.
 - Related results — [R190](./RESULTS.md#r190--supervisor-implementation-and-financial-guidance-added)
+
+### 147 — Keep the thesis financial estimate simple and interpretable
+
+- Date and phase — 2026-12-26, dissertation business-case clarification
+- Step and plan reference — Dissertation reminder, § 3, § 3.1, and § 3.3
+- Decision — Replace the unexplained “МПВ” note with a modest financial-estimation scope: summarize major one-time and recurring costs, use a few transparent scenarios and simple calculations where supported (for example, estimated time saved × case volume × hourly cost), label confirmed values versus estimates/assumptions, and explain the approximate expected efficiency. Do not require a deep NPV/ЧДД, IRR, discounted-cash-flow or payback model unless the supervisor or university methodology explicitly asks for one.
+- Rationale — The owner cannot currently confirm what “МПВ” meant. The intended guidance is to give enough financial reasoning to understand the proposal's approximate costs and likely efficiency without overbuilding a financial model or presenting unsupported precision.
+- Consequences — Keep the calculation auditable and proportionate to available evidence. Synthetic model metrics and scenario savings remain separate from measured company outcomes.
+- Related results — [R191](./RESULTS.md#r191--financial-estimation-scope-simplified)
