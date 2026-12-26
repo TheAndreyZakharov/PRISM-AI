@@ -1506,3 +1506,14 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Check bibliography numbering, links, the single-file folder requirement, removal of the root workbook, and the repository diff.
 - Related results — [R203](./RESULTS.md#r203--curated-dissertation-publication-list-created)
 - Related decisions — [154](#154--make-own-work-citation-reminder-unconditional)
+
+### 160 — Include the forthcoming competency-stability article as pending
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, use and cite the author's own publications
+- Decision — Keep the author's article “Professional stability and risk of competency loss: conditions for development and professional stagnation” in the curated list as an expected, not yet published, item for issue 141 (January 2027). Do not invent page numbers or final publication metadata.
+- Rationale — The owner clarified that this work is expected in issue 141 and must be listed even before release. A distinct pending status preserves that information without presenting the article as already published.
+- Consequences — The list now contains 20 numbered items, including 19 published records and one expected record. The issue schedule is linked; final pages and citation details can be updated after publication. Remove the source workbook after extraction and do not commit it.
+- Verification plan — Check the issue 141 schedule, the pending status and numbering, and confirm that the source workbook is absent from the root and Git index.
+- Related results — [R204](./RESULTS.md#r204--forthcoming-issue-141-article-added-as-pending)
+- Related decisions — [159](#159--keep-a-curated-dissertation-publication-list)

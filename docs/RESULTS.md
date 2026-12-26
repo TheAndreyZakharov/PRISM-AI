@@ -2086,3 +2086,12 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added `my_publications/README.md` with 19 consecutively numbered bibliographic records and source links. The list covers direct and adjacent works on AI in recruitment and management, employee adaptation and competencies, workforce and automation, management decisions, synthetic data, and organizational digitalization. The pending article on professional stability and competency-loss risk was not listed as published. Removed the root publication-calendar workbook after extracting the records; no article PDFs or workbook were added to the commit.
 - Verification — Confirmed numbering 1–19, linked source entries, and exactly one file in `my_publications/`; verified the Excel workbook is absent and ran `git diff --check`.
 - Related entries — Decision 159, [`my_publications/README.md`](../my_publications/README.md), and [Decision 154](./DECISIONS.md#154--make-own-work-citation-reminder-unconditional)
+
+### R204 — Forthcoming issue 141 article added as pending
+
+- Date and phase — 2026-12-26, dissertation source preparation
+- Step and plan reference — Dissertation reminder, use and cite the author's own publications
+- Kind — Pending bibliography entry and source cleanup
+- Outcome — Added the article “Professional stability and risk of competency loss: conditions for development and professional stagnation” as item 20 in `my_publications/README.md`, marked as expected in issue 141 (January 2027). Its page range and final publication data remain pending. The publisher's schedule gives 31 January 2027 as the publication date for issue 141. Removed the reappearing root Excel workbook after extraction; it is not staged or committed.
+- Verification — Confirmed consecutive numbering 1–20, a distinct expected-publication label, exactly one file in `my_publications/`, and no root `.xlsx` file. Checked the publisher issue schedule and ran `git diff --check`.
+- Related entries — Decision 160, [R203](./RESULTS.md#r203--curated-dissertation-publication-list-created), [`my_publications/README.md`](../my_publications/README.md), and [publisher schedule for issue 141](https://ljournal.org/journals/trnio/)
