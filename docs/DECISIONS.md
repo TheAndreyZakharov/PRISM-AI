@@ -1541,3 +1541,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Verification plan — Check all three bibliography files, confirm the target-company identifiers and current professional-standard numbers, verify numbering and links, and run `git diff --check`.
 - Related results — [R206](./RESULTS.md#r206--organization-economic-and-legal-source-list-added)
 - Related decisions — [161](#161--separate-the-dissertation-bibliography-and-correct-the-pending-issue-number)
+
+### 163 — Collect GUAP master's submission requirements
+
+- Date and phase — 2026-12-28, dissertation preparation
+- Decision — Keep the university rules, master's forms, bibliography examples and general slide template together in dissertation_requirements.
+- Rationale — Separate program-specific conditions from university-wide rules and keep blank forms apart from completed work.
+- Related results — R207

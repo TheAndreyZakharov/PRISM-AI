@@ -2115,3 +2115,10 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added `dissertation_bibliography/company_sources.md` as the third bibliography file. It contains 23 numbered references for ООО «Термоцентр» (INN 7810834832, OGRN 1117847307511), FNS registries and financial reporting, Saint Petersburg and Russian trade/labor statistics, the Trudvsem API, relevant laws, and current plumbing-related professional standards. Moved the three legal/statistical references from `sources.md` to this file.
 - Verification — Confirmed three files in `dissertation_bibliography/`, numbering 1–23 in the new file and 1–28 in `sources.md`, target-company identifiers, and `git diff --check`.
 - Related entries — Decision 162, [`company_sources.md`](../dissertation_bibliography/company_sources.md), and [`sources.md`](../dissertation_bibliography/sources.md)
+
+### R207 — GUAP dissertation submission kit
+
+- Date and phase — 2026-12-28, dissertation preparation
+- Outcome — Added the [formatting guide](../dissertation_requirements/README.md), six university downloads and three extracts from the regulations.
+- Verification — Checked local links, Office archive integrity and the master's title and assignment form. Program-specific GIA requirements remain conditional.
+- Related decisions — 163
