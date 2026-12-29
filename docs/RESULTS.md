@@ -2146,3 +2146,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, K6 packaged cold start
 - Outcome — A repeat run of the full frozen application checks passed in a fresh isolated profile. Rust formatting, Clippy and verifier lint passed for the timeout change. A new signed build will be verified separately.
 - Related decision — 167
+
+### R212 — Management evaluation protocol
+
+- Date and step — 2026-12-29, Management evaluation protocol
+- Outcome — Recorded the 24-case protocol, mandatory evidence checks, blinded grading criteria and two-person crossover method in reports/product/paired-review/protocol.md.
+- Related decision — 168

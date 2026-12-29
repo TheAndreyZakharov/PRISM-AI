@@ -1576,3 +1576,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Allow up to 120 seconds for first startup and preserve the original verifier error if shutdown also times out.
 - Rationale — The first launch under load exceeded the original startup budget. A cleanup exception hid the underlying timeout.
 - Related results — R211
+
+### 168 — Management evaluation protocol
+
+- Date and step — 2026-12-29, Management evaluation protocol
+- Decision — Freeze six role families by four evidence states and a training-only lookup before examining case errors.
+- Rationale — Separating a deterministic paired comparison from operator timing prevents simulated productivity claims.
+- Related results — R212
