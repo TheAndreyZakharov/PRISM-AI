@@ -2152,3 +2152,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, Management evaluation protocol
 - Outcome — Recorded the 24-case protocol, mandatory evidence checks, blinded grading criteria and two-person crossover method in reports/product/paired-review/protocol.md.
 - Related decision — 168
+
+### R213 — K6 repository validation
+
+- Date and step — 2026-12-29, K6 repository validation
+- Outcome — scripts/check.sh passed including 142 tests, Ruff, frontend build and type checks, contracts, Clippy and the repository secret scan. Vite warns about the main chunk size.
+- Related decision — 169

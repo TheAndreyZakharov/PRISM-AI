@@ -1583,3 +1583,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Freeze six role families by four evidence states and a training-only lookup before examining case errors.
 - Rationale — Separating a deterministic paired comparison from operator timing prevents simulated productivity claims.
 - Related results — R212
+
+### 169 — K6 repository validation
+
+- Date and step — 2026-12-29, K6 repository validation
+- Decision — Restrict the high-entropy exemption to entire JSON PNG image lines with a PNG signature and end marker.
+- Rationale — The scanner classified twelve embedded Jupyter plots as credentials. Decoding and verifying the images confirmed these are PNG outputs. Other notebook lines remain scanned.
+- Related results — R213
