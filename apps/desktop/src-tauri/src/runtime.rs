@@ -102,7 +102,8 @@ fn start(executable: &Path, profile_root: &Path) -> Result<(Service, Session), &
     let mut service = Service { child, input };
     let result = (|| {
         let line = receiver
-            .recv_timeout(Duration::from_secs(25))
+            // A first launch can require macOS to validate the bundled native libraries.
+            .recv_timeout(Duration::from_secs(120))
             .map_err(|_| "api_bootstrap_failed")?;
         let payload: serde_json::Value =
             serde_json::from_str(&line).map_err(|_| "api_bootstrap_failed")?;

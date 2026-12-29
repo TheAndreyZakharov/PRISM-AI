@@ -1569,3 +1569,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Document active synthetic-v2-20261215 outcomes and vacancy projections separately from fresh-v1.
 - Rationale — Earlier cards mixed a model identifier with the version of its training dataset.
 - Related results — R210
+
+### 167 — K6 packaged cold start
+
+- Date and step — 2026-12-29, K6 packaged cold start
+- Decision — Allow up to 120 seconds for first startup and preserve the original verifier error if shutdown also times out.
+- Rationale — The first launch under load exceeded the original startup budget. A cleanup exception hid the underlying timeout.
+- Related results — R211

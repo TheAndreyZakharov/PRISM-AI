@@ -2140,3 +2140,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, K6 current model cards
 - Outcome — Read the active manifest and frozen test metrics for five stages, linked both releases and checked local file references. No weights changed.
 - Related decision — 166
+
+### R211 — K6 packaged cold start
+
+- Date and step — 2026-12-29, K6 packaged cold start
+- Outcome — A repeat run of the full frozen application checks passed in a fresh isolated profile. Rust formatting, Clippy and verifier lint passed for the timeout change. A new signed build will be verified separately.
+- Related decision — 167

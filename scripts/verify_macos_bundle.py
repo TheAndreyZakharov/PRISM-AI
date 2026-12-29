@@ -7,6 +7,7 @@ import os
 import select
 import sqlite3
 import subprocess
+import sys
 import time
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
@@ -56,7 +57,7 @@ def connection(binary: Path, profile_root: Path, log: Path):
         ) as server,
     ):
         try:
-            if not select.select([server.stdout], [], [], 30)[0]:
+            if not select.select([server.stdout], [], [], 120)[0]:
                 raise RuntimeError("The frozen API did not announce its loopback port.")
             line = server.stdout.readline(4096)
             if not line:
@@ -80,15 +81,17 @@ def connection(binary: Path, profile_root: Path, log: Path):
                 client.headers["Authorization"] = f"Bearer {announced['session']}"
                 yield client, Path(announced["profile"])
         finally:
+            had_error = sys.exc_info()[0] is not None
             server.stdin.close()
             try:
                 server.wait(timeout=12)
             except subprocess.TimeoutExpired:
                 server.kill()
                 server.wait()
-                raise RuntimeError(
-                    "The frozen API did not stop after its parent pipe closed."
-                ) from None
+                if not had_error:
+                    raise RuntimeError(
+                        "The frozen API did not stop after its parent pipe closed."
+                    ) from None
         if server.returncode:
             raise RuntimeError("The frozen API exited with an error.")
 
@@ -901,7 +904,7 @@ def check_native_start(executable, profile_root, log):
         ) as desktop,
     ):
         try:
-            deadline = time.monotonic() + 35
+            deadline = time.monotonic() + 125
             while inspect_profile(profile / "recruitment.sqlite3").status != "ready":
                 if desktop.poll() is not None or time.monotonic() >= deadline:
                     raise RuntimeError(
