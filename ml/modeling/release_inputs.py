@@ -78,7 +78,9 @@ def _vectors(documents, cache_path: Path, device: str):
     return matrices, indices
 
 
-def load_calibration(states, protocol, cache_path, device, release_path=DEFAULT_RELEASE):
+def load_calibration(
+    states, protocol, cache_path, device, release_path=DEFAULT_RELEASE
+):
     return _load(
         "validation_calibration",
         states,
@@ -99,9 +101,7 @@ def _load(
     evidence_reader,
     release_path=DEFAULT_RELEASE,
 ):
-    manifest = json.loads(
-        (release_path / "manifest.json").read_text(encoding="utf-8")
-    )
+    manifest = json.loads((release_path / "manifest.json").read_text(encoding="utf-8"))
     _release_inputs(manifest, split, release_path)
     names, potential, observed = _fetch_labels(release_path, split, protocol)
     cutoff = datetime.fromisoformat(manifest["operation_as_of"])

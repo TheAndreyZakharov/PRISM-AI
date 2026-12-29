@@ -22,9 +22,7 @@ def metric_definitions():
 @cache
 def quality_definitions(path: str | Path | None = None):
     config_path = Path(path) if path is not None else CONFIG / "quality_labels_v1.yml"
-    return yaml.safe_load(
-        config_path.read_text(encoding="utf-8")
-    )
+    return yaml.safe_load(config_path.read_text(encoding="utf-8"))
 
 
 def utc(instant: datetime) -> datetime:

@@ -171,8 +171,7 @@ def run(training_run: Path, destination: Path, device: str, dataset: str):
     receipt = read(receipt_path)
     if (
         digest(prep) != receipt["preprocessors_sha256"]
-        or digest(release_path / "manifest.json")
-        != receipt["release_manifest_sha256"]
+        or digest(release_path / "manifest.json") != receipt["release_manifest_sha256"]
         or receipt.get("source_release", "synthetic-v1") != dataset
     ):
         raise ValueError("The frozen data or preprocessing differs from D1.")
@@ -309,8 +308,12 @@ def main():
     parser.add_argument("--version")
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
     args = parser.parse_args()
-    run_id = args.run_id or ("fresh-v1" if args.dataset == "synthetic-v1" else "synthetic-v2-full")
-    version = args.version or ("candidate-v1" if args.dataset == "synthetic-v1" else "synthetic-v2-candidate")
+    run_id = args.run_id or (
+        "fresh-v1" if args.dataset == "synthetic-v1" else "synthetic-v2-full"
+    )
+    version = args.version or (
+        "candidate-v1" if args.dataset == "synthetic-v1" else "synthetic-v2-candidate"
+    )
     for identity in (run_id, version):
         if Path(identity).name != identity or identity in {".", ".."}:
             raise ValueError("Use a simple local run ID and candidate version.")

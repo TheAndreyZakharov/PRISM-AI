@@ -1555,3 +1555,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Generate bootstrap column labels from the same ordered targets as the values.
 - Rationale — A separately maintained header placed Q improvements under A.
 - Related results — R208
+
+### 165 — K6 code maintenance
+
+- Date and step — 2026-12-29, K6 code maintenance
+- Decision — Apply Ruff import fixes and formatting across Python scripts and notebooks.
+- Rationale — Consistent formatting restores the repository checks while preserving model outputs.
+- Related results — R209

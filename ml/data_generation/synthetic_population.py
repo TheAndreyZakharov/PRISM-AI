@@ -235,12 +235,20 @@ def load_generator(
             or outcome_signal["residual_sd"] < 0
         ):
             raise ValueError("Invalid v2 professional-evidence outcome signal.")
-    quality_path = (ROOT / spec.get("quality_labels", "data/config/quality_labels_v1.yml")).resolve()
+    quality_path = (
+        ROOT / spec.get("quality_labels", "data/config/quality_labels_v1.yml")
+    ).resolve()
     if not quality_path.is_relative_to(ROOT) or not quality_path.is_file():
         raise ValueError("The quality-label config must be inside the repository.")
     fingerprints = {
         path.relative_to(ROOT).as_posix(): digest(path)
-        for path in (config_path, quality_path, receipt, *paths.values(), Path(__file__))
+        for path in (
+            config_path,
+            quality_path,
+            receipt,
+            *paths.values(),
+            Path(__file__),
+        )
     }
     return GeneratorConfig(
         config_path,

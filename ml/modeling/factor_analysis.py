@@ -1,7 +1,5 @@
 """Summarize frozen-model explanations and role-specific synthetic signals."""
 
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.stats import spearmanr
@@ -72,18 +70,26 @@ def _figures(global_features, roles, output):
     stages = list(global_features)
     feature_names = sorted(
         {feature for values in global_features.values() for feature in values},
-        key=lambda feature: np.mean([
-            values.get(feature, {}).get("mean_abs_shap_q", 0.0)
-            for values in global_features.values()
-        ]),
+        key=lambda feature: np.mean(
+            [
+                values.get(feature, {}).get("mean_abs_shap_q", 0.0)
+                for values in global_features.values()
+            ]
+        ),
         reverse=True,
     )
-    values = np.asarray([
-        [global_features[stage].get(feature, {}).get("mean_abs_shap_q", 0.0)
-         for stage in stages]
-        for feature in feature_names
-    ])
-    fig, ax = plt.subplots(figsize=(10, max(6, len(feature_names) * 0.36)), layout="constrained")
+    values = np.asarray(
+        [
+            [
+                global_features[stage].get(feature, {}).get("mean_abs_shap_q", 0.0)
+                for stage in stages
+            ]
+            for feature in feature_names
+        ]
+    )
+    fig, ax = plt.subplots(
+        figsize=(10, max(6, len(feature_names) * 0.36)), layout="constrained"
+    )
     image = ax.imshow(values, aspect="auto", cmap="magma")
     ax.set_xticks(range(len(stages)), stages, rotation=20, ha="right")
     ax.set_yticks(range(len(feature_names)), feature_names)
@@ -96,15 +102,17 @@ def _figures(global_features, roles, output):
     plt.close(fig)
 
     role_names = list(roles)
-    matrix = np.asarray([
+    matrix = np.asarray(
         [
-            roles[role]["features"][feature]["spearman_rho"]
-            if roles[role]["features"][feature]["spearman_rho"] is not None
-            else np.nan
-            for feature in ROLE_FEATURES
+            [
+                roles[role]["features"][feature]["spearman_rho"]
+                if roles[role]["features"][feature]["spearman_rho"] is not None
+                else np.nan
+                for feature in ROLE_FEATURES
+            ]
+            for role in role_names
         ]
-        for role in role_names
-    ])
+    )
     fig, ax = plt.subplots(figsize=(11, 5.5), layout="constrained")
     image = ax.imshow(matrix, aspect="auto", cmap="coolwarm", vmin=-1, vmax=1)
     ax.set_xticks(range(len(ROLE_FEATURES)), ROLE_FEATURES, rotation=35, ha="right")
@@ -137,10 +145,18 @@ def _report(report, output):
         "|---|---|",
     ]
     for stage, features in report["frozen_model_stage_shap"].items():
-        top = sorted(features.items(), key=lambda item: item[1]["mean_abs_shap_q"], reverse=True)[:5]
-        lines.append("| " + stage + " | " + "; ".join(
-            f"`{name}` {value['mean_abs_shap_q']:.3f}" for name, value in top
-        ) + " |")
+        top = sorted(
+            features.items(), key=lambda item: item[1]["mean_abs_shap_q"], reverse=True
+        )[:5]
+        lines.append(
+            "| "
+            + stage
+            + " | "
+            + "; ".join(
+                f"`{name}` {value['mean_abs_shap_q']:.3f}" for name, value in top
+            )
+            + " |"
+        )
     lines += [
         "",
         "## Match-stage associations by role family",
@@ -152,18 +168,22 @@ def _report(report, output):
         top = sorted(
             details["features"].items(),
             key=lambda item: (
-                item[1]["spearman_rho"]
-                if item[1]["spearman_rho"] is not None
-                else -2.0
+                item[1]["spearman_rho"] if item[1]["spearman_rho"] is not None else -2.0
             ),
             reverse=True,
         )[:3]
-        lines.append("| " + role + f" | {details['n']:,} | " + "; ".join(
-            f"`{name}` ρ={value['spearman_rho']:.3f} (n={value['n']:,})"
-            if value["spearman_rho"] is not None
-            else f"`{name}` ρ=n/a (n={value['n']:,})"
-            for name, value in top
-        ) + " |")
+        lines.append(
+            "| "
+            + role
+            + f" | {details['n']:,} | "
+            + "; ".join(
+                f"`{name}` ρ={value['spearman_rho']:.3f} (n={value['n']:,})"
+                if value["spearman_rho"] is not None
+                else f"`{name}` ρ=n/a (n={value['n']:,})"
+                for name, value in top
+            )
+            + " |"
+        )
     lines += [
         "",
         "## Generator relationship",
@@ -216,7 +236,9 @@ def run():
         ],
     }
     write_json(output / "factor-analysis.json", report)
-    _figures(global_features, report["match_train_associations_by_role"], output / "figures")
+    _figures(
+        global_features, report["match_train_associations_by_role"], output / "figures"
+    )
     _report(report, output)
     print(f"Factor analysis written to {output}", flush=True)
     return report

@@ -19,7 +19,9 @@ OUTPUT = ROOT / ".local/d5" / CANDIDATE
 
 def _balanced_threshold(probabilities: np.ndarray, labels: np.ndarray) -> dict:
     candidates = np.unique(
-        np.r_[0.0, (np.unique(probabilities)[:-1] + np.unique(probabilities)[1:]) / 2, 1.0]
+        np.r_[
+            0.0, (np.unique(probabilities)[:-1] + np.unique(probabilities)[1:]) / 2, 1.0
+        ]
     )
     choices = []
     for threshold in candidates:
@@ -31,7 +33,19 @@ def _balanced_threshold(probabilities: np.ndarray, labels: np.ndarray) -> dict:
         sensitivity, specificity = tp / positives, tn / negatives
         balanced = (sensitivity + specificity) / 2
         accuracy = (tp + tn) / len(labels)
-        choices.append((balanced, -abs(float(threshold) - 0.5), -float(threshold), threshold, accuracy, sensitivity, specificity, tp, tn))
+        choices.append(
+            (
+                balanced,
+                -abs(float(threshold) - 0.5),
+                -float(threshold),
+                threshold,
+                accuracy,
+                sensitivity,
+                specificity,
+                tp,
+                tn,
+            )
+        )
     best = max(choices)
     return {
         "threshold": float(best[3]),
@@ -59,7 +73,9 @@ def run(device: str | None = None) -> dict:
     candidate_path = ROOT / ".local/d4" / CANDIDATE
     test_report = OUTPUT / "final-evaluation.json"
     if not test_report.is_file() or not read(test_report).get("passed"):
-        raise ValueError("A passed final test evaluation must exist before this analysis.")
+        raise ValueError(
+            "A passed final test evaluation must exist before this analysis."
+        )
     candidate = read(candidate_path / "manifest.json")
     training_inputs = read(training / "inputs.json")
     frozen_report = read(test_report)
@@ -67,13 +83,16 @@ def run(device: str | None = None) -> dict:
         candidate.get("dataset") != dataset
         or training_inputs.get("dataset") != dataset
         or candidate["release_sha256"] != digest(release_path / "manifest.json")
-        or candidate["lineage"]["stage_data_sha256"] != digest(stage_data / "manifest.json")
+        or candidate["lineage"]["stage_data_sha256"]
+        != digest(stage_data / "manifest.json")
         or candidate["preprocessors_sha256"] != digest(prep_path)
         or frozen_report["dataset_sha256"] != candidate["release_sha256"]
         or frozen_report["bundle_manifest_sha256"]
         != digest(OUTPUT / "bundle/manifest.json")
     ):
-        raise ValueError("Candidate and evaluation lineage does not match synthetic-v2.")
+        raise ValueError(
+            "Candidate and evaluation lineage does not match synthetic-v2."
+        )
     protocol = read_yaml(PROTOCOL_FILE)
     encoder_config = _read_config(CONFIG)
     states = read(prep_path)
@@ -98,9 +117,7 @@ def run(device: str | None = None) -> dict:
             / "neural"
             / f"potential-{stage}-multitask_ft_transformer-Q-{spec['seed']}"
         )
-        network = new_network(
-            read(prep_path)[stage], encoder_config["dimension"]
-        )
+        network = new_network(read(prep_path)[stage], encoder_config["dimension"])
         network.load_state_dict(
             torch.load(source / "weights.pt", weights_only=True, map_location="cpu")
         )
@@ -112,11 +129,12 @@ def run(device: str | None = None) -> dict:
             y = raw_y[eligible]
             calibrator = spec["calibrators"][target]
             p = torch.sigmoid(
-                logits[target][eligible] * calibrator["slope"]
-                + calibrator["intercept"]
+                logits[target][eligible] * calibrator["slope"] + calibrator["intercept"]
             ).numpy()
             if len(np.unique(y)) != 2:
-                raise ValueError(f"Calibration fold lacks both classes for {stage}/{target}.")
+                raise ValueError(
+                    f"Calibration fold lacks both classes for {stage}/{target}."
+                )
             outcomes[target] = _balanced_threshold(p, y.astype(int))
         thresholds["stages"][stage] = outcomes
         print(

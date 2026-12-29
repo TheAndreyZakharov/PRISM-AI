@@ -126,9 +126,7 @@ def vacancy_targets(
     split: str, operation_as_of: datetime, release_path=DEFAULT_RELEASE
 ) -> dict:
     targets = {}
-    for record in covered_vacancies(
-        split, filled_only=True, release_path=release_path
-    ):
+    for record in covered_vacancies(split, filled_only=True, release_path=release_path):
         summary = vacancy_measures(record, operation_as_of)
         if summary.time_to_fill_days is not None and summary.cost_rub_minor is not None:
             targets[record.vacancy_id.encode("ascii")] = (

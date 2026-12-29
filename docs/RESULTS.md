@@ -2128,3 +2128,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, K5 paired model intervals
 - Outcome — Regenerated the report with identical metrics.json. All 25 named intervals across five stages match the source metrics in the new regression test.
 - Related decision — 164
+
+### R209 — K6 code maintenance
+
+- Date and step — 2026-12-29, K6 code maintenance
+- Outcome — Ruff validation and formatting passed across 311 files. All 140 tests passed and each changed notebook retained its cell outputs.
+- Related decision — 165

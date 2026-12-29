@@ -45,9 +45,24 @@ TARGETS = (
     "potential_Q",
 )
 INITIAL_PILOT_OBSERVED_Q = {
-    20261214: {"train": 249, "validation_select": 22, "validation_calibration": 25, "test": 49},
-    20261215: {"train": 199, "validation_select": 26, "validation_calibration": 23, "test": 34},
-    20261216: {"train": 225, "validation_select": 13, "validation_calibration": 27, "test": 36},
+    20261214: {
+        "train": 249,
+        "validation_select": 22,
+        "validation_calibration": 25,
+        "test": 49,
+    },
+    20261215: {
+        "train": 199,
+        "validation_select": 26,
+        "validation_calibration": 23,
+        "test": 34,
+    },
+    20261216: {
+        "train": 225,
+        "validation_select": 13,
+        "validation_calibration": 27,
+        "test": 36,
+    },
 }
 
 
@@ -57,7 +72,9 @@ def _partition(release: Path, name: str) -> pd.DataFrame:
     def read(table, columns):
         return pq.read_table(folder / f"{table}.parquet", columns=columns).to_pandas()
 
-    applications = read("applications", ["application_id", "candidate_id", "vacancy_id"])
+    applications = read(
+        "applications", ["application_id", "candidate_id", "vacancy_id"]
+    )
     snapshots = read(
         "match_snapshots",
         ["application_id", "skill_score", "experience_score", "qualification_score"],
@@ -68,7 +85,12 @@ def _partition(release: Path, name: str) -> pd.DataFrame:
     result = (
         applications.merge(snapshots, on="application_id", validate="one_to_one")
         .merge(candidates, on="candidate_id", validate="many_to_one")
-        .merge(vacancies, on="vacancy_id", validate="many_to_one", suffixes=("_candidate", "_vacancy"))
+        .merge(
+            vacancies,
+            on="vacancy_id",
+            validate="many_to_one",
+            suffixes=("_candidate", "_vacancy"),
+        )
         .merge(labels, on="application_id", validate="one_to_one")
     )
     return result.rename(
@@ -144,8 +166,7 @@ def _observed_coverage(release: Path, release_id: str) -> list[dict]:
                 "partition": partition,
                 "applications": rows,
                 "non_null": {
-                    name: int(observed[name].notna().sum())
-                    for name in observed.columns
+                    name: int(observed[name].notna().sum()) for name in observed.columns
                 },
             }
         )
@@ -198,9 +219,7 @@ def evaluate(
             threshold, calibration_balanced_accuracy = 0.5, None
             if binary and calibration is not None and name != "dummy":
                 calibration_y = calibration[target].astype(int)
-                calibration_scores = fitted.predict_proba(
-                    calibration[features]
-                )[:, 1]
+                calibration_scores = fitted.predict_proba(calibration[features])[:, 1]
                 if calibration_y.nunique() == 2:
                     thresholds = np.linspace(0.05, 0.95, 181)
                     scores = [
@@ -241,9 +260,7 @@ def evaluate(
                             else None,
                         }
                         for role in sorted(valid["vacancy_role_family"].unique())
-                        for mask in [
-                            valid["vacancy_role_family"].to_numpy() == role
-                        ]
+                        for mask in [valid["vacancy_role_family"].to_numpy() == role]
                     },
                 }
             )
@@ -298,7 +315,12 @@ def main():
         for seed, counts in INITIAL_PILOT_OBSERVED_Q.items()
         for partition, count in counts.items()
         for applications in [
-            {"train": 8400, "validation_select": 900, "validation_calibration": 900, "test": 1800}[partition]
+            {
+                "train": 8400,
+                "validation_select": 900,
+                "validation_calibration": 900,
+                "test": 1800,
+            }[partition]
         ]
     )
 
@@ -316,7 +338,9 @@ def main():
             v1_valid,
             SEEDS[0],
             "synthetic-v1-reference",
-            calibration=_partition(ROOT / "data/synthetic/v1", "validation_calibration"),
+            calibration=_partition(
+                ROOT / "data/synthetic/v1", "validation_calibration"
+            ),
         )
     )
 
@@ -325,7 +349,11 @@ def main():
         "protocol": {
             "purpose": "Check whether application-stage professional evidence carries learnable signal into synthetic employment outcomes across independent seeds.",
             "features": [*NUMERIC, *CATEGORICAL],
-            "excluded": ["latent_fit", "potential targets outside the selected target", "post-outcome fields"],
+            "excluded": [
+                "latent_fit",
+                "potential targets outside the selected target",
+                "post-outcome fields",
+            ],
             "fit_partition": "train",
             "selection_partition": "validation_select",
             "seeds": list(SEEDS),
@@ -344,11 +372,17 @@ def main():
                 "ramp_no_attainment_share": 0.03,
             },
             "validation_notice": "Pilot-only validation results select the v2 simulation settings and do not replace the sealed release test.",
-            "model_families": ["prior/median dummy", "linear logistic/ridge", "histogram gradient boosting"],
+            "model_families": [
+                "prior/median dummy",
+                "linear logistic/ridge",
+                "histogram gradient boosting",
+            ],
             "reproduce_command": "./.venv/bin/python -m ml.data_generation.synthetic_v2_pilot",
         },
         "pilot_variants": {
-            "earlier_signal_settings": baseline_report["input_fingerprints"]["generator_config"],
+            "earlier_signal_settings": baseline_report["input_fingerprints"][
+                "generator_config"
+            ],
             "selected_signal_v3": digest(V2_CONFIG),
         },
         "generator_source_fingerprints": json.loads(
@@ -376,11 +410,13 @@ def _write_markdown(summary: dict, path: Path):
         "",
         "For binary targets, ROC AUC measures ranking quality. A classification threshold is selected only on `validation_calibration` to maximize balanced accuracy, then accuracy and balanced accuracy are reported on the separate `validation_select` cohort; this avoids using the test split for threshold tuning. Positive-class rate is included because the outcomes are imbalanced. For the continuous Q target, `within_0_10` is the share of predictions within 0.10 on the normalized 0–1 scale.",
         "",
-            "| Release | Seed | Target | Model | Train n | Validation n | Metrics |",
-            "|---|---:|---|---|---:|---:|---|",
+        "| Release | Seed | Target | Model | Train n | Validation n | Metrics |",
+        "|---|---:|---|---|---:|---:|---|",
     ]
     for row in summary["results"]:
-        metrics = ", ".join(f"{key}={value:.4f}" for key, value in row["metrics"].items())
+        metrics = ", ".join(
+            f"{key}={value:.4f}" for key, value in row["metrics"].items()
+        )
         calibration = (
             f"threshold={row['threshold']:.3f}, calibration balanced accuracy="
             f"{row['calibration_balanced_accuracy']:.4f}; "
