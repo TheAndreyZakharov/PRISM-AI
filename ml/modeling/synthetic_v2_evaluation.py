@@ -56,15 +56,16 @@ def build_report() -> dict:
     threshold_test = _read(test_threshold_path)
     if (
         threshold_test["test_report_sha256"] != digest(v2_path)
-        or threshold_test["test_predictions_sha256"]
-        != v2["test_predictions"]["sha256"]
+        or threshold_test["test_predictions_sha256"] != v2["test_predictions"]["sha256"]
         or threshold_test["calibration_thresholds_sha256"] != digest(threshold_path)
         or threshold_calibration["test_report_sha256"] != digest(v2_path)
     ):
         raise ValueError("Threshold results are not linked to this frozen evaluation.")
     predictions_path = V2_DIRECTORY / v2["test_predictions"]["path"]
     if digest(predictions_path) != v2["test_predictions"]["sha256"]:
-        raise ValueError("The saved v2 test predictions do not match their report hash.")
+        raise ValueError(
+            "The saved v2 test predictions do not match their report hash."
+        )
     if not v1.get("passed") or not v2.get("passed"):
         raise ValueError("Compare only candidates that passed their frozen test gates.")
     with np.load(predictions_path, allow_pickle=False) as archive:
@@ -185,7 +186,12 @@ def build_report() -> dict:
             "",
             "Each cell is `improvement [lower, upper]`; a wholly positive interval favors the candidate. The intervals compare predictions on the same test applications within each stage.",
             "",
-            "| Stage | P MAE | V MAE | Q MAE | R12 Brier | A Brier |",
+            "| Stage | "
+            + " | ".join(
+                f"{target} {'MAE' if measure == 'mae' else 'Brier'}"
+                for target, measure in TARGETS
+            )
+            + " |",
             "| --- | --- | --- | --- | --- | --- |",
         ]
     )
@@ -203,11 +209,7 @@ def build_report() -> dict:
             )
         lines.append(f"| {stage} | " + " | ".join(cells) + " |")
     role_names = sorted(
-        {
-            role
-            for stage in STAGES
-            for role in v2["stages"][stage]["by_role_family"]
-        }
+        {role for stage in STAGES for role in v2["stages"][stage]["by_role_family"]}
     )
     lines.extend(
         [
@@ -293,7 +295,9 @@ def _figures(v1: dict, v2: dict, arrays: dict) -> None:
     axis.barh(y - height / 2, old, height, label="v1 test")
     axis.barh(y + height / 2, new, height, label="v2 test")
     for index, (a, b, reduction) in enumerate(zip(old, new, reductions, strict=True)):
-        axis.text(max(a, b) + max(old) * 0.012, index, f"−{reduction:.1f}%", va="center")
+        axis.text(
+            max(a, b) + max(old) * 0.012, index, f"−{reduction:.1f}%", va="center"
+        )
     axis.set_yticks(y, labels)
     axis.invert_yaxis()
     axis.set_xlabel("Error (lower is better)")
@@ -308,7 +312,9 @@ def _figures(v1: dict, v2: dict, arrays: dict) -> None:
         valid = np.isfinite(actual) & np.isfinite(predicted)
         selected = np.flatnonzero(valid)
         if len(selected) > 3000:
-            selected = np.random.default_rng(20261215).choice(selected, 3000, replace=False)
+            selected = np.random.default_rng(20261215).choice(
+                selected, 3000, replace=False
+            )
         axis.scatter(actual[selected], predicted[selected], s=3, alpha=0.2)
         axis.plot([0, 1], [0, 1], "k--", linewidth=1)
         axis.set(xlim=(0, 1), ylim=(0, 1), title=stage, xlabel="Actual Q")
@@ -329,17 +335,28 @@ def _figures(v1: dict, v2: dict, arrays: dict) -> None:
                 label=stage,
                 markersize=3,
             )
-        axis.set(title=target, xlabel="Predicted probability", ylabel="Observed event rate", xlim=(0, 1), ylim=(0, 1))
+        axis.set(
+            title=target,
+            xlabel="Predicted probability",
+            ylabel="Observed event rate",
+            xlim=(0, 1),
+            ylim=(0, 1),
+        )
         axis.legend(fontsize="small")
     fig.suptitle("Calibrated probability reliability on held-out test")
     _save(fig, "test-reliability")
 
-    role_names = sorted({role for item in v2["stages"].values() for role in item["by_role_family"]})
+    role_names = sorted(
+        {role for item in v2["stages"].values() for role in item["by_role_family"]}
+    )
     fig, axis = plt.subplots(figsize=(10, 5), layout="constrained")
     for role in role_names:
         axis.plot(
             STAGES,
-            [v2["stages"][stage]["by_role_family"][role]["Q"]["mae"] for stage in STAGES],
+            [
+                v2["stages"][stage]["by_role_family"][role]["Q"]["mae"]
+                for stage in STAGES
+            ],
             "o-",
             label=role,
         )
@@ -347,12 +364,19 @@ def _figures(v1: dict, v2: dict, arrays: dict) -> None:
     axis.legend(fontsize="small", ncol=2)
     _save(fig, "q-error-by-role")
 
-    fig, axes = plt.subplots(1, len(STAGES), figsize=(17, 4.5), layout="constrained", sharey=True)
+    fig, axes = plt.subplots(
+        1, len(STAGES), figsize=(17, 4.5), layout="constrained", sharey=True
+    )
     protocol = read_yaml(ROOT / "data/config/model_protocol_v1.yml")
     for stage, axis in zip(STAGES, axes, strict=True):
         values = []
         for seed in protocol["seeds"]:
-            path = TRAINING_RUN / "neural" / f"potential-{stage}-multitask_ft_transformer-Q-{seed}" / "manifest.json"
+            path = (
+                TRAINING_RUN
+                / "neural"
+                / f"potential-{stage}-multitask_ft_transformer-Q-{seed}"
+                / "manifest.json"
+            )
             values.append(_read(path)["validation_metrics"]["Q"]["mae"])
         axis.scatter(range(1, len(values) + 1), values)
         axis.axhline(np.mean(values), linestyle="--", color="gray", linewidth=1)

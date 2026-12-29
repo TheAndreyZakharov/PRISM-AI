@@ -2122,3 +2122,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Outcome — Added the [formatting guide](../dissertation_requirements/README.md), six university downloads and three extracts from the regulations.
 - Verification — Checked local links, Office archive integrity and the master's title and assignment form. Program-specific GIA requirements remain conditional.
 - Related decisions — 163
+
+### R208 — K5 paired model intervals
+
+- Date and step — 2026-12-29, K5 paired model intervals
+- Outcome — Regenerated the report with identical metrics.json. All 25 named intervals across five stages match the source metrics in the new regression test.
+- Related decision — 164

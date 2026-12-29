@@ -1548,3 +1548,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Keep the university rules, master's forms, bibliography examples and general slide template together in dissertation_requirements.
 - Rationale — Separate program-specific conditions from university-wide rules and keep blank forms apart from completed work.
 - Related results — R207
+
+### 164 — K5 paired model intervals
+
+- Date and step — 2026-12-29, K5 paired model intervals
+- Decision — Generate bootstrap column labels from the same ordered targets as the values.
+- Rationale — A separately maintained header placed Q improvements under A.
+- Related results — R208

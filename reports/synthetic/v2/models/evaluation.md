@@ -36,7 +36,7 @@ The tables below show test metrics for all stages. For each target, the reported
 
 Each cell is `improvement [lower, upper]`; a wholly positive interval favors the candidate. The intervals compare predictions on the same test applications within each stage.
 
-| Stage | P MAE | V MAE | Q MAE | R12 Brier | A Brier |
+| Stage | P MAE | R12 Brier | A Brier | V MAE | Q MAE |
 | --- | --- | --- | --- | --- | --- |
 | match | 0.0993 [0.0983, 0.1004] | 0.0071 [0.0066, 0.0076] | 0.0058 [0.0052, 0.0063] | 0.0124 [0.0120, 0.0128] | 0.0553 [0.0545, 0.0561] |
 | screening | 0.1007 [0.0997, 0.1018] | 0.0072 [0.0067, 0.0078] | 0.0058 [0.0052, 0.0064] | 0.0095 [0.0090, 0.0099] | 0.0555 [0.0546, 0.0564] |
