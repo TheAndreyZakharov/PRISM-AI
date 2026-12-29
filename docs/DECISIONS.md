@@ -1597,3 +1597,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Package the local arm64 build, two complete synthetic cohorts, the engineering corpus, frozen test data, encoder, stage matrices and learned weights in separate archives. Keep third-party source downloads apart from upload assets.
 - Rationale — Publishing training runs wholesale could expose local profiles or third-party records. Explicit input lists, registry checks and SHA-256 inventories allow independent downloads under 1.5 billion bytes per file.
 - Related results — R214
+
+### 171 — Paired management review and timing
+
+- Date and step — 2026-12-29, Paired management review and timing
+- Decision — Use the frozen test predictions and a lookup estimated on training rows. Validate injected omissions in the local API and keep participant timing and blind grades in an ignored directory.
+- Rationale — A numerical comparison can be repeated from the existing synthetic experiment. Human reading time and judgement require actual participants.
+- Related results — R215

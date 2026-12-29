@@ -2164,3 +2164,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, K6 macOS release assets
 - Outcome — Built and activated prism-20261229-final with database 0010. Verified offline forecasts, exports, OCR, migration, backup, restore, startup and shutdown on an isolated profile. Verified extraction, codesign and identical inventory. Eleven ZIPs plus metadata total 4,190,587,103 bytes. All archive and file checksums passed. Local release files remain ignored and no release was published.
 - Related decision — 170
+
+### R215 — Paired management review and timing
+
+- Date and step — 2026-12-29, Paired management review and timing
+- Outcome — The model had lower Q error in 17 of 24 cases, with MAE 0.0873 versus 0.1806. All 54 injected mandatory omissions were visible, empty bases were rejected and corrected entries were accepted. The 145-test suite passed. No human timings were imputed. See reports/product/paired-review/results.md.
+- Related decision — 171
