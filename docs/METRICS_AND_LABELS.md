@@ -6,7 +6,7 @@ P отражает результативность, R12 — удержание 
 - Для A и R12 использовать ROC-AUC, PR-AUC, log loss, Brier и диагностику калибровки.
 - Сравнивать модели с базовыми методами на одинаковом этапе и разбиении. Операционные затраты и сроки анализировать отдельно. Для сравнения сценариев фиксировать период и знаменатель.
 
-[Формулы, веса и окна](DEVELOPMENT_PLAN.md#6-формулы-и-целевые-переменные) · [Контрольные расчёты](../reports/evaluation/c2/calculation_cases.md) · [Протокол baseline](../reports/models/baseline/v1/protocol.md) · [Итоговый synthetic-v1 test](../ml/artifacts/candidate-v2/final-evaluation.json)
+[Формулы, веса и окна](DEVELOPMENT_PLAN.md#6-формулы-и-целевые-переменные) · [Контрольные расчёты](../reports/evaluation/c2/calculation_cases.md) · [Протокол baseline](../reports/models/baseline/v1/protocol.md) · [Проверка synthetic-v2](../ml/artifacts/synthetic-v2-20261215/final-evaluation.json) · [Архив synthetic-v1](../ml/artifacts/candidate-v2/final-evaluation.json)
 
 ## Когорты в отчётах
 

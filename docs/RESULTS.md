@@ -2134,3 +2134,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, K6 code maintenance
 - Outcome — Ruff validation and formatting passed across 311 files. All 140 tests passed and each changed notebook retained its cell outputs.
 - Related decision — 165
+
+### R210 — K6 current model cards
+
+- Date and step — 2026-12-29, K6 current model cards
+- Outcome — Read the active manifest and frozen test metrics for five stages, linked both releases and checked local file references. No weights changed.
+- Related decision — 166

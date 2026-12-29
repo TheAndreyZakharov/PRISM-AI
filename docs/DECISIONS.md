@@ -1562,3 +1562,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Apply Ruff import fixes and formatting across Python scripts and notebooks.
 - Rationale — Consistent formatting restores the repository checks while preserving model outputs.
 - Related results — R209
+
+### 166 — K6 current model cards
+
+- Date and step — 2026-12-29, K6 current model cards
+- Decision — Document active synthetic-v2-20261215 outcomes and vacancy projections separately from fresh-v1.
+- Rationale — Earlier cards mixed a model identifier with the version of its training dataset.
+- Related results — R210
