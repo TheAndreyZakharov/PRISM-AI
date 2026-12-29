@@ -2158,3 +2158,9 @@ The current F2 acceptance is recorded under [R114](#r114--trudvsem-search-and-ma
 - Date and step — 2026-12-29, K6 repository validation
 - Outcome — scripts/check.sh passed including 142 tests, Ruff, frontend build and type checks, contracts, Clippy and the repository secret scan. Vite warns about the main chunk size.
 - Related decision — 169
+
+### R214 — K6 macOS release assets
+
+- Date and step — 2026-12-29, K6 macOS release assets
+- Outcome — Built and activated prism-20261229-final with database 0010. Verified offline forecasts, exports, OCR, migration, backup, restore, startup and shutdown on an isolated profile. Verified extraction, codesign and identical inventory. Eleven ZIPs plus metadata total 4,190,587,103 bytes. All archive and file checksums passed. Local release files remain ignored and no release was published.
+- Related decision — 170

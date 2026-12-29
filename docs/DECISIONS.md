@@ -1590,3 +1590,10 @@ Image source generated with the built-in ImageGen tool. Prompt below.
 - Decision — Restrict the high-entropy exemption to entire JSON PNG image lines with a PNG signature and end marker.
 - Rationale — The scanner classified twelve embedded Jupyter plots as credentials. Decoding and verifying the images confirmed these are PNG outputs. Other notebook lines remain scanned.
 - Related results — R213
+
+### 170 — K6 macOS release assets
+
+- Date and step — 2026-12-29, K6 macOS release assets
+- Decision — Package the local arm64 build, two complete synthetic cohorts, the engineering corpus, frozen test data, encoder, stage matrices and learned weights in separate archives. Keep third-party source downloads apart from upload assets.
+- Rationale — Publishing training runs wholesale could expose local profiles or third-party records. Explicit input lists, registry checks and SHA-256 inventories allow independent downloads under 1.5 billion bytes per file.
+- Related results — R214
